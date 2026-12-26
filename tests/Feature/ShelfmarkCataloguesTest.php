@@ -293,6 +293,35 @@ class ShelfmarkCataloguesTest extends TestCase
         $this->assertSame($whole, $extractor->extract($pages, '4184/4', 670)['copy_text']);
     }
 
+    public function test_majlis_volumes_36_to_38_with_bracketed_headings_and_unlabelled_descriptions()
+    {
+        $x = new \App\Sources\Extractors\ShelfmarkHeadedCatalogueExtractor;
+        $pages = [
+            177 => "﴿ ۱۲۶۵۹ ﴾\nجنگ (جفر - فارسی)\nنسخ؛ بی‌کا، بی‌تا؛ جلد : تیماج.\n۲۳۴ برگ؛ ۱۱×۲۱ سانتی متر؛ ۱۳ سطر؛ [ثبت ۸۷۱۰۱].",
+            228 => "«۱۳۰۵۱»\nمجموعه\n۱ ـ عوامل («۱ پ ـ ۶۰ ر»)\nآغاز : «رب اشرح لی».\n۲ ـ البلد الامین («۶۳ پ ـ ۸۳ ر»)\nنسخ؛ محمد جعفر، ۱۲۹۷؛ جلد : میشن.\n۸۳ برگ؛ ۹×۱۴/۵ سانتی متر؛ [ثبت ۸۶۸۳۴].",
+            229 => "«۱۳۱۴۳»\nدیوان\nآغاز :\nبیتی",
+            // two pages the scan lacks: the end of another copy
+            232 => "بازماندۀ نسخه‌ای دیگر\n۱۰ برگ؛ [ثبت ۸۶۰۰۰].\n«۱۳۱۴۶»\nکلیات\nنستعلیق؛ بی‌کا؛ جلد : مقوا.\n۵ برگ؛ [ثبت ۸۶۰۰۱].\nنمایۀ نام‌ها\nابراهیم ۱۲",
+        ];
+
+        $found = $x->extract($pages, '12659', 177);
+        $this->assertStringStartsWith('نسخ؛ بی‌کا', $found['copy_text']);
+        $found = $x->extract($pages, '13051/2', 228);
+        $this->assertSame("«۱۳۰۵۱»\nمجموعه\n۲ ـ البلد الامین («۶۳ پ ـ ۸۳ ر»)", $found['entry_text']);
+        $this->assertStringStartsWith('نسخ؛ محمد جعفر', $found['copy_text']);
+        $this->assertSame("«۱۳۱۴۳»\nدیوان\nآغاز :\nبیتی", $x->extract($pages, '13143', 229)['entry_text']);
+        $this->assertStringEndsWith('[ثبت ۸۶۰۰۱].', $x->extract($pages, '13146', 232)['copy_text']);
+    }
+
+    public function test_majlis_misprinted_and_shared_headings()
+    {
+        $x = new \App\Sources\Extractors\ShelfmarkHeadedCatalogueExtractor;
+        $pages = [125 => "۹۴۲۶\nدیوان قدسی\n(ثبت ۸۵۶۲۱)\n۹۴۲۴\nانیس العارفین\n(ثبت ۸۵۶۲۶)\n۹۴۲۸\nفتح الابواب\n(ثبت ۸۵۶۲۷)\n۹۴۲۹ و ۹۴۳۰\nتاریخ الکساندر\n(ثبت ۸۵۶۲۸)\n۹۴۳۱\nدیوان"];
+        $this->assertStringContainsString('انیس العارفین', $x->extract($pages, '9427', 125)['entry_text']);
+        $this->assertStringContainsString('تاریخ الکساندر', $x->extract($pages, '9430', 125)['entry_text']);
+        $this->assertStringNotContainsString('دیوان', $x->extract($pages, '9430', 125)['entry_text']);
+    }
+
     public function test_a_copy_cited_on_a_wrong_page_is_found_by_its_number_and_title()
     {
         $library = Library::create(['name' => 'ملک', 'city' => 'تهران', 'slug' => 'malek-' . uniqid()]);
