@@ -24,7 +24,7 @@ class StatementRegistryTest extends TestCase
         $this->assertSame([Entity::PERSON], $scribe->valueEntityTypes);
         $this->assertSame(PropertyDefinition::SINGLE_PER_PART, $scribe->cardinality);
         $this->assertTrue($scribe->absenceMeaningful);
-        $this->assertSame(PropertyDefinition::STAGE_LEGACY, $scribe->stage);
+        $this->assertSame(PropertyDefinition::STAGE_SHADOW, $scribe->stage);
         $this->assertTrue(Registry::has('scribe'));
         $this->assertFalse(Registry::has('manuscript.scribe'));
     }

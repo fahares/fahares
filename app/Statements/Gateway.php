@@ -142,6 +142,28 @@ final class Gateway
         });
     }
 
+    /**
+     * Today's code folded one record into another (RecordMerger, PersonMerger): the entity of the one that goes follows
+     * it, where the model knows it, so its attestations and the decisions on its statements stand with the one kept and
+     * a value that named it names the one kept (step 14.845).
+     */
+    public function recordMerged(\Illuminate\Database\Eloquent\Model $from, \Illuminate\Database\Eloquent\Model $into): void
+    {
+        $entity = Entity::query()->where('type', Entity::typeOf($from))->where('record_id', $from->getKey())->first();
+        if ($entity && ! $entity->merged_into_id) {
+            $this->merge($entity, Entity::for($into));
+        }
+    }
+
+    /** The folding was undone and the record is back: its entity stands on its own again. */
+    public function recordRestored(\Illuminate\Database\Eloquent\Model $record): void
+    {
+        $entity = Entity::query()->where('type', Entity::typeOf($record))->where('record_id', $record->getKey())->first();
+        if ($entity) {
+            $this->unmerge($entity);
+        }
+    }
+
     public function unmerge(Entity $entity): void
     {
         if (! $entity->merged_into_id) {

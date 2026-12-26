@@ -13,7 +13,7 @@ use Tests\TestCase;
 class StatementGatewayGuardTest extends TestCase
 {
     private const TABLES = ['attestations', 'attestation_qualifiers', 'statements', 'statement_qualifiers', 'judgements',
-        'judgement_attestations', 'judgement_suggestions', 'entities'];
+        'judgement_attestations', 'judgement_suggestions', 'entities', 'statement_shadow_differences'];
 
     private const MODELS = ['Attestation', 'Statement', 'Judgement', 'Entity'];
 

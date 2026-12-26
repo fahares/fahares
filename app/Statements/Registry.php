@@ -31,8 +31,10 @@ final class Registry
                 absenceMeaningful: true,
                 valueEntityTypes: [Entity::PERSON],
                 inverseLabel: 'نسخه‌هایی که کتابت کرده',
-                projection: ['manuscript_people', 'manuscripts.scribe_id', 'manuscripts.scribe_name', 'manuscripts.is_bika'],
+                projection: ['manuscript_people', 'manuscripts.scribe_id', 'manuscripts.scribe_name', 'manuscripts.is_bika', 'manuscripts.has_other_scribes'],
                 neighbours: [Entity::PERSON],
+                // filled in production and compared every night with the columns (step 14.845)
+                stage: PropertyDefinition::STAGE_SHADOW,
             ),
         ]);
     }
