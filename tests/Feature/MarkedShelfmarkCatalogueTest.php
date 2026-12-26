@@ -14,7 +14,8 @@ class MarkedShelfmarkCatalogueTest extends TestCase
         10 => "کتاب نخست (عربی)\nاز مؤلف نخست .\nآغاز : بسمله .\n[۳۳۲۰]\nنسخه‌ایست بخط نسخ مورخ ۱۲۰۱ .\nقطع : رقعی ۱۲ × ۱۹ ج : تیماج . صفحات : ۱۱۲\nکاغذ : فرنگی . شماره ثبت قدیم : ۷۴۱۴۰ . جدید : ۶۵۰۷\n"
             . "۱ - شرح ثمره (ص ۱ - ۸۸ دفتر) (فارسی)\nاز خواجه نصیر .\n۱ - الکلمة الاولی از فهرست کلمه‌ها .\n۲ - الکلمة الثانیه .",
         11 => "۲ - احکام کسوف (ص ۸۹ - ۹۰ دفتر) (عربی)\nاز ابومعشر .\n[ ۳۳۲۱ - مجموعه ]\nدفتریست بخط نستعلیق .\nقطع : وزیری ۲۰ × ۲۶\nشماره ثبت ۷۸۱۶۳\nکتاب سوم (فارسی)\nاز مؤلف سوم .",
-        12 => "[۳۲۲۲]\nنسخه‌ایست بخط نسخ .\nقطع : رقعی\nشماره ثبت ۱۲۳۴۵\nکتاب چهارم (عربی)\n[۳۳۲۳]\nنسخه‌ایست بخط نسخ .\nقطع : رقعی\nشماره ثبت ۱۲۳۴۶",
+        12 => "[۳۲۲۲]\nنسخه‌ایست بخط نسخ .\nقطع : رقعی\nشماره ثبت ۱۲۳۴۵\n---\n(۱) پانوشت کتاب سوم .",
+        13 => "کتاب چهارم (عربی)\n[۳۳۲۳]\nنسخه‌ایست بخط نسخ .\nقطع : رقعی\nشماره ثبت ۱۲۳۴۶",
     ];
 
     /** Vol. 9: the shelfmark first; the treatises of 1805 stand by themselves, under their numbers in the volume. */
@@ -68,10 +69,11 @@ class MarkedShelfmarkCatalogueTest extends TestCase
         $this->assertStringNotContainsString('کسوف', $treatise['entry_text']);
         $this->assertSame([10, null], [$treatise['page_start'], $treatise['page_end']]);
         $this->assertSame(11, $this->read(self::CLOSING, '3321/2', 11)['page_start']);
+        $this->assertStringContainsString('کسوف', $this->read(self::CLOSING, '2/3321/1', 11)['entry_text']);
 
         // the number a misprint stands for
         $this->assertStringStartsWith('کتاب سوم', $this->read(self::CLOSING, '3322', 11)['entry_text']);
-        $this->assertStringStartsWith('کتاب چهارم', $this->read(self::CLOSING, '3323', 12)['entry_text']);
+        $this->assertStringStartsWith('کتاب چهارم', $this->read(self::CLOSING, '3323', 13)['entry_text']);
     }
 
     public function test_treatises_that_stand_by_themselves(): void

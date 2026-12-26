@@ -71,6 +71,10 @@ class MarkedShelfmarkCatalogueExtractor implements EntryTextExtractor
         if (! $pages || ! preg_match('/(\d+)(?:\s*\/\s*(\d+))?/', Format::digits($shelfmark), $m)) {
             return null;
         }
+        // «5/3296/2» is a part of 3296/5
+        if (preg_match('/^\s*(\d+)\s*\/\s*(\d+)\s*\/\s*\d+/', Format::digits($shelfmark), $sub) && (int) $sub[2] > (int) $sub[1]) {
+            $m = [$sub[0], $sub[2], $sub[1]];
+        }
         $key = md5(implode(',', array_keys($pages)) . '|' . array_sum(array_map('strlen', $pages)));
         $read = self::$read[$key] ??= self::read($pages);
         $part = isset($m[2]) ? (int) $m[2] : null;
@@ -90,6 +94,7 @@ class MarkedShelfmarkCatalogueExtractor implements EntryTextExtractor
         // the page cited is kept for a treatise the print does not number, or a work named in a volume's description
         $start = $page - $entry['page_start'] > 1 ? $page : $entry['page_start'];
         $last = max($body ? $lines[end($body)]['page'] : 0, $entry['page_last']);
+        $at = $entry['page_start'];
         if ($entry['items'] && $part !== null) {
             $first = min(array_column($entry['items'], 'from'));
             $head = $first > $from ? range($from, $first - 1) : [];
@@ -103,7 +108,7 @@ class MarkedShelfmarkCatalogueExtractor implements EntryTextExtractor
             }
             if ($item) {
                 $body = [...$head, ...range($item['from'], $item['to'] - 1)];
-                $start = $lines[$item['from']]['page'];
+                $at = $start = $lines[$item['from']]['page'];
                 $last = $lines[$item['to'] - 1]['page'];
             } elseif ($body === $head || count($entry['items']) > 9) {
                 $body = $head;
@@ -121,7 +126,7 @@ class MarkedShelfmarkCatalogueExtractor implements EntryTextExtractor
             'copy_text' => $body ? self::join($lines, $copy) : null,
             'page_start' => $start,
             'page_end' => $last > $start ? $last : null,
-            'shelfmark_page' => $start,
+            'shelfmark_page' => $at,
             'entry_number' => null,
         ];
     }
@@ -198,7 +203,8 @@ class MarkedShelfmarkCatalogueExtractor implements EntryTextExtractor
                     $body = [$end, $next];
                 } else {
                     $body = [$before, $i];
-                    $before = $end;
+                    // the footnotes under a description are not the next work's
+                    for ($before = $end; $before < $next && $lines[$before]['note']; $before++);
                 }
                 $copy = [$i, $end];
                 $items = $part === null ? self::items($lines, ...$body) : [];
