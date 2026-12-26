@@ -19976,12 +19976,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 
 ### گام ۱۴.۸۳۴: `people:fix-early`، `works:add-links` و ستون `works.links`
 - **ستون:** `works.links` (JSON) با همان ساخت `App\Support\ExternalLinks`؛ گونه‌ها: `edition`، `translation`، `other`. فیلد پیشنهاد `links` در `SuggestionRegistry::workFields`. `MergeComparison` فیلدهای `links` را فهرست می‌گیرد، نه متن (پیش از این پیوندهای کتابخانه و منبع را هم متن می‌گرفت).
-- **`people:fix-early [--dry-run]`:** دادۀ `database/data/early_people_fixes.json` با سند هر مورد. هر اصلاح فقط وقتی نوشته می‌شود که مقدار کنونی همان «from» باشد؛ ستون اصلاح‌شدۀ داور دست نمی‌خورد (`ReviewedLock`). باید «3 written» و بار دوم «3 done before» بدهد. رکوردها: 64261؛ اثر 29745 از 13925 به 10218؛ ادغام 40103 در 8254.
+- **`people:fix-early [--dry-run]`:** دادۀ `database/data/early_people_fixes.json` با سند هر مورد. هر اصلاح فقط وقتی نوشته می‌شود که مقدار کنونی همان «from» باشد؛ ستون اصلاح‌شدۀ داور دست نمی‌خورد (`ReviewedLock`). باید «3 written» و بار دوم «3 done before» بدهد. رکوردها: 64261؛ ادغام 40103 در 8254 و 13925 در 10218. (بخش `authors`، برای بردن یک اثر به شخص دیگر، در فرمان هست ولی فایل کنونی آن را ندارد.)
 - **`works:add-links [--dry-run]`:** دادۀ `database/data/early_work_editions.json`. اثر با slug یافته می‌شود، و اثرهای ساختۀ گام ۱۴.۸۰۷ (که slug آن‌ها شناسۀ تولید را دارد) با عنوان و مؤلف، فقط اگر یکی باشد. باید «106 links added to 94 works» و بار دوم «94 works unchanged» بدهد.
 - **ساخت داده:** `../fahares-sources/islamicworks/tools/site_editions.py <checkout>` از `editions.tsv` و `work-names.tsv`؛ برچسب‌های دست‌نویس و نشانی‌های کنارگذاشته در همان فایل‌اند. هر ۱۰۶ نشانی باز و عنوان صفحه با اثر سنجیده شد؛ al-islam.org (۲) و hindawi.org (۱) به درخواست خودکار ۴۰۳ می‌دهند و عنوانشان دیده نشد.
 - **متن فنخا** «- 319 قمری» را همان‌گونه که چاپ شده نگه می‌دارد؛ فقط رکورد شخص درست می‌شود.
 - **هشدار ناسازگاری تاریخ** در صفحۀ 13925 با کار شبانۀ برآورد تاریخ‌ها می‌رود.
-- **پروداکشن (۵ دی ۱۴۰۵):** `people:fix-early` با فایلی بی بخش `authors` («2 written»، بار دوم «2 done before») و `works:add-links` («106 links added to 94 works»، بار دوم «94 works unchanged»)؛ `fahares:reviewed-drift` پاک. بخش `authors` فایل داده در تولید نباید اجرا شود: کاتب نسخۀ 59022 آنجا 75353 است و 13925 خالی می‌ماند. جایش ادغام 13925 در 10218 است.
+- **پروداکشن (۵ دی ۱۴۰۵):** `people:fix-early` با فایلی بی بخش `authors` («2 written»، بار دوم «2 done before») و `works:add-links` («106 links added to 94 works»، بار دوم «94 works unchanged»)؛ `fahares:reviewed-drift` پاک. سپس ادغام 13925 در 10218 («1 written, 2 done before»، بار دوم «3 done before»)، چون کاتب نسخۀ 59022 در تولید 75353 است.
 - **پشتیبان:** `before_step14_834_prod_20261226.ndjson.gz` (۵۵ ردیف، md5 `f2ae83669e7ef45bb7f10e659829558e`). `works.links` پیش از اجرا همه تهی بود.
 
 ### گام ۱۴.۸۳۵: `sources:restore-page-marks`
@@ -20037,3 +20037,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`SourceEntry::textPageUrl`:** پیش‌تر برای هر منبع دارای تصویر `null` بود؛ اکنون جلد بی `facsimile_code` از منبعی که در پیکربندی `text` دارد متن را می‌دهد. روی رونوشت: منزوی ج ۱ ۹۶۰ برگه، ج ۲ ۸۸۴ و ج ۵ ۱٬۸۳۶ متن؛ معجم ج ۱، ۲ و ۵ ۸۸، ۱۰۵ و ۸۵ برگه.
 - **`sources:backfill`:** جلد بی‌تصویر یک منبع، بازۀ صفحه‌اش را از `text` می‌گیرد.
 - **ترتیب پروداکشن:** ۱. فرستادن تصویرها به `storage/app/public/catalogs/{kalam-turath,monzavi}` پیش از انتشار (انجام شد، ۵ دی ۱۴۰۵؛ md5 هر ۳٬۵۴۱ پرونده یکی است)؛ ۲. انتشار؛ ۳. با اجازۀ کاربر و پشتیبان، `prod-run`: برداشتن کلید `images` از `metadata` دو منبع، و `facsimile_code = null` برای ج ۲ تا ۱۰ منزوی. تا گام ۳ منبع‌ها `images: false` دارند و مدخل‌هایشان متن را باز می‌کنند.
+- **پروداکشن (۵ دی ۱۴۰۵):** گام ۳ اجرا شد: ۲ منبع و ۹ جلد، بار دوم هیچ، `fahares:reviewed-drift` پاک. پشتیبان سطرهای پیشین: `before_step14_840_prod_20261226.json` (md5 `0f1c6073a0b83c9a9f9d8c8c3d1055c8`).
+
+### گام ۱۴.۸۴۱: `sources:verify-sure-links`
+- **[SureLinks](../app/Support/SureLinks.php)، قاعده‌ها:**
+  - `copies` (سپهسالار و مسجد اعظم): شمارۀ نسخه در `copy_text` هست و سالی که با تاریخ کتابت نخواند نیست. `shelfmark_title` همین بس است (۴٬۴۲۵)؛ `shelfmark_single_page` سال، شمار برگ (بیش از ۱۲) یا نام کاتب را هم می‌خواهد و تنها برای نسخۀ بی «/» (۶۴۴).
+  - `works` (نقش «مدخل»، جز روش `ambiguous`): عنوان نرمال‌شده یکی و دست‌کم دو واژه، نام مؤلف در ۷۰ واژۀ نخست متن، و سال وفات در متن؛ یا بی سال وفات، روش‌های `TITLE_METHODS` با دو جزء نام.
+  - `lives`: سال وفات در متن، و همۀ اجزای نام (سه یا بیشتر)، یا سال تولد و ۶۰٪ نام.
+- **کنار گذاشته:** `title_author` یک‌جا پذیرفته نشد؛ مدخل ۷۹۶۴۶۵ «إجازة» هزارجریبی را به وحید بهبهانی داده است. مدخل پیوندخورده به دو رکورد هم بیرون است (`withoutShared`).
+- **دستور:** `sources:verify-sure-links [--queue=copies|works|lives] [--ids] --apply --user=<شناسۀ داور>`؛ بی `--apply` تنها می‌شمارد. هر صف یک دستۀ `SourceEntry::bulkVerify` با یک لاگ ممیزی است و با دکمۀ صف (نشانی‌ها و آثار) یا `catalogs:revert-bulk-verify <دسته>` برمی‌گردد.
+- **تمرین (`fahares_prod`):** ۵٬۰۶۹ + ۵٬۱۰۱ + ۴٬۹۴۳، اجرای دوم هیچ؛ پس از برگرداندن هر سه دسته، شمار و جمع CRC وضع‌ها همان پیشین.
+- **پروداکشن (۵ دی ۱۴۰۵):** دسته‌های ۳۱۳۶۷۰ (`copies`)، ۳۱۳۶۷۱ (`works`) و ۳۱۳۶۷۲ (`lives`)، به نام کاربر ۱. سنجش با پشتیبان: درست همان ۱۵٬۱۱۳ ردیف عوض شد؛ اجرای دوم هیچ، `fahares:reviewed-drift` پاک. مانده برای داوری: ۲٬۴۵۷، ۱۶٬۲۳۵ و ۶٬۹۴۷. پشتیبان: `before_step14_841_prod_20261226.ndjson.gz` (وضع هر ۴۵٬۷۰۳ پیوند ماشینی، md5 `81bb69659b308ab260114eeab1faa7e3`).
