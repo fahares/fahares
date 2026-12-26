@@ -165,7 +165,7 @@ class TakeSourceTextsCommand extends Command
             $found = Extractors::extract($entry, $page, null, true);
             $head = $found ? Format::digits(strtok((string) $found['copy_text'], "\n") . "\n" . strtok((string) $found['entry_text'], "\n")) : '';
             if ($found && preg_match('/(?<!\d)' . $number[0] . '(?!\d)/', $head)) {
-                $places[$found['shelfmark_page'] . '|' . $found['entry_number']] = $found;
+                $places[$found['shelfmark_page'] . '|' . $found['entry_number']] ??= $found;
             }
         }
         $found = reset($places);
@@ -208,7 +208,7 @@ class TakeSourceTextsCommand extends Command
                 $probe->page_start = $p;
                 $found = $near ? TextRefresh::find($probe, null, null) : Extractors::extract($probe, $p, null, true);
                 if ($exact($found)) {
-                    $places[$found['shelfmark_page'] . '|' . $found['entry_number']] = $found;
+                    $places[$found['shelfmark_page'] . '|' . $found['entry_number']] ??= $found;
                 }
             }
 

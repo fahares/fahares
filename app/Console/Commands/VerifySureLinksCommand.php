@@ -63,6 +63,6 @@ class VerifySureLinksCommand extends Command
     private function verify(array $ids, User $user, string $queue): AuditLog
     {
         return SourceEntry::bulkVerify(SourceEntry::whereIn('id', $ids), $user,
-            self::BATCH_QUEUE[$queue] + ['rule' => 'sure-links', 'step' => '14.841']);
+            self::BATCH_QUEUE[$queue] + ['rule' => 'sure-links', 'step' => '14.844']);
     }
 }

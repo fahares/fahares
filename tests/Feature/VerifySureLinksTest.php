@@ -31,7 +31,7 @@ class VerifySureLinksTest extends TestCase
 
     private function life(array $row): bool
     {
-        return SureLinks::sureLives((object) ($row + ['name' => 'موصلی، عمر بن بدر', 'birth' => null, 'death' => 622, 'title' => 'عمر الموصلي',
+        return SureLinks::sureLives((object) ($row + ['match_method' => 'name_llm', 'name' => 'موصلی، عمر بن بدر', 'birth' => null, 'death' => 622, 'title' => 'عمر الموصلي',
             'author_death_year' => null, 'text' => 'عمر الموصلي 557- 622 ه عمر بن بدر بن سعيد الموصلي']));
     }
 
@@ -44,14 +44,20 @@ class VerifySureLinksTest extends TestCase
         // by its number alone: a fact of the copy, and a number of its own
         $this->assertFalse($this->copy(['match_method' => 'shelfmark_single_page']));
         $this->assertTrue($this->copy(['match_method' => 'shelfmark_single_page', 'folios' => 165]));
-        $this->assertFalse($this->copy(['match_method' => 'shelfmark_single_page', 'folios' => 165, 'shelfmark' => '5649/2']));
+        // a part of a collection too, unless another line claims it; and any match on two facts
+        $part = ['match_method' => 'shelfmark_single_page', 'folios' => 165, 'shelfmark' => '5649/2'];
+        $this->assertTrue($this->copy($part));
+        $this->assertFalse($this->copy($part + ['rival' => 1]));
+        $this->assertFalse($this->copy(['match_method' => 'shelfmark_only', 'folios' => 165]));
+        $this->assertTrue($this->copy(['match_method' => 'shelfmark_only', 'folios' => 165, 'year' => 1245]));
+        $this->assertFalse($this->copy(['match_method' => 'shelfmark_only', 'folios' => 165, 'year' => 1245, 'rival' => 1]));
     }
 
     public function test_a_work_needs_its_title_and_author(): void
     {
         $this->assertTrue($this->work([]));
-        $this->assertFalse($this->work(['title' => 'زهر الربيع']));
-        $this->assertFalse($this->work(['primary_title' => 'إجازة', 'title' => 'إجازة']));
+        $this->assertFalse($this->work(['title' => 'الأنوار النعمانية']));
+        $this->assertFalse($this->work(['match_method' => 'cited_number', 'title' => 'زهر الربيع']));
         $this->assertFalse($this->work(['person' => 'هزارجریبی، محمد باقر']));
         $this->assertFalse($this->work(['author_death_year' => 1205]));
         // with no year of death, a trusted method and two parts of the name
@@ -60,11 +66,48 @@ class VerifySureLinksTest extends TestCase
         $this->assertFalse($this->work(['death' => null, 'text' => 'للجزايري']));
     }
 
+    public function test_a_close_title_is_the_same_book_and_a_derived_one_is_not(): void
+    {
+        foreach ([['زهر الربیع فی الطرائف', 'زهر الربيع'], ['فراموشخانه', 'فراموش‌خانه'], ['نفسیه', 'نفسیه'], ['حدائق النجات', 'حدایق النجاة'],
+            ['نهج البلاغة (ترجمه)', 'ترجمۀ نهج البلاغة']] as [$a, $b]) {
+            $this->assertTrue(SureLinks::closeTitle($a, $b), "{$a} = {$b}");
+        }
+        foreach ([['کامل الصناعة', 'ترجمة كامل الصناعة'], ['حکمة العین', 'شرح حكمة العين'], ['مساحت', 'حساب'], ['حجیة الظن', 'المقلاد'],
+            ['مناجات', 'واردات'], ['نور البصر بحل مسئلة الجبر', 'مسئلة الجبر'], ['کتاب', 'رساله']] as [$a, $b]) {
+            $this->assertFalse(SureLinks::closeTitle($a, $b), "{$a} ≠ {$b}");
+        }
+    }
+
+    public function test_a_life_with_no_year_needs_a_work_of_the_person(): void
+    {
+        $row = (object) ['match_method' => 'name_llm', 'name' => 'قزوینی، محمد یحیی بن محمد شفیع', 'death' => null, 'title' => 'المولى محمد يحيى بن محمد شفيع القزويني',
+            'text' => 'المولى محمد يحيى بن محمد شفيع القزويني ( 1 ) له ترجمان اللغة شرح للقاموس'];
+        $life = fn (array $titles, array $over = []) => SureLinks::workLife((object) ($over + (array) $row), $titles, $over['text'] ?? $row->text);
+        $this->assertTrue($life(['ترجمان اللغة']));
+        $this->assertFalse($life([]));
+        $this->assertFalse($life(['شرح اصول', 'اللغة']));
+        $this->assertFalse($life(['ترجمان اللغة'], ['match_method' => 'via_works']));
+        $this->assertFalse($life(['ترجمان اللغة'], ['name' => 'قزوینی، محمد یحیی بن محمد رضا']));
+        // a year that is not his; a note's number is no year
+        $this->assertTrue($life(['ترجمان اللغة'], ['death' => 1120]));
+        $this->assertFalse($life(['ترجمان اللغة'], ['death' => 1120, 'text' => $row->text . ' توفي 1250']));
+    }
+
     public function test_a_life_needs_the_year_of_death_and_the_name(): void
     {
         $this->assertTrue($this->life([]));
-        $this->assertFalse($this->life(['death' => 623]));
-        $this->assertFalse($this->life(['name' => 'موصلی، عمر بن زید']));
+        $this->assertFalse($this->life(['death' => 630]));
+        $this->assertFalse($this->life(['death' => null]));
+        // the year itself, or one to three years off, with the name he is known by and most of the rest
+        $this->assertTrue($this->life(['death' => 624]));
+        $this->assertTrue($this->life(['name' => 'موصلی، عمر بن زید']));
+        $this->assertFalse($this->life(['name' => 'قاطن، عمر بن بدر']));
+        // however the name is spaced
+        $this->assertTrue($this->life(['name' => 'موصلی، عبدالله بن بدر', 'death' => 624, 'title' => 'عبد اللّه بن بدر الموصلي', 'text' => 'الموصلي ( ٥٥٧ - ٦٢٢ ه ) عبد اللّه بن بدر']));
+        // another son of the same father
+        $this->assertFalse($this->life(['name' => 'موصلی، احمد بن بدر']));
+        $this->assertFalse($this->life(['name' => 'موصلی، احمد بن بدر', 'death' => 624]));
+        $this->assertFalse($this->life(['name' => 'قاطن، عمر بن بدر', 'death' => 624]));
         $this->assertTrue($this->life(['name' => 'موصلی، عمر بن زید', 'birth' => 557]));
         $this->assertFalse($this->life(['author_death_year' => 700]));
     }
