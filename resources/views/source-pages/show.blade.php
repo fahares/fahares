@@ -157,8 +157,8 @@
                     <p class="book-sheet__label">{{ __('پیش‌گفتار جلد :n', ['n' => Num::digits($volumeNumber)]) }}</p>
                 @endif
 
-                {{-- the printed text, in the source's language on a page of another (step 14.691) --}}
-                <div class="book-sheet__body" x-ref="sheet"@datalang($source->language)>
+                {{-- the printed text, in the source's language on a page of another (step 14.691); a book in Latin letters has its first column on the left --}}
+                <div class="book-sheet__body" x-ref="sheet"@datalang($source->language){!! \App\Support\DataLang::ltr($source->language) ? ' dir="ltr"' : '' !!}>
                     @forelse($printed->blocks as $block)
                         @php
                             $item = $block['item'];

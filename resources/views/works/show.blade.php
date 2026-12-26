@@ -363,6 +363,7 @@
                     'incipit_text' => empty($work->incipit_text) ? __('آغاز اثر') : null,
                     'explicit_text' => empty($work->explicit_text) ? __('انجام اثر') : null,
                     'print_info' => empty($work->print_info) ? __('چاپ‌ها و سوابق') : null,
+                    'links' => empty($work->links) ? __('چاپ‌های برخط') : null,
                 ]);
             @endphp
             @if($emptySections)
@@ -377,6 +378,24 @@
             @if(! empty($work->print_info))
                 <x-ui.section title="{{ __('چاپ‌ها و سوابق') }}" field="print_info" :lang="$dataLang">
                     <div class="text-sm leading-loose text-ink whitespace-pre-line max-w-[72ch]"@datalang($dataLang)>{{ Num::digits($work->print_info) }}</div>
+                </x-ui.section>
+            @endif
+
+            <!-- Its editions and translations that can be read online (step 14.834) -->
+            @if($onlineEditions = \App\Support\ExternalLinks::of($work))
+                <x-ui.section title="{{ __('چاپ‌های برخط') }}" field="links" :count="count($onlineEditions)">
+                    <ul class="space-y-1.5 text-sm" data-online-editions>
+                        @foreach($onlineEditions as $link)
+                            <li class="flex gap-2.5 leading-relaxed">
+                                <span class="mt-2.5 w-1.5 h-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true"></span>
+                                <span class="min-w-0">
+                                    <a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer external" class="text-ink underline decoration-line underline-offset-4 hover:text-cinnabar hover:decoration-cinnabar"><bdi>{{ preg_match('/\p{Arabic}/u', $link['label']) ? Num::digits($link['label']) : $link['label'] }}</bdi></a>
+                                    @if($link['kind'] === 'translation')<span class="text-[11px] text-muted border border-line px-1.5 py-0.5 ms-1">{{ __('ترجمه') }}</span>@endif
+                                    <bdi class="text-xs text-muted ms-1" dir="ltr">{{ $link['host'] }}</bdi>
+                                </span>
+                            </li>
+                        @endforeach
+                    </ul>
                 </x-ui.section>
             @endif
 

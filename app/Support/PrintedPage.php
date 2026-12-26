@@ -349,10 +349,21 @@ class PrintedPage
         return $found;
     }
 
-    /** Whether the page is printed in two columns (config/catalogs.php: Fankha). */
+    /** How many columns the page is printed in: the source's, or its volume's or page range's (config/catalogs.php). */
     public function columns(): int
     {
-        return (int) config("catalogs.columns.{$this->source->code}", 1);
+        $set = config("catalogs.columns.{$this->source->code}", 1);
+        if (! is_array($set)) {
+            return (int) $set;
+        }
+        $volume = $set[(int) $this->volume->volume_number] ?? [];
+        foreach (is_array($volume) ? $volume : [] as [$from, $to, $columns]) {
+            if ($this->page >= $from && $this->page <= $to) {
+                return $columns;
+            }
+        }
+
+        return is_array($volume) ? (int) ($set['all'] ?? 1) : $volume;
     }
 
     /**

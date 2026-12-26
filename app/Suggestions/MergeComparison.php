@@ -78,7 +78,8 @@ class MergeComparison
             if (in_array($name, self::SKIP, true) || ($field['input'] === 'list' && isset($field['meta_key']))) {
                 continue;
             }
-            $kind = match ($field['input']) {
+            // links are typed as lines but kept as a list of rows
+            $kind = ! empty($field['links']) ? 'list' : match ($field['input']) {
                 'boolean' => 'flag',
                 'list' => 'list',
                 'textarea', 'quote' => 'text',

@@ -107,7 +107,9 @@ LINE = ''  # a line break the text keeps: before and after a verse that opens
 # Noor's marks kept in the page text (step 13.95), each span as OPEN + kind + SEP … CLOSE: a Quran verse
 # («ayah 18:46», «ayah 2:1-5»), a hadith («hadith»), a passage in Latin letters («latin»). A heading keeps none,
 # so an entry is still found by its first line. App\Support\PrintedPage::text() reads them.
-OPEN, SEP, CLOSE = '', '', ''
+# Written as escapes: until step 14.835 these three were empty strings, their signs lost, and the texts held «ayah 18:46»
+# and «hadith» as words (put right by sources:restore-page-marks).
+OPEN, SEP, CLOSE = '\ue020', '\ue021', '\ue022'
 FORMAT = re.compile(r'<format\b([^>]*?)(/?)>|</format>')
 
 

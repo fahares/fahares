@@ -93,6 +93,8 @@ class Work extends Model
     {
         return [
             'alternative_titles' => 'array',
+            // its editions and translations online (step 14.834, App\Support\ExternalLinks)
+            'links' => 'array',
             'composition_year_hijri' => 'integer',
             'composition_date_from' => 'integer',
             'composition_date_to' => 'integer',

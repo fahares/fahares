@@ -95,7 +95,7 @@
             <p class="book-sheet__label">{{ $label }}</p>
 
             {{-- the printed text, in the source's language on a page of another --}}
-            <div class="book-sheet__body" x-ref="sheet"@datalang($source->language)>
+            <div class="book-sheet__body" x-ref="sheet"@datalang($source->language){!! \App\Support\DataLang::ltr($source->language) ? ' dir="ltr"' : '' !!}>
                 @if(trim($front->page->text) !== '')
                     <div class="whitespace-pre-line">{{ $front->page->text }}</div>
                 @else
