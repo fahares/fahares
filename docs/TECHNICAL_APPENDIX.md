@@ -20036,6 +20036,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`SourceEntry::textPageUrl`:** پیش‌تر برای هر منبع دارای تصویر `null` بود؛ اکنون جلد بی `facsimile_code` از منبعی که در پیکربندی `text` دارد متن را می‌دهد. روی رونوشت: منزوی ج ۱ ۹۶۰ برگه، ج ۲ ۸۸۴ و ج ۵ ۱٬۸۳۶ متن؛ معجم ج ۱، ۲ و ۵ ۸۸، ۱۰۵ و ۸۵ برگه.
 - **`sources:backfill`:** جلد بی‌تصویر یک منبع، بازۀ صفحه‌اش را از `text` می‌گیرد.
 - **ترتیب پروداکشن:** ۱. فرستادن تصویرها به `storage/app/public/catalogs/{kalam-turath,monzavi}` پیش از انتشار (انجام شد، ۵ دی ۱۴۰۵؛ md5 هر ۳٬۵۴۱ پرونده یکی است)؛ ۲. انتشار؛ ۳. با اجازۀ کاربر و پشتیبان، `prod-run`: برداشتن کلید `images` از `metadata` دو منبع، و `facsimile_code = null` برای ج ۲ تا ۱۰ منزوی. تا گام ۳ منبع‌ها `images: false` دارند و مدخل‌هایشان متن را باز می‌کنند.
+
 ### گام ۱۴.۸۴۱: `sources:verify-sure-links`
 - **[SureLinks](../app/Support/SureLinks.php)، قاعده‌ها:**
   - `copies` (سپهسالار و مسجد اعظم): شمارۀ نسخه در `copy_text` هست و سالی که با تاریخ کتابت نخواند نیست. `shelfmark_title` همین بس است (۴٬۴۲۵)؛ `shelfmark_single_page` سال، شمار برگ (بیش از ۱۲) یا نام کاتب را هم می‌خواهد و تنها برای نسخۀ بی «/» (۶۴۴).
