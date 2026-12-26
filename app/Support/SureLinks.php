@@ -237,7 +237,7 @@ class SureLinks
         }
         $near = array_filter($years, fn ($y) => $y >= 100 && abs($y - (int) $row->death) <= 3);
 
-        return $near && self::nameShare($row) >= 0.6;
+        return $near && self::nameShare($row) >= 0.6 && self::hasGivenName($row);
     }
 
     /**
@@ -247,7 +247,7 @@ class SureLinks
      */
     public static function workLife(object $row, iterable $titles, string $text): bool
     {
-        if ($row->match_method !== 'name_llm' || self::nameShare($row) <= 0.99) {
+        if ($row->match_method !== 'name_llm' || self::nameShare($row) <= 0.99 || ! self::hasGivenName($row)) {
             return false;
         }
         // a note's number is no year
@@ -279,9 +279,24 @@ class SureLinks
         return count(array_intersect($name, self::words($row->title . ' ' . mb_substr((string) $row->text, 0, 500)))) / count($name);
     }
 
+    /**
+     * Whether the life has the person's own name, the part before the first «بن», however it is spaced: without it the
+     * life may be a brother's or a son's («فیومی، احمد بن محمد» and «علي بن محمد الفيومي»).
+     */
+    private static function hasGivenName(object $row): bool
+    {
+        $joined = fn (string $s) => str_replace('ال', '', implode('', self::words($s)));
+        $rest = explode('،', (string) $row->name, 2)[1] ?? '';
+        $given = preg_split('/\s(?:بن|ابن)\s/u', $rest . ' ')[0];
+        $text = $joined($row->title . ' ' . mb_substr((string) $row->text, 0, 1000));
+
+        return trim($given) === '' || collect([$given, preg_replace('/^\s*محمد\s+/u', '', $given)])
+            ->map($joined)->contains(fn ($g) => $g !== '' && str_contains($text, $g));
+    }
+
     private static function livesByWork(object $row): bool
     {
-        if ($row->match_method !== 'name_llm' || self::nameShare($row) <= 0.99) {
+        if ($row->match_method !== 'name_llm' || self::nameShare($row) <= 0.99 || ! self::hasGivenName($row)) {
             return false;
         }
 

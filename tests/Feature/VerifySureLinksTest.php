@@ -102,6 +102,11 @@ class VerifySureLinksTest extends TestCase
         $this->assertTrue($this->life(['death' => 624]));
         $this->assertTrue($this->life(['name' => 'موصلی، عمر بن زید']));
         $this->assertFalse($this->life(['name' => 'قاطن، عمر بن بدر']));
+        // however the name is spaced
+        $this->assertTrue($this->life(['name' => 'موصلی، عبدالله بن بدر', 'death' => 624, 'title' => 'عبد اللّه بن بدر الموصلي', 'text' => 'الموصلي ( ٥٥٧ - ٦٢٢ ه ) عبد اللّه بن بدر']));
+        // another son of the same father
+        $this->assertFalse($this->life(['name' => 'موصلی، احمد بن بدر']));
+        $this->assertFalse($this->life(['name' => 'موصلی، احمد بن بدر', 'death' => 624]));
         $this->assertFalse($this->life(['name' => 'قاطن، عمر بن بدر', 'death' => 624]));
         $this->assertTrue($this->life(['name' => 'موصلی، عمر بن زید', 'birth' => 557]));
         $this->assertFalse($this->life(['author_death_year' => 700]));
