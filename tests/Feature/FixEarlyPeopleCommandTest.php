@@ -81,6 +81,6 @@ class FixEarlyPeopleCommandTest extends TestCase
     public function test_the_sites_file_is_whole(): void
     {
         $data = json_decode(file_get_contents(database_path('data/early_people_fixes.json')), true);
-        $this->assertSame([1, 1, 1], [count($data['life_dates']), count($data['authors']), count($data['merges'])]);
+        $this->assertSame([1, 2], [count($data['life_dates']), count($data['merges'])]);
     }
 }
