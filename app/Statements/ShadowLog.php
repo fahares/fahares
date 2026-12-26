@@ -71,6 +71,12 @@ final class ShadowLog
         return self::open()->where('baseline', false)->update(['baseline' => true]);
     }
 
+    /** Whether the shadow period has begun: a baseline was taken. Before it the scheduler runs nothing. */
+    public static function begun(): bool
+    {
+        return \Illuminate\Support\Facades\Schema::hasTable(self::TABLE) && DB::table(self::TABLE)->where('baseline', true)->exists();
+    }
+
     /** The differences that stand now. */
     public static function open(): Builder
     {
