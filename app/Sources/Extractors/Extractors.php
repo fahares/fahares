@@ -53,7 +53,7 @@ class Extractors
             return null;
         }
         $samePlace = $page === $entry->text_page && $entry->text_status !== SourceEntry::TEXT_STALE;
-        $hints = ['strict_part' => $strictPart ?? (string) $shelfmark !== (string) $own]
+        $hints = ['strict_part' => $strictPart ?? (string) $shelfmark !== (string) $own, 'title' => fn () => $entry->citable?->work?->primary_title]
             + ($samePlace ? ['entry_number' => $entry->entry_number, 'shelfmark_page' => $entry->shelfmark_page] : []);
 
         return $extractor->extract(self::pages($entry->source_volume_id), (string) $shelfmark, $page, $hints);
