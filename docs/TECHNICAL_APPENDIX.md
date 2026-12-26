@@ -19981,7 +19981,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **ساخت داده:** `../fahares-sources/islamicworks/tools/site_editions.py <checkout>` از `editions.tsv` و `work-names.tsv`؛ برچسب‌های دست‌نویس و نشانی‌های کنارگذاشته در همان فایل‌اند. هر ۱۰۶ نشانی باز و عنوان صفحه با اثر سنجیده شد؛ al-islam.org (۲) و hindawi.org (۱) به درخواست خودکار ۴۰۳ می‌دهند و عنوانشان دیده نشد.
 - **متن فنخا** «- 319 قمری» را همان‌گونه که چاپ شده نگه می‌دارد؛ فقط رکورد شخص درست می‌شود.
 - **هشدار ناسازگاری تاریخ** در صفحۀ 13925 با کار شبانۀ برآورد تاریخ‌ها می‌رود.
-- **پشتیبان پیش از اجرا در تولید:** ردیف‌های این پنج شخص، سه اثر، نسخۀ 59022 و پیوندهای `work_people`/`manuscript_people` آن‌ها. `works.links` پیش از اجرا تهی است.
+- **پروداکشن (۵ دی ۱۴۰۵):** `people:fix-early` با فایلی بی بخش `authors` («2 written»، بار دوم «2 done before») و `works:add-links` («106 links added to 94 works»، بار دوم «94 works unchanged»)؛ `fahares:reviewed-drift` پاک. بخش `authors` فایل داده در تولید نباید اجرا شود: کاتب نسخۀ 59022 آنجا 75353 است و 13925 خالی می‌ماند. جایش ادغام 13925 در 10218 است.
+- **پشتیبان:** `before_step14_834_prod_20261226.ndjson.gz` (۵۵ ردیف، md5 `f2ae83669e7ef45bb7f10e659829558e`). `works.links` پیش از اجرا همه تهی بود.
 
 ### گام ۱۴.۸۳۵: `sources:restore-page-marks`
 - **علت:** در `scripts/sources/noor_reference_books.py` از نخستین نسخه‌اش `OPEN, SEP, CLOSE` سه رشتۀ تهی بود. اکنون با escape نوشته شده و آزمون هر چهار خوانندۀ نور را وارسی می‌کند. مدخل‌ها (`source_items`) نشانه ندارند و سالم‌اند.
