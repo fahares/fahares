@@ -11,6 +11,25 @@ return [
     // Where the 404s and route timings wait, one file a minute, until fahares:flush-site-metrics folds them (step 14.535)
     'metrics_buffer' => env('SITE_METRICS_BUFFER', storage_path('framework/site-metrics')),
 
+    // Days whose counts are mostly crawlers', and how their readers are estimated (step 14.838, App\Support\VisitReport).
+    // The crawlers passed as desktop browsers: in those days the phones' views stayed as on any other day while the
+    // whole rose up to forty times. So the readers of such a day are its phones' views times the whole over the phones'
+    // on the clean days of «base». Nothing recorded is changed.
+    'crawled' => [
+        // Every page sent was counted, run by a browser or not (until step 14.473)
+        ['2026-10-31', '2026-11-29'],
+        // Crawlers that run the pages, one view from each address: up to 7,000 direct views a day, and to the end some
+        // hundreds a day from Singapore and the United States, none by phone; Singapore fell from 680 views to 11
+        ['2026-12-09', '2026-12-24'],
+    ],
+    'crawled_base' => ['2026-11-30', '2026-12-08'],
+
+    // What the trend chart marks: day => what happened
+    'events' => [
+        '2026-11-30' => 'شمارش با اجرای صفحه',
+        '2026-12-25' => 'پایان موج ربات‌ها',
+    ],
+
     // When the admins are told of a surge of crawlers (step 14.815, App\Support\SurgeWatch). Before the surge of
     // 20 Dec 2026 no page had over 100 views a day by one way in; in it the compare page had 150 an hour.
     'surge' => [
