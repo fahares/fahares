@@ -65,6 +65,13 @@ final class ScribeRecord
     /** A reviewer changed the scribe: the drafts are what the record held before. */
     public const DECIDED = 'decided';
 
+    /**
+     * What a source writes after the names for scribes it does not name: «و دیگران», «و غیره», «و چند کاتب دیگر», «و
+     * برادرش», «با دو پسرش» (step 14.842). The «و» stands alone: the one that ends «دو» or a name is not it. A word of doubt may stand before it: «و احتمالاً دیگران».
+     */
+    private const OTHERS = '(?:دیگران|غیره|غیر ?هما?|غیرهم|جز او|دیگری|\\.{2,}|…|چند (?:نفر|تن|کاتب) دیگر|(?:بقیه )?(?:از )?کاتب(?:ی|ان|انی)? دیگر|کس(?:ی|ان|انی) دیگر'
+        . '|(?:برادر|پسر|فرزند|فرزندان|پدر|شاگرد|شاگردان)(?:ش|شان| وی| او))';
+
     private const ROLES = 'م[ؤو]لف|مصنف|مترجم|ناظم|شارح|محشی|جامع|گردآورنده|مصحح';
 
     /**
@@ -144,7 +151,7 @@ final class ScribeRecord
             'method' => $draft['method'] ?? self::METHOD,
             'stance' => $draft['stance'],
             'value' => $draft['stance'] === Attestation::STANCE_ABSENT ? null
-                : Value::name((string) $draft['name'], $person ? Entity::for($person)->id : null),
+                : (! empty($draft['others']) ? Value::others() : Value::name((string) $draft['name'], $person ? Entity::for($person)->id : null)),
             'qualifiers' => array_filter([
                 'order' => $draft['order'] ? ['value_number' => $draft['order']] : null,
                 'named_as' => $draft['named_as'] ? ['value_term' => $draft['named_as']] : null,
@@ -166,6 +173,8 @@ final class ScribeRecord
         $drafts = [];
         $flags = [];
         $wording = self::blank($copy->scribe_name);
+        // «شیخ آقا بزرگ و دیگران»: the name is what stands before, and the others are said beside it
+        [$named, $others, $doubt] = self::splitOthers($wording);
 
         if ($copy->is_bika) {
             $drafts[] = self::draft(Attestation::STANCE_ABSENT);
@@ -180,7 +189,7 @@ final class ScribeRecord
             // the first scribe's row is kept by the record's columns: his name as the source wrote it and his doubt
             $first = $i === 0 && $row->person_id !== null && $row->person_id === $copy->scribe_id;
             $drafts[] = self::draft(Attestation::STANCE_ASSERTS,
-                name: self::blank($row->name) ?? ($first ? $wording : null) ?? ($row->person_id ? $names[$row->person_id] ?? null : null),
+                name: self::blank($row->name) ?? ($first ? $named : null) ?? ($row->person_id ? $names[$row->person_id] ?? null : null),
                 person: $row->person_id,
                 order: $i + 1,
                 wording: $wording,
@@ -189,7 +198,7 @@ final class ScribeRecord
             );
         }
         if ($rows === [] && ($wording !== null || $copy->scribe_id)) {
-            $drafts[] = self::draft(Attestation::STANCE_ASSERTS, name: $wording ?? $names[$copy->scribe_id] ?? null, person: $copy->scribe_id,
+            $drafts[] = self::draft(Attestation::STANCE_ASSERTS, name: $named ?? $names[$copy->scribe_id] ?? null, person: $copy->scribe_id,
                 wording: $wording, certainty: self::blank($copy->scribe_certainty), hedge: self::blank($copy->scribe_hedge_raw));
             if ($copy->scribe_id && ! $decided) {
                 $flags[] = self::PERSON_WITHOUT_ROW;
@@ -197,6 +206,9 @@ final class ScribeRecord
         }
 
         $said = array_values(array_filter($drafts, fn (array $d) => $d['stance'] === Attestation::STANCE_ASSERTS));
+        if ($others && $said !== []) {
+            $drafts[] = self::others($wording, $doubt);
+        }
         if ($copy->is_bika && $said !== []) {
             $flags[] = self::BIKA_AND_SCRIBE;
         }
@@ -266,6 +278,30 @@ final class ScribeRecord
             $said === 1 && (bool) preg_match('/\S{2,} \S.* و \S{2,} \S/u', $name) && ! preg_match('/معروف|مشهور|شهیر|ملقب|متخلص|مدعو/u', $name) => self::MAYBE_SEVERAL,
             default => null,
         };
+    }
+
+    /**
+     * A scribe's wording without the words for those it does not name, whether it had them, and the word of doubt on them.
+     *
+     * @return array{0: ?string, 1: bool, 2: ?string}
+     */
+    public static function splitOthers(?string $wording): array
+    {
+        if ($wording === null || ! preg_match('/^(.*?\S)(?:\s*[،,]\s*|\s+)(?:و|با(?: مساعدت| کمک| همکاری)?)\s+(?:(' . \App\Support\Certainty::NAME_WORDS . ')\s+)?(?:دو |سه |چند )?' . self::OTHERS . '\s*[.]?$/us',
+            trim(str_replace("\u{200C}", ' ', $wording)), $m)) {
+            return [$wording, false, null];
+        }
+        // nothing is left to name: «و دیگران» alone names no one, and the wording stays as it is
+        $name = trim(preg_replace('/[\s،,]+$/u', '', $m[1]));
+
+        return $name === '' ? [$wording, false, null] : [$name, true, ($m[2] ?? '') !== '' ? $m[2] : null];
+    }
+
+    /** The draft of «and others, not named». */
+    public static function others(?string $wording, ?string $doubt = null): array
+    {
+        return ['others' => true] + self::draft(Attestation::STANCE_ASSERTS, wording: $wording,
+            certainty: $doubt ? \App\Support\Certainty::of($doubt) : null, hedge: $doubt);
     }
 
     /** @return array{stance: string, name: ?string, person_id: ?int, order: ?int, raw_text: ?string, certainty: ?string, hedge_raw: ?string, named_as: ?string} */

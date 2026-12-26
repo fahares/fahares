@@ -12,8 +12,11 @@ use App\Models\SourceEntry;
 use App\Models\Work;
 use App\Statements\Projector;
 use App\Statements\Readers\RecordFill;
+use App\Statements\Readers\ScribeRecord;
 use App\Statements\Rebuild;
 use App\Statements\Registry;
+use App\Statements\Value;
+use App\Statements\ValueKey;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
@@ -77,6 +80,39 @@ class StatementFillTest extends TestCase
             $entity = Entity::for(Manuscript::query()->find($id));
             (new Rebuild())->of($entity);
             $this->assertSame([], (new Projector())->differences($entity));
+        }
+    }
+
+    public function test_and_others_after_the_name_is_said_beside_it_and_not_part_of_the_name(): void
+    {
+        $scribe = $this->person('آقا بزرگ تهرانی');
+        $linked = $this->copy(['scribe_id' => $scribe->id, 'scribe_name' => 'شیخ آقا بزرگ و دیگران', 'has_other_scribes' => true]);
+        $bare = $this->copy(['scribe_name' => 'محمد بن محمد زمان و احتمالاً دیگران', 'has_other_scribes' => true]);
+        $two = $this->copy(['scribe_name' => 'سید محمد طباطبائی و عبد المجید حسینی', 'has_other_scribes' => true]);
+
+        $this->assertSame(['copies' => 3, 'kept' => 0, 'added' => 5, 'retracted' => 0], $this->fill([$linked->id, $bare->id, $two->id]));
+        $this->assertSame(['copies' => 3, 'kept' => 5, 'added' => 0, 'retracted' => 0], $this->fill([$linked->id, $bare->id, $two->id]));
+
+        $of = fn (Manuscript $copy) => Attestation::query()->whereIn('source_entry_id', SourceEntry::query()
+            ->where('citable_type', Manuscript::class)->where('citable_id', $copy->id)->pluck('id'))->orderBy('id')->get();
+        [$name, $others] = $of($bare)->all();
+        $this->assertSame(['محمد بن محمد زمان', 'محمد بن محمد زمان و احتمالاً دیگران'], [$name->value_text, $name->raw_text]);
+        $this->assertSame([ValueKey::OTHERS, null, Value::OTHERS, 'احتمالاً', 'probable'],
+            [$others->value_key, $others->value_text, $others->value_term, $others->hedge_raw, $others->certainty]);
+        $this->assertSame(['شیخ آقا بزرگ', ValueKey::OTHERS], $of($linked)->map(fn ($a) => $a->value_text ?? $a->value_key)->all());
+        // two names and no word for others: the copy has two scribes at most, and the flag on the record is wrong
+        $this->assertSame(1, $of($two)->count());
+
+        foreach ([[$linked, []], [$bare, []], [$two, ['scribe.has_other_scribes']]] as [$copy, $differing]) {
+            $entity = Entity::for($copy);
+            (new Rebuild())->of($entity);
+            $this->assertSame($differing, array_keys((new Projector())->differences($entity)));
+        }
+        foreach (['حسن و غیره' => 'حسن', 'ابراهیم و کاتبان دیگر' => 'ابراهیم', 'عبدالکریم خالدی و برادرش' => 'عبدالکریم خالدی',
+            'محمد الطریحی و ...' => 'محمد الطریحی', 'علی اکبر و حسین بن منصور' => null, 'و دیگران' => null,
+            'جعفر بن غازی رازی با دو پسرش' => 'جعفر بن غازی رازی', 'ولد ملا ... بیدرون کوکو ...' => null,
+            'مجدالدین اصفهانی (تا پایان) و بقیه از کاتبان دیگر' => 'مجدالدین اصفهانی (تا پایان)'] as $wording => $named) {
+            $this->assertSame([$named ?? $wording, $named !== null], array_slice(ScribeRecord::splitOthers($wording), 0, 2), $wording);
         }
     }
 

@@ -187,7 +187,8 @@ class PersonMerger
             // 5. Record permanent redirect from source to target
             EntityRedirect::recordRedirect('people', $source->id, $target->id);
 
-            // 6. Delete source person
+            // 6. Delete source person; in the statement model his entity follows him to the one kept (step 14.845)
+            app(\App\Statements\Gateway::class)->recordMerged($source, $target);
             $source->delete();
 
             return $log;

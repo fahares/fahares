@@ -267,6 +267,10 @@ class AuditLogController extends Controller
                 $target->searchable();
             }
             $restoredPerson = Person::find($sourceId);
+            if ($restoredPerson) {
+                // in the statement model the person's entity stands on its own again (step 14.845)
+                app(\App\Statements\Gateway::class)->recordRestored($restoredPerson);
+            }
             if ($restoredPerson && method_exists($restoredPerson, 'searchable')) {
                 $restoredPerson->searchable();
             }
