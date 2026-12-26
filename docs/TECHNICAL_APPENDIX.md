@@ -19993,6 +19993,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سنجش:** نشانه‌های سالم الذریعة و منزوی برداشته و باز ساخته شد. در الذریعة ۳۸۵ از ۴۲۸ آیه و ۲۵۶ از ۲۹۴ لاتین عیناً برگشت؛ در منزوی ۵۵ از ۲۰۳ آیه و ۵٬۰۹۵ از ۶٬۱۶۰ لاتین. ناهمخوانی‌های آیه در نمونۀ دیده‌شده بیشتر سه‌نقطه یا نقطۀ پایان است که قاعده بیرون می‌گذارد.
 - **شمار (صفحه):** ayan ۱٬۷۵۰، sarkis ۳۸۰، kalam-turath ۱۶۵، fuqaha ۱۱۱، rawdat ۱۰۴، hadith-mss ۵۲، tazkira ۴۰، tabaqat ۳۰، mushar-authors ۱۸، mushar-fa ۱۷. «latin» در شش صفحۀ sarkis واژۀ خود متن است.
 - **دستور:** `sources:restore-page-marks [--dry-run]`؛ باید ۲٬۶۶۷ صفحه را عوض کند و اجرای دوم هیچ. متن موجود پایگاه را می‌خواند، پس اصلاح دستی صفحه‌ها نمی‌رود. فایل‌های `../fahares-sources/noor-printed/` هنوز نشانۀ شکسته دارند: پس از هر بارگذاری دوباره از آن‌ها این دستور باز اجرا شود.
+- **پروداکشن (۵ دی ۱۴۰۵):** ۲٬۶۶۷ صفحه، بار دوم بی‌تغییر، `fahares:reviewed-drift` پاک. پشتیبان متن پیشین همان صفحه‌ها: `before_step14_835_prod_20261226.ndjson.gz` (md5 `02273be7140cccd08e1b4cd11ec2001a`).
 
 ### گام ۱۴.۸۳۶: ملک ج ۳ و ۴
 - **فایل‌ها:** `../fahares-sources/ocr-claude/load/malek_v03.jsonl.gz` (۲۵۶ صفحه، ص ۴۰۱ تا ۶۵۶، md5 `db729ae83d0a8eedb1df43ba914c57cb`) و `malek_v04.jsonl.gz` (۲۱۲ صفحه، ص ۶۵۷ تا ۸۶۸، md5 `9992d15e0ea90bcac0a0b132e3a05074`)؛ JSONهای پیش از اصلاح در `ocr-claude/_before/malek-v03/` و `malek-v04/`.
