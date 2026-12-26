@@ -632,11 +632,19 @@ class SourceEntry extends Model
         return ['catalog' => $code, 'catalogName' => $this->shownSourceName(), 'volume' => $volume->volume_number ?? $this->volume_number ?? 1, 'page' => $page];
     }
 
-    /** The text of the cited page, for a source the site has as text only (plan docs/plans/source-page-text.md). */
+    /**
+     * The text of the cited page, for a source the site has as text only (plan docs/plans/source-page-text.md), or a
+     * volume of it: Monzavi has images of volume 1 and text of all ten (step 14.840).
+     */
     public function textPageUrl(): ?string
     {
         $page = $this->page_start ?: $this->sourceItem?->page_start;
-        if (! $page || ! $this->source || $this->source->hasPageImages() || ! ($volume = $this->volumeNumber())) {
+        if (! $page || ! $this->source || ! ($volume = $this->volumeNumber())) {
+            return null;
+        }
+        $textOnly = ! $this->source->hasPageImages() || ($this->sourceVolume && ! $this->sourceVolume->facsimile_code
+            && config('bibliography.sources.' . ($this->source->metadata['config'] ?? $this->source->code) . '.text'));
+        if (! $textOnly) {
             return null;
         }
 

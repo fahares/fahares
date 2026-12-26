@@ -154,6 +154,15 @@ return [
             'kind' => 'bibliography',
             'compiler' => 'احمد منزوی',
             'publisher' => 'مرکز دائرة‌المعارف بزرگ اسلامی',
+            // volume 1's scan (step 14.840): the first printing (1374 Sh), leaf = page + 3; the text is the second
+            // printing's, the same page by page from p. 63 on (and pp. 7-18), its front matter and list of sources
+            // not. Volumes 2-10 have text only: their source_volumes rows have no facsimile_code
+            'viewer' => [
+                'catalog' => 'monzavi',
+                'name' => 'فهرستواره منزوی',
+                'last_pages' => [1 => 795],
+                'runs' => [[1, 2, 3, 4, 5]],
+            ],
             'text' => [
                 'catalog' => 'monzavi',
                 'name' => 'فهرستواره منزوی',
@@ -894,6 +903,14 @@ return [
             'kind' => 'bibliography',
             'compiler' => 'مؤسسه امام صادق (ع)',
             'edition_label' => 'قم، ۱۴۲۳ق',
+            // page images (step 14.840): the five volumes' scans, leaf = page + 1, in volume 5 leaf = page from p. 7 on
+            // (its blank p. 6 is not scanned); maps in ../fahares-sources/kalam-turath-scan/v0N.map.json
+            'viewer' => [
+                'catalog' => 'kalam-turath',
+                'name' => 'معجم التراث الکلامی',
+                'last_pages' => [1 => 568, 2 => 493, 3 => 570, 4 => 576, 5 => 540],
+                'missing' => [5 => [6]],
+            ],
             'text' => [
                 'catalog' => 'kalam-turath',
                 'name' => 'معجم التراث الکلامی',
