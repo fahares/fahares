@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 /**
- * Monzavi's «فهرستواره کتاب‌های فارسی» (item 86): a source the site has as text only, from Noor, with no page images.
+ * Monzavi's «فهرستواره کتاب‌های فارسی» (item 86): a source the site has as text from Noor, with page images of volume 1 only (step 14.840).
  * The fixtures are volume 6 pp. 360-362 as scripts/sources/noor_monzavi.py writes them.
  */
 class MonzaviSourceTest extends TestCase
@@ -43,18 +43,42 @@ class MonzaviSourceTest extends TestCase
         $this->assertStringContainsString('>۳۶۱/۶</a>', $html);
         $this->assertSame(2, substr_count($html, '<a '));
         $this->assertStringContainsString('/sources/monzavi/6/page/361', $html);
+
+        // volume 1 has page images: its citation opens them, and «900/1» is past it, in volume 2, which has text only
+        $link = fn (string $s) => collect(BibliographyLinks::segments($s))->first(fn ($seg) => isset($seg['cite']));
+        $this->assertSame(['catalog' => 'monzavi', 'catalogName' => 'فهرستواره منزوی', 'volume' => 1, 'page' => 325], $link('فهرستواره منزوی 325/1')['viewer']);
+        $this->assertStringContainsString('/sources/monzavi/2/page/900', $link('فهرستواره منزوی 900/1')['url']);
     }
 
-    public function test_the_registry_makes_the_source_with_its_volumes_and_no_images()
+    public function test_an_entry_of_a_volume_without_images_opens_its_text()
+    {
+        $source = Source::create(['code' => 'monzavi', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 10, 'title' => 'فهرستواره کتاب‌های فارسی',
+            'metadata' => ['config' => 'monzavi']]);
+        $entry = function (int $volume, ?string $code) use ($source) {
+            $row = SourceVolume::create(['source_id' => $source->id, 'volume_number' => $volume, 'facsimile_code' => $code]);
+
+            return (new SourceEntry(['volume_number' => $volume, 'page_start' => 325]))->setRelation('source', $source)
+                ->setRelation('sourceVolume', $row)->setRelation('sourceItem', null);
+        };
+        $first = $entry(1, 'monzavi');
+        $this->assertSame(['monzavi', 1, 325], [$first->viewer()['catalog'], $first->viewer()['volume'], $first->viewer()['page']]);
+        $this->assertNull($first->textPageUrl());
+        $second = $entry(6, null);
+        $this->assertNull($second->viewer());
+        $this->assertStringContainsString('/sources/monzavi/6/page/325', $second->textPageUrl());
+    }
+
+    public function test_the_registry_makes_the_source_with_its_volumes_and_the_images_of_the_first()
     {
         $this->artisan('sources:backfill', ['--only' => ['registry']])->assertSuccessful();
 
         $source = Source::where('code', 'monzavi')->sole();
-        $this->assertSame([Source::KIND_BIBLIOGRAPHY, 'فهرستواره منزوی', 'احمد منزوی', false],
+        $this->assertSame([Source::KIND_BIBLIOGRAPHY, 'فهرستواره منزوی', 'احمد منزوی', true],
             [$source->kind, $source->short_name, $source->compiler, $source->hasPageImages()]);
         $volumes = $source->volumes()->get()->keyBy('volume_number');
         $this->assertCount(10, $volumes);
-        $this->assertSame(['monzavi', 3255, 4173], [$volumes[5]->facsimile_code, $volumes[5]->page_first, $volumes[5]->page_last]);
+        $this->assertSame(['monzavi', 1, 795], [$volumes[1]->facsimile_code, $volumes[1]->page_first, $volumes[1]->page_last]);
+        $this->assertSame([null, 3255, 4173], [$volumes[5]->facsimile_code, $volumes[5]->page_first, $volumes[5]->page_last]);
         $this->assertTrue(Source::where('code', 'dharia')->sole()->hasPageImages());
     }
 

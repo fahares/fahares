@@ -384,6 +384,9 @@ class NoorReferenceBooksTest extends TestCase
         $link = fn (string $s) => collect(BibliographyLinks::segments($s))->first(fn ($seg) => isset($seg['cite']));
         $this->assertSame(['catalog' => 'zaydiyya', 'catalogName' => 'مؤلفات الزیدیة', 'volume' => 1, 'page' => 245], $link('مؤلفات الزيدية 245/1')['viewer']);
         $this->assertSame(['catalog' => 'fuqaha', 'catalogName' => 'موسوعة طبقات الفقهاء', 'volume' => 14, 'page' => 700], $link('موسوعة طبقات الفقهاء 700/14')['viewer']);
+        // Kalam heritage (step 14.840): its blank p. 6 of volume 5 is not scanned, and opens the text
+        $this->assertSame(['catalog' => 'kalam-turath', 'catalogName' => 'معجم التراث الکلامی', 'volume' => 5, 'page' => 7], $link('معجم التراث الکلامی 7/5')['viewer']);
+        $this->assertArrayNotHasKey('viewer', $link('معجم التراث الکلامی 6/5'));
         // past the volume's last page, nothing: the scans hold every page that has a text
         $this->assertNull($link('مؤلفات الزيدية 380/3'));
         foreach (['tabaqat', 'fuqaha', 'zaydiyya'] as $code) {

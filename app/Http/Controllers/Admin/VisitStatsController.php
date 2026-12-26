@@ -8,25 +8,27 @@ use App\Models\Library;
 use App\Models\Manuscript;
 use App\Models\Person;
 use App\Models\Post;
-use App\Models\SiteSetting;
 use App\Models\Source;
 use App\Models\Subject;
 use App\Models\Work;
 use App\Support\Fa;
 use App\Support\GeoCountry;
+use App\Support\Jalali;
 use App\Support\PageViews;
 use App\Support\Referrers;
+use App\Support\VisitPeriod;
+use App\Support\VisitReport;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 /**
- * «آمار بازدید» (backlog item 103): the site's daily views and visitors, the devices and referrers, and the most
- * viewed records of each type. The counts come from App\Support\PageViews.
+ * «آمار بازدید» (backlog item 103; charts, tabs and comparison since step 14.838): the trend, the ways into the site,
+ * the pages viewed, the readers and their visits. The counts come from App\Support\PageViews by way of VisitReport.
  */
 class VisitStatsController extends Controller
 {
-    public const PERIODS = SearchStatsController::PERIODS;
-
     /** Other pages by their route name */
     public const PAGE_LABELS = [
         'compare' => 'مقایسۀ نسخه‌ها',
@@ -57,110 +59,300 @@ class VisitStatsController extends Controller
         'insights.topic' => 'موضوع‌های بینش‌ها',
     ];
 
+    public const TABS = [
+        'overview' => 'نمای کلی',
+        'sources' => 'راه‌های ورود',
+        'content' => 'محتوا',
+        'audience' => 'مخاطبان',
+        'behaviour' => 'رفتار و ربات‌ها',
+    ];
+
     public function index(Request $request)
     {
-        $days = (int) $request->query('days', 30);
-        if (! array_key_exists($days, self::PERIODS)) {
-            $days = 30;
-        }
-        $today = now(PageViews::TIMEZONE)->startOfDay();
-        $since = $today->copy()->subDays($days - 1);
-        $rows = PageViews::rows($since->toDateString(), [PageViews::SITE, '_device', '_member', '_locale', '_country', '_referrer', PageViews::LANDING]);
+        $firstDay = DB::table('page_view_daily')->min('day');
+        $firstDay = $firstDay ? Carbon::parse($firstDay)->toDateString() : null;
+        $period = VisitPeriod::fromRequest($request)->notBefore($firstDay);
+        $raw = $request->boolean('raw');
+        $tab = $request->query('tab');
+        $tab = is_string($tab) && isset(self::TABS[$tab]) ? $tab : 'overview';
+        $report = new VisitReport($period, $raw);
 
-        $site = $rows->where('type', PageViews::SITE)->keyBy('day');
-        // Every day of the period, so a quiet day shows as a gap rather than disappearing
-        $calendar = [];
-        for ($d = $since->copy(); $d->lte($today); $d->addDay()) {
-            $row = $site->get($d->toDateString());
-            $calendar[] = ['day' => $d->copy(), 'views' => (int) ($row->views ?? 0), 'visitors' => (int) ($row->visitors ?? 0)];
+        // The days that are over against as many before them, when views were counted then
+        $whole = $period->whole();
+        $before = $whole?->previous();
+        if (! $before || ! $firstDay || $before->since() < $firstDay) {
+            $before = null;
         }
-        $sum = fn (string $type) => $rows->where('type', $type)->groupBy('ref')->map(fn ($g) => (int) $g->sum('views'));
-
-        $views = (int) $site->sum('views');
-        $referrers = $sum('_referrer');
-        $sources = array_fill_keys(array_keys(Referrers::GROUPS), 0);
-        $sites = [];
-        $internal = 0;
-        foreach ($referrers as $host => $n) {
-            $group = Referrers::group((string) $host);
-            // A click inside the site, or the way back from signing in with Google
-            if ($group === 'self' || $group === 'sign_in') {
-                $internal += $n;
-
-                continue;
-            }
-            $sources[$group] += $n;
-            if ($group !== 'direct') {
-                $label = Referrers::label((string) $host);
-                $sites[$label] = ($sites[$label] ?? 0) + $n;
-            }
-        }
-        arsort($sites);
-
-        // Landing pages (step 14.473): the pages reached from outside, with the ways in to each
-        $landing = [];
-        foreach ($rows->where('type', PageViews::LANDING) as $row) {
-            [$group, $type, $ref] = array_pad(explode('|', $row->ref, 3), 3, '');
-            $entry = $landing["$type|$ref"] ??= (object) ['type' => $type, 'ref' => $ref, 'views' => 0, 'groups' => []];
-            $entry->views += (int) $row->views;
-            $entry->groups[$group] = ($entry->groups[$group] ?? 0) + (int) $row->views;
-        }
-        $landing = collect($landing)->sortByDesc('views')->take(20);
-        foreach ($landing->groupBy('type') as $type => $entries) {
-            $labels = $this->labels($type, $entries->pluck('ref'));
-            foreach ($entries as $entry) {
-                $entry->label = $labels[$entry->ref]['label'] ?? $entry->ref;
-                $entry->url = $labels[$entry->ref]['url'] ?? null;
-                arsort($entry->groups);
-            }
-        }
-
-        $top = [];
-        foreach (array_keys(PageViews::TYPE_LABELS) as $type) {
-            $items = PageViews::top($type, $since->toDateString(), $type === 'source_page' ? 20 : 10);
-            if ($items->isNotEmpty()) {
-                $labels = $this->labels($type, $items->keys());
-                $top[$type] = $items->map(fn ($n, $ref) => (object) (['views' => $n->views, 'visitors' => $n->visitors] + ($labels[$ref] ?? ['label' => $ref, 'url' => null])));
-            }
-        }
-
-        // What the pages of many contents showed (step 14.813), by page
-        $details = [];
-        foreach (self::DETAIL_LABELS as $page => $label) {
-            $items = PageViews::topDetails($page, $since->toDateString());
-            if ($items->isNotEmpty()) {
-                $labels = $this->detailLabels($page, $items->keys());
-                $details[$label] = $items->map(fn ($n, $ref) => (object) (['views' => $n->views, 'visitors' => $n->visitors] + ($labels[$ref] ?? ['label' => $ref, 'url' => null])));
-            }
-        }
+        $now = $before ? new VisitReport($whole, $raw) : null;
+        $past = $before ? new VisitReport($before, $raw) : null;
+        // The shares and pages are compared only where no day of either side is an estimate
+        $sharesCompare = $before && ! $now->estimatedDays() && ! $past->estimatedDays();
+        [$sharesNow, $sharesPast] = $sharesCompare ? [$now, $past] : [null, null];
 
         return view('admin.visit_stats.index', [
-            'days' => $days,
-            'daily' => $calendar,
-            'totals' => [
-                'views' => $views,
-                'visitors' => (int) $site->sum('visitors'),
-                'busiest' => (int) $site->max('visitors'),
-                'mobile' => (int) ($sum('_device')['mobile'] ?? 0),
-                'members' => (int) ($sum('_member')['member'] ?? 0),
-                'internal' => $internal,
+            'period' => $period,
+            'raw' => $raw,
+            'tab' => $tab,
+            'before' => $before,
+            'estimatedDays' => $report->estimatedDays(),
+            'crawledDays' => array_filter($period->days(), [VisitReport::class, 'isCrawled']),
+            'query' => $period->query() + ($raw ? ['raw' => 1] : []),
+            'lastAggregated' => PageViews::lastAggregated(),
+        ] + match ($tab) {
+            'sources' => $this->sources($request, $report, $sharesNow, $sharesPast),
+            'content' => $this->content($request, $report, $sharesCompare ? $before : null, $whole),
+            'audience' => $this->audience($report, $sharesNow, $sharesPast),
+            'behaviour' => $this->behaviour($report),
+            default => $this->overview($report, $now, $past, $sharesNow, $sharesPast),
+        });
+    }
+
+    private function overview(VisitReport $report, ?VisitReport $now, ?VisitReport $past, ?VisitReport $sharesNow, ?VisitReport $sharesPast): array
+    {
+        $daily = $report->daily();
+        $totals = $report->totals();
+        $entries = $report->entries();
+        $whole = $report->whole();
+        $was = $past?->totals();
+        $is = $now?->totals();
+        $share = fn (?VisitReport $r, string $type, string $ref) => $r && $r->whole() ? 100 * ($r->breakdown($type)[$ref] ?? 0) / $r->whole() : null;
+        $google = fn (?VisitReport $r) => $r && ($e = $r->entries())['total'] ? 100 * $e['groups']['google'] / $e['total'] : null;
+        $points = fn (?float $a, ?float $b) => $a === null || $b === null ? null : ['points' => $a - $b];
+        $percent = fn (string $key) => $was && $was[$key] > 0 ? ['percent' => 100 * ($is[$key] / $was[$key] - 1)] : null;
+        $perReader = fn (?array $t) => $t && $t['visitorDays'] ? $t['views'] / $t['visitorDays'] : null;
+
+        $previous = $past ? array_column($past->daily(), 'views') : [];
+
+        return [
+            'views' => $totals['views'],
+            'tiles' => [
+                ['label' => 'بازدید صفحه', 'value' => Fa::num($totals['views']), 'note' => 'میانگین ' . Fa::num((int) round($totals['views'] / count($daily))) . ' در روز',
+                    'change' => $percent('views'), 'line' => array_column($daily, 'views')],
+                ['label' => 'بازدیدکننده در روز', 'value' => self::decimal($totals['visitors']), 'note' => 'میانگین؛ بیشترین ' . Fa::num($totals['busiest']) . ' در یک روز',
+                    'change' => $percent('visitors'), 'line' => array_column($daily, 'visitors')],
+                ['label' => 'صفحه برای هر بازدیدکننده', 'value' => self::decimal($perReader($totals) ?? 0), 'note' => 'در یک روز',
+                    'change' => $was && $perReader($was) ? ['percent' => 100 * ($perReader($is) / $perReader($was) - 1)] : null, 'line' => []],
+                ['label' => 'ورود از Google', 'value' => self::share($entries['groups']['google'], $entries['total']), 'note' => Fa::num($entries['groups']['google']) . ' ورود',
+                    'change' => $points($google($sharesNow), $google($sharesPast)), 'line' => $report->entriesDaily()['google']],
+                ['label' => 'موبایل', 'value' => self::share($report->breakdown('_device')['mobile'] ?? 0, $whole), 'note' => Fa::num($report->breakdown('_device')['mobile'] ?? 0) . ' بازدید',
+                    'change' => $points($share($sharesNow, '_device', 'mobile'), $share($sharesPast, '_device', 'mobile')), 'line' => $report->line('_device', 'mobile')],
+                ['label' => 'کاربران واردشده', 'value' => self::share($report->breakdown('_member')['member'] ?? 0, $whole), 'note' => Fa::num($report->breakdown('_member')['member'] ?? 0) . ' بازدید؛ بقیه مهمان',
+                    'change' => $points($share($sharesNow, '_member', 'member'), $share($sharesPast, '_member', 'member')), 'line' => $report->line('_member', 'member')],
             ],
-            // Views by language, only when more than one language has views in the period (step 14.641)
-            'locales' => $this->localeViews($sum('_locale')),
-            // Views by the visitor's country (step 14.748)
-            'countries' => $this->countryViews($sum('_country')),
-            'geoipVersion' => GeoCountry::available() ? (GeoCountry::version() ?? '') : null,
-            'sources' => $sources,
-            'sites' => array_slice($sites, 0, 15, true),
-            'landing' => $landing->values(),
-            'beaconSince' => SiteSetting::get('visits.beacon_since'),
+            'daily' => $daily,
+            'trend' => $this->chart('trend', $report, [
+                ['name' => 'بازدید صفحه', 'data' => array_column($daily, 'views'), 'color' => 0, 'area' => true],
+                ['name' => 'بازدیدکننده', 'data' => array_column($daily, 'visitors'), 'color' => 1],
+                ...($previous ? [['name' => 'بازدید در دورۀ پیش', 'data' => $previous, 'color' => 'muted', 'dashed' => true]] : []),
+            ]),
+            'entryBars' => $this->groupBars($entries),
+            'countryBars' => $this->bars($this->countryViews($report->breakdown('_country')), $whole, 6),
+            'pages' => $this->topPages($report, 8),
+            'landing' => $this->named($report->landing(8)),
+        ];
+    }
+
+    private function sources(Request $request, VisitReport $report, ?VisitReport $now, ?VisitReport $past): array
+    {
+        $entries = $report->entries();
+        $group = $request->query('group');
+        $group = is_string($group) && isset(Referrers::GROUPS[$group]) && $group !== 'direct' ? $group : null;
+        $color = 0;
+        $series = [];
+        foreach ($report->entriesDaily() as $key => $line) {
+            $series[] = ['name' => Referrers::GROUPS[$key], 'data' => $line, 'color' => $color++];
+        }
+
+        return [
+            'entries' => $entries,
+            'entriesChart' => $this->chart('stack', $report, $series),
+            'entryBars' => $this->groupBars($entries, $now?->entries(), $past?->entries()),
+            'siteBars' => $this->bars($entries['sites'], array_sum($entries['sites']), 25),
+            'campaigns' => $report->facts('campaign', 25)->mapWithKeys(fn ($n, $key) => [implode(' / ', array_filter(explode('|', $key))) => $n])->all(),
+            'group' => $group,
+            'landing' => $this->named($report->landing(40, $group)),
+        ];
+    }
+
+    private function content(Request $request, VisitReport $report, ?VisitPeriod $before, ?VisitPeriod $whole): array
+    {
+        $kind = $request->query('kind');
+        $kind = is_string($kind) && isset(PageViews::TYPE_LABELS[$kind]) ? $kind : null;
+        $since = $report->period->since();
+        $until = $report->period->until();
+        $kinds = $report->kinds();
+
+        $top = $details = [];
+        foreach ($kind ? [$kind] : array_keys(PageViews::TYPE_LABELS) as $type) {
+            $items = PageViews::top($type, $since, $kind ? 100 : 10, $until, $report->leftOut());
+            if ($items->isNotEmpty()) {
+                $top[$type] = $this->withLabels($items, $this->labels($type, $items->keys()));
+            }
+        }
+        // What the pages of many contents showed (step 14.813), by page
+        foreach ($kind === null || $kind === 'page' ? self::DETAIL_LABELS : [] as $page => $label) {
+            $items = PageViews::topDetails($page, $since, 10, $until, $report->leftOut());
+            if ($items->isNotEmpty()) {
+                $details[$label] = $this->withLabels($items, $this->detailLabels($page, $items->keys()));
+            }
+        }
+        $movers = [];
+        if ($before && ! $kind) {
+            $compared = new VisitReport($whole);
+            $movers = ['رو به رشد' => $this->named($compared->movers($before, true)), 'رو به افت' => $this->named($compared->movers($before, false))];
+        }
+
+        return [
+            'kind' => $kind,
+            'kinds' => $kinds,
+            'kindBars' => $this->bars($kinds->mapWithKeys(fn ($n, $type) => [PageViews::TYPE_LABELS[$type] => $n])->all(), $kinds->sum(), 12),
+            'movers' => array_filter($movers, fn ($pages) => $pages->isNotEmpty()),
             'top' => $top,
             'details' => $details,
+        ];
+    }
+
+    private function audience(VisitReport $report, ?VisitReport $now, ?VisitReport $past): array
+    {
+        $whole = $report->whole();
+        $names = ['mobile' => 'موبایل', 'desktop' => 'دسکتاپ', 'member' => 'کاربر واردشده', 'guest' => 'مهمان'];
+        $named = fn (string $type) => $report->breakdown($type)->mapWithKeys(fn ($n, $ref) => [$names[$ref] ?? $ref => $n])->all();
+        $change = function (string $type) use ($now, $past, $names) {
+            if (! $now || ! $now->whole() || ! $past->whole()) {
+                return [];
+            }
+            $a = $now->breakdown($type);
+            $b = $past->breakdown($type);
+            $label = fn ($ref) => $type === '_country' ? self::country((string) $ref) : ($names[$ref] ?? $ref);
+
+            return $a->mapWithKeys(fn ($n, $ref) => [$label($ref) => ['points' => 100 * $n / $now->whole() - 100 * ($b[$ref] ?? 0) / $past->whole()]])->all();
+        };
+        $facts = fn (string $column) => ($found = $report->facts($column))->isEmpty() ? [] : $this->bars($found->all(), $found->sum(), 12);
+
+        return [
+            'countryBars' => $this->bars($this->countryViews($report->breakdown('_country')), $whole, 20, $change('_country')),
+            'geoipVersion' => GeoCountry::available() ? (GeoCountry::version() ?? '') : null,
+            'deviceBars' => $this->bars($named('_device'), $whole, 5, $change('_device')),
+            'memberBars' => $this->bars($named('_member'), $whole, 5, $change('_member')),
+            'localeBars' => $this->bars($this->localeViews($report->breakdown('_locale')), $whole, 10),
+            'browserBars' => $facts('browser'),
+            'osBars' => $facts('os'),
+            'readers' => $report->readers(),
+            'hours' => $report->hours(),
+        ];
+    }
+
+    private function behaviour(VisitReport $report): array
+    {
+        return [
+            'visits' => $report->visits(),
+            'reading' => $report->reading(),
             // At most the last 30 days: read from the single views
-            'networks' => PageViews::networks($today->copy()->subDays(min($days, 30) - 1)->toDateString())
-                ->each(fn ($n) => $n->country = $n->country ? \Locale::getDisplayRegion('-' . $n->country, 'fa') : 'نامعلوم'),
-            'lastAggregated' => PageViews::lastAggregated(),
-        ]);
+            'networks' => PageViews::networks(max($report->period->since(), $report->period->to->copy()->subDays(29)->toDateString()), 30, $report->period->until())
+                ->each(fn ($n) => $n->country = self::country((string) $n->country)),
+        ];
+    }
+
+    /** What resources/js/visit-charts.js draws: the days, the lines, the estimated days and what happened when */
+    private function chart(string $kind, VisitReport $report, array $series): array
+    {
+        $days = $report->period->days();
+        $marks = [];
+        foreach ((array) config('visits.events') as $day => $label) {
+            if (($at = array_search($day, $days, true)) !== false) {
+                $marks[] = ['at' => $at, 'label' => $label];
+            }
+        }
+        // Runs of estimated days, as [first, last]
+        $bands = [];
+        foreach (array_keys(array_intersect($days, $report->estimatedDays())) as $at) {
+            if ($bands && end($bands)[1] === $at - 1) {
+                $bands[array_key_last($bands)][1] = $at;
+            } else {
+                $bands[] = [$at, $at];
+            }
+        }
+
+        return [
+            'kind' => $kind,
+            'days' => array_map(fn ($day) => Jalali::format(Carbon::parse($day), 'EEEE d MMMM'), $days),
+            'ticks' => array_map(fn ($day) => Jalali::format(Carbon::parse($day), 'd MMM'), $days),
+            'series' => $series,
+            'marks' => $marks,
+            'bands' => $bands,
+        ];
+    }
+
+    /** Rows for the bar list: label, n, share in percent, change. What is over $limit is dropped */
+    private function bars(array $counts, int|float $whole, int $limit, array $changes = []): array
+    {
+        $bars = [];
+        foreach (array_slice(array_filter($counts), 0, $limit, true) as $label => $n) {
+            $bars[] = ['label' => (string) $label, 'n' => $n, 'share' => $whole ? 100 * $n / $whole : 0, 'change' => $changes[$label] ?? null];
+        }
+
+        return $bars;
+    }
+
+    /** The ways in, each with the colour it has in the chart */
+    private function groupBars(array $entries, ?array $now = null, ?array $past = null): array
+    {
+        $bars = [];
+        $color = 0;
+        foreach (Referrers::GROUPS as $key => $label) {
+            $bars[] = ['label' => $label, 'n' => $entries['groups'][$key], 'share' => $entries['total'] ? 100 * $entries['groups'][$key] / $entries['total'] : 0, 'color' => $color++,
+                'change' => ! empty($past['groups'][$key]) ? ['percent' => 100 * ($now['groups'][$key] / $past['groups'][$key] - 1)] : null];
+        }
+
+        return $bars;
+    }
+
+    /** The most viewed records and pages of all kinds */
+    private function topPages(VisitReport $report, int $limit): Collection
+    {
+        $pages = collect(array_keys(PageViews::TYPE_LABELS))->flatMap(fn ($type) => PageViews::top($type, $report->period->since(), $limit, $report->period->until(), $report->leftOut())
+            ->map(fn ($n, $ref) => (object) ['type' => $type, 'ref' => (string) $ref, 'views' => $n->views])->values());
+
+        return $this->named($pages->sortByDesc('views')->take($limit)->values());
+    }
+
+    /** Adds the label and address of the record or page each row (type, ref) stands for */
+    private function named(Collection $rows): Collection
+    {
+        foreach ($rows->groupBy('type') as $type => $group) {
+            $labels = $this->labels($type, $group->pluck('ref'));
+            foreach ($group as $row) {
+                $row->label = $labels[$row->ref]['label'] ?? $row->ref;
+                $row->url = $labels[$row->ref]['url'] ?? null;
+            }
+        }
+
+        return $rows;
+    }
+
+    private function withLabels(Collection $items, array $labels): Collection
+    {
+        return $items->map(fn ($n, $ref) => (object) (['views' => $n->views, 'visitors' => $n->visitors] + ($labels[$ref] ?? ['label' => $ref, 'url' => null])));
+    }
+
+    private static function share(int|float $part, int|float $whole): string
+    {
+        return $whole ? Fa::digits((int) round(100 * $part / $whole)) . '٪' : '—';
+    }
+
+    private static function decimal(float $n): string
+    {
+        return $n < 10 ? Fa::digits(str_replace('.', '٫', (string) round($n, 1))) : Fa::num((int) round($n));
+    }
+
+    private static function country(string $code): string
+    {
+        if ($code === '') {
+            return 'نامعلوم';
+        }
+        $name = \Locale::getDisplayRegion('-' . $code, 'fa');
+
+        return $name !== '' ? $name : $code;
     }
 
     /** name of language => views, or [] when one language only has views */
@@ -187,8 +379,7 @@ class VisitStatsController extends Controller
         $known = $byCode->except([''])->sortDesc();
         $named = [];
         foreach ($known->take(15) as $code => $n) {
-            $name = \Locale::getDisplayRegion('-' . $code, 'fa');
-            $named[$name !== '' && $name !== $code ? $name : $code] = $n;
+            $named[self::country((string) $code)] = $n;
         }
         if ($rest = (int) $known->slice(15)->sum()) {
             $named['کشورهای دیگر'] = $rest;

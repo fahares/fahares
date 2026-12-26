@@ -17,9 +17,11 @@ use Symfony\Component\HttpFoundation\Response;
  * minutes into page_views every minute, so no request waits on an INSERT. Until step 14.473 a view was noted when
  * the page was sent, crawlers included (SiteSetting «visits.beacon_since»).
  * Each view keeps its address and the address's country, so that crawlers passing as readers can be told by their
- * networks (step 14.813, the user's decision; until then no address was kept); no account and no cookie is. Unique
- * visitors are told apart by a hash of IP and user agent with a salt drawn each day. The single views are kept for
- * good; `fahares:aggregate-page-views` folds each day into page_view_daily, which the stats page reads.
+ * networks (step 14.813, the user's decision; until then no address was kept); no account is. Unique visitors of a
+ * day are told apart by a hash of IP and user agent with a salt drawn each day. Since step 14.838 (the user's
+ * decision) a view also keeps a random id its browser holds in localStorage, so a reader who comes back is known, the
+ * visit it belongs to, the browser and system, the campaign of the link, and, sent when the page is left
+ * (recordLeave), how long the page was in view and how far it was read. The single views are kept for good; `fahares:aggregate-page-views` folds each day into page_view_daily, which the stats page reads.
  */
 final class PageViews
 {
@@ -69,8 +71,16 @@ final class PageViews
     /** Seconds a page's tag may be sent back after the page was made (step 14.474) */
     public const TAG_LIFETIME = 1800;
 
+    /** Seconds after which a page left open no longer says how long it was read, and the longest reading counted */
+    public const LEAVE_LIFETIME = 43200;
+
+    public const MAX_SECONDS = 3600;
+
     /** The pages reached from outside the site, keyed «group|type|ref» (step 14.473) */
     public const LANDING = '_landing';
+
+    /** The columns the browser's own facts are kept in (step 14.838) */
+    private const FACTS = ['reader', 'session', 'browser', 'os', 'screen', 'campaign'];
 
     /** The referrer of a click inside the site */
     public const SELF = 'self';
@@ -121,13 +131,13 @@ final class PageViews
     public static function recordBeacon(Request $request): void
     {
         try {
-            $tag = (string) $request->input('v');
-            [$payload, $signature] = array_pad(explode('.', $tag, 2), 2, '');
-            if ($payload === '' || ! hash_equals(self::signature($payload), $signature) || ! self::fromPerson($request)) {
+            $subject = self::readTag($request);
+            if (! $subject) {
                 return;
             }
-            $subject = json_decode((string) base64_decode(strtr($payload, '-_', '+/')), true);
-            if (! is_array($subject) || ! in_array(count($subject), [5, 6, 7], true)) {
+            if ($request->has('t')) {
+                self::recordLeave($request, $subject);
+
                 return;
             }
             // A tag older than TAG_LIFETIME is not counted: a browser sends it the moment the page has run
@@ -154,14 +164,68 @@ final class PageViews
                 GeoCountry::of($request),
                 (string) ($subject[6] ?? ''),
                 (string) $request->ip(),
+                self::browserFacts($request),
             ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
-            $dir = self::directory();
-            is_dir($dir) || @mkdir($dir, 0775, true);
-            file_put_contents($dir . '/views-' . gmdate('YmdHi') . '.jsonl', $line . "\n", FILE_APPEND | LOCK_EX);
+            self::note('views', $line);
         } catch (\Throwable $e) {
             Log::warning('Page view not recorded: ' . $e->getMessage());
         }
+    }
+
+    /** The fields of the tag a beacon sent back, or null when it is not one of ours or not from a person */
+    private static function readTag(Request $request): ?array
+    {
+        [$payload, $signature] = array_pad(explode('.', (string) $request->input('v'), 2), 2, '');
+        if ($payload === '' || ! hash_equals(self::signature($payload), $signature) || ! self::fromPerson($request)) {
+            return null;
+        }
+        $subject = json_decode((string) base64_decode(strtr($payload, '-_', '+/')), true);
+
+        return is_array($subject) && in_array(count($subject), [5, 6, 7], true) ? $subject : null;
+    }
+
+    /**
+     * What the browser says of itself and the visit (step 14.838): its reader id, the visit's id, browser, system,
+     * screen width and the campaign of the link. Only well-formed values are kept.
+     */
+    private static function browserFacts(Request $request): array
+    {
+        $id = fn (string $key) => preg_match('/^[0-9a-f]{16}$/', (string) $request->input($key)) ? (string) $request->input($key) : null;
+        $width = (int) $request->input('w');
+        $campaign = trim((string) preg_replace('/[^\p{L}\p{N}\p{Mn} ._|\-]+/u', '', mb_substr((string) $request->input('c'), 0, 300)), ' |');
+
+        return array_filter([
+            'reader' => $id('i'),
+            'session' => $id('s'),
+            'browser' => UserAgents::browser((string) $request->userAgent()),
+            'os' => UserAgents::os((string) $request->userAgent()),
+            'screen' => $width >= 100 && $width <= 20000 ? $width : null,
+            'campaign' => mb_substr($campaign, 0, 100),
+        ], fn ($value) => $value !== null && $value !== '');
+    }
+
+    /**
+     * Notes how long a counted page was in view and how far it was scrolled (step 14.838). A page may send this
+     * several times, each with its whole time so far; the greatest one stands.
+     */
+    private static function recordLeave(Request $request, array $subject): void
+    {
+        $age = now()->getTimestamp() - (int) $subject[3];
+        if ($age < -60 || $age > self::LEAVE_LIFETIME) {
+            return;
+        }
+        // Never longer than the page has existed
+        $seconds = min(max(0, (int) $request->input('t')), max(0, $age) + 60, self::MAX_SECONDS);
+        self::note('leave', json_encode([(string) $subject[4], $seconds, min(100, max(0, (int) $request->input('d')))]));
+    }
+
+    /** Appends a line to the current minute's file of its kind */
+    private static function note(string $kind, string $line): void
+    {
+        $dir = self::directory();
+        is_dir($dir) || @mkdir($dir, 0775, true);
+        file_put_contents($dir . "/$kind-" . gmdate('YmdHi') . '.jsonl', $line . "\n", FILE_APPEND | LOCK_EX);
     }
 
     private static function signature(string $payload): string
@@ -280,6 +344,12 @@ final class PageViews
                 $loaded += self::load($file);
             }
         }
+        // After the views, so the views the times belong to are in the table
+        foreach (glob("$dir/leave-*.jsonl") ?: [] as $file) {
+            if ($all || substr(basename($file), 6, 12) < gmdate('YmdHi', time() - 60)) {
+                self::loadLeaves($file);
+            }
+        }
         foreach (glob("$dir/salt-*") ?: [] as $file) {
             if (substr(basename($file), 5) < self::today()) {
                 @unlink($file);
@@ -314,8 +384,8 @@ final class PageViews
             foreach (file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
                 $view = json_decode($line, true);
                 // 7 fields: a view noted before step 14.474, with no nonce; 9 before step 14.748, with no country; 10
-                // before step 14.813, with no detail and address
-                if (! is_array($view) || ! in_array(count($view), [7, 8, 9, 10, 12], true)) {
+                // before step 14.813, with no detail and address; 12 before step 14.838, with no facts of the browser
+                if (! is_array($view) || ! in_array(count($view), [7, 8, 9, 10, 12, 13], true)) {
                     continue;
                 }
                 [$day, $type, $key, $visitor, $referrer, $mobile, $member] = $view;
@@ -327,12 +397,15 @@ final class PageViews
                     $seen[$nonce] = true;
                     $nonces[] = $nonce;
                 }
+                $facts = is_array($view[12] ?? null) ? $view[12] : [];
                 $rows[] = ['day' => $day, 'type' => $type, 'ref' => $key, 'visitor' => $visitor, 'referrer' => $referrer,
                     'is_mobile' => (bool) $mobile, 'is_member' => (bool) $member,
                     'locale' => isset($view[8]) ? mb_substr((string) $view[8], 0, 10) : null,
                     'country' => isset($view[9]) && preg_match('/^[A-Z]{2}$/', (string) $view[9]) ? (string) $view[9] : null,
                     'detail' => ($view[10] ?? '') !== '' ? mb_substr((string) $view[10], 0, 90) : null,
-                    'ip' => filter_var($view[11] ?? '', FILTER_VALIDATE_IP) ?: null, 'noted_at' => $minute];
+                    'ip' => filter_var($view[11] ?? '', FILTER_VALIDATE_IP) ?: null, 'noted_at' => $minute,
+                    'nonce' => isset($view[7]) ? substr((string) $view[7], 0, 12) : null]
+                    + array_merge(array_fill_keys(self::FACTS, null), array_intersect_key($facts, array_flip(self::FACTS)));
             }
             foreach (array_chunk($rows, 1000) as $chunk) {
                 DB::table('page_views')->insert($chunk);
@@ -347,6 +420,26 @@ final class PageViews
         }
 
         return count($rows);
+    }
+
+    /** Adds the reading times of one closed file to their views; run twice, the result is the same */
+    private static function loadLeaves(string $file): void
+    {
+        $greatest = [];
+        foreach (@file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [] as $line) {
+            $leave = json_decode($line, true);
+            if (! is_array($leave) || count($leave) !== 3) {
+                continue;
+            }
+            [$nonce, $seconds, $scroll] = $leave;
+            $known = $greatest[$nonce] ?? [0, 0];
+            $greatest[$nonce] = [max($known[0], (int) $seconds), max($known[1], (int) $scroll)];
+        }
+        foreach ($greatest as $nonce => [$seconds, $scroll]) {
+            DB::update('UPDATE page_views SET seconds = GREATEST(COALESCE(seconds, 0), ?), scroll = GREATEST(COALESCE(scroll, 0), ?) WHERE nonce = ?',
+                [$seconds, $scroll, (string) $nonce]);
+        }
+        @unlink($file);
     }
 
     /** The nonces loaded today and yesterday, as nonce => true */
@@ -492,14 +585,14 @@ final class PageViews
      * Counts from $since: page_view_daily for the folded days and page_views for the rest, as rows of
      * day, type, ref, views, visitors. $types limits them to these types.
      */
-    public static function rows(string $since, array $types): \Illuminate\Support\Collection
+    public static function rows(string $since, array $types, ?string $until = null): \Illuminate\Support\Collection
     {
         $last = self::lastAggregated();
         $folded = $last ? DB::table('page_view_daily')->where('day', '>=', $since)->where('day', '<=', $last)
-            ->whereIn('type', $types)->get(['day', 'type', 'ref', 'views', 'visitors']) : collect();
+            ->when($until, fn ($q) => $q->where('day', '<=', $until))->whereIn('type', $types)->get(['day', 'type', 'ref', 'views', 'visitors']) : collect();
 
         $live = DB::table('page_views')->where('day', '>=', $since)->when($last, fn ($q) => $q->where('day', '>', $last))
-            ->distinct()->pluck('day')
+            ->when($until, fn ($q) => $q->where('day', '<=', $until))->distinct()->pluck('day')
             ->flatMap(fn ($day) => self::dayRows(Carbon::parse($day)->toDateString()))
             ->filter(fn ($row) => in_array($row['type'], $types, true))
             ->map(fn ($row) => (object) $row);
@@ -514,15 +607,18 @@ final class PageViews
     /**
      * The most viewed records or pages of a type from $since: ref => (object) [views, visitors], visitors being the
      * sum of each day's unique visitors. Summed in the database, since a year of records is too many rows to load.
+     * The ranges of days in $except, [from, to] each, are left out.
      */
-    public static function top(string $type, string $since, int $limit = 10): \Illuminate\Support\Collection
+    public static function top(string $type, string $since, int $limit = 10, ?string $until = null, array $except = []): \Illuminate\Support\Collection
     {
         $last = self::lastAggregated();
+        $without = fn ($q) => array_map(fn ($range) => $q->whereNotBetween('day', $range), $except);
         // Each side is cut to a few times the limit before they are merged; enough when the days left unfolded are few
-        $folded = $last ? DB::table('page_view_daily')->where('type', $type)->whereBetween('day', [$since, $last])
+        $folded = $last ? DB::table('page_view_daily')->tap($without)->where('type', $type)->whereBetween('day', [$since, min($last, $until ?? $last)])
             ->select('ref')->selectRaw('SUM(views) AS views, SUM(visitors) AS visitors')
             ->groupBy('ref')->orderByDesc('views')->limit($limit * 5)->get() : collect();
-        $live = DB::table('page_views')->where('type', $type)->where('day', '>=', $since)->when($last, fn ($q) => $q->where('day', '>', $last))
+        $live = DB::table('page_views')->tap($without)->where('type', $type)->where('day', '>=', $since)->when($last, fn ($q) => $q->where('day', '>', $last))
+            ->when($until, fn ($q) => $q->where('day', '<=', $until))
             ->select('ref')->selectRaw('COUNT(*) AS views, COUNT(DISTINCT day, visitor) AS visitors')
             ->groupBy('ref')->orderByDesc('views')->limit($limit * 5)->get();
 
@@ -537,16 +633,17 @@ final class PageViews
     }
 
     /** The most opened contents of a page (describe()) from $since: detail => (object) [views, visitors], as in top() */
-    public static function topDetails(string $page, string $since, int $limit = 10): \Illuminate\Support\Collection
+    public static function topDetails(string $page, string $since, int $limit = 10, ?string $until = null, array $except = []): \Illuminate\Support\Collection
     {
         $last = self::lastAggregated();
-        $folded = $last ? DB::table('page_view_daily')->where('type', self::DETAIL)->where('ref', 'like', addcslashes($page, '%_\\') . '|%')
-            ->whereBetween('day', [$since, $last])->select('ref')->selectRaw('SUM(views) AS views, SUM(visitors) AS visitors')
+        $without = fn ($q) => array_map(fn ($range) => $q->whereNotBetween('day', $range), $except);
+        $folded = $last ? DB::table('page_view_daily')->tap($without)->where('type', self::DETAIL)->where('ref', 'like', addcslashes($page, '%_\\') . '|%')
+            ->whereBetween('day', [$since, min($last, $until ?? $last)])->select('ref')->selectRaw('SUM(views) AS views, SUM(visitors) AS visitors')
             ->groupBy('ref')->orderByDesc('views')->limit($limit * 5)->get()
             ->each(fn ($row) => $row->ref = mb_substr($row->ref, mb_strlen($page) + 1)) : collect();
-        $live = DB::table('page_views')->where('type', 'page')->where('ref', $page)->whereNotNull('detail')
+        $live = DB::table('page_views')->tap($without)->where('type', 'page')->where('ref', $page)->whereNotNull('detail')
             ->where('day', '>=', $since)->when($last, fn ($q) => $q->where('day', '>', $last))
-            ->select('detail AS ref')->selectRaw('COUNT(*) AS views, COUNT(DISTINCT day, visitor) AS visitors')
+            ->when($until, fn ($q) => $q->where('day', '<=', $until))->select('detail AS ref')->selectRaw('COUNT(*) AS views, COUNT(DISTINCT day, visitor) AS visitors')
             ->groupBy('detail')->orderByDesc('views')->limit($limit * 5)->get();
 
         return $folded->concat($live)->groupBy('ref')
@@ -558,9 +655,9 @@ final class PageViews
      * The networks with the most views from $since (step 14.813), the first three numbers of an IPv4 address or the
      * first four groups of an IPv6 one: many addresses of one network with a view or two each are a crawler.
      */
-    public static function networks(string $since, int $limit = 15): \Illuminate\Support\Collection
+    public static function networks(string $since, int $limit = 15, ?string $until = null): \Illuminate\Support\Collection
     {
-        return self::groupNetworks(DB::table('page_views')->where('day', '>=', $since))->orderByDesc('views')->limit($limit)->get();
+        return self::groupNetworks(DB::table('page_views')->where('day', '>=', $since)->when($until, fn ($q) => $q->where('day', '<=', $until)))->orderByDesc('views')->limit($limit)->get();
     }
 
     /** The views of a query by network: network, country, views, ips, members */

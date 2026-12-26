@@ -11,7 +11,7 @@ return [
      * Counted on every page image of the sources with page text (steps 14.623 and 14.832,
      * scripts/sources/page_columns.py), the edges seen by eye. A page of a source counted by column (Kashf, Sarkis,
      * Mushar, Mosaffa) is one column of the print and stays one; tables and lists of a title and its number are not
-     * columns. Monzavi, hadith-mss and kalam-turath have no page images to tell.
+     * columns. Hadith-mss and Monzavi's volumes 2-10 have no page images to tell.
      */
     'columns' => [
         'fankha' => 2,
@@ -22,6 +22,7 @@ return [
         'rieu' => 2,
         'catalogue-af2952129bfd' => ['all' => 2, 20 => [[1, 8, 1]], 29 => [[919, 1046, 1]]], // Majlis
         'fehrestname-iran' => ['all' => 2, 1 => [[3, 54, 1]]],
+        'monzavi' => [1 => [[63, 795, 2]]],
         // indexes
         'brockelmann' => [2 => [[512, 688, 2]]],
         'brockelmann-suppl' => [3 => [[502, 1190, 2]]],

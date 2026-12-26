@@ -133,7 +133,9 @@ class BackfillSourcesCommand extends Command
             $paged = fn ($v) => isset($pages['catalog']) && (! isset($pages['last_pages']) || isset($pages['last_pages'][$v]));
             $stats['volumes made'] += Sync::ensureVolumes($id, range(1, $src['volumes']), null,
                 fn ($v) => ['facsimile_code' => $paged($v) ? $pages['catalog'] : null,
-                    'page_first' => $pages['first_pages'][$v] ?? ($pages ? 1 : null), 'page_last' => $pages['last_pages'][$v] ?? null], $this->dry);
+                    // a volume without images of a source with some keeps its text's range (Monzavi, step 14.840)
+                    'page_first' => ($paged($v) ? $pages : $src['text'] ?? $pages)['first_pages'][$v] ?? ($pages ? 1 : null),
+                    'page_last' => ($paged($v) ? $pages : $src['text'] ?? $pages)['last_pages'][$v] ?? null], $this->dry);
             // its volumes made before then have no pages: they take the config's folder and page range (step 14.515)
             if (isset($pages['catalog'])) {
                 foreach (DB::table('source_volumes')->where('source_id', $id)->whereNull('facsimile_code')->get(['id', 'volume_number'])
