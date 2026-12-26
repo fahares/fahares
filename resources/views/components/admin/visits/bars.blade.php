@@ -16,7 +16,7 @@
             <div class="flex items-baseline gap-2">
                 <span class="text-ink min-w-0 break-words"><bdi>{{ $bar['label'] }}</bdi></span>
                 <span class="ms-auto flex items-baseline gap-2 tabular-nums whitespace-nowrap">
-                    <x-visits.change :change="$bar['change'] ?? null" short />
+                    <x-admin.visits.change :change="$bar['change'] ?? null" short />
                     <span class="text-ink">{{ Fa::num($bar['n']) }}</span>
                     <span class="text-[11px] text-muted w-9 text-end">{{ $bar['share'] > 0 && $bar['share'] < 1 ? 'زیر ۱' : Fa::digits((int) round($bar['share'])) }}٪</span>
                 </span>

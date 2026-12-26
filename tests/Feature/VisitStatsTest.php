@@ -27,7 +27,8 @@ class VisitStatsTest extends TestCase
     {
         parent::setUp();
         $this->buffer = sys_get_temp_dir() . '/page-views-test-' . uniqid();
-        config(['visits.buffer' => $this->buffer]);
+        // No day of the tests is one of the real crawled days, whatever today is
+        config(['visits.buffer' => $this->buffer, 'visits.crawled' => []]);
     }
 
     protected function tearDown(): void

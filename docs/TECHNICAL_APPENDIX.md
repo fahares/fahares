@@ -20007,7 +20007,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - یازده تای دیگر: صفحۀ فنخا بیرون از این دو جلد است (۲۲۶۶ ص ۲، ۳۴۷۲ ص ۱۰۶۸، ۴۶۷۱/۱۹ ص ۸، ۸۱۸ ص ۴۸، ۳۵۱۲ و ۱۹۱ ص ۴۹، ۷۱۲ ص ۱۸۰)، یا شماره در فنخا ناقص است (ص ۵۸۹ و ۶۰۸)، یا شمارۀ مجموعه نمی‌خواند (۵۹۹۲/۱۳ ص ۶۳۵، ۵۵۷۲/۱ ص ۶۵۶). هیچ‌یک دست نخورد.
 
 ### گام ۱۴.۸۳۸: آمار بازدید
-- **کلاس‌ها:** `VisitPeriod` (بازه از `days` یا `from`/`to` شمسی، دورۀ پیش)، `VisitReport` (همۀ عددها)، `UserAgents` (نام مرورگر و سیستم)؛ نماها در `admin/visit_stats/tabs/` و `components/visits/`؛ نمودارها در `visit-charts.js` و تکۀ جدای `echarts-stats.js`.
+- **کلاس‌ها:** `VisitPeriod` (بازه از `days` یا `from`/`to` شمسی، دورۀ پیش)، `VisitReport` (همۀ عددها)، `UserAgents` (نام مرورگر و سیستم)؛ نماها در `admin/visit_stats/tabs/` و `components/admin/visits/`؛ نمودارها در `visit-charts.js` و تکۀ جدای `echarts-stats.js`.
 - **داده:** ستون‌های تازۀ `page_views`: `nonce` (نمایه‌دار)، `reader`، `session`، `browser`، `os`، `screen`، `campaign`، `seconds`، `scroll`. migration روی کپی محلی (۲۵۳ هزار ردیف) ۰٫۷ ثانیه. سطر بافر ۱۳ خانه دارد و سطرهای کوتاه‌تر هم خوانده می‌شوند.
 - **زمان خواندن:** beacon دوم با همان برچسب و `t`/`d` هنگام پنهان شدن یا ترک صفحه؛ در پرونده‌های `leave-*` می‌ماند و `flush` پس از بازدیدها بزرگ‌ترین مقدار هر nonce را می‌نویسد. سقف: عمر صفحه و یک ساعت.
 - **شناسه‌ها:** `fahares-reader` و `fahares-visit` در localStorage؛ نشست پس از ۳۰ دقیقه بی فعالیت تازه می‌شود. مرورگری که اجازۀ ذخیره ندهد بی شناسه شمرده می‌شود.

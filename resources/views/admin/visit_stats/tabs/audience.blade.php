@@ -6,15 +6,15 @@
     $later = 'از انتشار این نسخه ثبت می‌شود و هنوز داده‌ای ندارد.';
 @endphp
 <div class="grid gap-4 lg:grid-cols-2 items-start">
-    <x-visits.bars title="کشور بازدیدکننده" :bars="$countryBars"
+    <x-admin.visits.bars title="کشور بازدیدکننده" :bars="$countryBars"
         :note="'از روی نشانی IP، با پایگاه DB-IP روی سرور' . ($geoipVersion ? ' (نسخۀ ' . Fa::digits($geoipVersion) . ')' : '') . '. بازدیدهای پیش از آغاز ثبت کشور «نامعلوم»اند.' . ($geoipVersion === null ? ' پایگاه اکنون در دسترس نیست.' : '')">
         {{-- the attribution DB-IP's licence (CC BY 4.0) asks for --}}
         <p class="text-[11px] text-muted" dir="ltr"><a href="https://db-ip.com" class="underline" rel="noopener" target="_blank">IP Geolocation by DB-IP</a></p>
-    </x-visits.bars>
+    </x-admin.visits.bars>
     <div class="space-y-4">
-        <x-visits.bars title="دستگاه" :bars="$deviceBars" />
-        <x-visits.bars title="عضو و مهمان" :bars="$memberBars" />
-        @if($localeBars)<x-visits.bars title="زبان صفحه" :bars="$localeBars" />@endif
+        <x-admin.visits.bars title="دستگاه" :bars="$deviceBars" />
+        <x-admin.visits.bars title="عضو و مهمان" :bars="$memberBars" />
+        @if($localeBars)<x-admin.visits.bars title="زبان صفحه" :bars="$localeBars" />@endif
         <x-ui.card class="space-y-2">
             <h2 class="rubric text-base">خوانندۀ تازه و بازگشتی</h2>
             @if($readers['all'])
@@ -55,6 +55,6 @@
 </x-ui.card>
 
 <div class="grid gap-4 lg:grid-cols-2 items-start">
-    <x-visits.bars title="مرورگر" :bars="$browserBars" :empty="$later" />
-    <x-visits.bars title="سیستم‌عامل" :bars="$osBars" :empty="$later" />
+    <x-admin.visits.bars title="مرورگر" :bars="$browserBars" :empty="$later" />
+    <x-admin.visits.bars title="سیستم‌عامل" :bars="$osBars" :empty="$later" />
 </div>

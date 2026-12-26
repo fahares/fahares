@@ -3,11 +3,11 @@
     'url' => $link(['kind' => $key ?: null]), 'active' => (string) $kind === (string) $key] + ($key ? ['count' => $kinds[$key] ?? 0] : []))->values()->all()" />
 
 @if(! $kind)
-    <x-visits.bars title="سهم هر گونه صفحه" :bars="$kindBars" />
+    <x-admin.visits.bars title="سهم هر گونه صفحه" :bars="$kindBars" />
     @if($movers)
         <div class="grid gap-4 lg:grid-cols-2 items-start">
             @foreach($movers as $title => $pages)
-                <x-visits.pages :title="'صفحه‌های ' . $title" :pages="$pages" note="بازدید در دورۀ پیش و در این دوره." />
+                <x-admin.visits.pages :title="'صفحه‌های ' . $title" :pages="$pages" note="بازدید در دورۀ پیش و در این دوره." />
             @endforeach
         </div>
     @endif
@@ -24,13 +24,13 @@
                     <a href="{{ $link(['kind' => $type]) }}" class="text-xs text-cinnabar hover:underline">بیشتر</a>
                 @endif
             </div>
-            <x-visits.items :items="$items" :head="PageViews::TYPE_LABELS[$type]" :search="(bool) $kind" />
+            <x-admin.visits.items :items="$items" :head="PageViews::TYPE_LABELS[$type]" :search="(bool) $kind" />
         </section>
     @endforeach
     @foreach($details as $heading => $items)
         <section class="space-y-2" data-visit-details>
             <h2 class="rubric text-base">{{ $heading }}</h2>
-            <x-visits.items :items="$items" head="محتوا" />
+            <x-admin.visits.items :items="$items" head="محتوا" />
         </section>
     @endforeach
 </div>

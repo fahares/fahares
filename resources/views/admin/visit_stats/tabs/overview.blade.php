@@ -7,20 +7,20 @@
                 <div class="text-xs text-muted">{{ $tile['label'] }}</div>
                 <div class="flex flex-wrap items-baseline gap-x-2">
                     <span class="text-2xl font-bold text-ink tabular-nums">{{ $tile['value'] }}</span>
-                    <x-visits.change :change="$tile['change']" short />
+                    <x-admin.visits.change :change="$tile['change']" short />
                 </div>
                 <div class="text-[11px] text-muted">{{ $tile['note'] }}</div>
-                <div class="mt-auto pt-1"><x-visits.spark :line="$tile['line']" /></div>
+                <div class="mt-auto pt-1"><x-admin.visits.spark :line="$tile['line']" /></div>
             </x-ui.card>
         @endforeach
     </div>
 
-    <x-visits.chart title="بازدید در هر روز" :chart="$trend" />
+    <x-admin.visits.chart title="بازدید در هر روز" :chart="$trend" />
 
     <div class="grid gap-4 lg:grid-cols-2">
-        <x-visits.bars title="ورود به سایت" :bars="$entryBars" :more="$link(['tab' => 'sources'])" />
-        <x-visits.bars title="کشور بازدیدکننده" :bars="$countryBars" :more="$link(['tab' => 'audience'])" />
-        <x-visits.pages title="پربازدیدترین صفحه‌ها" :pages="$pages" :more="$link(['tab' => 'content'])" />
-        <x-visits.pages title="صفحه‌های فرود" :pages="$landing" :more="$link(['tab' => 'sources'])" note="صفحه‌هایی که خواننده از بیرون سایت به آن‌ها رسیده است." />
+        <x-admin.visits.bars title="ورود به سایت" :bars="$entryBars" :more="$link(['tab' => 'sources'])" />
+        <x-admin.visits.bars title="کشور بازدیدکننده" :bars="$countryBars" :more="$link(['tab' => 'audience'])" />
+        <x-admin.visits.pages title="پربازدیدترین صفحه‌ها" :pages="$pages" :more="$link(['tab' => 'content'])" />
+        <x-admin.visits.pages title="صفحه‌های فرود" :pages="$landing" :more="$link(['tab' => 'sources'])" note="صفحه‌هایی که خواننده از بیرون سایت به آن‌ها رسیده است." />
     </div>
 @endif
