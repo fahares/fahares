@@ -19976,12 +19976,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 
 ### گام ۱۴.۸۳۴: `people:fix-early`، `works:add-links` و ستون `works.links`
 - **ستون:** `works.links` (JSON) با همان ساخت `App\Support\ExternalLinks`؛ گونه‌ها: `edition`، `translation`، `other`. فیلد پیشنهاد `links` در `SuggestionRegistry::workFields`. `MergeComparison` فیلدهای `links` را فهرست می‌گیرد، نه متن (پیش از این پیوندهای کتابخانه و منبع را هم متن می‌گرفت).
-- **`people:fix-early [--dry-run]`:** دادۀ `database/data/early_people_fixes.json` با سند هر مورد. هر اصلاح فقط وقتی نوشته می‌شود که مقدار کنونی همان «from» باشد؛ ستون اصلاح‌شدۀ داور دست نمی‌خورد (`ReviewedLock`). باید «3 written» و بار دوم «3 done before» بدهد. رکوردها: 64261؛ اثر 29745 از 13925 به 10218؛ ادغام 40103 در 8254.
+- **`people:fix-early [--dry-run]`:** دادۀ `database/data/early_people_fixes.json` با سند هر مورد. هر اصلاح فقط وقتی نوشته می‌شود که مقدار کنونی همان «from» باشد؛ ستون اصلاح‌شدۀ داور دست نمی‌خورد (`ReviewedLock`). باید «3 written» و بار دوم «3 done before» بدهد. رکوردها: 64261؛ ادغام 40103 در 8254 و 13925 در 10218. (بخش `authors`، برای بردن یک اثر به شخص دیگر، در فرمان هست ولی فایل کنونی آن را ندارد.)
 - **`works:add-links [--dry-run]`:** دادۀ `database/data/early_work_editions.json`. اثر با slug یافته می‌شود، و اثرهای ساختۀ گام ۱۴.۸۰۷ (که slug آن‌ها شناسۀ تولید را دارد) با عنوان و مؤلف، فقط اگر یکی باشد. باید «106 links added to 94 works» و بار دوم «94 works unchanged» بدهد.
 - **ساخت داده:** `../fahares-sources/islamicworks/tools/site_editions.py <checkout>` از `editions.tsv` و `work-names.tsv`؛ برچسب‌های دست‌نویس و نشانی‌های کنارگذاشته در همان فایل‌اند. هر ۱۰۶ نشانی باز و عنوان صفحه با اثر سنجیده شد؛ al-islam.org (۲) و hindawi.org (۱) به درخواست خودکار ۴۰۳ می‌دهند و عنوانشان دیده نشد.
 - **متن فنخا** «- 319 قمری» را همان‌گونه که چاپ شده نگه می‌دارد؛ فقط رکورد شخص درست می‌شود.
 - **هشدار ناسازگاری تاریخ** در صفحۀ 13925 با کار شبانۀ برآورد تاریخ‌ها می‌رود.
-- **پروداکشن (۵ دی ۱۴۰۵):** `people:fix-early` با فایلی بی بخش `authors` («2 written»، بار دوم «2 done before») و `works:add-links` («106 links added to 94 works»، بار دوم «94 works unchanged»)؛ `fahares:reviewed-drift` پاک. بخش `authors` فایل داده در تولید نباید اجرا شود: کاتب نسخۀ 59022 آنجا 75353 است و 13925 خالی می‌ماند. جایش ادغام 13925 در 10218 است.
+- **پروداکشن (۵ دی ۱۴۰۵):** `people:fix-early` با فایلی بی بخش `authors` («2 written»، بار دوم «2 done before») و `works:add-links` («106 links added to 94 works»، بار دوم «94 works unchanged»)؛ `fahares:reviewed-drift` پاک. سپس ادغام 13925 در 10218 («1 written, 2 done before»، بار دوم «3 done before»)، چون کاتب نسخۀ 59022 در تولید 75353 است.
 - **پشتیبان:** `before_step14_834_prod_20261226.ndjson.gz` (۵۵ ردیف، md5 `f2ae83669e7ef45bb7f10e659829558e`). `works.links` پیش از اجرا همه تهی بود.
 
 ### گام ۱۴.۸۳۵: `sources:restore-page-marks`
