@@ -122,6 +122,26 @@ final class Gateway
     }
 
     /**
+     * Takes a decision back: a judgement «reopen» that undoes it and rests on what the undone one saw, so it needs no
+     * attestation that still stands (step 14.851). A decision already taken back stays as it is.
+     */
+    public function takeBack(Judgement $judgement, Entity $subject, ?int $userId, ?string $reason = null): Judgement
+    {
+        if ($undo = Judgement::query()->where('undoes_id', $judgement->id)->first()) {
+            return $undo;
+        }
+
+        return DB::transaction(function () use ($judgement, $subject, $userId, $reason) {
+            $undo = Judgement::query()->create(['statement_id' => $judgement->statement_id, 'verdict' => Judgement::REOPEN, 'user_id' => $userId,
+                'decided_at' => now(), 'undoes_id' => $judgement->id, 'reason' => $reason]);
+            $undo->attestations()->attach($judgement->attestations()->pluck('attestations.id'));
+            $this->changed($subject);
+
+            return $undo;
+        });
+    }
+
+    /**
      * Says that one entity is another. Only this column changes: no attestation is moved, so `unmerge` gives back
      * exactly what there was.
      */

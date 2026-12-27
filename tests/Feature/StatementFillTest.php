@@ -83,6 +83,15 @@ class StatementFillTest extends TestCase
         }
     }
 
+    public function test_a_word_for_not_known_in_the_place_of_the_name_is_not_attested(): void
+    {
+        $unknown = $this->copy(['scribe_name' => 'نامعلوم']);
+        $named = $this->copy(['scribe_name' => 'نامعلوم بن علی']);
+
+        $this->assertSame(['copies' => 2, 'kept' => 0, 'added' => 1, 'retracted' => 0], $this->fill([$unknown->id, $named->id]));
+        $this->assertSame('نامعلوم بن علی', Attestation::query()->sole()->value_text);
+    }
+
     public function test_and_others_after_the_name_is_said_beside_it_and_not_part_of_the_name(): void
     {
         $scribe = $this->person('آقا بزرگ تهرانی');

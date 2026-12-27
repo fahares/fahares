@@ -205,6 +205,15 @@ final class ScribeRecord
             }
         }
 
+        // a word for «not known» in the place of the name is flagged for the reviewer and not attested
+        foreach ($drafts as $i => $draft) {
+            if ($draft['stance'] === Attestation::STANCE_ASSERTS && $draft['person_id'] === null && self::saysNothing($draft['name'])) {
+                $flags[] = self::NOT_A_NAME;
+                unset($drafts[$i]);
+            }
+        }
+        $drafts = array_values($drafts);
+
         $said = array_values(array_filter($drafts, fn (array $d) => $d['stance'] === Attestation::STANCE_ASSERTS));
         if ($others && $said !== []) {
             $drafts[] = self::others($wording, $doubt);
@@ -267,6 +276,15 @@ final class ScribeRecord
         return [self::AUTOGRAPH_OTHER_SCRIBE];
     }
 
+    /**
+     * «نامشخص», «نامعلوم»: the source did not know the scribe. It is no name and no «the copy names no scribe» either,
+     * so nothing is attested of it (the user's decision of 6 Dey 1405, step 14.851).
+     */
+    public static function saysNothing(?string $name): bool
+    {
+        return (bool) preg_match('/^(?:نامشخص|نامعلوم|ناشناس|ناشناخته|مجهول|نامعین|\?|؟|-|—)$/u', trim(preg_replace('/\s+/u', ' ', str_replace("\u{200C}", ' ', (string) $name))));
+    }
+
     private static function wordFlag(string $name, int $said): ?string
     {
         $name = trim(preg_replace('/\s+/u', ' ', str_replace("\u{200C}", ' ', $name)));
@@ -274,7 +292,7 @@ final class ScribeRecord
         return match (true) {
             (bool) preg_match('/^(?:به )?(?:خط )?(?:' . self::ROLES . ')(?: کتاب| رساله| اثر)?$/u', $name) => self::ROLE_WORD,
             (bool) preg_match('/^(?:پسر|فرزند|نواده|نوه|برادر|پدر|شاگرد|داماد|سبط)\S* (?:' . self::ROLES . ')$/u', $name) => self::KIN_OF_ROLE,
-            (bool) preg_match('/^(?:نامشخص|نامعلوم|ناشناس|ناشناخته|مجهول|نامعین|\?|؟|-|—)$/u', $name) => self::NOT_A_NAME,
+            self::saysNothing($name) => self::NOT_A_NAME,
             $said === 1 && (bool) preg_match('/\S{2,} \S.* و \S{2,} \S/u', $name) && ! preg_match('/معروف|مشهور|شهیر|ملقب|متخلص|مدعو/u', $name) => self::MAYBE_SEVERAL,
             default => null,
         };

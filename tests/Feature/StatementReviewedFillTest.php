@@ -119,6 +119,33 @@ class StatementReviewedFillTest extends TestCase
         $this->assertSame(0, (new ReviewedFill())->decisions()['copies']);
     }
 
+    public function test_not_known_in_a_merged_records_column_is_no_other_opinion(): void
+    {
+        $copy = $this->copy(['scribe_name' => 'حسن بن حسین']);
+        $this->entry($copy, false);
+        (new RecordFill())->scribes([$copy->id]);
+        $row = ['suggestable_type' => Manuscript::class, 'suggestable_id' => $copy->id, 'kind' => 'field', 'field_name' => 'scribe_name',
+            'current_value' => 'حسن بن حسین', 'suggested_value' => 'علی بن احمد', 'status' => 'approved', 'standing' => 'alternative',
+            'resolution' => json_encode(['applied' => false, 'origin' => 'merge', 'merged_id' => 1]), 'created_at' => now(), 'updated_at' => now()];
+        $id = DB::table('field_suggestions')->insertGetId($row);
+        (new ReviewedFill())->alternatives();
+        $statement = Attestation::query()->where('method', ReviewedFill::MERGED)->sole()->statement_id;
+
+        // an earlier run kept the word as another opinion: its attestation and its decision are taken back
+        DB::table('field_suggestions')->where('id', $id)->update(['suggested_value' => 'نامشخص']);
+        $tally = (new ReviewedFill())->alternatives();
+        $this->assertSame([1, 0, 1], [$tally['suggestions'], $tally['attested'], $tally['says_nothing']]);
+        $this->assertSame(0, Attestation::query()->standing()->where('method', ReviewedFill::MERGED)->count());
+        $this->assertSame(Statement::STATUS_CANDIDATE, Statement::query()->find($statement)->status);
+        $this->assertNull(Statement::query()->find($statement)->basis);
+        $this->assertSame(1, \App\Models\Judgement::query()->whereNotNull('undoes_id')->count());
+
+        // and a run from nothing attests nothing of it
+        (new ReviewedFill())->alternatives();
+        $this->assertSame(1, \App\Models\Judgement::query()->whereNotNull('undoes_id')->count());
+        $this->assertSame([], $this->differences($copy));
+    }
+
     public function test_the_scribe_of_a_merged_record_is_its_entrys_saying_kept_as_another_opinion(): void
     {
         $reviewer = User::factory()->create();

@@ -99,10 +99,10 @@ final class ReviewedFill
         return $tally;
     }
 
-    /** @return array{suggestions: int, attested: int, judged: int, same_as_record: int, without_entry: int, refused: array<int, string>} */
+    /** @return array{suggestions: int, attested: int, judged: int, same_as_record: int, says_nothing: int, without_entry: int, refused: array<int, string>} */
     public function alternatives(bool $dry = false): array
     {
-        $tally = ['suggestions' => 0, 'attested' => 0, 'judged' => 0, 'same_as_record' => 0, 'without_entry' => 0, 'refused' => []];
+        $tally = ['suggestions' => 0, 'attested' => 0, 'judged' => 0, 'same_as_record' => 0, 'says_nothing' => 0, 'without_entry' => 0, 'refused' => []];
         $property = Property::byKey('scribe')->id;
         $suggestions = DB::table('field_suggestions')->where('suggestable_type', Manuscript::class)->where('field_name', 'scribe_name')
             ->where('status', 'approved')->where('standing', 'alternative')->where('resolution', 'like', '%"origin":"%merge"%')
@@ -123,6 +123,26 @@ final class ReviewedFill
             $entity = Entity::for($copy);
             $attestation = Attestation::query()->standing()->where('property_id', $property)->where('method', self::MERGED)
                 ->where('suggestion_id', $suggestion->id)->first();
+            // «نامشخص» in the merged record's column is no scribe and no other opinion (the user's decision of 6 Dey 1405,
+            // step 14.851): nothing is attested, and what an earlier run attested and judged is taken back
+            if (ScribeRecord::saysNothing((string) $suggestion->suggested_value)) {
+                $tally['says_nothing']++;
+                $kept = Judgement::query()->where('suggestion_id', $suggestion->id)->where('verdict', Judgement::ALTERNATIVE)
+                    ->whereNotIn('id', Judgement::query()->whereNotNull('undoes_id')->select('undoes_id'))->get();
+                if (! $dry && ($attestation || $kept->isNotEmpty())) {
+                    DB::transaction(function () use ($attestation, $kept, $entity) {
+                        foreach ($kept as $judgement) {
+                            $this->gateway->takeBack($judgement, $entity, null, '«نامشخص» نام کاتب نیست');
+                        }
+                        if ($attestation) {
+                            $this->gateway->retract($attestation);
+                        }
+                        $this->rebuild->of($entity->fresh());
+                    });
+                }
+
+                continue;
+            }
             if ($dry) {
                 $tally['attested'] += $attestation ? 0 : 1;
 
