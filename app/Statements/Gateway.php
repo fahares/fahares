@@ -90,14 +90,14 @@ final class Gateway
      * Records what a reviewer decided about a statement. The judgement keeps the attestations that stood behind the
      * statement at that moment: after a rebuild it sits on whichever statement holds them (question 12 of the plan).
      *
-     * @param  array<string, mixed>  $more  reason, suggestion_id, undoes_id, previous_statement_id, decided_at
+     * @param  array<string, mixed>  $more  reason, suggestion_id, undoes_id, previous_statement_id, decided_at, via
      */
     public function judge(Statement $statement, string $verdict, ?int $userId, array $more = []): Judgement
     {
         if (! in_array($verdict, Judgement::VERDICTS, true)) {
             throw new Refused("Unknown verdict «{$verdict}».");
         }
-        if ($unknown = array_diff(array_keys($more), ['reason', 'suggestion_id', 'undoes_id', 'previous_statement_id', 'decided_at'])) {
+        if ($unknown = array_diff(array_keys($more), ['reason', 'suggestion_id', 'undoes_id', 'previous_statement_id', 'decided_at', 'via'])) {
             throw new Refused('Unknown column «' . implode('», «', $unknown) . '».');
         }
         $seen = $statement->attestations()->standing()->pluck('id');

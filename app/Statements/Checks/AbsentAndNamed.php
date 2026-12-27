@@ -51,7 +51,8 @@ final class AbsentAndNamed implements Check
                     continue;
                 }
                 yield ['record' => (int) $records[$subject], 'why' => 'one source names no scribe, another says: '
-                    . $named->pluck('value_text')->filter()->unique()->implode(' / ')];
+                    . $named->pluck('value_text')->filter()->unique()->implode(' / '),
+                    'fa' => 'یک منبع «بی‌کا» می‌گوید و منبع دیگر: ' . $named->pluck('value_text')->filter()->unique()->implode(' / ')];
             }
         }
     }

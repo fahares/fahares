@@ -16,7 +16,8 @@ interface Check
     public function key(): string;
 
     /**
-     * @return iterable<array{record: int, why: string}> the records it points at, with what it saw, in id order
+     * @return iterable<array{record: int, why: string, fa?: string}> the records it points at, with what it saw (and the
+     *     same for the panel's page, in Persian), in id order
      */
     public function find(): iterable;
 }
