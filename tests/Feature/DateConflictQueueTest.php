@@ -120,9 +120,37 @@ class DateConflictQueueTest extends TestCase
         $conflict = $this->conflict();
         $this->actingAs($this->user('باحث'))->get('/ar/contribute/date/' . $conflict->id)->assertOk()
             ->assertSee(__('تألیف پس از وفات مؤلف', [], 'ar'))->assertDontSee('تألیف پس از وفات مؤلف')
-            ->assertSee(__('تاریخ تألیف «:title»', ['title' => 'اثر آزمایشی صف تاریخ'], 'ar'))
-            ->assertSee(__('تاریخ وفات «:title»', ['title' => 'مؤلف آزمایشی صف'], 'ar'))
+            // a title of no said language is spelled with Arabic letters, as on the work's own page (step 14.847)
+            ->assertSee(__('تاریخ تألیف «:title»', ['title' => \App\Support\ArabicSpelling::shown('اثر آزمایشی صف تاریخ')], 'ar'))
+            ->assertSee(__('تاریخ وفات «:title»', ['title' => $this->author->tr('name', 'ar')], 'ar'))
             ->assertDontSee('تاریخ تألیف «')->assertDontSee('تاریخ وفات «');
+    }
+
+    /** Step 14.847: the names of the two records and their detail line are in the page's language too */
+    public function test_the_cards_records_are_named_in_the_pages_language()
+    {
+        config(['locales.supported.ar.status' => 'public']);
+        DB::table('people')->where('id', $this->author->id)->update(['name_ar' => 'المؤلف التجريبي', 'name_ar_source' => 'manual']);
+        DB::table('works')->where('id', $this->work->id)->update(['author_id' => $this->author->id, 'author_name' => 'مؤلف آزمایشی صف']);
+        $scribe = Person::create(['name' => 'کاتب آزمایشی صف', 'normalized_name' => 'کاتب آزمایشی صف', 'slug' => 'dq-' . uniqid(), 'name_ar' => 'الناسخ التجريبي', 'name_ar_source' => 'manual']);
+        DB::table('manuscripts')->where('id', $this->copy->id)->update(['scribe_id' => $scribe->id, 'scribe_name' => $scribe->name, 'copy_date_from' => 1200, 'copy_date_to' => 1200]);
+        Library::find($this->copy->library_id)->setTranslation('name', 'ar', 'المكتبة التجريبية');
+        $this->artisan('fahares:estimate-dates', ['--apply' => true])->assertSuccessful();
+        $user = $this->user('باحث');
+
+        $this->actingAs($user)->get('/ar/contribute/date/' . $this->conflict()->id)->assertOk()
+            ->assertSee('المؤلف التجريبي')->assertDontSee('مؤلف آزمایشی صف')
+            ->assertSee(__('تاریخ وفات «:title»', ['title' => 'المؤلف التجريبي'], 'ar'));
+
+        $copy = DateConflict::where('rule', Loader::RULE_COPY)->sole();
+        $this->actingAs($user)->get('/ar/contribute/date/' . $copy->id)->assertOk()
+            ->assertSee('المكتبة التجريبية')->assertSee(__('کاتب:', [], 'ar') . ' الناسخ التجريبي')
+            ->assertSee(__('ش :no', ['no' => $this->copy->shownShelfmark()], 'ar'))
+            ->assertDontSee('کاتب:')->assertDontSee('کتابخانۀ آزمایشی صف');
+
+        // the Persian card and the stored report keep the record's own words
+        $this->actingAs($user)->get('/fa/contribute/date/' . $copy->id)->assertOk()
+            ->assertSee('کتابخانۀ آزمایشی صف')->assertSee('کاتب: کاتب آزمایشی صف');
     }
 
     public function test_a_guest_cannot_answer_and_an_unknown_answer_is_refused()
