@@ -65,6 +65,17 @@ final class ShadowLog
         return $tally;
     }
 
+    /**
+     * Closes the differences of copies that were removed since: there are no columns to differ from (step 14.854).
+     *
+     * @return int how many
+     */
+    public function closeRemoved(): int
+    {
+        return self::open()->whereIn('entity_id', Entity::query()->where('type', Entity::MANUSCRIPT)
+            ->whereNotIn('record_id', DB::table('manuscripts')->select('id'))->select('id'))->update(['resolved_at' => now()]);
+    }
+
     /** Every difference that stands now is one read before the shadow period: the period is counted from here. */
     public function baseline(): int
     {

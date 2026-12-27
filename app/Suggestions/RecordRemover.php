@@ -81,6 +81,10 @@ class RecordRemover
         // the copy's catalogue volume and cataloger are its citation entry's (step 14.402); read before it goes
         $cited = $this->cited($record);
         $record->delete();
+        // the statement model keeps what was said of the record and shows nothing for it (step 14.854)
+        if (in_array($record::class, \App\Models\Entity::MODELS, true)) {
+            app(\App\Statements\Gateway::class)->recordRemoved($record);
+        }
         $this->recount($record::class, $cited + $record->getAttributes(), $pivots);
         // the parts of a removed work no longer read its author, subject and language (step 14.308)
         if ($record instanceof Work) {
@@ -129,6 +133,9 @@ class RecordRemover
         DB::table('referrals')->whereIn('id', $old['referral_ids'] ?? [])->whereNull('target_work_id')->update(['target_work_id' => $attributes['id']]);
 
         $record = $class::findOrFail($attributes['id']);
+        if (in_array($class, \App\Models\Entity::MODELS, true)) {
+            app(\App\Statements\Gateway::class)->recordRestored($record);
+        }
         $this->recount($class, $this->cited($record) + $attributes, $old['snapshot']['pivots'] ?? []);
         $record->searchable();
 

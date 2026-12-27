@@ -147,6 +147,53 @@ class StatementRebuildTest extends TestCase
         $this->assertSame(Judgement::WHY_NEW_SUPPORT, $judgement->review_why);
     }
 
+    public function test_a_removed_record_says_nothing_and_speaks_again_when_it_is_restored(): void
+    {
+        $copy = $this->copy();
+        $ali = $this->person('علی رضا قمی');
+        $said = $this->says($this->entry($copy), 'علی رضا قمی', $ali);
+        $this->gateway->judge(Statement::query()->findOrFail($this->rebuildAndFind($copy, $said)), Judgement::ACCEPT, null);
+        $entity = Entity::for($copy);
+        $this->assertSame(["e:{$ali->id}" => Statement::STATUS_ACCEPTED], $this->statements($copy));
+        $versions = fn () => [$entity->fresh()->statements_version, $ali->fresh()->statements_version];
+
+        $remover = new \App\Suggestions\RecordRemover();
+        $before = $versions();
+        $old = $remover->remove($copy);
+        // the copy's entity is to be built again, and its rebuild tells the person it named
+        $this->assertSame([$before[0] + 1, $before[1]], $versions());
+        $this->rebuild->of($entity->fresh());
+        $this->assertSame($before[1] + 1, $versions()[1]);
+        // nothing is said of a record that is not there; the decision waits beside, as after a merge
+        $this->assertSame(0, Statement::query()->where('subject_entity_id', $entity->id)->count());
+        $this->assertSame([null, true], [Judgement::query()->sole()->statement_id, Judgement::query()->sole()->needs_review]);
+        $this->assertSame(1, Attestation::query()->whereKey($said->id)->whereNull('retracted_at')->count());
+
+        $remover->undo(Manuscript::class, $old);
+        $this->rebuild->of($entity->fresh());
+        $statement = Statement::query()->where('subject_entity_id', $entity->id)->sole();
+        $this->assertSame([1, Statement::STATUS_ACCEPTED], [$statement->support['attestations'], $statement->status]);
+        $this->assertNotNull($statement->basis);
+        $this->assertSame([$statement->id, false], [Judgement::query()->sole()->statement_id, Judgement::query()->sole()->needs_review]);
+    }
+
+    public function test_a_record_removed_behind_the_models_back_is_found_by_the_sweep(): void
+    {
+        $copy = $this->copy();
+        $this->says($this->entry($copy), 'علی رضا قمی');
+        $this->statements($copy);
+        $entity = Entity::for($copy);
+        $version = $entity->fresh()->statements_version;
+
+        \Illuminate\Support\Facades\DB::table('manuscripts')->where('id', $copy->id)->delete();
+        $this->assertSame(1, $this->gateway->removedRecords());
+        $this->assertSame($version + 1, $entity->fresh()->statements_version);
+        $this->rebuild->of($entity->fresh());
+        $this->assertSame(0, Statement::query()->where('subject_entity_id', $entity->id)->count());
+        // and it is found once: nothing is left that says anything
+        $this->assertSame(0, $this->gateway->removedRecords());
+    }
+
     public function test_two_names_one_source_gives_are_two_scribes(): void
     {
         $copy = $this->copy();

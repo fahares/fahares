@@ -48,9 +48,15 @@ class StatementsNightlyCommand extends Command
                 $this->step('statements:fill', ['property' => 'scribe', '--catalogue' => $catalogue->code, '--reader' => $catalogue->reader]);
             }
         }
+        // a record removed by code that did not tell the model: its entity is built again, to say nothing
+        if ($removed = (new \App\Statements\Gateway())->removedRecords()) {
+            $this->line("{$removed} entity(ies) of a removed record marked to be built again.");
+        }
         $this->step('statements:rebuild');
 
-        $entities = Entity::query()->where('type', Entity::MANUSCRIPT)->whereNull('merged_into_id');
+        $entities = Entity::query()->where('type', Entity::MANUSCRIPT)->whereNull('merged_into_id')
+            // a removed copy has no columns to compare
+            ->whereIn('record_id', DB::table('manuscripts')->select('id'));
         if (! $this->option('all')) {
             // what was rebuilt or attested since the last night, and what differed before
             $entities->where(fn ($q) => $q->where('updated_at', '>=', $started->copy()->subHours(25))
@@ -62,6 +68,7 @@ class StatementsNightlyCommand extends Command
             $tally = ['compared' => $tally['compared'] + $one['compared'], 'new' => array_merge($tally['new'], $one['new']),
                 'open' => $tally['open'] + $one['open'], 'resolved' => $tally['resolved'] + $one['resolved']];
         });
+        $tally['resolved'] += $log->closeRemoved();
         $list = (new \App\Statements\ReviewList())->sweep('scribe');
         $this->line("review list: {$list['found']} found, {$list['new']} new, {$list['gone']} gone");
         if ($this->option('baseline')) {

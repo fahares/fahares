@@ -181,7 +181,48 @@ final class Gateway
         $entity = Entity::query()->where('type', Entity::typeOf($record))->where('record_id', $record->getKey())->first();
         if ($entity) {
             $this->unmerge($entity);
+            // a record that was removed and is back speaks again
+            $this->changed($entity);
+            $this->referrersChanged([$entity->id]);
         }
+    }
+
+    /**
+     * A record was removed (not merged into another): its entity stays, and what was said of it stays, but nothing is
+     * in effect for a record that is not there (step 14.854). Restoring it (`recordRestored`) brings it all back.
+     */
+    public function recordRemoved(\Illuminate\Database\Eloquent\Model $record): void
+    {
+        $entity = Entity::query()->where('type', Entity::typeOf($record))->where('record_id', $record->getKey())->first();
+        if ($entity && ! $entity->merged_into_id) {
+            $this->changed($entity);
+            $this->referrersChanged([$entity->id]);
+        }
+    }
+
+    /**
+     * The entities whose record is gone and whose statements still say something: a record removed by code that did
+     * not tell the model. They are marked to be built again; the nightly sweep calls this.
+     *
+     * @return int how many
+     */
+    public function removedRecords(): int
+    {
+        $found = 0;
+        foreach (Entity::MODELS as $type => $model) {
+            $table = (new $model())->getTable();
+            $ids = Entity::query()->where('entities.type', $type)->whereNull('merged_into_id')->whereNotNull('record_id')
+                ->whereNotExists(fn ($q) => $q->selectRaw('1')->from($table)->whereColumn("{$table}.id", 'entities.record_id'))
+                ->whereExists(fn ($q) => $q->selectRaw('1')->from('statements')->whereColumn('statements.subject_entity_id', 'entities.id'))
+                ->pluck('id');
+            if ($ids->isNotEmpty()) {
+                Entity::query()->whereIn('id', $ids)->increment('statements_version');
+                $this->referrersChanged($ids->all());
+                $found += $ids->count();
+            }
+        }
+
+        return $found;
     }
 
     public function unmerge(Entity $entity): void
