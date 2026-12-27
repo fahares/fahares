@@ -292,7 +292,7 @@ class MarkedShelfmarkCatalogueExtractor implements EntryTextExtractor
      * The marks with the number a misprint stands for as well: the shelfmarks rise through a volume, so one that does
      * not is the number its neighbours leave out, «۳۳۵۵», «۳۳۵۹», «۳۳۵۷».
      */
-    private static function withMisprints(array $marks): array
+    public static function withMisprints(array $marks): array
     {
         if (count($marks) < 3) {
             return $marks;
@@ -408,7 +408,7 @@ class MarkedShelfmarkCatalogueExtractor implements EntryTextExtractor
      * The treatises between two lines, number => from, to: they follow one another, and a line with the leaves or the
      * language in brackets goes before a line of a list inside a treatise.
      */
-    private static function items(array $lines, int $from, int $to): array
+    public static function items(array $lines, int $from, int $to): array
     {
         $found = [];
         for ($i = $from; $i < $to; $i++) {
@@ -488,7 +488,7 @@ class MarkedShelfmarkCatalogueExtractor implements EntryTextExtractor
         return [$next, $next];
     }
 
-    private static function join(array $lines, array $ids): ?string
+    public static function join(array $lines, array $ids): ?string
     {
         $text = implode("\n", array_map(fn ($i) => $lines[$i]['text'], $ids));
 

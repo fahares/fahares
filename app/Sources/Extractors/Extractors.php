@@ -19,6 +19,7 @@ class Extractors
         'serial_shelfmarks' => SerialShelfmarkCatalogueExtractor::class,
         'moayyed' => MoayyedCatalogueExtractor::class,
         'bracketed_entries' => BracketedEntryCatalogueExtractor::class,
+        'leading_shelfmarks' => LeadingShelfmarkCatalogueExtractor::class,
     ];
 
     /** @var array<int, array<int, string>> source_volumes.id => its pages, read once a request */
