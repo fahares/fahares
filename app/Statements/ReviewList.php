@@ -73,7 +73,8 @@ final class ReviewList
             }
         }
         foreach ($rows as $row) {
-            if ($row->gone_at === null && ! isset($found[$row->reason][$row->entity_id])) {
+            // an item may be found with nothing to say of it (null): the key is what counts
+            if ($row->gone_at === null && ! array_key_exists($row->entity_id, $found[$row->reason] ?? [])) {
                 DB::table(self::TABLE)->where('id', $row->id)->update(['gone_at' => $now]);
                 $tally['gone']++;
             }

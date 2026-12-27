@@ -87,6 +87,18 @@ class StatementReviewPageTest extends TestCase
         $this->actingAs(User::factory()->create())->get(route('admin.statement-review.index'))->assertForbidden();
     }
 
+    public function test_a_copy_whose_others_flag_differs_is_listed_and_stays_listed(): void
+    {
+        $copy = $this->copy(['scribe_name' => 'زید بن علی', 'has_other_scribes' => true]);
+        $this->gateway->attest('scribe', Attestation::KIND_SOURCE, 'record', Value::name('زید بن علی'), entry: $this->entry($copy), more: ['raw_text' => 'زید بن علی']);
+        (new Rebuild())->of(Entity::for($copy));
+        (new ShadowLog())->compare([Entity::for($copy)]);
+
+        $this->assertSame(1, (new ReviewList())->sweep()['new']);
+        $this->assertSame(['found' => 1, 'new' => 0, 'gone' => 0], (new ReviewList())->sweep());
+        $this->assertSame(ReviewList::OTHERS_FLAG, DB::table(ReviewList::TABLE)->sole()->reason);
+    }
+
     public function test_a_decision_on_the_page_is_a_judgement_and_leaves_the_columns_and_the_shadow_count(): void
     {
         [$copy, $other] = $this->disputed();
