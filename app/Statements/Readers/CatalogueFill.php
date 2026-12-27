@@ -165,6 +165,11 @@ final class CatalogueFill
         $said = preg_replace('/^و\s*(?:نستعلیق|نسخ|شکسته|ثلث|رقاع|تعلیق)\s+(?=\S+\s+\S)/u', '', $said);
 
         $said = trim(preg_replace('/\s+در\s*\.?\d{3,4}\s*(?:ق|ه)?\.?$/u', '', $said));
+        // what the line went on to say, cut off after its first word: «… تبریزی در», «… برغانی که», «… الانصاری المتوفی»; the
+        // part of the copy the scribe wrote («… بن سیف الله قسمت اول») is not his name either (step 14.848)
+        $said = trim(preg_replace('/(?<=\S)\s+(?:(?:قسمت|بخش)\s+(?:اول|دوم|سوم|نخست)|در|که|المتوفی|متوفی)$/u', '', $said));
+        // a bracket closed that was never opened
+        $said = str_contains($said, '(') ? $said : rtrim($said, ') ');
 
         // for whom it was copied is not the scribe's name: «علی رضا قمی بدرخواست ملا محمد صادق» (the user, 4 Dey 1405)
         return trim(preg_replace('/(?<=\S)\s+(?:' . self::FOR_WHOM . ')\s+\S.*$/u', '', $said));

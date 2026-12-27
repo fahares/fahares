@@ -76,6 +76,13 @@ class StatementRebuildTest extends TestCase
         return Statement::query()->where('subject_entity_id', Entity::for($copy)->id)->orderBy('id')->pluck('status', 'value_key')->all();
     }
 
+    private function rebuildAndFind(Manuscript $copy, Attestation $attestation): int
+    {
+        $this->rebuild->of(Entity::for($copy));
+
+        return (int) $attestation->fresh()->statement_id;
+    }
+
     private function snapshot(): array
     {
         return [
@@ -119,6 +126,25 @@ class StatementRebuildTest extends TestCase
 
         $this->assertSame(["e:{$ali->id}", 'n:علیرضاکاشانی'], array_keys($this->statements($copy)));
         $this->assertSame(2, Statement::query()->where('value_key', "e:{$ali->id}")->first()->support['attestations']);
+    }
+
+    public function test_a_bare_name_that_is_the_linked_persons_own_name_is_that_person_and_its_decision_waits(): void
+    {
+        $copy = $this->copy();
+        $javad = $this->person('ابن رمضان');
+        // the source's wording is far from the person's name; the merged record's wording was kept as another opinion
+        $this->says($this->entry($copy), 'محمد جعفر حاجی رمضان', $javad);
+        $other = $this->says($this->entry($copy), 'محمد جواد بن حاجی رمضان');
+        $this->gateway->judge(Statement::query()->findOrFail($this->rebuildAndFind($copy, $other)), Judgement::ALTERNATIVE, null);
+        $this->assertCount(2, $this->statements($copy));
+
+        // the site comes to hold that wording as one of the person's names
+        Person::query()->whereKey($javad->record_id)->update(['aliases' => json_encode(['محمد جواد بن حاجی رمضان'])]);
+
+        $this->assertSame(["e:{$javad->id}" => Statement::STATUS_CANDIDATE], $this->statements($copy));
+        $judgement = Judgement::query()->sole();
+        $this->assertTrue((bool) $judgement->needs_review);
+        $this->assertSame(Judgement::WHY_NEW_SUPPORT, $judgement->review_why);
     }
 
     public function test_two_names_one_source_gives_are_two_scribes(): void

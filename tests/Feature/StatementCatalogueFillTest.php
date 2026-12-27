@@ -114,6 +114,27 @@ class StatementCatalogueFillTest extends TestCase
         $this->assertFalse(CatalogueFill::notAName('برایم بن علی'));
     }
 
+    public function test_the_column_takes_the_name_as_read_and_not_the_catalogues_line(): void
+    {
+        $entry = $this->entry('ش 2221، 92 برگ، 14×22، نسخ ونستعلیق قربان علی بدرخواست ملا محمد صادق در .1250');
+        $this->fill([$entry]);
+        $entity = \App\Models\Entity::query()->where('type', \App\Models\Entity::MANUSCRIPT)->where('record_id', $entry->citable_id)->sole();
+        (new \App\Statements\Rebuild())->of($entity);
+
+        $scribe = (new \App\Statements\Projector())->differences($entity->fresh())['scribe.scribe_name'] ?? null;
+        $this->assertSame('قربان علی', $scribe['computed'] ?? null);
+    }
+
+    public function test_what_the_line_went_on_to_say_after_the_name_is_cut_off(): void
+    {
+        foreach (['عبدالله بن محمد حسن هشترودی تبریزی در' => 'عبدالله بن محمد حسن هشترودی تبریزی', 'مرتضی حسینی برغانی که' => 'مرتضی حسینی برغانی',
+            'امین الدین محمد بن سیف الله قسمت اول' => 'امین الدین محمد بن سیف الله', 'نجم الدین عراقی)' => 'نجم الدین عراقی'] as $said => $name) {
+            $entry = $this->entry('ش 2221، 92 برگ، 14×22، نسخ ' . $said);
+            $this->fill([$entry]);
+            $this->assertSame($name, Attestation::query()->where('source_entry_id', $entry->id)->sole()->value_text, $said);
+        }
+    }
+
     public function test_what_the_reader_took_for_a_scribe_and_is_none_is_not_attested(): void
     {
         foreach (['وسیاق', 'ونستعلیق', 'رجب', 'زیبا', 'بی جلد', 'افتادگی از انجام', 'از روی خط مولف', '(از روی نسخه محمد برادرزاده مولف)', 'به امر آقا محمد مهدی القزوینی', 'به خطهای مختلف', 'شنبه', 'نام کاتب پاک شده'] as $word) {

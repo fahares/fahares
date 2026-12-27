@@ -206,13 +206,15 @@ final class Rebuild
             }
         }
 
+        $ownNames = [];
         $keys = [];
         foreach ($attestations as $a) {
             $key = (string) $a->value_key;
             [$value, $qualifiers] = array_pad(explode('|', $key, 2), 2, null);
             $entity = $a->value_entity_id ? $current[$a->value_entity_id]
                 : (str_starts_with($value, 'n:') ? $recognised[$a->property_id][NameForm::key((string) $a->value_text)]
-                    ?? $this->bearer($a, $wordings[$a->property_id] ?? []) : null);
+                    ?? $this->bearer($a, $wordings[$a->property_id] ?? [])
+                    ?? $this->bearer($a, $ownNames[$a->property_id] ??= $this->ownNames($wordings[$a->property_id] ?? [])) : null);
             // a key cut to its length keeps its own form: its parts cannot be told apart
             if ($entity && mb_strlen($key) < 190) {
                 $key = "e:{$entity}" . ($qualifiers === null ? '' : "|{$qualifiers}");
@@ -240,6 +242,39 @@ final class Rebuild
         }
 
         return count($found) === 1 ? array_key_first($found) : null;
+    }
+
+    /**
+     * The wordings of the record's recognised people, and beside each the person's own name and other names: a bare name
+     * of another source that is the person's name as the site holds it is that person (the user's decision of 5 Dey
+     * 1405, step 14.848). A name the site holds as wrong for the person is not among them.
+     *
+     * @param  list<array{0: string, 1: int, 2: ?int}>  $wordings
+     * @return list<array{0: string, 1: int, 2: ?int}>
+     */
+    private function ownNames(array $wordings): array
+    {
+        if ($wordings === []) {
+            return [];
+        }
+        $records = Entity::query()->whereIn('id', array_unique(array_column($wordings, 1)))->where('type', Entity::PERSON)->pluck('record_id', 'id');
+        $people = DB::table('people')->whereIn('id', $records->values())->get(['id', 'name', 'aliases'])->keyBy('id');
+        $names = $wordings;
+        $seen = [];
+        foreach ($wordings as [, $entity, $entry]) {
+            $person = $people[$records[$entity] ?? 0] ?? null;
+            if (! $person || isset($seen["{$entity} {$entry}"])) {
+                continue;
+            }
+            $seen["{$entity} {$entry}"] = true;
+            foreach (array_merge([$person->name], (array) json_decode((string) $person->aliases, true)) as $name) {
+                if (is_string($name) && trim($name) !== '') {
+                    $names[] = [$name, $entity, $entry];
+                }
+            }
+        }
+
+        return $names;
     }
 
     /**

@@ -25,6 +25,7 @@ final class ScribeProjection implements Projection
         $absent = false;
         $wording = null;
         $own = null;
+        $read = null;
         $others = false;
         foreach ($effective as $row) {
             if ($row['statement']->value_key === ValueKey::OTHERS) {
@@ -39,6 +40,7 @@ final class ScribeProjection implements Projection
             }
             $wording ??= $row['attestation']?->raw_text;
             $own ??= $row['attestation']?->method === 'record';
+            $read ??= $row['attestation']?->method === Readers\CatalogueFill::METHOD && $row['attestation']->reader !== null;
             $people[] = [
                 'person_id' => $row['statement']->value_entity_id ? $this->personId($row['statement']->value_entity_id) : null,
                 // the wording of the source in effect, not of whichever attestation came first
@@ -51,6 +53,12 @@ final class ScribeProjection implements Projection
         // today's child table holds the scribes that are people, and every scribe of a copy that has more than one; a
         // single bare name is only in the record's wording
         $rows = count($people) > 1 ? $people : array_values(array_filter($people, fn (array $p) => $p['person_id'] !== null));
+
+        // a catalogue's line is read by rule, by a reader of that catalogue, and its wording holds what is not the scribe's name (a second script before
+        // it, for whom the copy was made after it): the column takes the names as read, not the line (step 14.848)
+        if ($read && $people !== []) {
+            $wording = implode(' و ', array_filter(array_column($people, 'name'), fn ($name) => $name !== null && $name !== '')) ?: $wording;
+        }
 
         return [
             'is_bika' => $absent && $people === [],
