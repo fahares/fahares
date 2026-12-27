@@ -8,6 +8,7 @@ use App\Models\Manuscript;
 use App\Models\Person;
 use App\Models\Work;
 use App\Support\DateEstimates\ConflictRecords;
+use App\Support\Vocab;
 use App\View\Components\DateConflictNote;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -84,6 +85,12 @@ class DateConflictQueue extends ReviewQueue
     public function card(Model $item): array
     {
         $records = ConflictRecords::load([$item]);
+        foreach (['a', 'b'] as $side) {
+            [$type, $id] = $this->side($item, $side);
+            if (isset($records["{$type}:{$id}"])) {
+                $records["{$type}:{$id}"] = $this->inPageLanguage($type, $id, $records["{$type}:{$id}"]);
+            }
+        }
         $sides = [];
         foreach (['a', 'b'] as $side) {
             [$type, $id, $field] = $this->side($item, $side);
@@ -203,6 +210,36 @@ class DateConflictQueue extends ReviewQueue
         }
 
         return $labels;
+    }
+
+    /**
+     * A record's title and detail line as a page of another language shows them (step 14.847): the person's name and
+     * the work's title in that language's spelling, the author, city, library and scribe as its pages name them. The
+     * Persian page keeps what ConflictRecords read, and so does the report that is stored (labels()).
+     *
+     * @param  array{title: ?string, detail: ?string}  $record
+     */
+    private function inPageLanguage(string $type, int $id, array $record): array
+    {
+        if (app()->getLocale() === config('locales.default')) {
+            return $record;
+        }
+        if ($type === 'person' && ($person = Person::find($id))) {
+            $record['title'] = $person->tr('name');
+        } elseif ($type === 'work' && ($work = Work::with('author')->find($id))) {
+            $record['title'] = $work->shown_title;
+            $record['detail'] = $work->author_label;
+        } elseif ($type === 'manuscript' && ($copy = Manuscript::with(['work', 'libraryRecord', 'scribe'])->find($id))) {
+            $record['title'] = $copy->work?->shown_title ?? __('نسخه');
+            $record['detail'] = implode(__('، '), array_filter([
+                $copy->city ? Vocab::term($copy->city) : null,
+                $copy->libraryRecord?->tr('name') ?? ($copy->library ? Vocab::term($copy->library) : null),
+                $copy->shelfmark ? __('ش :no', ['no' => $copy->shownShelfmark()]) : null,
+                $copy->scribe_label ? __('کاتب:') . ' ' . $copy->scribe_label : null,
+            ]));
+        }
+
+        return $record;
     }
 
     /** The record an answer is filed on: the one whose date it blames, or the work or copy that holds the tie. */
