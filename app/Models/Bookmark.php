@@ -138,7 +138,7 @@ class Bookmark extends Model
             $record instanceof SourceVolume && $page > 0 && $record->source => [
                 'title' => $record->source->title,
                 'sub' => Fa::digits('ج ' . $record->volume_number . '، ' . ($record->source->unit === 'ستون' ? 'ستون ' : 'ص ') . $page),
-                'url' => route('source-pages.show', [$record->source->code, $record->volume_number, $page]),
+                'url' => $record->pageUrl($page),
             ],
             default => null,
         };

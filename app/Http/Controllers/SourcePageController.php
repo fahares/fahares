@@ -7,7 +7,9 @@ use App\Models\SourceEntry;
 use App\Models\SourceVolume;
 use App\Models\Work;
 use App\Support\BibliographyLinks;
+use App\Support\ImagePage;
 use App\Support\PrintedPage;
+use Illuminate\Http\Request;
 
 /**
  * The text of one printed page of a source (plan docs/plans/source-page-text.md): /sources/monzavi/5/page/3366. It
@@ -15,12 +17,19 @@ use App\Support\PrintedPage;
  */
 class SourcePageController extends Controller
 {
-    public function show(string $code, int $volume, int $page)
+    public function show(Request $request, string $code, int $volume, int $page)
     {
         $source = Source::where('code', $code)->firstOrFail();
-        $sourceVolume = SourceVolume::where('source_id', $source->id)->where('volume_number', $volume)->first();
+        // a volume in parts has a row for each, all of one number: `v` names the row (SourceVolume::pageUrl)
+        $rows = SourceVolume::where('source_id', $source->id)->where('volume_number', $volume)->get();
+        $part = $rows->firstWhere('id', (int) $request->query('v'));
+        $sourceVolume = $part ?? $rows->first();
         $printed = $sourceVolume ? PrintedPage::find($source, $sourceVolume, $page) : null;
         if (! $printed) {
+            // a page the site has as an image only (step 14.849)
+            if ($image = ImagePage::find($source, $part ? [$part] : $rows, $page)) {
+                return view('source-pages.image', ['leaf' => $image]);
+            }
             // pages that run on across volumes: «3257» cited in volume 4 is in volume 5
             $other = BibliographyLinks::textVolume($source->metadata['config'] ?? $code, $volume, $page);
             abort_if(! $other || $other === $volume, 404);

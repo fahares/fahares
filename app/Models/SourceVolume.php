@@ -91,4 +91,15 @@ class SourceVolume extends Model
     {
         return $this->hasMany(SourceEntry::class);
     }
+
+    /**
+     * The address of one of its printed pages, as text or image. Volumes printed in parts are rows of one number (Majlis
+     * 24/1 and 24/2, each paged from 1): `v` says which row the page is of (step 14.849).
+     */
+    public function pageUrl(int $page): string
+    {
+        $parts = self::where('source_id', $this->source_id)->where('volume_number', $this->volume_number)->count() > 1;
+
+        return route('source-pages.show', [$this->source->code, $this->volume_number, $page] + ($parts ? ['v' => $this->id] : []));
+    }
 }

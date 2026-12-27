@@ -1,4 +1,4 @@
-@props(['record', 'page' => 0])
+@props(['record', 'page' => 0, 'text' => true])
 {{-- The bookmark button of a record's header and of a source page (step 14.551, backlog item 101). For a signed-in
      reader: a click adds or removes the bookmark without reloading, and a bookmark gets a status and projects here
      (step 14.564); beside it the
@@ -7,7 +7,8 @@
      its page clears the follow's news (step 14.569). On a source page or entry the reader may note a piece of the
      text (`x-text-notes`) and queue it for reading; a manuscript opens the comparison of its work's copies
      (step 14.570). Up to five small queries. A guest's click goes through the
-     sign-in and comes back with `#bookmark`, which adds it. --}}
+     sign-in and comes back with `#bookmark`, which adds it. `text` is false on a page that is an image only: no notes on
+     pieces of its text. A page bookmarked in the page viewer over it changes here too (`bookmark-changed`). --}}
 @php
     $page = (int) $page;
     $type = $record ? \App\Models\Bookmark::typeOf($record, $page) : null;
@@ -40,7 +41,7 @@
         <span>{{ __('نشان بگذار') }}</span>
     </a>
     @if($type === 'manuscript')<x-compare-button :manuscript="$record" />@endif
-    @if(in_array($type, \App\Models\ReadingItem::TYPES, true))
+    @if($text && in_array($type, \App\Models\ReadingItem::TYPES, true))
         <x-text-notes :record="$record" :page="$page" :type="$type" />
     @endif
 @elseif($type)
@@ -72,6 +73,8 @@
                         const b = await this.send(@js(route('desk.bookmarks.store')), 'POST', { type: @js($type), id: @js($record->getKey()), page: @js($page ?: null) });
                         Object.assign(this, { on: true, id: b.id, status: b.status ?? '' });
                     }
+                    @if($type === 'source-page') this.$dispatch('bookmark-changed', { volume: @js($record->getKey()), page: @js($page), id: this.id }); @endif
+
                 } catch (e) { alert('{{ __('نشان ذخیره نشد؛ دوباره بکوشید.') }}'); }
                 this.busy = false;
             },
@@ -98,7 +101,8 @@
                 const b = await this.send(@js(\App\Support\Locales::to('/my/desk/bookmarks')) + '/' + this.id, 'PATCH', { status: value === this.status ? null : value }).catch(() => null);
                 if (b) this.status = b.status ?? '';
             },
-         }" @desk-note-count.window="notes = $event.detail">
+         }" @desk-note-count.window="notes = $event.detail"
+         @if($type === 'source-page') @bookmark-changed.window="if ($event.detail.volume === @js($record->getKey()) && $event.detail.page === @js($page) && $event.detail.id !== id) { id = $event.detail.id; on = !! id; status = ''; open = false }" @endif>
         <button type="button" @click="toggle()" :disabled="busy" :aria-pressed="on.toString()"
                 class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs transition disabled:opacity-60"
                 :class="on ? 'border-gold bg-gold/10 text-cinnabar font-bold' : 'border-line-strong text-muted hover:border-gold hover:text-cinnabar'"
@@ -162,7 +166,7 @@
             <a href="{{ route('desk', ['tab' => 'projects']) }}" class="block text-[11px] text-muted hover:text-cinnabar">{{ __('پروژه‌ها در میز کار ←') }}</a>
         </div>
     </div>
-    @if($readable)
+    @if($readable && $text)
         <x-text-notes :record="$record" :page="$page" :type="$type" :count="$noteCount" />
     @endif
 @endif

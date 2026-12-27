@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\PageImages;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Facades\DB;
@@ -71,6 +72,14 @@ class ReadingItem extends Model
         }
         $last = (int) SourceItem::where('source_volume_id', $volume->id)->max('page_end');
 
-        return $last > $page ? range($page + 1, min($last, $page + $count)) : [];
+        if ($last > $page) {
+            return range($page + 1, min($last, $page + $count));
+        }
+        // a volume the site has as page images only (step 14.849)
+        for ($next = []; count($next) < $count && ($page = PageImages::step($volume, $page, 1)) !== null;) {
+            $next[] = $page;
+        }
+
+        return $next;
     }
 }

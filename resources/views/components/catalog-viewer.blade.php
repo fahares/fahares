@@ -5,7 +5,8 @@
     $bar = 'absolute inset-x-0 z-10 bg-surface/95 backdrop-blur-sm transition duration-200';
 @endphp
 <div
-    x-data="catalogViewer({ baseUrl: @js(asset('storage/catalogs')), rangeUrl: @js(url('/api/page-images')), citeUrl: @js(route('cite.show')) })"
+    x-data="catalogViewer({ baseUrl: @js(asset('storage/catalogs')), rangeUrl: @js(url('/api/page-images')), citeUrl: @js(route('cite.show')),
+        marks: @js(auth()->check() ? ['volume' => route('desk.bookmarks.volume', 0), 'store' => route('desk.bookmarks.store'), 'csrf' => csrf_token()] : ['add' => route('desk.add')]) })"
     x-show="open"
     x-cloak
     class="fixed inset-x-0 top-0 h-dvh z-50 overflow-hidden select-none bg-stone-200 dark:bg-paper"
@@ -67,7 +68,7 @@
         x-ref="header"
         :class="barsHidden ? '-translate-y-full opacity-0 pointer-events-none' : ''"
         class="{{ $bar }} top-0 border-b border-stone-200 dark:border-line shadow-sm pt-[env(safe-area-inset-top)] ps-[env(safe-area-inset-right)] pe-[env(safe-area-inset-left)]">
-        <div class="flex items-center gap-2 px-2 sm:px-6 h-12 sm:h-13">
+        <div class="flex items-center gap-1 sm:gap-2 px-2 sm:px-6 h-12 sm:h-13">
             <button type="button" x-ref="close" @click="closeViewer()" aria-label="{{ __('بستن نمایشگر') }}" title="{{ __('بستن (Esc)') }}"
                 class="inline-flex items-center justify-center gap-1.5 shrink-0 w-11 h-11 sm:w-auto sm:h-auto sm:px-3.5 sm:py-1.5 rounded-2xl sm:bg-stone-100 sm:dark:bg-stone-800 sm:border border-line-strong hover:bg-red-50 dark:hover:bg-red-950/60 hover:border-red-300 text-xs font-semibold text-stone-700 hover:text-red-700 dark:text-stone-300 dark:hover:text-red-200 transition cursor-pointer">
                 <svg class="w-5 h-5 sm:w-4 sm:h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
@@ -134,15 +135,39 @@
             <!-- The page's text on the site, when it has the volume's text -->
             <a x-show="textUrl" :href="textUrl" aria-label="{{ __('متن این صفحه') }}" title="{{ __('متن این صفحه') }}" style="display: none;"
                 class="inline-flex items-center justify-center gap-1 shrink-0 h-9 px-3 rounded-2xl bg-stone-100 dark:bg-stone-800 border border-line-strong text-xs font-bold text-ink hover:border-cinnabar hover:text-cinnabar transition">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h10M4 18h7" /></svg>
+                <svg class="hidden sm:block w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h10M4 18h7" /></svg>
                 <span>{{ __('متن') }}</span>
             </a>
 
+            {{-- A page without text: the image's own page, with its address, notes and reading queue (step 14.849) --}}
+            <a x-show="leafUrl" :href="leafUrl" rel="nofollow" aria-label="{{ __('صفحۀ این برگه، برای یادداشت و نشانی') }}" title="{{ __('صفحۀ این برگه، برای یادداشت و نشانی') }}" style="display: none;" data-leaf-link
+                class="inline-flex items-center justify-center gap-1 shrink-0 h-9 w-9 lg:w-auto lg:px-3 rounded-2xl bg-stone-100 dark:bg-stone-800 border border-line-strong text-xs font-bold text-ink hover:border-cinnabar hover:text-cinnabar transition">
+                <svg class="w-4 h-4 lg:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 3h7l5 5v13H7a2 2 0 01-2-2V5a2 2 0 012-2zm7 0v5h5"/></svg>
+                <span class="hidden lg:inline">{{ __('صفحۀ برگه') }}</span>
+            </a>
+
+            {{-- The page on the reader's desk (step 14.849); a guest goes through the sign-in --}}
+            @auth
+                <button type="button" x-show="canMark" @click="toggleMark()" :disabled="marking" :aria-pressed="marked.toString()" style="display: none;" data-viewer-bookmark
+                    :aria-label="marked ? '{{ __('برداشتن نشان از میز کار') }}' : '{{ __('افزودن به میز کار') }}'" :title="marked ? '{{ __('برداشتن نشان از میز کار') }}' : '{{ __('افزودن به میز کار') }}'"
+                    :class="marked ? 'border-gold bg-gold/10 text-cinnabar' : 'border-line-strong bg-stone-100 dark:bg-stone-800 text-ink'"
+                    class="inline-flex items-center justify-center gap-1 shrink-0 h-9 w-9 lg:w-auto lg:px-3 rounded-2xl border text-xs font-bold hover:border-cinnabar hover:text-cinnabar transition cursor-pointer disabled:opacity-60">
+                    <svg class="w-4 h-4" :fill="marked ? 'currentColor' : 'none'" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 4a2 2 0 012-2h10a2 2 0 012 2v17l-7-4-7 4V4z"/></svg>
+                    <span class="hidden lg:inline" x-text="marked ? '{{ __('نشان‌شده') }}' : '{{ __('نشان بگذار') }}'"></span>
+                </button>
+            @else
+                <a x-show="canMark" :href="guestMarkUrl" rel="nofollow" aria-label="{{ __('نشان بگذار') }}" title="{{ __('برای نشان‌گذاری وارد شوید') }}" style="display: none;" data-viewer-bookmark
+                    class="inline-flex items-center justify-center gap-1 shrink-0 h-9 w-9 lg:w-auto lg:px-3 rounded-2xl bg-stone-100 dark:bg-stone-800 border border-line-strong text-xs font-bold text-ink hover:border-cinnabar hover:text-cinnabar transition">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 4a2 2 0 012-2h10a2 2 0 012 2v17l-7-4-7 4V4z"/></svg>
+                    <span class="hidden lg:inline">{{ __('نشان بگذار') }}</span>
+                </a>
+            @endauth
+
             <!-- The citation of this page (step 14.389) -->
             <a x-show="citeUrl" :href="citeUrl" aria-label="{{ __('ارجاع به این برگه') }}" title="{{ __('ارجاع به این برگه') }}" data-cite-link
-                class="inline-flex items-center justify-center gap-1 shrink-0 h-9 px-3 rounded-2xl bg-stone-100 dark:bg-stone-800 border border-line-strong text-xs font-bold text-ink hover:border-cinnabar hover:text-cinnabar transition">
+                class="inline-flex items-center justify-center gap-1 shrink-0 h-9 w-9 lg:w-auto lg:px-3 rounded-2xl bg-stone-100 dark:bg-stone-800 border border-line-strong text-xs font-bold text-ink hover:border-cinnabar hover:text-cinnabar transition">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h6m-9 8l3-3h11a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v11"/></svg>
-                <span>{{ __('ارجاع') }}</span>
+                <span class="hidden lg:inline">{{ __('ارجاع') }}</span>
             </a>
 
             <a :href="imageUrl" target="_blank" rel="noopener" aria-label="{{ __('باز کردن تصویر در زبانۀ تازه') }}" title="{{ __('باز کردن تصویر در زبانۀ تازه') }}"

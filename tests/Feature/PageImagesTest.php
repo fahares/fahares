@@ -51,8 +51,8 @@ class PageImagesTest extends TestCase
 
     public function test_segments_are_the_runs_of_consecutive_pages(): void
     {
-        $this->assertSame([[2, 4], [9, 10], [12, 12]], \App\Http\Controllers\PageImagesController::segments([2, 3, 4, 9, 10, 12]));
-        $this->assertSame([], \App\Http\Controllers\PageImagesController::segments([]));
+        $this->assertSame([[2, 4], [9, 10], [12, 12]], \App\Support\PageImages::segments([2, 3, 4, 9, 10, 12]));
+        $this->assertSame([], \App\Support\PageImages::segments([]));
     }
 
     public function test_a_volume_without_images_is_not_found(): void

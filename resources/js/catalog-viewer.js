@@ -33,6 +33,12 @@ export default (config) => ({
     segments: null,
     // The address of the volume's page text without the page, when the site has its text
     textBase: null,
+    // The volume's id and the address of its pages, «…/page/{page}» (step 14.849); null when the images are no volume's
+    volumeId: null,
+    pageBase: null,
+    // The reader's bookmarked pages of the volume, {page: bookmark id}; null until known
+    marks: null,
+    marking: false,
     // The image on screen and its size; it changes only once the next page has loaded, so the old page stays meanwhile
     shownUrl: '',
     natW: 0,
@@ -63,6 +69,11 @@ export default (config) => ({
         window.addEventListener('open-catalog-viewer', (e) => this.openViewer(e.detail || {}));
         // The former event name
         window.addEventListener('open-fankha-viewer', (e) => this.openViewer({ catalog: 'fankha', catalogName: 'فنخا', ...(e.detail || {}) }));
+        window.addEventListener('bookmark-changed', ({ detail }) => {
+            if (detail.volume !== this.volumeId || !this.marks) return;
+            const { [detail.page]: gone, ...rest } = this.marks;
+            this.marks = detail.id ? { ...rest, [detail.page]: detail.id } : rest;
+        });
         window.addEventListener('keydown', (e) => this.onKey(e));
         window.addEventListener('resize', () => this.open && this.relayout());
         // The Android back button (or the browser's) closes the viewer instead of leaving the page
@@ -162,6 +173,59 @@ export default (config) => ({
         return this.textBase ? this.textBase + this.page : null;
     },
 
+    // The address of a page without text: the image's own page, for notes and for sending it to others
+    get leafUrl() {
+        return this.pageBase && !this.textBase && !this.absent ? this.pageBase.replace('{page}', this.page) : null;
+    },
+
+    get marked() {
+        return !!this.marks?.[this.page];
+    },
+
+    // A guest's way to the bookmark: through the sign-in to the page itself, which adds it
+    get guestMarkUrl() {
+        return `${config.marks.add}?${new URLSearchParams({ type: 'source-page', id: this.volumeId, page: this.page })}`;
+    },
+
+    get canMark() {
+        return !!this.volumeId && !this.absent && !this.hasError && (!config.marks.volume || this.marks !== null);
+    },
+
+    async request(url, method = 'GET', body = null) {
+        const res = await fetch(url, {
+            method,
+            headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': config.marks.csrf },
+            body: body ? JSON.stringify(body) : null,
+        });
+        if (!res.ok) throw new Error(res.status);
+        return res.json();
+    },
+
+    async fetchMarks() {
+        if (!this.volumeId || !config.marks.volume) return;
+        const id = this.volumeId;
+        const found = await this.request(config.marks.volume.replace(/0$/, id)).catch(() => null);
+        if (found && id === this.volumeId) this.marks = { ...found.pages };
+    },
+
+    // Adds the page shown to the reader's desk, or takes it off (step 14.849)
+    async toggleMark() {
+        if (this.marking || !this.canMark) return;
+        this.marking = true;
+        const { volumeId: volume, page } = this;
+        const old = this.marks[page];
+        try {
+            let id = null;
+            if (old) await this.request(`${config.marks.store}/${old}`, 'DELETE');
+            else ({ id } = await this.request(config.marks.store, 'POST', { type: 'source-page', id: volume, page }));
+            // The button of the page under the viewer, and this viewer's own list, follow
+            window.dispatchEvent(new CustomEvent('bookmark-changed', { detail: { volume, page, id } }));
+        } catch (e) {
+            alert(t('نشان ذخیره نشد؛ دوباره بکوشید.'));
+        }
+        this.marking = false;
+    },
+
     // The citation of the page shown (step 14.389, backlog item 132)
     get citeUrl() {
         if (!config.citeUrl) return null;
@@ -181,6 +245,9 @@ export default (config) => ({
             this.last = null;
             this.segments = null;
             this.textBase = null;
+            this.volumeId = null;
+            this.pageBase = null;
+            this.marks = null;
         }
         this.mode = phone() ? 'width' : 'fit';
         this.barsHidden = false;
@@ -213,7 +280,7 @@ export default (config) => ({
     async fetchRange() {
         const key = `${this.catalog}/${this.volume}`;
         if (!this.ranges.has(key)) {
-            this.ranges.set(key, fetch(`${config.rangeUrl}/${this.catalog}/${this.volume}`, { headers: { Accept: 'application/json' } })
+            this.ranges.set(key, fetch(`${config.rangeUrl}/${this.catalog}/${this.volume}?v=3`, { headers: { Accept: 'application/json' } })
                 .then((r) => (r.ok ? r.json() : null)).catch(() => null));
         }
         const range = await this.ranges.get(key);
@@ -222,6 +289,11 @@ export default (config) => ({
             this.last = range.last;
             this.segments = Array.isArray(range.segments) && range.segments.length > 1 ? range.segments : null;
             this.textBase = range.text || null;
+            this.pageBase = range.page || null;
+            if (this.volumeId !== (range.id || null) || this.marks === null) {
+                this.volumeId = range.id || null;
+                this.fetchMarks();
+            }
             // A page the volume lacks: show the notice rather than wait for the image to fail
             if (this.absent) {
                 this.loading = false;

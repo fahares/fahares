@@ -234,6 +234,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/my/desk/export.csv', [\App\Http\Controllers\DeskController::class, 'export'])->middleware('throttle:10,1')->name('desk.export');
     Route::get('/my/desk/add', [\App\Http\Controllers\DeskController::class, 'add'])->name('desk.add');
     Route::post('/my/desk/bookmarks', [\App\Http\Controllers\DeskController::class, 'store'])->middleware('throttle:120,1')->name('desk.bookmarks.store');
+    Route::get('/my/desk/bookmarks/volume/{volume}', [\App\Http\Controllers\DeskController::class, 'volumePages'])->whereNumber('volume')->name('desk.bookmarks.volume');
     Route::patch('/my/desk/bookmarks/{bookmark}', [\App\Http\Controllers\DeskController::class, 'update'])->middleware('throttle:120,1')->name('desk.bookmarks.update');
     Route::delete('/my/desk/bookmarks/{bookmark}', [\App\Http\Controllers\DeskController::class, 'destroy'])->middleware('throttle:120,1')->name('desk.bookmarks.destroy');
     // the desk's notes and recent views (step 14.561)

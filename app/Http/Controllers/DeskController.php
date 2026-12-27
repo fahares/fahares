@@ -12,6 +12,7 @@ use App\Models\Project;
 use App\Models\ReadingItem;
 use App\Models\RecentView;
 use App\Models\SavedSearch;
+use App\Models\SourceVolume;
 use App\Support\TextSearch;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -222,6 +223,13 @@ class DeskController extends Controller
         );
 
         return $this->json($bookmark);
+    }
+
+    /** The user's bookmarked pages of one volume, page => bookmark id, for the page viewer's button (step 14.849). */
+    public function volumePages(Request $request, SourceVolume $volume): JsonResponse
+    {
+        return response()->json(['pages' => (object) Bookmark::where('user_id', $request->user()->id)->where('bookmarkable_type', SourceVolume::class)
+            ->where('bookmarkable_id', $volume->id)->where('page', '>', 0)->pluck('id', 'page')->all()]);
     }
 
     public function update(Request $request, Bookmark $bookmark): JsonResponse

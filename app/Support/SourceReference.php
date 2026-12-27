@@ -177,8 +177,8 @@ final class SourceReference
     }
 
     /**
-     * The page on the site this citation stands for: the entry's, the printed page's text, or the source's (a page the
-     * site has as an image only has no address of its own).
+     * The page on the site this citation stands for: the entry's, the printed page's text, or the source's. A page
+     * the site has as an image only has the same address as one with text (step 14.849).
      */
     public function url(): string
     {
@@ -186,6 +186,8 @@ final class SourceReference
             $this->item !== null => $this->item->url(),
             $this->volume !== null && $this->page !== null && PrintedPage::exists($this->volume, $this->page)
                 => route('source-pages.show', [$this->source->code, $this->volume->volume_number, $this->page]),
+            $this->volume !== null && $this->page !== null && $this->part === null && PageImages::has($this->volume, $this->page)
+                => $this->volume->pageUrl($this->page),
             default => route('sources.show', $this->source->code),
         };
     }
