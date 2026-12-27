@@ -47,7 +47,10 @@ final class ScribeOutsideCopyDate implements Check
             $copied = $row->copy_date_from === $row->copy_date_to || $row->copy_date_to === null ? $row->copy_date_from : "{$row->copy_date_from}-{$row->copy_date_to}";
             yield ['record' => (int) $row->id, 'why' => $row->copy_date_from > $death
                 ? "copied {$copied}, " . ($row->copy_date_from - $death) . " years after the death of {$row->name} ({$death})"
-                : "copied {$copied}, " . (($row->death_from ?? $row->death_year_hijri) - ($row->copy_date_to ?? $row->copy_date_from)) . " years before the death of {$row->name} ({$death})"];
+                : "copied {$copied}, " . (($row->death_from ?? $row->death_year_hijri) - ($row->copy_date_to ?? $row->copy_date_from)) . " years before the death of {$row->name} ({$death})",
+                'fa' => $row->copy_date_from > $death
+                    ? "کتابت {$copied}، " . ($row->copy_date_from - $death) . " سال پس از درگذشت {$row->name} ({$death})"
+                    : "کتابت {$copied}، " . (($row->death_from ?? $row->death_year_hijri) - ($row->copy_date_to ?? $row->copy_date_from)) . " سال پیش از درگذشت {$row->name} ({$death})"];
         }
     }
 }

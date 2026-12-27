@@ -65,6 +65,17 @@ final class ShadowLog
         return $tally;
     }
 
+    /**
+     * Closes the differences of copies that were removed since: there are no columns to differ from (step 14.854).
+     *
+     * @return int how many
+     */
+    public function closeRemoved(): int
+    {
+        return self::open()->whereIn('entity_id', Entity::query()->where('type', Entity::MANUSCRIPT)
+            ->whereNotIn('record_id', DB::table('manuscripts')->select('id'))->select('id'))->update(['resolved_at' => now()]);
+    }
+
     /** Every difference that stands now is one read before the shadow period: the period is counted from here. */
     public function baseline(): int
     {
@@ -83,9 +94,25 @@ final class ShadowLog
         return DB::table(self::TABLE)->whereNull('resolved_at');
     }
 
-    /** The differences that appeared after the baseline and still stand: what the shadow period must not have. */
+    /**
+     * The differences that appeared after the baseline and still stand: what the shadow period must not have. A copy a
+     * reviewer decided on the statements' own page is not among them (step 14.853): until the cutover that decision is
+     * in the statements only, so the columns differ by it.
+     */
     public static function unexplained(): Builder
     {
-        return self::open()->where('baseline', false);
+        return self::open()->where('baseline', false)->whereNotIn('entity_id', self::decidedOnPage());
+    }
+
+    /** The differences since the baseline on copies a reviewer decided on the statements' page. */
+    public static function byReviewer(): Builder
+    {
+        return self::open()->where('baseline', false)->whereIn('entity_id', self::decidedOnPage());
+    }
+
+    private static function decidedOnPage(): Builder
+    {
+        return DB::table('judgements')->join('statements', 'statements.id', '=', 'judgements.statement_id')
+            ->where('judgements.via', 'panel')->select('statements.subject_entity_id');
     }
 }

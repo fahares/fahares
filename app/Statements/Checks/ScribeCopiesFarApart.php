@@ -47,7 +47,9 @@ final class ScribeCopiesFarApart implements Check
             $person = $people[$row->value_entity_id];
             $copied = $row->copy_date_to === null || $row->copy_date_to === $row->copy_date_from ? $row->copy_date_from : "{$row->copy_date_from}-{$row->copy_date_to}";
             yield ['record' => (int) $row->id, 'why' => ($names[$row->value_entity_id] ?? 'person') . ": {$person->copies} dated copies from {$person->first} to {$person->last}"
-                . ' (' . ($person->last - $person->first) . " years); this one {$copied}"];
+                . ' (' . ($person->last - $person->first) . " years); this one {$copied}",
+                'fa' => ($names[$row->value_entity_id] ?? 'شخص') . ": {$person->copies} نسخۀ تاریخ‌دار از {$person->first} تا {$person->last}"
+                    . ' (' . ($person->last - $person->first) . " سال)؛ این نسخه {$copied}"];
         }
     }
 }
