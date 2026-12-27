@@ -20082,6 +20082,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **نشان‌ها:** `GET /my/desk/bookmarks/volume/{volume}` صفحه‌های نشان‌شدۀ خود کاربر را می‌دهد (`{pages: {صفحه: شناسه}}`). رویداد `bookmark-changed` نمایشگر و `<x-bookmark>` را هم‌گام می‌کند. `<x-bookmark :text="false">` یادداشت روی تکۀ متن را کنار می‌گذارد.
 - **نیز:** `ReadingItem::followingPages` برای جلد بی‌متن از تصویرها می‌شمارد، و `SourceReference::url` نشانی برگه را می‌دهد، نه نشانی منبع را.
 - **آزمون:** `ImagePageTest`.
+
 ### گام ۱۴.۸۵۰: دانشگاه تهران ج ۱۶ و ۱۷، میکروفیلم‌ها ج ۱ تا ۳
 - **فایل‌ها:** `../fahares-sources/ocr-claude/load/tehran-univ_v16.jsonl.gz` (۷۶۶ صفحه)، `_v17` (۵۳۹)، `tehran-univ-microfilm_v01` (۸۱۳)، `_v02` (۳۴۴)، `_v03` (۳۶۷)، هر یک با `.md5`؛ با هم ۲٬۸۲۹. JSONهای پیش از اصلاح در `ocr-claude/_before/tehran-univ-vNN/` و `tehran-univ-microfilm-v01/`.
 - **خواننده (`leading_shelfmarks`، `LeadingShelfmarkCatalogueExtractor`):**
