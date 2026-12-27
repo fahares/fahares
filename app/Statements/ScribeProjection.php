@@ -9,8 +9,8 @@ use Illuminate\Support\Facades\DB;
  * The scribe of a copy in today's tables (step 14.796): `manuscripts.is_bika`, `scribe_id`, `scribe_name`,
  * `scribe_certainty`, `scribe_hedge_raw`, and the `manuscript_people` rows with the role «scribe».
  *
- * `manuscripts.has_other_scribes` is not here: phase 0 found it is not «more than one scribe» (72 rows against 532),
- * and what it does mean is still open (docs/plans/statement-model-phase0.md, 3.4).
+ * `manuscripts.has_other_scribes` is «and others, not named» (the user's decision, 5 Dey 1405; step 14.842): it is on
+ * where the source in effect says so after its names.
  */
 final class ScribeProjection implements Projection
 {
@@ -25,7 +25,13 @@ final class ScribeProjection implements Projection
         $absent = false;
         $wording = null;
         $own = null;
+        $others = false;
         foreach ($effective as $row) {
+            if ($row['statement']->value_key === ValueKey::OTHERS) {
+                $others = true;
+
+                continue;
+            }
             if ($row['statement']->value_key === ValueKey::ABSENT) {
                 $absent = true;
 
@@ -57,6 +63,7 @@ final class ScribeProjection implements Projection
                 ?? (($people[0]['person_id'] ?? null) === null ? $people[0]['name'] ?? null : null),
             'scribe_certainty' => $people[0]['certainty'] ?? null,
             'scribe_hedge_raw' => $people[0]['hedge_raw'] ?? null,
+            'has_other_scribes' => $others && $people !== [],
             // a row holds a name of its own only where it has no person
             'manuscript_people' => array_map(fn (array $p) => ['person_id' => $p['person_id'],
                 'name' => $p['person_id'] === null ? $p['name'] : null, 'certainty' => $p['certainty'], 'hedge_raw' => $p['hedge_raw']], $rows),
@@ -66,7 +73,7 @@ final class ScribeProjection implements Projection
     public function current(Entity $entity): array
     {
         $copy = DB::table('manuscripts')->where('id', $entity->record_id)
-            ->first(['is_bika', 'scribe_id', 'scribe_name', 'scribe_certainty', 'scribe_hedge_raw']);
+            ->first(['is_bika', 'scribe_id', 'scribe_name', 'scribe_certainty', 'scribe_hedge_raw', 'has_other_scribes']);
         $people = DB::table('manuscript_people')->where('manuscript_id', $entity->record_id)->where('role', 'scribe')
             ->orderBy('position')->orderBy('id')->get(['person_id', 'name', 'certainty', 'hedge_raw']);
 
@@ -85,6 +92,7 @@ final class ScribeProjection implements Projection
             'scribe_name' => self::blank($copy?->scribe_name),
             'scribe_certainty' => self::blank($copy?->scribe_certainty),
             'scribe_hedge_raw' => self::blank($copy?->scribe_hedge_raw),
+            'has_other_scribes' => (bool) $copy?->has_other_scribes,
             'manuscript_people' => $people,
         ];
     }

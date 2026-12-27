@@ -84,6 +84,7 @@ class RecordMerger
         $scripts = DB::table('manuscript_script')->where('manuscript_id', $source->id)->pluck('script_id')->all();
 
         $redirects = $this->redirect('manuscripts', $source->id, $target->id);
+        app(\App\Statements\Gateway::class)->recordMerged($source, $target);
         $source->delete();
 
         $this->recountWorks([$counters['work_id'], $target->work_id]);
@@ -255,6 +256,7 @@ class RecordMerger
         $languageIds = DB::table('language_work')->whereIn('work_id', [$source->id, $target->id])->pluck('language_id')->all();
 
         $redirects = $this->redirect('works', $source->id, $target->id);
+        app(\App\Statements\Gateway::class)->recordMerged($source, $target);
         $source->delete();
 
         $this->recountWorks([$target->id]);
@@ -453,8 +455,11 @@ class RecordMerger
             throw new InvalidArgumentException("رکوردی با شناسۀ #{$attributes['id']} هم‌اکنون وجود دارد.");
         }
         \App\Sources\RecordEntries::insertRow($class, $attributes);
+        $record = $class::findOrFail($attributes['id']);
+        // in the statement model its entity stands on its own again (step 14.845)
+        app(\App\Statements\Gateway::class)->recordRestored($record);
 
-        return $class::findOrFail($attributes['id']);
+        return $record;
     }
 
     /** Empties the columns a merge filled, unless they were edited since. Leaves the record unsaved. */

@@ -94,3 +94,12 @@ Schedule::command('mt:translate --write --collect-only')->hourly()->withoutOverl
 // those that show a mistake in the data (step 14.760); a note is read once, so most hours cost nothing
 Schedule::command('notes:triage --write')->hourly()->withoutOverlapping(60)
     ->when(fn () => filled(config('services.anthropic.key')) && \App\Models\Note::where('triage', 'pending')->exists());
+
+// The statement model's shadow period (backlog item 206, step 14.845): each night the attestations are brought in step
+// with what today's code wrote in the records' columns, the statements of what changed are built again, and the
+// records that changed are compared with their columns; once a week every copy is compared. Nothing runs before the
+// baseline has been taken by hand (`statements:nightly --all --baseline`): the first run is a person's, not the scheduler's.
+Schedule::command('statements:nightly')->dailyAt('01:10')->timezone('Asia/Tehran')->withoutOverlapping(120)
+    ->when(fn () => \App\Statements\ShadowLog::begun());
+Schedule::command('statements:nightly --all --no-fill')->fridays()->at('02:00')->timezone('Asia/Tehran')->withoutOverlapping(180)
+    ->when(fn () => \App\Statements\ShadowLog::begun());

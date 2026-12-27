@@ -93,6 +93,7 @@ final class CatalogueFill
     private function drafts(CopyLine $line, ?int $author, string $reader): array
     {
         $draft = null;
+        $more = [];
         if ($line->has('autograph')) {
             $draft = self::byRole((string) $line->raw['autograph'], $author);
         } elseif ($line->has('scribe')) {
@@ -110,6 +111,11 @@ final class CatalogueFill
                 if (! $hedge) {
                     $name = $said;
                 }
+                // «… و دیگران»: the others are said beside the name (step 14.842)
+                [$name, $others, $doubt] = ScribeRecord::splitOthers($name);
+                if ($others) {
+                    $more[] = ScribeRecord::others($raw, $doubt);
+                }
                 // «گویا به خط مولف», «احتمالاً مولف»: the author, with the catalogue's doubt; the wording is the role's words, as
                 // without the doubt, and the word of doubt is kept beside it (step 14.828)
                 $draft = $hedge && self::role((string) $name) !== null ? self::byRole((string) $name, $author, $hedge) : ScribeRecord::draft(Attestation::STANCE_ASSERTS, name: $name, wording: $raw,
@@ -119,7 +125,7 @@ final class CatalogueFill
             $draft = ScribeRecord::draft(Attestation::STANCE_ABSENT, wording: (string) $line->raw['bika']);
         }
 
-        return $draft === null ? [] : [$draft + ['method' => self::METHOD, 'reader' => $reader]];
+        return $draft === null ? [] : array_map(fn (array $d) => $d + ['method' => self::METHOD, 'reader' => $reader], [$draft, ...$more]);
     }
 
     /** The scribe named by a role in the work: its author is the person (the user's decision), another role stays a word. */
@@ -191,12 +197,12 @@ final class CatalogueFill
     {
         $rows = DB::table('attestations')->where('property_id', Property::byKey('scribe')->id)->where('method', self::METHOD)->where('reader', $reader)
             ->whereNull('retracted_at')->whereIn('source_entry_id', $entryIds)
-            ->get(['id', 'source_entry_id', 'stance', 'value_entity_id', 'value_text', 'raw_text', 'certainty', 'hedge_raw']);
+            ->get(['id', 'source_entry_id', 'stance', 'value_entity_id', 'value_text', 'value_term', 'raw_text', 'certainty', 'hedge_raw']);
         $named = $rows->isEmpty() ? collect() : DB::table('attestation_qualifiers')->whereIn('attestation_id', $rows->pluck('id'))
             ->where('qualifier', 'named_as')->pluck('value_term', 'attestation_id');
         $standing = [];
         foreach ($rows as $row) {
-            $standing[$row->source_entry_id][$row->id] = RecordFill::signature($row->stance, $row->value_entity_id, $row->value_text, $row->raw_text,
+            $standing[$row->source_entry_id][$row->id] = RecordFill::signature($row->stance, $row->value_entity_id, RecordFill::text($row), $row->raw_text,
                 $row->certainty, $row->hedge_raw, null, $named[$row->id] ?? null, true);
         }
 
