@@ -23,7 +23,7 @@ final class ClaudeTranslator implements Translator
     public const MODEL = 'claude-opus-5-5';
 
     /** Written with every translation, as PROMPT in scripts/dev/mt-translate */
-    public const PROMPT = 'fa-ar-3';
+    public const PROMPT = 'fa-ar-4';
 
     public const MAX_TOKENS = 32000;
 

@@ -24,4 +24,4 @@ Notes on a single manuscript. When an item has a `kind`, its `text` is a catalog
 - The cataloguer's hedges are words, not names: «گویا», «ظاهراً», «احتمالاً», «شاید» = «يبدو», «الظاهر», «لعله». A pronoun («او», «وی», «همو», «خود او») is translated as one; «او» is never the Arabic «أو».
 - The shape of a seal, in brackets or not, is the cataloguer's word: بیضی / بیضوی = بيضوي; چهارگوش / مربع = مربع; بادامی = لوزي; هشت‌گوش = مثمّن; دایره / گرد = دائري; مستطیل = مستطيل; چندپهلو = متعدد الأضلاع.
 - The sigla of glosses in «» («منه»، «ع ل»، «12») are quotations: keep them.
-- The side of a folio after its number: «ر» = «و», «پ» = «ظ» (53ر-111پ = 53و-111ظ).
+- The side of a folio after its number: «ر» (also «a», «الف») = «أ», «پ» (also «b», «ب») = «ب» (53ر-111پ = 53أ-111ب). Never «و» and «ظ».
