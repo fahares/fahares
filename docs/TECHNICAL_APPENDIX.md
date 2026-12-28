@@ -20134,6 +20134,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **هنگام استقرار:** صفحه‌ای که پیش از استقرار باز شده `started` ندارد و ثبت‌نام از آن با «صفحه را دوباره باز کنید» رد می‌شود.
 - **آزمون:** `RegisterBotGuardTest`؛ آزمون‌های دیگر ثبت‌نام فیلدها را از `TestCase::openedForm()` می‌گیرند.
 
+### گام ۱۴.۸۶۰: برگه‌های `hadith-mss`، ج ۲ تا ۱۲
+- **فایل‌ها:** `../fahares-sources/hadith-mss-scan/`: `vNN.pdf` (`MD5SUMS`)، `vNN.map.json`، `build_pages.py`، `images/`، `images.md5` (۶٬۳۱۷ پرونده). شمار: ۴۶۸، ۴۸۸، ۵۳۶، ۵۴۳، ۵۷۶، ۵۳۴، ۶۵۷، ۶۵۹، ۶۲۴، ۵۹۷، ۶۳۵.
+- **نگاشت (برگ منهای صفحه):** ج ۲، ۹ و ۱۲: ۰؛ ج ۳ تا ۵: ۵؛ ج ۸، ۱۰ و ۱۱: ۲؛ ج ۷: ۳-، ولی ص ۱ برگ ۵۳۴ و ص ۳ برگ ۱ است. ج ۶ از `v06-300dpi.pdf`: ۱۱، با `extract_edition_pages.py --width 1000 --mupdf --keep-foot`.
+- **ساخت ده جلد دیگر:** هر برگ دو تکۀ JPEG است که روی هم گذاشته می‌شوند، بی بازنمونه‌گیری. شکل نشان از دو برگ سفید ج ۲ گرفته، در هر برگ هم‌تراز و بر آن تقسیم می‌شود؛ میانۀ همۀ برگ‌ها بس نبود، چون جای نشان چند پیکسل جابه‌جا می‌شود.
+- **دام:** `pdfimages` پس از تکۀ ۹۹۹ نام چهاررقمی می‌دهد و ترتیب الفبایی نام‌ها برگ‌ها را به هم می‌ریزد؛ باید عددی مرتب شوند.
+- **پیکربندی:** `viewer` با `last_pages` ج ۲ تا ۱۲ و `missing [7 => [2, 4]]`. `columns` عوض نشد.
+- **ترتیب پروداکشن:** ۱. فرستادن تصویرها به `storage/app/public/catalogs/hadith-mss` پیش از انتشار؛ ۲. انتشار؛ ۳. با اجازۀ کاربر، `apply_step14_860.php` با `prod-run`: برداشتن کلید `images` از `metadata`، `facsimile_code = null` برای ج ۱، و `page_last` ج ۷، ۱۰ و ۱۲ (۵۳۶، ۶۲۴، ۶۳۵). پشتیبان را خودش در `/tmp/before_step14_860.json` می‌نویسد.
+
 ### گام ۱۴.۸۶۱: `AccountName`
 - **[AccountName](../app/Support/AccountName.php):** `rule()` نام دارای `http:`، `www.`، پیوند Markdown یا دامنه با پسوند رایج را رد می‌کند («Dr.Smith» پذیرفته است)؛ در `RegisterController` و `ProfileController`. `forMail()` نشانه‌های Markdown و HTML را برمی‌دارد، نام را به ۶۰ نویسه می‌برد و به‌جای نام دارای نشانی (مانند نام رسیده از گوگل) «پژوهشگر» می‌نویسد؛ در `VerifyEmail` و `ResetPassword` (`AppServiceProvider`).
 - **علت:** خط‌های `MailMessage` به‌صورت Markdown خوانده می‌شود و `[متن](نشانی)` در نام، پیوند واقعی می‌شد.
