@@ -21,6 +21,8 @@ class Extractors
         'bracketed_entries' => BracketedEntryCatalogueExtractor::class,
         'leading_shelfmarks' => LeadingShelfmarkCatalogueExtractor::class,
         'numbered_works' => NumberedWorkCatalogueExtractor::class,
+        'razavi' => RazaviCatalogueExtractor::class,
+        'sepahsalar' => SepahsalarCatalogueExtractor::class,
     ];
 
     /** @var array<int, array<int, string>> source_volumes.id => its pages, read once a request */

@@ -25,7 +25,9 @@ use Illuminate\Console\Command;
  * is taken only when one place alone shows the copy's own numbers. A text already taken, or written by hand, is never touched, so a second
  * run finds nothing to do. With --by-title, a copy not found near its page is sought through its whole volume (step
  * 14.829: Fankha's «[ف: 1-343]» for a copy printed on p. 434), and taken where its number stands once in the volume,
- * under a heading with at least half of its work's title. Each change is an «update» in the audit log, so it rolls back like any other.
+ * under a heading with at least half of its work's title. With --shift, the copies of a range of cited pages that are
+ * still not found are read at the page as many pages away (step 14.869: Fankha's «[ف: 5-139]» to «[ف: 5-190]» of the
+ * Sepahsalar catalogue are printed on pp. 250 to 302). Each change is an «update» in the audit log, so it rolls back like any other.
  */
 class TakeSourceTextsCommand extends Command
 {
@@ -33,6 +35,7 @@ class TakeSourceTextsCommand extends Command
         {source : The source, by id or code}
         {--extractor= : Set the source\'s printed format first}
         {--by-title : Seek a copy not found near its page through its whole volume, by its number and its work\'s title}
+        {--shift= : Pages cited too low or high, «5:139-190:111»: volume 5, cited pages 139 to 190, printed about 111 pages later}
         {--dry-run : Report what would change without saving}
         {--show=15 : How many copies not found to list}';
 
@@ -47,6 +50,15 @@ class TakeSourceTextsCommand extends Command
             return self::FAILURE;
         }
         $dry = (bool) $this->option('dry-run');
+        $shift = null;
+        if ($this->option('shift')) {
+            if (! preg_match('/^(\d+):(\d+)-(\d+):(-?\d+)$/', $this->option('shift'), $m)) {
+                $this->error('--shift is VOLUME:FIRST-LAST:PAGES, as 5:139-190:111');
+
+                return self::FAILURE;
+            }
+            $shift = array_map(intval(...), array_slice($m, 1));
+        }
         if ($extractor = $this->option('extractor')) {
             if (! isset(Extractors::FORMATS[$extractor])) {
                 $this->error("Unknown extractor {$extractor}: " . implode(', ', array_keys(Extractors::FORMATS)));
@@ -87,7 +99,7 @@ class TakeSourceTextsCommand extends Command
                     continue;
                 }
                 $found = $entry->page_start ? TextRefresh::find($entry, null, null) : null;
-                if (! $found && ($place = $this->relocate($entry, $source) ?? ($this->option('by-title') ? $this->byTitle($entry) : null))) {
+                if (! $found && ($place = $this->relocate($entry, $source) ?? ($this->option('by-title') ? $this->byTitle($entry) : null) ?? $this->shifted($entry, $shift))) {
                     [$volume, $found] = $place;
                     $moved = $entry->only(['source_volume_id', 'volume_number', 'page_start']);
                     $entry->forceFill(['source_volume_id' => $volume->id, 'volume_number' => $volume->volume_number])->setRelation('sourceVolume', $volume);
@@ -181,6 +193,27 @@ class TakeSourceTextsCommand extends Command
         }
 
         return [$entry->sourceVolume, $found];
+    }
+
+    /**
+     * The copy at the page --shift gives for its cited one, or a page beside it.
+     *
+     * @param  array{0: int, 1: int, 2: int, 3: int}|null  $shift  volume, first and last cited page, pages to add
+     * @return array{0: SourceVolume, 1: array}|null
+     */
+    private function shifted(SourceEntry $entry, ?array $shift): ?array
+    {
+        $page = (int) $entry->page_start;
+        if (! $shift || (int) $entry->sourceVolume?->volume_number !== $shift[0] || $page < $shift[1] || $page > $shift[2]) {
+            return null;
+        }
+        foreach ([0, 1, -1] as $beside) {
+            if ($found = Extractors::extract($entry, $page + $shift[3] + $beside)) {
+                return [$entry->sourceVolume, $found];
+            }
+        }
+
+        return null;
     }
 
     /**
