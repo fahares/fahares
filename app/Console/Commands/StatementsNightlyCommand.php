@@ -53,6 +53,10 @@ class StatementsNightlyCommand extends Command
             $this->line("{$removed} entity(ies) of a removed record marked to be built again.");
         }
         $this->step('statements:rebuild');
+        // building a copy again marks the people it names: they are taken up in a second pass, so none waits a night
+        if (\App\Statements\Refresh::stale()->exists()) {
+            $this->step('statements:rebuild');
+        }
 
         $entities = Entity::query()->where('type', Entity::MANUSCRIPT)->whereNull('merged_into_id')
             // a removed copy has no columns to compare
