@@ -20176,3 +20176,4 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **نصب:** پرونده در `~/host-watch/` و دو سطر crontab که در سرآغاز اسکریپت آمده است. آزمایش بی پیام: `--dry-run`.
 - **حد پایش:** اگر خود میزبان خاموش شود، این اسکریپت هم خاموش است؛ Worker گام ۱۴.۴۰۶ سایت را جابه‌جا می‌کند ولی پیام نمی‌فرستد.
 - **آزمون:** `python3 scripts/server/test_host_watch.py`.
+- **پروداکشن (۷ دی ۱۴۰۵):** هر سه انجام شد. پشتیبان سطر پیشین: `backups/step13/before_step14_865_prod_20261228.json` (md5 `ddcc51fc13f655aab8827d6183a9c6b0`).
