@@ -105,6 +105,78 @@ final class ScribeProjection implements Projection
         ];
     }
 
+    public function write(Entity $entity, array $computed, array $current): array
+    {
+        $columns = array_diff_key($computed, ['manuscript_people' => true]);
+        $changed = [];
+        foreach ($columns as $column => $value) {
+            if ($value != ($current[$column] ?? null)) {
+                $changed[$column] = ['old' => $current[$column] ?? null, 'new' => $value];
+            }
+        }
+        $rowsDiffer = $computed['manuscript_people'] != $current['manuscript_people'];
+        if ($changed === [] && ! $rowsDiffer) {
+            return [];
+        }
+        $id = $entity->record_id;
+
+        DB::transaction(function () use ($id, $changed, $computed, $current, $rowsDiffer) {
+            if ($changed !== []) {
+                // past the record's hooks: they derive one of these from another, and the statements already say each
+                DB::table('manuscripts')->where('id', $id)->update(array_map(fn (array $c) => $c['new'], $changed) + ['updated_at' => now()]);
+            }
+            if ($rowsDiffer) {
+                $this->writeRows($id, $computed['manuscript_people']);
+            }
+            \App\Models\AuditLog::create(['user_id' => auth()->id(), 'auditable_type' => \App\Models\Manuscript::class, 'auditable_id' => $id,
+                'action' => 'projection',
+                'old_values' => array_map(fn (array $c) => $c['old'], $changed) + ($rowsDiffer ? ['manuscript_people' => $current['manuscript_people']] : []),
+                'new_values' => array_map(fn (array $c) => $c['new'], $changed) + ($rowsDiffer ? ['manuscript_people' => $computed['manuscript_people']] : []) + ['property' => 'scribe']]);
+        });
+        if ($rowsDiffer) {
+            $changed['manuscript_people'] = ['old' => $current['manuscript_people'], 'new' => $computed['manuscript_people']];
+        }
+
+        // what is counted and indexed from these columns follows
+        $people = array_merge(array_column($current['manuscript_people'], 'person_id'), array_column($computed['manuscript_people'], 'person_id'),
+            [$current['scribe_id'] ?? null, $computed['scribe_id'] ?? null]);
+        \App\Models\Person::recountMany($people);
+        \App\Models\Manuscript::query()->whereKey($id)->get()->searchable();
+
+        return $changed;
+    }
+
+    /**
+     * The copy's scribe rows become the rows given, in their order. A row that stays (the same person, or the same
+     * bare name) keeps its id and what the statements do not hold of it: its note, its label and the suggestion it
+     * came from.
+     */
+    private function writeRows(int $copyId, array $rows): void
+    {
+        $existing = DB::table('manuscript_people')->where('manuscript_id', $copyId)->where('role', 'scribe')->orderBy('position')->orderBy('id')->get()->all();
+        $key = fn ($personId, $name) => $personId !== null ? "p{$personId}" : 'n' . ($name ?? '');
+        $kept = [];
+        foreach ($rows as $position => $row) {
+            $match = null;
+            foreach ($existing as $i => $old) {
+                if ($key($old->person_id, $old->name) === $key($row['person_id'], $row['name'])) {
+                    $match = $old;
+                    unset($existing[$i]);
+                    break;
+                }
+            }
+            $values = ['person_id' => $row['person_id'], 'name' => $row['name'], 'certainty' => $row['certainty'], 'hedge_raw' => $row['hedge_raw'],
+                'position' => $position, 'updated_at' => now()];
+            if ($match) {
+                DB::table('manuscript_people')->where('id', $match->id)->update($values);
+                $kept[] = $match->id;
+            } else {
+                $kept[] = DB::table('manuscript_people')->insertGetId($values + ['manuscript_id' => $copyId, 'role' => 'scribe', 'created_at' => now()]);
+            }
+        }
+        DB::table('manuscript_people')->where('manuscript_id', $copyId)->where('role', 'scribe')->whereNotIn('id', $kept ?: [0])->delete();
+    }
+
     private function personId(int $entityId): ?int
     {
         return Entity::query()->whereKey($entityId)->where('type', Entity::PERSON)->value('record_id');

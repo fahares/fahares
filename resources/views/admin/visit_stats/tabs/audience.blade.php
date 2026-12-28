@@ -2,7 +2,7 @@
     use App\Support\Fa;
     $most = max(1, ...array_map('max', $hours));
     $timed = array_sum(array_map('array_sum', $hours));
-    $week = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'];
+    $week = App\Http\Controllers\Admin\VisitStatsController::WEEK;
     $later = 'از انتشار این نسخه ثبت می‌شود و هنوز داده‌ای ندارد.';
 @endphp
 <div class="grid gap-4 lg:grid-cols-2 items-start">

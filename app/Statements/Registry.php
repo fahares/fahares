@@ -44,6 +44,20 @@ final class Registry
         return self::all()[$key] ?? throw new InvalidArgumentException("No property «{$key}» in the registry.");
     }
 
+    /**
+     * The stage the property is at now: «live» where the configuration says so (`statements.live`), so a property
+     * goes live, and back, without a release; else the stage of its definition.
+     */
+    public static function stage(string $key): string
+    {
+        return in_array($key, (array) config('statements.live', []), true) ? PropertyDefinition::STAGE_LIVE : self::get($key)->stage;
+    }
+
+    public static function live(string $key): bool
+    {
+        return self::stage($key) === PropertyDefinition::STAGE_LIVE;
+    }
+
     public static function has(string $key): bool
     {
         return isset(self::all()[$key]);
