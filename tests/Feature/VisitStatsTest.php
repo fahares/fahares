@@ -612,11 +612,44 @@ class VisitStatsTest extends TestCase
         }
         $reader->close();
         unlink($file);
-        $this->assertSame(['گزارش', 'روزها', 'راه‌های ورود', 'سایت‌های ارجاع‌دهنده', 'صفحه‌های فرود', 'صفحه‌ها', 'کشورها', 'دستگاه و کاربر', 'مرورگر و سیستم‌عامل', 'ساعت‌ها'], array_keys($sheets));
+        $this->assertSame(['گزارش', 'روزها', 'راه‌های ورود', 'سایت‌های ارجاع‌دهنده', 'صفحه‌های فرود', 'صفحه‌ها', 'کشورها', 'دستگاه و کاربر', 'مرورگر و سیستم‌عامل', 'مسیرها', 'ساعت‌ها'], array_keys($sheets));
         $this->assertContains(['کشور', 'ایران'], $sheets['گزارش']);
         $this->assertSame(['کتابخانه‌ها', $library->display_name, route('libraries.show', $library), 1, 1], $sheets['صفحه‌ها'][1]);
 
         $editor = User::create(['name' => 'ویراستار اکسل', 'email' => 'visit-xlsx-ed@fahares.net', 'password' => 'password123', 'role' => 'editor']);
         $this->actingAs($editor)->get(route('admin.visit-stats.export'))->assertForbidden();
+    }
+
+    public function test_the_paths_of_the_visits(): void
+    {
+        $library = $this->library();
+        $at = now('UTC')->startOfMinute();
+        $day = PageViews::today();
+        $visit = function (string $session, array $pages, array $more = []) use ($at, $day) {
+            foreach ($pages as [$type, $ref]) {
+                DB::table('page_views')->insert($more + ['day' => $day, 'type' => $type, 'ref' => (string) $ref, 'visitor' => $session, 'session' => $session, 'country' => 'IR', 'noted_at' => $at]);
+            }
+        };
+        // The library is loaded twice: one step; a second search is a step
+        $visit('a', [['page', 'home'], ['search', 'works'], ['search', 'works'], ['library', $library->id], ['library', $library->id], ['page', 'home']]);
+        $visit('b', [['search', 'works']], ['country' => 'IQ']);
+        $visit('c', [['library', $library->id], ['search', 'works']]);
+        DB::table('page_views')->insert(['day' => $day, 'type' => 'page', 'ref' => 'home', 'visitor' => 'd']); // no session
+        $report = function (array $query) {
+            $request = \Illuminate\Http\Request::create('/', 'GET', $query + ['days' => 7]);
+
+            return new \App\Support\VisitReport(\App\Support\VisitPeriod::fromRequest($request), false, \App\Support\VisitFilter::fromRequest($request));
+        };
+        $this->assertEquals(['search' => ['' => 2, 'search' => 1, 'library' => 1], 'page' => ['' => 1, 'search' => 1], 'library' => ['page' => 1, 'search' => 1]], $report([])->paths());
+        $this->assertSame(['n' => 3, 'found' => 1, 'searches' => 4, 'opened' => 1, 'ended' => 2], $report([])->searching());
+        $this->assertSame(1, $report(['country' => 'IQ'])->searching()['n']);
+        $page = $report(['page' => "library|{$library->id}"]);
+        $this->assertSame([['search', 'works', 1]], $page->beside('from', 5)->map(fn ($row) => array_values((array) $row))->all());
+        $this->assertEqualsCanonicalizing(['page', 'search'], $page->beside('to', 5)->pluck('type')->all());
+
+        $this->actingAs(User::create(['name' => 'مدیر مسیر', 'email' => 'visit-paths@fahares.net', 'password' => 'password123', 'role' => 'admin']));
+        $this->get(route('admin.visit-stats.index', ['tab' => 'paths']))->assertOk()->assertSee('data-visit-paths', false)->assertSee('۴ بار جست‌وجو');
+        $this->get(route('admin.visit-stats.index', ['tab' => 'paths', 'country' => 'FR']))->assertOk()->assertDontSee('data-visit-paths', false);
+        $this->get(route('admin.visit-stats.index', ['page' => "library|{$library->id}"]))->assertOk()->assertSee('پس از این صفحه');
     }
 }

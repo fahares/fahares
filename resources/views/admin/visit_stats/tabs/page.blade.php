@@ -11,6 +11,8 @@
 <x-admin.visits.chart title="بازدید در هر روز" :chart="$trend" />
 
 <div class="grid gap-4 lg:grid-cols-2 items-start">
+    <x-admin.visits.pages title="پیش از این صفحه" :pages="$pagesBefore" :report="$link" note="در همان نشست؛ ثبت از ۵ دی ۱۴۰۵" />
+    <x-admin.visits.pages title="پس از این صفحه" :pages="$pagesAfter" :report="$link" note="در همان نشست؛ ثبت از ۵ دی ۱۴۰۵" />
     <x-admin.visits.bars title="از کجا به این صفحه آمده‌اند" :bars="$fromBars" />
     <x-admin.visits.bars title="کشور بازدیدکننده" :bars="$countryBars" />
     <x-admin.visits.bars title="سایت‌ها و برنامه‌های ارجاع‌دهنده" :bars="$siteBars" />
