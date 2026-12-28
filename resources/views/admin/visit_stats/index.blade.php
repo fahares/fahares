@@ -82,7 +82,7 @@
 </div>
 
 <div class="space-y-5 text-[13px]">
-    @if($crawledDays && $tab !== 'live')
+    @if($crawledDays && ! in_array($tab, ['live', 'paths'], true))
         <x-admin.notice tone="warn">
             @if($raw)
                 این‌ها عددهای خام‌اند. در {{ Fa::num(count($crawledDays)) }} روز این بازه بیشترِ بازدیدها از ربات‌ها بوده است.
