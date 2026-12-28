@@ -6,13 +6,16 @@ use App\Console\Commands\MatchCatalogEditionCommand as Format;
 use App\Sources\Extractors\MarkedShelfmarkCatalogueExtractor as Marked;
 
 /**
- * The University of Tehran catalogue, vols 16 and 17, and its catalogue of microfilms, vols 1 to 3 (backlog item 147):
+ * The University of Tehran catalogue, vols 8 to 13, 16, 17 and 20, and its catalogue of microfilms, vols 1 to 3 (backlog item 147):
  * a copy begins with its number, starred or not, and runs to the next one.
  *
  * - «* ۶۵۷۳ ، نسخ در ۹ ع ۱ /۱۲۷۱، …» and on the next line the work, or «مجموعه» and its treatises: the first line is the
  *   copy text, the rest the entry text.
  * - «* ف ۳۴۷۸ - ترجمۀ حال قاآنی» (microfilms 2) and «۴۰۰۳، صحیفة الاولیاء: …» (3): the title comes with the number, so
  *   the whole is the entry text.
+ * - vols 8 to 13: «۱۸۳۵» alone on its line, the copy's script and measures under it, then the work. A page of plates, with
+ *   only their captions, may stand in the middle of an entry and is left out.
+ * - vol. 20: «(۱۰۶۶۹)» alone, the work or the treatises, and the copy's description last.
  * - microfilms 1 has two parts. In the first the works stand in the order of their titles, each with the films of its
  *   copies under it, «* ف ۱۲۸۸، موزۀ بریتانیا …»; in the second a collected volume is «مجموعه : ف ۵۹ ، … دارای :».
  */
@@ -28,6 +31,18 @@ class LeadingShelfmarkCatalogueExtractor implements EntryTextExtractor
     /** «مجموعه : ف۵۹، فاتح ش۵۴۰۶، …», «مجموعه : ۸۴۹، پاریس …», «مجموعه و جنگ رسائل ، مورخ ۷۵۰ تا ۸۱۱، ف ۱۹۵ ، …». */
     private const COLLECTED = '/^(?:\*\s*)?م{0,2}(?:مجموع|جنگ|جموعه|مجوعه)(?:.{0,70}?(?<!\p{L})(?:' . self::KIND . '|ق)|[^:\d]{0,30}:)\s*(\d{1,5})(?![\d\/])(.*)$/u';
 
+    /** A number alone on its line, «۱۸۳۵» (vols 8 to 13), «۲۶۷۵/۲» for a copy in two volumes, or «(۱۰۶۶۹)» (vol. 20). */
+    private const BARE = '/^(\()?\s*(\d{4,5})(?:\/\d)?\s*(?(1)\))\s*[.،]?$/u';
+
+    /** The measures that end a copy's description: «۲۱س ۸/۵×۱۴/۵ ، ۲۱۶گ ۱۶×۲۲ ، کاغذ فرنگی ـ جلد …». */
+    private const MEASURES = '/\d\s*[سگ]\s*\d.*×|×.*(?:کاغذ|جلد|\d\s*[سگ](?!\p{L}))|^(?:کاغذ|جلد)\s/u';
+
+    /** What the work's part of an entry begins with, after the description. */
+    private const WORK = '/^(?:مجموعه|جنگ|دیوان|1\s*[-ـ–—])/u';
+
+    /** The first line of a description that comes last (vol. 20). */
+    private const SCRIPT = '/^(?:به\s*)?(?:خط\s*)?(?:شکسته|نسخ|نستعلیق|تعلیق|ثلث|رقاع|دیوانی|سیاق|کوفی|مغربی|محقق|ریحان|تحریری|رقعی?|چاپ سنگی)(?!\p{L})/u';
+
     /** @var array<string, array> */
     private static array $read = [];
 
@@ -38,11 +53,26 @@ class LeadingShelfmarkCatalogueExtractor implements EntryTextExtractor
         }
         $key = md5(implode(',', array_keys($pages)) . '|' . array_sum(array_map('strlen', $pages)));
         $read = self::$read[$key] ??= self::read($pages);
-        foreach (self::numbers($shelfmark) as [$number, $part]) {
+        $numbers = self::numbers($shelfmark);
+        // «6/2267/12», «2465/2/55»: the treatise may be either of the two; the one found is taken
+        if ($read['bare'] && preg_match('/^\s*(?:(\d{1,2})\s*\/\s*(\d{4})\s*\/\s*(\d{1,3})|(\d{4})\s*\/\s*(\d{1,2})\s*\/\s*(\d{1,3}))(?!\d)/', Format::digits($shelfmark), $m)) {
+            [$number, $either] = $m[1] !== '' ? [(int) $m[2], [(int) $m[3], (int) $m[1]]] : [(int) $m[4], [(int) $m[5], (int) $m[6]]];
+            foreach ($either as $part) {
+                $here = array_values(array_filter($read['entries'][$number] ?? [], fn ($e) => $e['page_start'] <= $page && $e['page_last'] >= $page));
+                if ($here && ($found = self::entry($read['lines'], $here, $part, $page, ['strict_part' => true, 'bare' => true] + $hints))) {
+                    return $found;
+                }
+            }
+        }
+        foreach ($numbers as [$number, $part]) {
             $here = array_values(array_filter($read['entries'][$number] ?? [], fn ($e) => $e['page_start'] <= $page && $e['page_last'] >= $page));
+            // «۲۶۷۵/۲» on a line of its own is a copy, not a treatise
+            if ($part !== null && ($half = array_values(array_filter($here, fn ($e) => ($e['half'] ?? null) === $part)))) {
+                [$here, $part] = [$half, null];
+            }
             // a film of a collected volume comes under each of its works too
             usort($here, fn ($a, $b) => [$part === null ? $a['collected'] : ! $a['collected'], abs($a['page_start'] - $page)] <=> [$part === null ? $b['collected'] : ! $b['collected'], abs($b['page_start'] - $page)]);
-            if ($here && ($found = self::entry($read['lines'], $here, $part, $page, $hints))) {
+            if ($here && ($found = self::entry($read['lines'], $here, $part, $page, ['bare' => $read['bare']] + $hints))) {
                 return $found;
             }
         }
@@ -93,7 +123,7 @@ class LeadingShelfmarkCatalogueExtractor implements EntryTextExtractor
             $items = Marked::items($lines, $from, $to);
             $first = $items ? min(array_column($items, 'from')) : $to;
             $head = $first > $from ? range($from, min($first, $from + 6) - 1) : [];
-            $item = self::treatise($lines, $items, $from, $to, $part, $page, $score);
+            $item = self::treatise($lines, $items, $from, $to, $part, $page, $score, ! empty($hints['bare']));
             if (! $item && ! empty($hints['strict_part'])) {
                 return null;
             }
@@ -123,7 +153,7 @@ class LeadingShelfmarkCatalogueExtractor implements EntryTextExtractor
      * The treatise of a number in a collected volume: from, to. A treatise may count its own chapters from 1 again, and
      * several may stand in one line, «۲۳- سوز و گداز ۲۴- نخل»: the words of the title tell which is meant.
      */
-    private static function treatise(array $lines, array $items, int $from, int $to, int $part, int $page, callable $score): ?array
+    private static function treatise(array $lines, array $items, int $from, int $to, int $part, int $page, callable $score, bool $anywhere): ?array
     {
         $own = $items[$part] ?? null;
         $places = $inline = [];
@@ -142,6 +172,10 @@ class LeadingShelfmarkCatalogueExtractor implements EntryTextExtractor
             return [$own['from'], self::nextItem($lines, $own['from'], $own['to'], $part)];
         }
         usort($places, fn ($a, $b) => $score($b) <=> $score($a) ?: $a <=> $b);
+        // a treatise with the title's words is taken from any page of the volume, when none near the page is found
+        if ($anywhere && ! $places && ! $inline && $own && $score($own['from'])) {
+            return [$own['from'], self::nextItem($lines, $own['from'], $own['to'], $part)];
+        }
         if ($places) {
             return [$places[0], self::nextItem($lines, $places[0], $to, $part)];
         }
@@ -164,7 +198,7 @@ class LeadingShelfmarkCatalogueExtractor implements EntryTextExtractor
     /**
      * The volume's lines, and its entries by number.
      *
-     * @return array{lines: list<array>, entries: array<int, list<array>>}
+     * @return array{lines: list<array>, entries: array<int, list<array>>, bare: bool}
      */
     public static function read(array $pages): array
     {
@@ -178,9 +212,17 @@ class LeadingShelfmarkCatalogueExtractor implements EntryTextExtractor
                 }
             }
         }
+        // a page of plates: its captions belong to no entry's text
+        $alone = count(array_filter($lines, fn ($l) => ! $l['note'] && preg_match(self::BARE, $l['digits'])));
+        $bare = $alone >= 3 && $alone > count(array_filter($lines, fn ($l) => ! $l['note'] && preg_match('/^\*?\s*(?:ف\s*)?\d{4}\s*[،:؛ـ-]/u', $l['digits'])));
+        if ($bare) {
+            $plates = collect($lines)->groupBy('page')->filter(fn ($page) => $page->count() <= 3 && mb_strlen($page->implode('text', ' ')) < 160
+                && $page->contains(fn ($l) => preg_match('/(?<!\p{L})ش\s*\d{3,5}/u', $l['digits'])) && ! $page->contains(fn ($l) => preg_match(self::BARE, $l['digits']) || preg_match(self::MEASURES, $l['digits'])));
+            $lines = array_values(array_filter($lines, fn ($l) => ! $plates->has($l['page'])));
+        }
         $works = count(array_filter($lines, fn ($l) => preg_match('/^مجموعه\s*:\s*' . self::KIND . '\s*\d/u', $l['digits']))) >= 3;
 
-        return ['lines' => $lines, 'entries' => $works ? self::byWork($lines) : self::byNumber($lines)];
+        return ['lines' => $lines, 'bare' => $bare, 'entries' => $works ? self::byWork($lines) : self::byNumber($lines)];
     }
 
     /** The entries of a volume in the order of its numbers. */
@@ -199,14 +241,24 @@ class LeadingShelfmarkCatalogueExtractor implements EntryTextExtractor
 
                 continue;
             }
+            // «۰۰۰۰» is a row of dots
+            if (preg_match('/^0+$/', $line['digits'])) {
+                continue;
+            }
+            if (! $line['note'] && preg_match(self::BARE, $line['digits'], $m) && ($m[1] !== '' || str_contains($line['digits'], '/'))) {
+                $found[] = [$i, (int) $m[2], false, '', ''];
+
+                continue;
+            }
             if (! $line['note'] && preg_match(self::HEAD, $line['digits'], $m) && ($m[1] !== '' || $m[2] !== '' || strlen($m[4]) >= 4)
                 && ($m[1] !== '' || preg_match('/^(?:$|[،:؛,=-]|ـ|(?:تا|و)\s*\d|\p{L})/u', $m[5]))) {
                 $found[] = [$i, (int) $m[4], $m[1] !== '', trim($m[3]), $m[5]];
             }
         }
         // without a star, a year or a number of another catalogue is told by its neighbours
-        $marks = array_values(array_filter($found, function ($f, $k) use ($found) {
-            if ($f[2] || (isset($found[$k - 1]) && levenshtein((string) ($found[$k - 1][1] + 1), (string) $f[1]) === 1)) {
+        $marks = array_values(array_filter($found, function ($f, $k) use ($found, $lines) {
+            if ($f[2] || (isset($found[$k - 1]) && levenshtein((string) ($found[$k - 1][1] + 1), (string) $f[1]) === 1
+                && (! isset($found[$k + 1]) || ! preg_match(self::BARE, $lines[$f[0]]['digits']) || abs($found[$k + 1][1] - $found[$k - 1][1]) <= 40))) {
                 return true;
             }
             $near = array_filter([...array_slice($found, max(0, $k - 4), min(4, $k)), ...array_slice($found, $k + 1, 4)], fn ($o) => abs($o[1] - $f[1]) <= 40);
@@ -216,13 +268,31 @@ class LeadingShelfmarkCatalogueExtractor implements EntryTextExtractor
         [$photographs, $meant] = self::rising($photographs);
         $marks = [...$marks, ...$photographs];
         $aliases = collect(Marked::withMisprints(array_map(fn ($f) => [$f[0], $f[1]], array_slice($marks, 0, count($marks) - count($photographs)))))->keyBy(0);
-        $entries = [];
-        $titled = null;
+        $bare = count(array_filter($marks, fn ($f) => preg_match(self::BARE, $lines[$f[0]]['digits']))) > count($marks) / 2;
+        if ($bare) {
+            // a misprint alone between two neighbours, «۱۶۰۱», «۱۰۶۲», «۱۶۰۳», stands for the number between them
+            $known = array_column($marks, 0);
+            foreach ($found as $f) {
+                $after = count(array_filter($known, fn ($i) => $i < $f[0]));
+                if (! in_array($f[0], $known, true) && preg_match(self::BARE, $lines[$f[0]]['digits']) && isset($marks[$after - 1], $marks[$after]) && $marks[$after][1] === $marks[$after - 1][1] + 2) {
+                    $f[1] = $marks[$after - 1][1] + 1;
+                    array_splice($marks, $after, 0, [$f]);
+                    $known = array_column($marks, 0);
+                }
+            }
+            // a number printed again after a plate, «۳۹۵۰», «۳۹۵۰», «۳۹۵۱», is the same copy
+            $again = array_filter($marks, fn ($f, $k) => isset($marks[$k - 1]) && $marks[$k - 1][1] === $f[1] && ($marks[$k + 1][1] ?? null) === $f[1] + 1
+                && ! str_contains($lines[$f[0]]['digits'], '/'), ARRAY_FILTER_USE_BOTH);
+            $marks = array_values(array_diff_key($marks, $again));
+            $again = array_column($again, 0);
+        }
+        $entries = $waiting = [];
         foreach ($marks as $k => [$i, $n, , $before, $after]) {
             $next = $marks[$k + 1][0] ?? null;
             if ($next === null) {
                 // what follows the last copy's page is the volume's end matter
-                for ($next = $i + 1; $next < count($lines) && $lines[$next]['page'] === $lines[$i]['page']; $next++);
+                $last = $bare && end($lines)['page'] - $lines[$i]['page'] <= 2 ? end($lines)['page'] : $lines[$i]['page'];
+                for ($next = $i + 1; $next < count($lines) && $lines[$next]['page'] <= $last; $next++);
             }
             $numbers = [$n];
             if (isset($aliases[$i][2])) {
@@ -242,16 +312,94 @@ class LeadingShelfmarkCatalogueExtractor implements EntryTextExtractor
                     $copy[1]++;
                 }
             }
+            $body = [$copy[1], $next];
+            if ($bare && preg_match(self::BARE, $lines[$i]['digits'], $m)) {
+                [$copy, $body] = $m[1] === '' ? self::describedFirst($lines, $i, $next) : self::describedLast($lines, $i, $next);
+                foreach ($again as $line) {
+                    if ($line >= $body[0] && $line < $body[1] && $line - $body[0] <= 3) {
+                        $body[0] = $line + 1;
+                    }
+                }
+            }
             $entry = [
-                'body' => [$copy[1], $next], 'copy' => $copy, 'collected' => true, 'title' => null,
+                'body' => $body, 'copy' => $copy, 'collected' => true, 'title' => null,
                 'page_start' => $lines[$i]['page'], 'page_last' => $lines[$next - 1]['page'],
+                'half' => $bare && preg_match('/^\d{4,5}\/(\d)$/', $lines[$i]['digits'], $m) ? (int) $m[1] : null,
             ];
             foreach (array_unique($numbers) as $number) {
                 $entries[$number][] = $entry;
             }
+            // several copies of one work: the work stands under the last of them, and the ones before it take it too
+            if ($bare && $body[0] === $body[1] && count($waiting) < 12) {
+                $waiting = [...$waiting, ...array_map(fn ($number) => [$number, count($entries[$number]) - 1], array_unique($numbers))];
+            } else {
+                foreach ($waiting as [$number, $at]) {
+                    $entries[$number][$at]['body'] = $body;
+                }
+                $waiting = [];
+            }
         }
 
         return $entries;
+    }
+
+    /**
+     * Vols 8 to 13: the description, down to the line of its measures, and the work under it.
+     *
+     * @return array{0: array{0: int, 1: int}, 1: array{0: int, 1: int}}
+     */
+    private static function describedFirst(array $lines, int $i, int $next): array
+    {
+        for ($j = $i + 1; $j < min($next, $i + 25); $j++) {
+            if (preg_match(self::MEASURES, $lines[$j]['digits'])) {
+                for ($j++; $j < $next && preg_match(self::MEASURES, $lines[$j]['digits']) && ! preg_match(self::WORK, $lines[$j]['digits']); $j++);
+
+                return [[$i, $j], [$j, $next]];
+            }
+            if (preg_match(self::WORK, $lines[$j]['digits'])) {
+                return $j > $i + 1 ? [[$i, $j], [$j, $next]] : [[$i, $i], [$i, $next]];
+            }
+        }
+        // no measures given: the line of the script alone
+        if ($i + 1 < $next && (preg_match(self::SCRIPT, $lines[$i + 1]['digits']) || preg_match('/^ب?همان\s/u', $lines[$i + 1]['digits']))) {
+            return [[$i, $i + 2], [$i + 2, $next]];
+        }
+
+        return [[$i, $i], [$i, $next]];
+    }
+
+    /**
+     * Vol. 20: the work, and the description after it: from the line of the script on, or what follows the last words
+     * quoted from the copy.
+     *
+     * @return array{0: array{0: int, 1: int}, 1: array{0: int, 1: int}}
+     */
+    private static function describedLast(array $lines, int $i, int $next): array
+    {
+        $leaves = null;
+        for ($j = $next - 1; $j > $i + 1; $j--) {
+            if ($lines[$j]['note']) {
+                continue;
+            }
+            if (preg_match(self::SCRIPT, $lines[$j]['digits']) || preg_match('/^نسخه[^:]{0,25}،\s*(?:نسخ|نستعلیق|تعلیق|شکسته|ثلث)/u', $lines[$j]['digits'])) {
+                return [[$j, $next], [$i + 1, $j]];
+            }
+            if (preg_match('/^\d+\s*برگ/u', $lines[$j]['digits'])) {
+                $leaves ??= $j;
+            }
+            if ($leaves !== null && $j < $leaves && $leaves - $j <= 12 && preg_match('/^(?:[اآ]غاز|انجام|\[|کامل)|»\s*\.?$/u', $lines[$j]['digits'])) {
+                break;
+            }
+        }
+        if ($leaves === null) {
+            return [[$i, $i], [$i, $next]];
+        }
+        if ($leaves - $j > 12 || $j <= $i + 1) {
+            for ($j = $leaves; $j > $i + 2 && preg_match('/^(?:خریداری|اهدایی|انتقالی|جلد)(?!\p{L})/u', $lines[$j - 1]['digits']); $j--);
+            $j--;
+        }
+
+        return $j + 1 > $i + 1 ? [[$j + 1, $next], [$i + 1, $j + 1]] : [[$i, $i], [$i, $next]];
     }
 
     /**
@@ -367,7 +515,7 @@ class LeadingShelfmarkCatalogueExtractor implements EntryTextExtractor
     private static function isTitle(array $lines, int $i): bool
     {
         $text = $lines[$i]['digits'];
-        if ($lines[$i]['note'] || ! preg_match('/^[\p{L}«(]/u', $text) || preg_match('/^(?:آغاز|انجام|پایان|بنگرید|نیز|چاپ|در |از |این |همین |همان |فهرست |نشریه |ص |ش |چنین |دارای)/u', $text)) {
+        if ($lines[$i]['note'] || ! preg_match('/^[\p{L}«(]/u', $text) || preg_match('/^(?:[اآ]غاز|انجام|پایان|بنگرید|نیز|چاپ|در |از |این |همین |همان |فهرست |نشریه |ص |ش |چنین |دارای)/u', $text)) {
             return false;
         }
 
