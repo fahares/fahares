@@ -20196,3 +20196,4 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سنجش:** اجرای دوم `take-texts` و `retext --changed` هر دو منبع ۰؛ `fahares:reviewed-drift` پاک؛ در لاگ ممیزی تنها همین دو منبع.
 - **فایل‌ها و دستورهای پروداکشن:** `ocr-claude/load/razavi_vNN.jsonl.gz` (۱۱) و `sepahsalar_vNN.jsonl.gz` (۳) با md5. `sources:import-pages razavi|sepahsalar <فایل> --volume=N --extractor=razavi|sepahsalar`، سپس `sources:take-texts catalogue-86c8a806d584 --by-title` (۱۱٬۹۸۱) و `sources:take-texts catalogue-0ebf22c6bcd9 --by-title --shift=5:139-190:111` (۴٬۵۵۳).
 - **آزمون:** `RazaviCatalogueTest`، `SepahsalarCatalogueTest`.
+- **اجرا در پروداکشن (۸ دی ۱۴۰۵):** پشتیبان `before_step14_869_prod_20261229.ndjson.gz` (md5 `cab66de774941bbc2c886f307afde9c6`؛ ۲ منبع، ۳۵ جلد، ۲۶٬۵۳۴ مدخل؛ پیش از آن متن صفحه‌ای نبود). ۹٬۸۲۱ صفحه و ۱۱٬۹۸۱ + ۴٬۵۵۳ متن؛ اجرای دوم ۰. هر ۱۶٬۵۳۴ متن با نسخۀ محلی یکی است؛ `fahares:reviewed-drift` پاک.
