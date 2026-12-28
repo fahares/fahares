@@ -221,6 +221,10 @@ class ProjectsController extends Controller
         $this->own($request, $project);
         $data = $request->validate(['link' => 'sometimes|boolean', 'public' => 'sometimes|boolean', 'notes' => 'sometimes|boolean',
             'public_name' => 'nullable|string|max:150']);
+        // A public list is shown at once, with no review: only an account whose email is confirmed may make one (step 14.861)
+        if (($data['public'] ?? false) && ! $request->user()->hasVerifiedEmail()) {
+            return response()->json(['message' => __('برای انتشار فهرست، نخست ایمیل خود را تأیید کنید.')], 403);
+        }
         if (array_key_exists('link', $data)) {
             $project->share_token = $data['link'] ? ($project->share_token ?? \Illuminate\Support\Str::random(32)) : null;
         }

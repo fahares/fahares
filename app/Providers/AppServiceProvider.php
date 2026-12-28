@@ -87,7 +87,7 @@ class AppServiceProvider extends ServiceProvider
         VerifyEmail::toMailUsing(fn ($notifiable, string $url) => (new MailMessage)
             ->subject(__('تأیید ایمیل') . ' | ' . __('فهارس'))
             ->greeting(__('تأیید نشانی ایمیل'))
-            ->line(__(':name گرامی، برای تأیید این نشانی ایمیل در فهارس روی دکمۀ زیر بزنید.', ['name' => $notifiable->name]))
+            ->line(__(':name گرامی، برای تأیید این نشانی ایمیل در فهارس روی دکمۀ زیر بزنید.', ['name' => \App\Support\AccountName::forMail($notifiable->name)]))
             ->line(__('پس از تأیید، پیشنهادهایی که پیش‌تر بدون ورود و با همین ایمیل فرستاده‌اید به حساب شما وصل می‌شوند.'))
             ->action(__('تأیید ایمیل'), $url)
             ->line(__('این پیوند تا ۶۰ دقیقه معتبر است. اگر در فهارس حساب نساخته‌اید، این ایمیل را نادیده بگیرید.'))
@@ -96,7 +96,7 @@ class AppServiceProvider extends ServiceProvider
         ResetPassword::toMailUsing(fn ($notifiable, string $token) => (new MailMessage)
             ->subject(__('بازیابی گذرواژه') . ' | ' . __('فهارس'))
             ->greeting(__('بازیابی گذرواژه'))
-            ->line(__(':name گرامی، درخواست بازیابی گذرواژۀ حساب شما در فهارس ثبت شد.', ['name' => $notifiable->name]))
+            ->line(__(':name گرامی، درخواست بازیابی گذرواژۀ حساب شما در فهارس ثبت شد.', ['name' => \App\Support\AccountName::forMail($notifiable->name)]))
             ->action(__('تعیین گذرواژۀ تازه'), route('password.reset', ['token' => $token, 'email' => $notifiable->getEmailForPasswordReset()]))
             ->line(__('این پیوند تا ۶۰ دقیقه معتبر است. اگر شما این درخواست را نداده‌اید، این ایمیل را نادیده بگیرید؛ گذرواژۀ شما تغییر نمی‌کند.'))
             ->salutation(\App\Models\SiteSetting::text('mail.salutation')));
