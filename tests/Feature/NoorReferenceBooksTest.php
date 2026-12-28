@@ -387,6 +387,11 @@ class NoorReferenceBooksTest extends TestCase
         // Kalam heritage (step 14.840): its blank p. 6 of volume 5 is not scanned, and opens the text
         $this->assertSame(['catalog' => 'kalam-turath', 'catalogName' => 'معجم التراث الکلامی', 'volume' => 5, 'page' => 7], $link('معجم التراث الکلامی 7/5')['viewer']);
         $this->assertArrayNotHasKey('viewer', $link('معجم التراث الکلامی 6/5'));
+        // the Hadith catalogue (steps 14.860 and 14.865): the images hold the indexes the text lacks
+        $this->assertSame(['catalog' => 'hadith-mss', 'catalogName' => 'فهرستگان حدیث', 'volume' => 5, 'page' => 200], $link('فهرستگان حدیث 200/5')['viewer']);
+        $this->assertSame(['catalog' => 'hadith-mss', 'catalogName' => 'فهرستگان حدیث', 'volume' => 7, 'page' => 300], $link('فهرستگان حدیث 300/7')['viewer']);
+        $this->assertSame(['catalog' => 'hadith-mss', 'catalogName' => 'فهرستگان حدیث', 'volume' => 1, 'page' => 520], $link('فهرستگان حدیث 520/1')['viewer']);
+        $this->assertArrayNotHasKey('viewer', $link('فهرستگان حدیث 4/7') ?? []);
         // past the volume's last page, nothing: the scans hold every page that has a text
         $this->assertNull($link('مؤلفات الزيدية 380/3'));
         foreach (['tabaqat', 'fuqaha', 'zaydiyya'] as $code) {

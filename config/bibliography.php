@@ -812,6 +812,16 @@ return [
             'compiler' => 'علی صدرایی خویی',
             'publisher' => 'دار الحدیث',
             'edition_label' => 'قم، ۱۳۸۲ش',
+            // page images (steps 14.860 and 14.865): maps in ../fahares-sources/hadith-mss-scan/vNN.map.json. The indexes
+            // and lists of sources at the end of volumes 1, 7, 10 and 12 are in the images and not in the text; the blank
+            // pp. 2 and 4 of volume 7 in neither
+            'viewer' => [
+                'catalog' => 'hadith-mss',
+                'name' => 'فهرستگان حدیث',
+                'last_pages' => [1 => 554, 2 => 468, 3 => 488, 4 => 536, 5 => 543, 6 => 576, 7 => 536, 8 => 657, 9 => 659, 10 => 624,
+                    11 => 597, 12 => 635],
+                'missing' => [7 => [2, 4]],
+            ],
             'text' => [
                 'catalog' => 'hadith-mss',
                 'name' => 'فهرستگان حدیث',

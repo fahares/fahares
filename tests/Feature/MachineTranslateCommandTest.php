@@ -102,7 +102,7 @@ class MachineTranslateCommandTest extends TestCase
 
         $this->assertSame(2, MachineTranslation::count());
         $row = MachineTranslation::where('translatable_id', $twin->id)->first();
-        $this->assertSame(['رسالة في آداب الكتابة.', 'ar', 'machine', ClaudeTranslator::MODEL, 'fa-ar-3', MachineTranslations::hash($one->description)],
+        $this->assertSame(['رسالة في آداب الكتابة.', 'ar', 'machine', ClaudeTranslator::MODEL, 'fa-ar-4', MachineTranslations::hash($one->description)],
             [$row->value, $row->locale, $row->origin, $row->model, $row->prompt_version, $row->source_hash]);
         $this->assertNull($row->reviewed_at);
         $batch = $batch->fresh();
@@ -346,7 +346,7 @@ class MachineTranslateCommandTest extends TestCase
         $this->run709(['--write' => true, '--collect-only' => true])->assertSuccessful();
 
         $row = \App\Models\MachineTextTranslation::where('source_hash', MachineTranslations::hash($one->text))->firstOrFail();
-        $this->assertSame(['وقفية الكتاب بتاريخ 1251 مع ختم «عبده حسن الحسینی» (بيضوي)', 'ar', 'machine', 'fa-ar-3'], [$row->value, $row->locale, $row->origin, $row->prompt_version]);
+        $this->assertSame(['وقفية الكتاب بتاريخ 1251 مع ختم «عبده حسن الحسینی» (بيضوي)', 'ar', 'machine', 'fa-ar-4'], [$row->value, $row->locale, $row->origin, $row->prompt_version]);
         $this->assertSame(2, $batch->fresh()->stored, 'the work and the wording of the two notes');
 
         // nothing is pending now

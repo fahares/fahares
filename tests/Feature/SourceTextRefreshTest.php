@@ -183,6 +183,25 @@ class SourceTextRefreshTest extends TestCase
         $this->assertSame(1, AuditLog::where('auditable_type', SourceEntry::class)->where('auditable_id', $entry->id)->where('action', 'update')->count());
     }
 
+    public function test_the_texts_a_corrected_reader_gives_otherwise_are_taken_again()
+    {
+        $edited = SourceEntry::create(['citable_type' => Manuscript::class, 'citable_id' => $this->manuscript->id, 'source_id' => $this->volume->source_id,
+            'source_volume_id' => $this->volume->id, 'volume_number' => 4, 'page_start' => 595, 'origin' => SourceEntry::ORIGIN_MANUAL,
+            'entry_text' => 'متن دستی', 'text_volume_number' => 4, 'text_page' => 595, 'text_status' => SourceEntry::TEXT_EDITED]);
+        $source = $this->volume->source_id;
+
+        $this->artisan('sources:retext', ['--changed' => true])->assertFailed();
+        $this->artisan('sources:retext', ['--changed' => true, '--source' => $source, '--dry-run' => true])->assertSuccessful();
+        $this->assertSame('متن رسالۀ هفتم', $this->entry->fresh()->entry_text);
+
+        $this->artisan('sources:retext', ['--changed' => true, '--source' => $source])->assertSuccessful();
+        $this->assertStringStartsWith('7 ـ اجوبة مسائل علی اکبر', $this->entry->fresh()->entry_text);
+        $this->assertSame('متن دستی', $edited->fresh()->entry_text);
+        // a second run finds nothing to change
+        $this->artisan('sources:retext', ['--changed' => true, '--source' => $source])->assertSuccessful();
+        $this->assertSame(1, AuditLog::where('auditable_type', SourceEntry::class)->where('auditable_id', $this->entry->id)->where('action', 'update')->count());
+    }
+
     public function test_pages_are_imported_and_the_source_is_given_its_format()
     {
         $path = tempnam(sys_get_temp_dir(), 'pages') . '.jsonl';

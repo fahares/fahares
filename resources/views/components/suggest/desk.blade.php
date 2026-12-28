@@ -784,6 +784,7 @@
             @guest
                 @php $gateField = 'w-full px-3 py-2.5 rounded-sm border border-line-strong bg-paper text-ink text-sm focus:border-cinnabar focus:ring-4 focus:ring-cinnabar/15 transition outline-none'; @endphp
                 <form @submit.prevent="register($el)" class="space-y-3">
+                    <x-form-guard />
                     <div class="space-y-1">
                         <label for="gate-email" class="block text-xs font-bold text-ink">{{ __('ایمیل:') }}</label>
                         <input type="email" id="gate-email" name="email" required dir="ltr" autocomplete="email" maxlength="255" class="{{ $gateField }} text-start">
@@ -797,7 +798,7 @@
                         </div>
                         <p x-show="gateErrors.password" x-text="gateErrors.password" class="text-[11px] text-red-500 font-medium"></p>
                     </div>
-                    <p x-show="gateErrors.form" x-text="gateErrors.form" class="p-2.5 rounded-sm bg-red-50 dark:bg-red-950/30 text-xs text-red-700 dark:text-red-300 font-bold"></p>
+                    <p x-show="gateErrors.form || gateErrors.name" x-text="gateErrors.form || gateErrors.name" class="p-2.5 rounded-sm bg-red-50 dark:bg-red-950/30 text-xs text-red-700 dark:text-red-300 font-bold"></p>
                     <button type="submit" :disabled="gateBusy" class="w-full py-2.5 px-4 rounded-sm bg-cinnabar text-on-cinnabar font-bold text-sm hover:opacity-90 disabled:opacity-60 transition">
                         <span x-text="gateBusy ? '{{ __('در حال ارسال…') }}' : '{{ __('ساخت حساب و ارسال پیشنهاد') }}'"></span>
                     </button>

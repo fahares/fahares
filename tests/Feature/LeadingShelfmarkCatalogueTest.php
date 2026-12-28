@@ -5,7 +5,7 @@ namespace Tests\Feature;
 use App\Sources\Extractors\LeadingShelfmarkCatalogueExtractor as Leading;
 use Tests\TestCase;
 
-/** The University of Tehran catalogue, vols 16 and 17, and its catalogue of microfilms, vols 1 to 3. */
+/** The University of Tehran catalogue, vols 8 to 13, 16, 17 and 20, and its catalogue of microfilms, vols 1 to 3. */
 class LeadingShelfmarkCatalogueTest extends TestCase
 {
     /** Vol. 16: the copy in the line of the number, the work under it. */
@@ -95,5 +95,71 @@ class LeadingShelfmarkCatalogueTest extends TestCase
         $this->assertStringNotContainsString('رسالۀ نهم', $range['entry_text']);
         $this->assertStringContainsString('رسالۀ دیگر', $this->read(self::BY_WORK, '849/1-ف', 440)['entry_text']);
         $this->assertStringContainsString('کتاب پنجم', $this->read(self::BY_WORK, '377/1-ف', 441)['entry_text']);
+    }
+
+    /** Vols 8 to 13: the number alone, the copy with its measures, the work; 1062 is a misprint of 1602. */
+    private const ALONE = [
+        198 => "۱۵۹۹\nنسخ .\nکتاب پیشین\n۱۶۰۰\nنسخ سدۀ ۱۱ .\n۱۵س ۶×۱۲ ، ۹۰گ ۱۲×۱۸ ، کاغذ فرنگی ـ جلد مقوا .\n۱۶۰۱\nنستعلیق سدۀ ۱۲ .\n۱۸س ۶×۱۶ ، ۱۵۶گ ۱۲×۲۱ ، کاغذ سپاهانی ـ جلد تیماج .\nکتاب یکم\nشرحی است از مؤلف یکم .",
+        199 => "۱۰۶۲\nنستعلیق ۱۰۸۸ .\n۱۹س ۵×۱۶ ، ۲۴۷گ ۱۴×۲۵ ، کاغذ سپاهانی .\nکتاب دوم\n۱۶۰۳\nنسخ ۱۲۶۲ .\n۲۱س ۹×۱۵ ، ۱۹۵گ ۱۶×۲۲ ، کاغذ فرنگی .\nمجموعه\n۱ـ رسالۀ یکم (۱-۲۰) .",
+        200 => 'آغاز کتاب دیگر ش ۱۴۱۷',
+        201 => "۲ـ رسالۀ دوم (۲۱-۴۰) .\n۱۶۰۴/۱\nنسخ سدۀ ۱۱ (ج۱) .\n۲۱س ۱۱×۱۸ ، ۴۸۹گ ۱۷×۲۶ ، کاغذ سپاهانی .\n۱۶۰۴/۲\nنسخ سدۀ ۱۲ (ج۲) .\n۲۱س ۱۱×۱۸ ، ۴۷۴گ ۱۷×۲۶ ، کاغذ فرنگی .\nکتاب پنجم",
+        202 => "۱۶۰۵\nبهمان خط و کاغذ .\nکتاب ششم\nخط مؤلف ش ۱۶۰۶\n۱۶۰۶\nنسخ ۱۱۰۰ .\n۲۰س ۱۱×۱۸ ، ۷۴گ ۱۷×۲۶ ، کاغذ فرنگی .\nخط مؤلف ش ۱۶۰۶\n۱۶۰۶\nکتاب هفتم\n۱۶۰۷\nنسخ .\n۲۰س ۱۱×۱۸ ، ۷۴گ ۱۷×۲۶ ، کاغذ فرنگی .\nکتاب هشتم",
+    ];
+
+    /** Vol. 20: the number in brackets, the work, and the copy last. */
+    private const COPY_LAST = [
+        119 => "(۱۰۶۶۴)\nکتاب الف\n(۱۰۶۶۵)\nکتاب ب\n(۱۰۶۶۶)\nکتاب ج",
+        120 => "(۱۰۶۶۷)\nکتاب یکم\nاز مؤلف یکم .\nآغاز: بسمله .\nنسخ محمد، ۱۲۰۰ .\n۹۰ برگ، ۱۵ سطر، ۱۲×۱۸ .\n(۱۰۶۶۸)\nکتاب دوم\nانجام: والسلام .\nنستعلیق، سدۀ ۱۳ .\n۴۰ برگ، ۲۰ سطر .",
+        121 => "(۱۰۶۶۹)\nمجموعه\n۱. رسالۀ یکم (۱-۱۰)\n۲. رسالۀ دوم (۱۱-۲۰)\nنسخ، سدۀ ۱۲ .\n۲۰ برگ، ۱۷ سطر .\n(۱۰۶۷۰)\nکتاب د\n(۱۰۶۷۱)\nکتاب ه",
+    ];
+
+    public function test_a_number_alone_on_its_line_has_the_copy_and_then_the_work(): void
+    {
+        $copy = $this->read(self::ALONE, '1601', 198);
+        $this->assertSame("کتاب یکم\nشرحی است از مؤلف یکم .", $copy['entry_text']);
+        $this->assertStringEndsWith('جلد تیماج .', $copy['copy_text']);
+
+        // two copies of one work: the first takes the work under the second, and keeps its own description
+        $first = $this->read(self::ALONE, '1600', 198);
+        $this->assertStringStartsWith('کتاب یکم', $first['entry_text']);
+        $this->assertStringContainsString('جلد مقوا', $first['copy_text']);
+
+        $this->assertStringStartsWith('کتاب ششم', $this->read(self::ALONE, '1605', 202)['entry_text']);
+        $this->assertSame("۱۶۰۵\nبهمان خط و کاغذ .", $this->read(self::ALONE, '1605', 202)['copy_text']);
+    }
+
+    public function test_misprints_plates_halves_and_numbers_printed_twice(): void
+    {
+        $this->assertSame('کتاب دوم', $this->read(self::ALONE, '1602', 199)['entry_text']);
+        $this->assertNull($this->read(self::ALONE, '1062', 199));
+
+        // the caption of a plate between two treatises
+        $this->assertStringNotContainsString('۱۴۱۷', $this->read(self::ALONE, '1603', 199)['entry_text']);
+        $this->assertSame("مجموعه\n۲ـ رسالۀ دوم (۲۱-۴۰) .", $this->read(self::ALONE, '1603/2', 201)['entry_text']);
+
+        $this->assertStringContainsString('(ج۱)', $this->read(self::ALONE, '1604/1', 201)['copy_text']);
+        $this->assertStringContainsString('(ج۲)', $this->read(self::ALONE, '1604/2', 201)['copy_text']);
+        $this->assertSame('کتاب پنجم', $this->read(self::ALONE, '1604/1', 201)['entry_text']);
+
+        $twice = $this->read(self::ALONE, '1606', 202);
+        $this->assertSame('کتاب هفتم', $twice['entry_text']);
+        $this->assertStringContainsString('۷۴گ', $twice['copy_text']);
+    }
+
+    public function test_a_number_in_brackets_has_the_work_and_then_the_copy(): void
+    {
+        $copy = $this->read(self::COPY_LAST, '10667', 120);
+        $this->assertSame("کتاب یکم\nاز مؤلف یکم .\nآغاز: بسمله .", $copy['entry_text']);
+        $this->assertSame("نسخ محمد، ۱۲۰۰ .\n۹۰ برگ، ۱۵ سطر، ۱۲×۱۸ .", $copy['copy_text']);
+
+        $treatise = $this->read(self::COPY_LAST, '10669/2', 121);
+        $this->assertSame("مجموعه\n۲. رسالۀ دوم (۱۱-۲۰)", $treatise['entry_text']);
+        $this->assertStringContainsString('۱۷ سطر', $treatise['copy_text']);
+    }
+
+    public function test_an_underscore_after_a_number_is_its_dash(): void
+    {
+        $pages = [42 => "* ۶۰۷۹، نستعلیق، ۲۰۰گ .\nمجموعه\n۱_ رسالۀ یکم (۱_۳۳) .\n۲_ رسالۀ دوم (۳۴_۷۵) .\n۳ـ رسالۀ سوم ."] + self::COPY_FIRST;
+        $this->assertSame("مجموعه\n۲_ رسالۀ دوم (۳۴_۷۵) .", $this->read($pages, '6079/2', 42)['entry_text']);
     }
 }

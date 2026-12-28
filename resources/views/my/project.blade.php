@@ -14,7 +14,7 @@
         share: @js($sharing), shareName: @js($sharing['public_name'] ?? auth()->user()->name), copied: '',
         async setShare(body) {
             try { this.share = await this.request(@js(route('desk.projects.share', $project)), 'PATCH', body); this.shareName = this.share.public_name ?? this.shareName }
-            catch (e) { alert('{{ __('ذخیره نشد؛ دوباره بکوشید.') }}') }
+            catch (e) { alert(e?.message || '{{ __('ذخیره نشد؛ دوباره بکوشید.') }}') }
         },
         copy(url, what) { navigator.clipboard.writeText(url); this.copied = what; setTimeout(() => this.copied = '', 2000) },
         async request(url, method, body) {
@@ -104,12 +104,15 @@
         </div>
         <p class="text-[11px] text-muted -mt-2">{{ __('هر کس این پیوند را داشته باشد پروژه را می‌بیند؛ در جست‌وجوگرها نمی‌آید. با برداشتن و دوباره زدن، پیوند تازه‌ای ساخته می‌شود و پیوند پیشین از کار می‌افتد.') }}</p>
         <div class="flex flex-wrap items-center gap-2">
-            <label class="inline-flex items-center gap-1.5"><input type="checkbox" :checked="!! share.public" @change="setShare({ public: $event.target.checked, public_name: shareName })" data-share-public> {{ __('انتشار در «فهرست‌های پژوهشگران»') }}</label>
+            <label class="inline-flex items-center gap-1.5"><input type="checkbox" :checked="!! share.public" @if(! auth()->user()->hasVerifiedEmail()) :disabled="! share.public" @endif @change="setShare({ public: $event.target.checked, public_name: shareName })" data-share-public> {{ __('انتشار در «فهرست‌های پژوهشگران»') }}</label>
             <span class="inline-flex items-center gap-1 text-xs text-muted">{{ __('با نام') }}
                 <input x-model="shareName" maxlength="150" class="w-44 text-xs border border-line-strong rounded-sm px-2 py-1 bg-paper text-ink" @change="share.public && setShare({ public_name: shareName })" data-share-name>
             </span>
             <template x-if="share.public"><a :href="share.public" class="text-xs text-cinnabar hover:underline">{{ __('دیدن فهرست عمومی ←') }}</a></template>
         </div>
+        @unless(auth()->user()->hasVerifiedEmail())
+            <p class="text-[11px] text-muted -mt-2"><a href="{{ route('verification.notice') }}" class="text-cinnabar hover:underline">{{ __('برای انتشار فهرست، نخست ایمیل خود را تأیید کنید.') }}</a></p>
+        @endunless
         <label class="inline-flex items-center gap-1.5"><input type="checkbox" :checked="share.notes" @change="setShare({ notes: $event.target.checked })" data-share-notes> {{ __('یادداشت‌های پروژه هم دیده شوند') }}</label>
         <p class="text-[11px] text-muted -mt-2">{{ __('وضعیت نشان‌ها («باید دید»، «تصویر دارم» و…) هیچ‌گاه دیده نمی‌شود. یادداشت‌هایی که در پروژه نیستند هم دیده نمی‌شوند.') }}</p>
     </section>

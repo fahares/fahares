@@ -16,7 +16,7 @@ class DeskSharingTest extends TestCase
 
     private function user(string $name = 'کاربر اشتراک'): User
     {
-        return User::create(['name' => $name, 'email' => 'share-' . uniqid() . '@example.com', 'password' => 'password123', 'role' => 'researcher']);
+        return tap(User::create(['name' => $name, 'email' => 'share-' . uniqid() . '@example.com', 'password' => 'password123', 'role' => 'researcher']), fn (User $u) => $u->markEmailAsVerified());
     }
 
     /** A project with a bookmarked work (status «تصویر دارم») and a note. */

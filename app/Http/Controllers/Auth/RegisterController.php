@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Support\AccountName;
+use App\Support\FormGuard;
 use App\Support\IntendedUrl;
 use App\Support\Phone;
 use Illuminate\Auth\Events\Registered;
@@ -26,11 +28,14 @@ class RegisterController extends Controller
 
     public function register(Request $request)
     {
+        // Bots that fill every sign-up form they find made accounts with other people's emails (step 14.858)
+        FormGuard::check($request);
+
         // The short form in the suggestion desk's sign-in dialog has no repeat field; its password can be shown instead.
         // It asks for an email and a password only (step 14.156): the name is the one typed for the credit, if any
         $fromDesk = $request->boolean('desk');
         $validated = $request->validate([
-            'name' => [$fromDesk ? 'nullable' : 'required', 'string', 'max:255'],
+            'name' => [$fromDesk ? 'nullable' : 'required', 'string', 'max:255', AccountName::rule()],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'password' => array_merge(['required', 'string', 'min:8'], $request->has('password_confirmation') ? ['confirmed'] : []),
             'affiliation' => ['nullable', 'string', 'max:255'],

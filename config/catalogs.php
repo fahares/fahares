@@ -11,7 +11,7 @@ return [
      * Counted on every page image of the sources with page text (steps 14.623 and 14.832,
      * scripts/sources/page_columns.py), the edges seen by eye. A page of a source counted by column (Kashf, Sarkis,
      * Mushar, Mosaffa) is one column of the print and stays one; tables and lists of a title and its number are not
-     * columns. Hadith-mss and Monzavi's volumes 2-10 have no page images to tell.
+     * columns. Monzavi's volumes 2-10 have no page images to tell.
      */
     'columns' => [
         'fankha' => 2,
