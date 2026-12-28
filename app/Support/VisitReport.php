@@ -306,6 +306,56 @@ final class VisitReport
             'seconds' => (float) $sum->seconds, 'pageSeconds' => (float) $read->seconds, 'scroll' => (float) $read->scroll];
     }
 
+    /**
+     * The views of the visits, each with the page before and after it in its visit (step 14.871); the same page loaded
+     * again is one step, a new search is a step of its own. The page asked for is not filtered here, since its
+     * neighbours are what is wanted.
+     */
+    private function steps(): Builder
+    {
+        $since = $this->period->since();
+        $until = $this->period->until();
+        $order = 'OVER (PARTITION BY session ORDER BY noted_at, id)';
+        $views = $this->filter->general()->apply(DB::table('page_views')->whereBetween('day', [$since, $until]), $since, $until, $this->filtered ? $this->leftOut() : [])
+            ->whereNotNull('session')->select('id', 'session', 'type', 'ref', 'noted_at')->selectRaw("LAG(type) $order AS was_type, LAG(ref) $order AS was_ref");
+        $distinct = DB::query()->fromSub($views, 'v')->whereRaw("(was_type IS NULL OR type = 'search' OR type <> was_type OR ref <> was_ref)")->select('id', 'session', 'type', 'ref', 'noted_at');
+
+        return DB::query()->fromSub(DB::query()->fromSub($distinct, 'd')->select('session', 'type', 'ref')
+            ->selectRaw("LAG(type) $order AS from_type, LAG(ref) $order AS from_ref, LEAD(type) $order AS to_type, LEAD(ref) $order AS to_ref"), 'steps');
+    }
+
+    /** kind of page => kind opened after it ('' where the visit ended) => how many times; the most opened kind first */
+    public function paths(): array
+    {
+        $paths = [];
+        foreach ($this->steps()->select('type')->selectRaw("COALESCE(to_type, '') AS next, COUNT(*) AS n")->groupBy('type', 'next')->get() as $row) {
+            $paths[$row->type][$row->next] = (int) $row->n;
+        }
+        uasort($paths, fn ($a, $b) => array_sum($b) <=> array_sum($a));
+
+        return $paths;
+    }
+
+    /** The visits that searched: how many, those that opened a record right from the results, searches and records opened in all */
+    public function searching(): array
+    {
+        $visits = $this->steps()->where('type', 'search')->select('session')
+            ->selectRaw("COUNT(*) AS searches, SUM(COALESCE(to_type, '') NOT IN ('', 'search', 'page')) AS opened, SUM(to_type IS NULL) AS ended")->groupBy('session');
+        $row = DB::query()->fromSub($visits, 's')->selectRaw('COUNT(*) AS n, SUM(opened > 0) AS found, SUM(searches) AS searches, SUM(opened) AS opened, SUM(ended) AS ended')->first();
+
+        return array_map(intval(...), (array) $row);
+    }
+
+    /** The pages opened right before ('from') or after ('to') the page asked for, as rows of type, ref, views */
+    public function beside(string $side, int $limit): Collection
+    {
+        [$type, $ref] = $this->filter->page;
+
+        return $this->steps()->where('type', $type)->where('ref', $ref)->whereNotNull("{$side}_type")
+            ->select(["{$side}_type AS type", "{$side}_ref AS ref"])->selectRaw('COUNT(*) AS views')
+            ->groupBy("{$side}_type", "{$side}_ref")->orderByDesc('views')->orderBy("{$side}_ref")->limit($limit)->get();
+    }
+
     /** kind of page => its mean seconds in view and depth, for kinds with a few measured views */
     public function reading(): Collection
     {

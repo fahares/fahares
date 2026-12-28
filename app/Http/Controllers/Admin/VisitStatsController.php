@@ -53,6 +53,22 @@ class VisitStatsController extends Controller
         'profile' => 'حساب من',
         'my.suggestions' => 'پیشنهادهای من',
         'notifications.index' => 'اعلان‌ها',
+        'notifications.settings' => 'تنظیم اعلان‌ها',
+        'contributors.show' => 'صفحۀ مشارکت‌کننده',
+        'contribute.show' => 'یک پرسش مشارکت',
+        'guide.contribute' => 'راهنمای مشارکت',
+        'account.complete' => 'تکمیل حساب',
+        'verification.notice' => 'تأیید رایانامه',
+        'password.request' => 'فراموشی گذرواژه',
+        'password.reset' => 'گذرواژۀ تازه',
+        'desk' => 'میز پژوهش',
+        'desk.projects.show' => 'طرح پژوهشی',
+        'my.messages' => 'پیام‌های من',
+        'my.messages.show' => 'یک پیام',
+        'lists.index' => 'فهرست‌های پژوهشگران',
+        'list-stats' => 'آمار یک فهرست',
+        'thanks' => 'سپاس‌گزاری',
+        'sources.annotations' => 'تعلیقات یک منبع',
     ];
 
     /** The pages counted by their content too: route name => heading */
@@ -68,6 +84,7 @@ class VisitStatsController extends Controller
         'content' => 'محتوا',
         'audience' => 'مخاطبان',
         'behaviour' => 'رفتار و ربات‌ها',
+        'paths' => 'مسیرها',
         'live' => 'هم‌اکنون',
     ];
 
@@ -120,6 +137,7 @@ class VisitStatsController extends Controller
             'content' => $this->content($request, $report, $sharesCompare ? $before : null, $whole),
             'audience' => $this->audience($report, $sharesNow, $sharesPast),
             'behaviour' => $this->behaviour($report),
+            'paths' => ['paths' => $report->paths(), 'searching' => $report->searching()],
             'live' => $this->live($filter),
             'page' => $this->page($report, $now, $past),
             default => $this->overview($report, $now, $past, $sharesNow, $sharesPast),
@@ -172,6 +190,8 @@ class VisitStatsController extends Controller
                 ['name' => 'بازدیدکننده', 'data' => array_column($daily, 'visitors'), 'color' => 1],
             ]),
             'fromBars' => array_map(fn ($bar) => ['share' => 100 * $bar['n'] / $all, 'color' => $bar['color'] === 'inside' ? null : $bar['color']] + $bar, $from),
+            'pagesBefore' => $this->named($report->beside('from', 10)),
+            'pagesAfter' => $this->named($report->beside('to', 10)),
             'siteBars' => $this->bars($entries['sites'], array_sum($entries['sites']), 15),
             'countryBars' => $this->bars($this->countryViews($report->breakdown('_country')), $report->whole(), 12),
             'deviceBars' => $this->bars($report->breakdown('_device')->mapWithKeys(fn ($n, $ref) => [VisitFilter::DEVICES[$ref] => $n])->all(), $report->whole(), 2),
@@ -241,6 +261,13 @@ class VisitStatsController extends Controller
             $hours[] = [self::WEEK[$d], ...$row];
         }
 
+        $steps = [];
+        foreach ($report->paths() as $type => $next) {
+            foreach ($next as $to => $n) {
+                $steps[] = [PageViews::TYPE_LABELS[$type] ?? $type, $to === '' ? 'پایان نشست' : (PageViews::TYPE_LABELS[$to] ?? $to), $n];
+            }
+        }
+
         $sheets = [
             'گزارش' => [['مورد', 'مقدار'], $about],
             'روزها' => [['روز', 'میلادی', 'بازدید', 'بازدیدکننده', 'برآورد'], collect($report->daily())
@@ -254,6 +281,7 @@ class VisitStatsController extends Controller
             'دستگاه و کاربر' => [['مورد', 'بازدید'], $pairs($report->breakdown('_device')->union($report->breakdown('_member'))->mapWithKeys(fn ($n, $ref) => [$names[$ref] => $n])
                 ->union($report->breakdown('_locale')->mapWithKeys(fn ($n, $code) => ['زبان: ' . config("locales.supported.$code.name", $code) => $n])))],
             'مرورگر و سیستم‌عامل' => [['مورد', 'بازدید'], $pairs($report->facts('browser')->union($report->facts('os')))],
+            'مسیرها' => [['از', 'به', 'بار'], $steps],
             'ساعت‌ها' => [['روز هفته', ...range(0, 23)], $hours],
         ];
 
