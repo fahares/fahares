@@ -70,7 +70,7 @@ class ProfileController extends Controller
     private function validated(Request $request, bool $withAffiliation): array
     {
         $validated = $request->validate(array_filter([
-            'name' => ['required', 'string', 'max:255'],
+            'name' => ['required', 'string', 'max:255', \App\Support\AccountName::rule()],
             'affiliation' => $withAffiliation ? ['nullable', 'string', 'max:255'] : null,
             'phone' => ['nullable', 'string', 'max:40', Phone::rule()],
         ]), ['name.required' => __('نام و نام خانوادگی الزامی است.')]);

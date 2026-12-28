@@ -20117,3 +20117,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **کاربرد:** `RegisterController::register` پیش از اعتبارسنجی `check()` را صدا می‌زند، برای صفحه و پنجرۀ میز (`desk=1`). `ContactController` پیام‌ها و کلیدهای خطای پیشین خود را دارد و تنها `waited()` را به کار می‌برد.
 - **هنگام استقرار:** صفحه‌ای که پیش از استقرار باز شده `started` ندارد و ثبت‌نام از آن با «صفحه را دوباره باز کنید» رد می‌شود.
 - **آزمون:** `RegisterBotGuardTest`؛ آزمون‌های دیگر ثبت‌نام فیلدها را از `TestCase::openedForm()` می‌گیرند.
+
+### گام ۱۴.۸۶۱: `AccountName`
+- **[AccountName](../app/Support/AccountName.php):** `rule()` نام دارای `http:`، `www.`، پیوند Markdown یا دامنه با پسوند رایج را رد می‌کند («Dr.Smith» پذیرفته است)؛ در `RegisterController` و `ProfileController`. `forMail()` نشانه‌های Markdown و HTML را برمی‌دارد، نام را به ۶۰ نویسه می‌برد و به‌جای نام دارای نشانی (مانند نام رسیده از گوگل) «پژوهشگر» می‌نویسد؛ در `VerifyEmail` و `ResetPassword` (`AppServiceProvider`).
+- **علت:** خط‌های `MailMessage` به‌صورت Markdown خوانده می‌شود و `[متن](نشانی)` در نام، پیوند واقعی می‌شد.
+- **`ProjectsController::share`:** `public=true` بی ایمیل تأییدشده ۴۰۳ با پیام می‌دهد؛ قالب پروژه گزینه را خاموش و پیوند تأیید را نشان می‌دهد.
+- **آزمون:** `AccountNameTest`.
