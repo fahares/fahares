@@ -20141,6 +20141,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **دام:** `pdfimages` پس از تکۀ ۹۹۹ نام چهاررقمی می‌دهد و ترتیب الفبایی نام‌ها برگ‌ها را به هم می‌ریزد؛ باید عددی مرتب شوند.
 - **پیکربندی:** `viewer` با `last_pages` ج ۲ تا ۱۲ و `missing [7 => [2, 4]]`. `columns` عوض نشد.
 - **ترتیب پروداکشن:** ۱. فرستادن تصویرها به `storage/app/public/catalogs/hadith-mss` پیش از انتشار؛ ۲. انتشار؛ ۳. با اجازۀ کاربر، `apply_step14_860.php` با `prod-run`: برداشتن کلید `images` از `metadata`، `facsimile_code = null` برای ج ۱، و `page_last` ج ۷، ۱۰ و ۱۲ (۵۳۶، ۶۲۴، ۶۳۵). پشتیبان را خودش در `/tmp/before_step14_860.json` می‌نویسد.
+- **پروداکشن (۷ دی ۱۴۰۵):** هر سه انجام شد. پشتیبان سطرهای پیشین: `backups/step13/before_step14_860_prod_20261228.json` (md5 `06cdf9b606fcd1fc7431e9a23ff9cf42`).
 
 ### گام ۱۴.۸۶۱: `AccountName`
 - **[AccountName](../app/Support/AccountName.php):** `rule()` نام دارای `http:`، `www.`، پیوند Markdown یا دامنه با پسوند رایج را رد می‌کند («Dr.Smith» پذیرفته است)؛ در `RegisterController` و `ProfileController`. `forMail()` نشانه‌های Markdown و HTML را برمی‌دارد، نام را به ۶۰ نویسه می‌برد و به‌جای نام دارای نشانی (مانند نام رسیده از گوگل) «پژوهشگر» می‌نویسد؛ در `VerifyEmail` و `ResetPassword` (`AppServiceProvider`).
