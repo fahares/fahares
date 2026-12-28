@@ -1,7 +1,7 @@
 @php
     use App\Support\Fa;
     use App\Support\PageViews;
-    $time = fn (float $s) => $s >= 60 ? Fa::digits((int) floor($s / 60)) . ' دقیقه و ' . Fa::digits((int) $s % 60) . ' ثانیه' : Fa::digits((int) round($s)) . ' ثانیه';
+    $time = fn (float $s) => App\Http\Controllers\Admin\VisitStatsController::duration($s);
     $decimal = fn (float $n) => Fa::digits(str_replace('.', '٫', (string) round($n, 1)));
 @endphp
 @if($visits['n'])

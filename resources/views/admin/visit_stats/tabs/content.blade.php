@@ -7,7 +7,7 @@
     @if($movers)
         <div class="grid gap-4 lg:grid-cols-2 items-start">
             @foreach($movers as $title => $pages)
-                <x-admin.visits.pages :title="'صفحه‌های ' . $title" :pages="$pages" note="بازدید در دورۀ پیش و در این دوره." />
+                <x-admin.visits.pages :title="'صفحه‌های ' . $title" :pages="$pages" :report="$link" note="بازدید در دورۀ پیش و در این دوره." />
             @endforeach
         </div>
     @endif
@@ -24,7 +24,7 @@
                     <a href="{{ $link(['kind' => $type]) }}" class="text-xs text-cinnabar hover:underline">بیشتر</a>
                 @endif
             </div>
-            <x-admin.visits.items :items="$items" :head="PageViews::TYPE_LABELS[$type]" :search="(bool) $kind" />
+            <x-admin.visits.items :items="$items" :head="PageViews::TYPE_LABELS[$type]" :search="(bool) $kind" :type="$type" :report="$link" />
         </section>
     @endforeach
     @foreach($details as $heading => $items)
