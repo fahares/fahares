@@ -664,6 +664,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/search-stats', [AdminSearchStatsController::class, 'index'])->middleware('can:search.stats')->name('search-stats.index');
     // Which pages and records people open (backlog item 103)
     Route::get('/visit-stats', [\App\Http\Controllers\Admin\VisitStatsController::class, 'index'])->middleware('can:visits.stats')->name('visit-stats.index');
+    Route::get('/visit-stats/export', [\App\Http\Controllers\Admin\VisitStatsController::class, 'export'])->middleware(['can:visits.stats', 'throttle:10,1'])->name('visit-stats.export');
     // Members and the site's health (step 14.535): counts only, under the visit stats' permission
     Route::get('/member-stats', [\App\Http\Controllers\Admin\MemberStatsController::class, 'index'])->middleware('can:visits.stats')->name('member-stats.index');
 

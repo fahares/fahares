@@ -185,4 +185,56 @@ class StatementProjectionTest extends TestCase
         $this->assertSame(0, DB::table('manuscript_people')->where('manuscript_id', $copy->id)->count());
         $this->assertSame(0, Entity::for($copy)->projected_version);
     }
+
+    public function test_a_property_at_the_stage_live_is_written_from_the_statements_when_the_entity_is_refreshed(): void
+    {
+        $zayd = $this->person('زید بن علی');
+        $amr = $this->person('عمرو');
+        $copy = $this->copy(['scribe_id' => $zayd->id, 'scribe_name' => 'زید بن علی', 'is_bika' => false]);
+        DB::table('manuscript_people')->where('manuscript_id', $copy->id)->where('person_id', $zayd->id)->update(['note' => 'نیمۀ نخست']);
+        $entry = $this->entry($copy, primary: true);
+        $this->says($entry, 'زید بن علی', $zayd, 1, ['raw_text' => 'زید بن علی و عمرو']);
+        $this->says($entry, 'عمرو', $amr, 2, ['raw_text' => 'زید بن علی و عمرو']);
+        $entity = Entity::for($copy);
+
+        // at the stage «shadow» a refresh writes nothing
+        (new \App\Statements\Refresh())->entity($entity);
+        $this->assertSame('زید بن علی', $copy->fresh()->scribe_name);
+        $this->assertSame(1, DB::table('manuscript_people')->where('manuscript_id', $copy->id)->count());
+
+        config(['statements.live' => ['scribe']]);
+        (new \App\Statements\Refresh())->entity($entity);
+
+        $this->assertSame('زید بن علی و عمرو', $copy->fresh()->scribe_name);
+        $rows = DB::table('manuscript_people')->where('manuscript_id', $copy->id)->where('role', 'scribe')->orderBy('position')->get();
+        $this->assertSame([$zayd->id, $amr->id], $rows->pluck('person_id')->all());
+        // the row that stays keeps what the statements do not hold
+        $this->assertSame('نیمۀ نخست', $rows[0]->note);
+        $this->assertSame([], (new Projector())->differences($entity));
+        $log = \App\Models\AuditLog::query()->where('action', 'projection')->where('auditable_id', $copy->id)->sole();
+        $this->assertSame('زید بن علی', $log->old_values['scribe_name']);
+
+        // nothing differs now: a second refresh writes nothing
+        (new \App\Statements\Refresh())->entity($entity);
+        $this->assertSame(1, \App\Models\AuditLog::query()->where('action', 'projection')->count());
+    }
+
+    public function test_a_live_property_takes_a_reviewers_decision_to_the_columns_at_once(): void
+    {
+        config(['statements.live' => ['scribe']]);
+        $zayd = $this->person('زید بن علی');
+        $copy = $this->copy(['scribe_name' => 'عمرو']);
+        $first = $this->says($this->entry($copy, primary: true), 'عمرو');
+        $second = $this->says($this->entry($copy), 'زید بن علی', $zayd);
+        $entity = Entity::for($copy);
+        (new \App\Statements\Refresh())->entity($entity);
+
+        $statement = \App\Models\Statement::query()->findOrFail($second->fresh()->statement_id);
+        $this->gateway->judge($statement, \App\Models\Judgement::ACCEPT, null);
+        (new \App\Statements\Refresh())->entity($entity->fresh());
+
+        $this->assertSame([$zayd->id, false], [$copy->fresh()->scribe_id, (bool) $copy->fresh()->is_bika]);
+        $this->assertSame([$zayd->id], DB::table('manuscript_people')->where('manuscript_id', $copy->id)->where('role', 'scribe')->pluck('person_id')->all());
+        $this->assertNotNull($first->fresh());
+    }
 }
