@@ -28,11 +28,11 @@ class MachineTranslationFolioSidesCommand extends Command
     private const DIGITS = '0-9٠-٩۰-۹';
 
     /** A number, then «و», «ظ», «ر» or «پ», then no letter or number: «12ظ», «6و-7ظ», «(44و)», «30ر» */
-    private const MARK = '/([' . self::DIGITS . ']+)\s?([وظرپ])(?![\p{L}\p{M}' . self::DIGITS . '])/u';
+    private const MARK = '/([' . self::DIGITS . ']+)[\s\x{200C}]?([وظرپ])(?![\p{L}\p{M}' . self::DIGITS . '])/u';
 
     private const SQL_MARK = '[0-9٠-٩۰-۹] ?(ظ|و|ر|پ)';
 
-    private const SQL_SIDE = '[0-9٠-٩۰-۹] ?(ر|پ)';
+    private const SQL_SIDE = '[0-9٠-٩۰-۹][ ‌]?(ر|پ|ب|r|v|a|b)';
 
     private array $count = ['rows' => 0, 'changed' => 0, 'marks' => 0, 'corrected' => 0, 'unconfirmed' => 0, 'no_source' => 0, 'by_a_person' => 0, 'verso_left' => 0];
 
@@ -48,11 +48,12 @@ class MachineTranslationFolioSidesCommand extends Command
             $notes[MachineTranslations::hash((string) $note->text)] ??= (string) $note->text;
         }
         // and of the note lists of the older catalogues, kept in the copy's metadata (step 14.666)
-        foreach (DB::table('manuscripts')->where('metadata', 'regexp', self::SQL_SIDE)->orderBy('id')->select('id', 'metadata')->cursor() as $copy) {
+        // (the JSON may keep its letters as \uXXXX, so the texts are not searched for a side in SQL)
+        foreach (DB::table('manuscripts')->where('metadata', 'regexp', 'residual_notes|editorial_notes')->orderBy('id')->select('id', 'metadata')->cursor() as $copy) {
             $metadata = json_decode((string) $copy->metadata, true) ?: [];
             foreach (['residual_notes', 'editorial_notes'] as $key) {
                 foreach ((array) ($metadata[$key] ?? []) as $text) {
-                    if (is_string($text) && trim($text) !== '') {
+                    if (is_string($text) && trim($text) !== '' && self::sides($text) !== []) {
                         $notes[MachineTranslations::hash($text)] ??= $text;
                     }
                 }
@@ -115,6 +116,12 @@ class MachineTranslationFolioSidesCommand extends Command
                 return $m[0];
             }
             $side = $recto && $verso ? $written : ($recto ? 'ر' : 'پ');
+            if ($side !== $written && $m[2] === 'و' && $m[0] !== $m[1] . $m[2]) {
+                // «146 و 147»: a «و» standing apart that the text does not have as a recto is the Arabic «and»
+                $missed++;
+
+                return $m[0];
+            }
             $corrected += (int) ($side !== $written);
             $marks++;
 
@@ -141,16 +148,20 @@ class MachineTranslationFolioSidesCommand extends Command
     }
 
     /**
-     * The folio sides a Persian text names: «53ر» and «111پ» as keys, digits in Latin.
+     * The folio sides a text of a cataloguer names: «53ر» and «111پ» as keys, digits in Latin. The side is «ر» or «پ»
+     * after the number (a space or a half-space may stand between), or, right after the number, «ب» for the verso and
+     * the Latin «r», «a» / «v», «b» of a catalogue in English («fol. 241v», «439b»).
      *
      * @return array<string, true>
      */
     public static function sides(string $text): array
     {
-        preg_match_all('/([' . self::DIGITS . ']+)\s?([رپ])(?![\p{L}\p{M}])/u', $text, $found, PREG_SET_ORDER);
+        $number = '([' . self::DIGITS . ']+)';
+        preg_match_all('/' . $number . '[\s\x{200C}]?([رپ])(?![\p{L}\p{M}])|' . $number . '([بrvab])(?![\p{L}\p{M}])/u', $text, $found, PREG_SET_ORDER);
         $sides = [];
         foreach ($found as $m) {
-            $sides[self::latin($m[1]) . $m[2]] = true;
+            $letter = $m[2] !== '' ? $m[2] : $m[4];
+            $sides[self::latin($m[2] !== '' ? $m[1] : $m[3]) . (in_array($letter, ['ر', 'r', 'a'], true) ? 'ر' : 'پ')] = true;
         }
 
         return $sides;
