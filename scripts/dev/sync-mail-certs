@@ -1,0 +1,68 @@
+#!/bin/bash
+# Copies the renewed Let's Encrypt certificate of mail.fahares.net from the web proxy (Coolify's Traefik) to the
+# mail server, and restarts the mail server only when the certificate has changed.
+# Usage: sync-mail-certs.sh [--dry-run]
+set -euo pipefail
+umask 077
+
+HOST=mail.fahares.net
+ACME=/data/coolify/proxy/acme.json
+SSL=/data/mailserver/config/ssl
+CONTAINER=fahares_mailserver
+IMAGE=alpine
+
+log() { echo "$(date '+%F %T') $*"; }
+die() { log "ERROR: $*"; exit 1; }
+fp()  { openssl x509 -noout -fingerprint -sha256; }
+served() {
+    echo Q | timeout 15 openssl s_client -connect 127.0.0.1:465 -servername "$HOST" 2>/dev/null | fp 2>/dev/null || true
+}
+
+work=$(mktemp -d /dev/shm/mailcert.XXXXXX)
+trap 'rm -rf "$work"' EXIT
+
+docker run --rm --network none -v "$ACME":/acme.json:ro "$IMAGE" cat /acme.json | python3 -c '
+import base64, json, sys
+host, out = sys.argv[1:]
+for resolver in json.load(sys.stdin).values():
+    for c in resolver.get("Certificates") or []:
+        if c["domain"]["main"] == host:
+            open(out + "/cert.pem", "wb").write(base64.b64decode(c["certificate"]))
+            open(out + "/key.pem", "wb").write(base64.b64decode(c["key"]))
+            sys.exit(0)
+sys.exit("no certificate for " + host + " in acme.json")
+' "$HOST" "$work" || die "could not read the certificate from the proxy"
+
+openssl x509 -in "$work/cert.pem" -noout -checkend 86400 >/dev/null || die "the proxy's certificate is expired or about to"
+[ "$(openssl x509 -in "$work/cert.pem" -noout -pubkey)" = "$(openssl pkey -in "$work/key.pem" -pubout)" ] \
+    || die "certificate and key do not match"
+
+new=$(fp < "$work/cert.pem")
+until=$(openssl x509 -in "$work/cert.pem" -noout -enddate)
+if [ "$new" = "$(fp < "$SSL/cert.pem")" ] && [ "$new" = "$(served)" ]; then
+    log "up to date ($until)"
+    exit 0
+fi
+
+if [ "${1:-}" = "--dry-run" ]; then
+    log "would install the new certificate ($until)"
+    exit 0
+fi
+
+stamp=$(date +%Y%m%d-%H%M%S)
+tar -C "$work" -cf - cert.pem key.pem | docker run --rm -i --network none -v "$SSL":/ssl "$IMAGE" sh -ec "
+    umask 077
+    mkdir /ssl/bak-$stamp
+    cp -p /ssl/cert.pem /ssl/key.pem /ssl/bak-$stamp/
+    mkdir /ssl/new && tar -C /ssl/new -xf - && chown 0:0 /ssl/new/*.pem
+    chmod 644 /ssl/new/cert.pem && chmod 600 /ssl/new/key.pem
+    mv /ssl/new/key.pem /ssl/key.pem && mv /ssl/new/cert.pem /ssl/cert.pem && rmdir /ssl/new
+" || die "could not write the certificate"
+log "installed ($until), old one in $SSL/bak-$stamp; restarting $CONTAINER"
+docker restart "$CONTAINER" >/dev/null
+
+for _ in $(seq 1 30); do
+    sleep 5
+    if [ "$(served)" = "$new" ]; then log "the mail server presents the new certificate"; exit 0; fi
+done
+die "the mail server does not present the new certificate after the restart"
