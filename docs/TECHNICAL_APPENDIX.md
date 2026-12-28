@@ -20167,3 +20167,4 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۸۶۵: برگه‌های `hadith-mss`، ج ۱
 - **فایل‌ها:** `v01.pdf` (md5 `bf513b8ce07fbadadfc9e3dd6356fd1c`، برگ = صفحه، ۵۵۴)، ساخت با همان `build_pages.py … 1`، `images-v01.md5` (۳۰ مگابایت). `v01-front.pdf` (۷۶ برگ): شناسنامه، مقدمه، مآخذ و نام کتابخانه‌ها با شماره‌گذاری جدا؛ به کار نرفت.
 - **ترتیب پروداکشن:** ۱. `v01` به `storage/app/public/catalogs/hadith-mss/v01`؛ ۲. انتشار؛ ۳. `apply_step14_865.php` با `prod-run`: `facsimile_code = 'hadith-mss'` و `page_last` از ۴۹۲ به ۵۵۴ برای ج ۱.
+- **پروداکشن (۷ دی ۱۴۰۵):** هر سه انجام شد. پشتیبان سطر پیشین: `backups/step13/before_step14_865_prod_20261228.json` (md5 `ddcc51fc13f655aab8827d6183a9c6b0`).
