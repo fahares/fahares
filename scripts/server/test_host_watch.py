@@ -2,6 +2,7 @@
 import importlib.util
 import json
 import os
+import socket
 import tempfile
 import types
 import unittest
@@ -56,6 +57,22 @@ class Parts(unittest.TestCase):
         # a container left from the last deploy beside the new one
         self.assertEqual([], self.keys(hw.containers, rows(("app-0", hw.APP_IMAGE + ":latest", "exited", "Exited (0)"))))
         self.assertEqual(["docker"], self.keys(hw.containers, "", 1))
+
+    def test_site_is_asked_of_this_host(self):
+        def answer(status):
+            ours, theirs = socket.socketpair()
+            theirs.sendall(f"HTTP/1.1 {status} X\r\nContent-Length: 0\r\n\r\n".encode())
+            with theirs, mock.patch.object(hw, "connect", return_value=ours):
+                found = [p["key"] for p in hw.site()]
+                return found, theirs.recv(999).decode()
+        found, request = answer(200)
+        self.assertEqual([], found)
+        self.assertIn("Host: fahares.net", request)
+        self.assertEqual(["site"], answer(503)[0])
+        with mock.patch.object(hw.socket, "create_connection", side_effect=ConnectionRefusedError("no")) as c:
+            self.assertEqual(["site"], [p["key"] for p in hw.site()])
+            self.assertEqual("127.0.0.1", c.call_args.args[0][0])
+            self.assertEqual({f"cert:{h}" for h, _ in hw.CERTS}, {p["key"] for p in hw.certificates()})
 
     def test_memory(self):
         with tempfile.NamedTemporaryFile("w") as f:

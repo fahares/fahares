@@ -18,6 +18,7 @@ Needs no root: the user must be in the docker group. State: $HOST_WATCH_STATE (~
 """
 import datetime as dt
 import fcntl
+import http.client
 import json
 import os
 import re
@@ -42,7 +43,10 @@ APP_IMAGE = "ghcr.io/fahares/fahares"
 # Must be there; any other container is told of only when it exists and is stopped or unhealthy
 ESSENTIAL = ["coolify-proxy", "ywghcqimp5628ge4tygusi8q", "fahares-meilisearch", "fahares_mailserver"]
 CERTS = [("fahares.net", 443), ("coolify.fahares.net", 443), ("mail.fahares.net", 465)]
-SITE = "https://fahares.net/up"
+SITE = ("fahares.net", "/up")
+# The site and the certificates are asked of this host itself, not by DNS: in an outage the domain points for a while to
+# Cloudflare (step 14.406), which has its own certificate and answers a script with 403
+HERE = "127.0.0.1"
 
 
 def run(*command, timeout=60):
@@ -93,24 +97,39 @@ def containers():
         yield problem(f"container:{name}", f"کانتینر {name} وجود ندارد.", 1, True)
 
 
-def site():
+def connect(host, port, timeout=15):
+    """A TLS connection to this host under one of its names, with the certificate verified for that name"""
+    raw = socket.create_connection((HERE, port), timeout=timeout)
     try:
-        with urllib.request.urlopen(SITE, timeout=20) as answer:
-            if answer.status == 200:
-                return
-            why = str(answer.status)
-    except Exception as error:
-        why = str(error)
-    yield problem("site", f"سایت پاسخ درست نمی‌دهد ({SITE}): {why}", 1, True)
+        return ssl.create_default_context().wrap_socket(raw, server_hostname=host)
+    except BaseException:
+        raw.close()
+        raise
+
+
+def site():
+    host, path = SITE
+    try:
+        connection = http.client.HTTPSConnection(host, timeout=20)
+        connection.sock = connect(host, 443, 20)
+        try:
+            connection.request("GET", path, headers={"User-Agent": "fahares-host-watch"})
+            status = connection.getresponse().status
+        finally:
+            connection.close()
+        if status == 200:
+            return
+        why = str(status)
+    except (OSError, http.client.HTTPException) as error:
+        why = str(error) or type(error).__name__
+    yield problem("site", f"سایت روی سرور پاسخ درست نمی‌دهد (https://{host}{path}): {why}", 1, True)
 
 
 def certificates():
     for host, port in CERTS:
         try:
-            context = ssl.create_default_context()
-            with socket.create_connection((host, port), timeout=15) as raw:
-                with context.wrap_socket(raw, server_hostname=host) as tls:
-                    ends = ssl.cert_time_to_seconds(tls.getpeercert()["notAfter"])
+            with connect(host, port) as tls:
+                ends = ssl.cert_time_to_seconds(tls.getpeercert()["notAfter"])
         except ssl.SSLCertVerificationError as error:
             yield problem(f"cert:{host}", f"گواهی {host} پذیرفته نیست: {error.verify_message}", 1)
             continue
