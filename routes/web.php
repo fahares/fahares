@@ -502,6 +502,11 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         Route::get('/date-conflicts', [\App\Http\Controllers\Admin\DateConflictController::class, 'index'])->name('date-conflicts.index');
         Route::post('/date-conflicts/{conflict}/dismiss', [\App\Http\Controllers\Admin\DateConflictController::class, 'dismiss'])->name('date-conflicts.dismiss');
         Route::post('/date-conflicts/{conflict}/reopen', [\App\Http\Controllers\Admin\DateConflictController::class, 'reopen'])->name('date-conflicts.reopen');
+        // What the statements of the scribe leave for a reviewer (backlog item 206, step 14.853)
+        Route::get('/statement-review', [\App\Http\Controllers\Admin\StatementReviewController::class, 'index'])->name('statement-review.index');
+        Route::post('/statement-review/{item}/judge', [\App\Http\Controllers\Admin\StatementReviewController::class, 'judge'])->whereNumber('item')->name('statement-review.judge');
+        Route::post('/statement-review/{item}/close', [\App\Http\Controllers\Admin\StatementReviewController::class, 'close'])->whereNumber('item')->name('statement-review.close');
+        Route::post('/statement-review/{item}/reopen', [\App\Http\Controllers\Admin\StatementReviewController::class, 'reopen'])->whereNumber('item')->name('statement-review.reopen');
     });
     // readers' public notes on the sources' text (step 14.582, backlog item 118)
     Route::middleware('can:notes.review')->group(function () {

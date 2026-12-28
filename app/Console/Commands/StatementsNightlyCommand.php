@@ -48,9 +48,15 @@ class StatementsNightlyCommand extends Command
                 $this->step('statements:fill', ['property' => 'scribe', '--catalogue' => $catalogue->code, '--reader' => $catalogue->reader]);
             }
         }
+        // a record removed by code that did not tell the model: its entity is built again, to say nothing
+        if ($removed = (new \App\Statements\Gateway())->removedRecords()) {
+            $this->line("{$removed} entity(ies) of a removed record marked to be built again.");
+        }
         $this->step('statements:rebuild');
 
-        $entities = Entity::query()->where('type', Entity::MANUSCRIPT)->whereNull('merged_into_id');
+        $entities = Entity::query()->where('type', Entity::MANUSCRIPT)->whereNull('merged_into_id')
+            // a removed copy has no columns to compare
+            ->whereIn('record_id', DB::table('manuscripts')->select('id'));
         if (! $this->option('all')) {
             // what was rebuilt or attested since the last night, and what differed before
             $entities->where(fn ($q) => $q->where('updated_at', '>=', $started->copy()->subHours(25))
@@ -62,12 +68,18 @@ class StatementsNightlyCommand extends Command
             $tally = ['compared' => $tally['compared'] + $one['compared'], 'new' => array_merge($tally['new'], $one['new']),
                 'open' => $tally['open'] + $one['open'], 'resolved' => $tally['resolved'] + $one['resolved']];
         });
+        $tally['resolved'] += $log->closeRemoved();
+        $list = (new \App\Statements\ReviewList())->sweep('scribe');
+        $this->line("review list: {$list['found']} found, {$list['new']} new, {$list['gone']} gone");
         if ($this->option('baseline')) {
             $this->info($log->baseline() . ' difference(s) marked as read: the baseline.');
         }
 
         $this->info(sprintf('%d copies compared: %d new difference(s), %d seen before, %d gone. Standing now: %d, of them %d since the baseline.',
             $tally['compared'], count($tally['new']), $tally['open'], $tally['resolved'], ShadowLog::open()->count(), ShadowLog::unexplained()->count()));
+        if ($decided = ShadowLog::byReviewer()->count()) {
+            $this->line("{$decided} more differ by a reviewer's decision on the statements' page.");
+        }
         if ($tally['new'] !== [] && ! $this->option('baseline')) {
             $copies = Entity::query()->whereIn('id', array_slice($tally['new'], 0, 50))->pluck('record_id')->implode(', ');
             $this->warn('new: copies ' . $copies . (count($tally['new']) > 50 ? ', …' : ''));

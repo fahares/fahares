@@ -46,7 +46,10 @@ final class Rebuild
             $entity = Entity::query()->lockForUpdate()->findOrFail($entity->id);
             $version = $entity->statements_version;
 
-            $attestations = $entity->merged_into_id ? collect() : $this->attestations($entity);
+            // an entity that stands for another now, or whose record was removed, says nothing of its own: its
+            // attestations stay, and speak again when the merge is undone or the record restored (step 14.854)
+            $silent = $entity->merged_into_id || ($entity->record_id && isset(Entity::MODELS[$entity->type]) && $entity->record() === null);
+            $attestations = $silent ? collect() : $this->attestations($entity);
             $keys = $this->keys($attestations);
             /** @var Collection<int, Statement> $statements */
             $statements = Statement::query()->where('subject_entity_id', $entity->id)->get()->keyBy('id');
