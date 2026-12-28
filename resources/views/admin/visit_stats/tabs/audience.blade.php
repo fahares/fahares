@@ -5,6 +5,8 @@
     $week = App\Http\Controllers\Admin\VisitStatsController::WEEK;
     $later = 'از انتشار این نسخه ثبت می‌شود و هنوز داده‌ای ندارد.';
 @endphp
+<x-admin.visits.map :views="$mapViews" :link="$link" :chosen="$filter->country" :note="$mapNote" />
+
 <div class="grid gap-4 lg:grid-cols-2 items-start">
     <x-admin.visits.bars title="کشور بازدیدکننده" :bars="$countryBars"
         :note="'از روی نشانی IP، با پایگاه DB-IP روی سرور' . ($geoipVersion ? ' (نسخۀ ' . Fa::digits($geoipVersion) . ')' : '') . '. بازدیدهای پیش از آغاز ثبت کشور «نامعلوم»اند.' . ($geoipVersion === null ? ' پایگاه اکنون در دسترس نیست.' : '')">

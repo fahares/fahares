@@ -20200,3 +20200,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سنجش:** اجرای دوم `take-texts` و `retext --changed` هر دو منبع ۰؛ `fahares:reviewed-drift` پاک؛ در لاگ ممیزی تنها همین دو منبع.
 - **فایل‌ها و دستورهای پروداکشن:** `ocr-claude/load/razavi_vNN.jsonl.gz` (۱۱) و `sepahsalar_vNN.jsonl.gz` (۳) با md5. `sources:import-pages razavi|sepahsalar <فایل> --volume=N --extractor=razavi|sepahsalar`، سپس `sources:take-texts catalogue-86c8a806d584 --by-title` (۱۱٬۹۸۱) و `sources:take-texts catalogue-0ebf22c6bcd9 --by-title --shift=5:139-190:111` (۴٬۵۵۳).
 - **آزمون:** `RazaviCatalogueTest`، `SepahsalarCatalogueTest`.
+
+### گام ۱۴.۸۷۵: نقشۀ کشورها
+- **داده:** `ne_50m_admin_0_countries.geojson` از Natural Earth 5.1.2 (مالکیت عمومی، ۳ مگابایت، sha256 ‏`3e458fc0…`). `scripts/dev/world-map` آن را به `resources/data/world-map.json` (۱۴۳ کیلوبایت، فشرده ۵۴) بدل می‌کند: مسیر SVG هر کشور با کد ISO، تصویر Equal Earth، ساده‌سازی Douglas–Peucker، بی جنوبگان. سرزمین‌های بی کد (سومالی‌لند، قبرس شمالی) رنگ خنثا دارند.
+- **نمایش:** `<x-admin.visits.map>` یک SVG بی جاوااسکریپت می‌سازد؛ پله‌ها در `WorldMap::STEPS`.
+- **نامعلوم‌ها:** `page_view_daily` پیش از ۱۹ دسامبر ۲۰۲۶ ردیف کامل `_country` ندارد. `breakdown('_country')` تفاوت با کل را به `''` می‌افزاید.

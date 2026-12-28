@@ -144,7 +144,13 @@ final class VisitReport
     /** ref => views of a breakdown, over the days not estimated */
     public function breakdown(string $type): Collection
     {
-        return $this->clean($type)->groupBy('ref')->map(fn ($rows) => (int) $rows->sum('views'))->sortDesc();
+        $views = $this->clean($type)->groupBy('ref')->map(fn ($rows) => (int) $rows->sum('views'));
+        // The days before countries were noted have no row of them at all: their views are of no known country
+        if ($type === '_country' && ($missing = $this->whole() - $views->sum()) > 0) {
+            $views[''] = ($views[''] ?? 0) + $missing;
+        }
+
+        return $views->sortDesc();
     }
 
     /** The views of a value of a breakdown by day, for a small line; null on an estimated day */
