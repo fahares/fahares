@@ -20206,3 +20206,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **داده:** `ne_50m_admin_0_countries.geojson` از Natural Earth 5.1.2 (مالکیت عمومی، ۳ مگابایت، sha256 ‏`3e458fc0…`). `scripts/dev/world-map` آن را به `resources/data/world-map.json` (۱۴۳ کیلوبایت، فشرده ۵۴) بدل می‌کند: مسیر SVG هر کشور با کد ISO، تصویر Equal Earth، ساده‌سازی Douglas–Peucker، بی جنوبگان. سرزمین‌های بی کد (سومالی‌لند، قبرس شمالی) رنگ خنثا دارند.
 - **نمایش:** `<x-admin.visits.map>` یک SVG بی جاوااسکریپت می‌سازد؛ پله‌ها در `WorldMap::STEPS`.
 - **نامعلوم‌ها:** `page_view_daily` پیش از ۱۹ دسامبر ۲۰۲۶ ردیف کامل `_country` ندارد. `breakdown('_country')` تفاوت با کل را به `''` می‌افزاید.
+### گام ۱۴.۸۷۴: `SiteIdentity`
+- **ثابت‌ها:** `NAME`، `TAGLINE` و `INTRODUCTION` (با `@i18n`)؛ متدهای `name()`، `tagline()`، `title()` و `introduction()` ترجمه‌شده برمی‌گردانند. `Seo::SITE` و پیش‌فرض‌های `home.eyebrow`، `mail.subtitle` و `mail.salutation` به همین ثابت‌ها اشاره دارند. مقدار ثبت‌شده در پنل همچنان بر پیش‌فرض مقدم است.
+- **برای تغییر عنوان:** ثابت‌ها در `SiteIdentity`، عربی آن‌ها در `lang/ar.json`، و دستی: `docker/down/index.html`، `public/images/brand/og-image.jpg`، `public/llms.txt`، `README.md` و مقدارهای `@ar` در تنظیمات پنل.
+- **آزمون:** `SiteIdentityTest`؛ اگر عنوان دستی در قالب یا کلاسی نوشته شود، یا جملۀ معرفی یا صفحۀ «در دسترس نیست» با عنوان نخواند، می‌افتد.
