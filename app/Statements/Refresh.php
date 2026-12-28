@@ -11,8 +11,8 @@ use Illuminate\Database\Eloquent\Builder;
  * `projected_version` is behind `statements_version`; a write that arrives during the rebuild leaves it stale, so it
  * is taken up again.
  *
- * Laying the statements out in today's columns (a property at the stage «live») will happen here too; no property is
- * at that stage yet.
+ * The statements of a property at the stage «live» are laid out in today's columns here too (`Projector::write`), so
+ * what a reviewer decided shows on the page at once; no property is at that stage in production yet.
  */
 final class Refresh
 {
@@ -23,6 +23,8 @@ final class Refresh
     public function entity(Entity $entity): void
     {
         $version = $this->rebuild->of($entity);
+        // a property at the stage «live» is laid out in today's columns here, in the same request (step 14.866)
+        (new Projector())->write($entity);
         Entity::query()->whereKey($entity->id)->where('projected_version', '<', $version)->update(['projected_version' => $version]);
     }
 
