@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\FieldSuggestion;
 use App\Notifications\SuggestionNotifier;
+use App\Support\FormGuard;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
@@ -11,15 +12,12 @@ use Illuminate\Support\Str;
 /**
  * The «تماس با ما» page and its form (backlog item 173, step 14.431). A message is stored as site
  * feedback of category "contact", so it reaches the panel's review queue, its notifications and its
- * conversation box; a guest's reply goes to the email they gave. Spam: a honeypot field, a minimum
- * time on the page, and the route's rate limit. The same text from the same sender within
+ * conversation box; a guest's reply goes to the email they gave. Spam: a honeypot field and a minimum
+ * time on the page (FormGuard), and the route's rate limit. The same text from the same sender within
  * REPEAT_MINUTES is one message: a button pressed three times stored three (step 14.810).
  */
 class ContactController extends Controller
 {
-    /** A form sent sooner than this after the page was rendered is taken for a bot */
-    public const MIN_SECONDS = 3;
-
     /** The same sender's same text within this many minutes is not stored again */
     public const REPEAT_MINUTES = 10;
 
@@ -39,7 +37,6 @@ class ContactController extends Controller
         return view('pages.contact', [
             'email' => config('contact.email'),
             'phones' => $phones,
-            'startedAt' => encrypt(now()->timestamp),
         ]);
     }
 
@@ -64,12 +61,7 @@ class ContactController extends Controller
             'started.required' => __('ارسال پذیرفته نشد. صفحه را دوباره باز کنید.'),
         ]);
 
-        try {
-            $started = (int) decrypt($validated['started']);
-        } catch (\Throwable) {
-            $started = 0;
-        }
-        if (! $started || now()->timestamp - $started < self::MIN_SECONDS) {
+        if (! FormGuard::waited($validated['started'])) {
             return back()->withInput()->withErrors(['form' => __('ارسال پذیرفته نشد. چند لحظه بعد دوباره بفرستید.')]);
         }
 
