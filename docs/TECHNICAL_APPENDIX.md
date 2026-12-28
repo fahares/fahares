@@ -20111,3 +20111,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **[ApplyLinkVerdictsCommand](../app/Console/Commands/ApplyLinkVerdictsCommand.php):** هر سطر `{id, q, record, item, page, role, v}`. پیوند باید هنوز در انتظار داوری باشد و رکورد، مدخل، صفحه و نقشش همان باشد. `yes` با `SourceEntry::bulkVerify` (یک دسته برای هر صف، `rule=judged-links`)، `mention` با `moveToItem` به همان مدخل با نقش یادکرد، و `no` با `review`؛ دو تای آخر هر یک لاگ خود را دارد. یادکردی که اثر از پیش در همان مدخل دارد کنار می‌رود (۱ مورد).
 - **برگرداندن:** دسته‌ها با `catalogs:revert-bulk-verify <دسته> --force`؛ یادکردها و ردها با `--undo --apply --user=…` و همان فایل، تنها تا وقتی که کسی دوباره داوری نکرده باشد.
 - **تمرین (`fahares_prod`):** ۱٬۳۷۰ + ۹٬۸۳۷ + ۴٬۰۵۱ تأیید، ۷۱۶ یادکرد، ۱۷۶ + ۱٬۸۹۹ + ۸۸ رد، در ۱۶ ثانیه؛ اجرای دوم هیچ؛ پس از برگرداندن، جمع کنترلی همۀ پیوندهای خودکار همان پیش از تمرین بود.
+
+### گام ۱۴.۸۵۸: `FormGuard`
+- **[FormGuard](../app/Support/FormGuard.php):** `stamp()` زمان رمزشدۀ ساخت صفحه است و پس از خطا همان مقدار نخست (`old('started')`) را نگه می‌دارد؛ `waited()` گذشتن `MIN_SECONDS` (۳) را می‌سنجد؛ `check()` با خطای `form` رد می‌کند (۴۲۲ برای JSON). فیلدها (`started` و تلۀ `website`) را `<x-form-guard />` چاپ می‌کند.
+- **کاربرد:** `RegisterController::register` پیش از اعتبارسنجی `check()` را صدا می‌زند، برای صفحه و پنجرۀ میز (`desk=1`). `ContactController` پیام‌ها و کلیدهای خطای پیشین خود را دارد و تنها `waited()` را به کار می‌برد.
+- **هنگام استقرار:** صفحه‌ای که پیش از استقرار باز شده `started` ندارد و ثبت‌نام از آن با «صفحه را دوباره باز کنید» رد می‌شود.
+- **آزمون:** `RegisterBotGuardTest`؛ آزمون‌های دیگر ثبت‌نام فیلدها را از `TestCase::openedForm()` می‌گیرند.

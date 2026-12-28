@@ -42,6 +42,12 @@ abstract class TestCase extends BaseTestCase
         return $this->asResearcher(fn () => $this->post('/suggestions', $data, $headers));
     }
 
+    /** The hidden fields of a form a person has had open for a minute (App\Support\FormGuard) */
+    protected function openedForm(): array
+    {
+        return ['website' => '', 'started' => encrypt(now()->subMinute()->timestamp)];
+    }
+
     protected function suggestingUser(): \App\Models\User
     {
         $user = \App\Models\User::firstOrCreate(

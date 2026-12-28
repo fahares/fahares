@@ -31,7 +31,7 @@ class UserRegisteredTest extends TestCase
         $admin = $this->user('admin');
         $plain = $this->user('user');
 
-        $this->post('/register', [
+        $this->post('/register', $this->openedForm() + [
             'name' => 'پژوهشگر تازه', 'email' => 'new-' . uniqid() . '@example.com',
             'password' => 'password123', 'password_confirmation' => 'password123',
             'affiliation' => 'دانشگاه تهران', 'phone' => '09121234567',

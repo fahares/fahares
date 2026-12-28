@@ -59,7 +59,7 @@ class SiteMetricsTest extends TestCase
         $this->post('/login', ['email' => $email, 'password' => 'wrong-password']);
         $this->post('/login', ['email' => $email, 'password' => 'secret1234'])->assertRedirect('/fa');
         $this->post('/logout');
-        $this->post('/register', ['name' => 'پژوهشگر تازه', 'email' => 'metrics-new-' . uniqid() . '@example.com',
+        $this->post('/register', $this->openedForm() + ['name' => 'پژوهشگر تازه', 'email' => 'metrics-new-' . uniqid() . '@example.com',
             'password' => 'password123', 'password_confirmation' => 'password123']);
 
         $counts = DB::table('auth_events_daily')->where('day', SiteMetrics::today())->pluck('n', 'event');

@@ -784,6 +784,7 @@
             @guest
                 @php $gateField = 'w-full px-3 py-2.5 rounded-sm border border-line-strong bg-paper text-ink text-sm focus:border-cinnabar focus:ring-4 focus:ring-cinnabar/15 transition outline-none'; @endphp
                 <form @submit.prevent="register($el)" class="space-y-3">
+                    <x-form-guard />
                     <div class="space-y-1">
                         <label for="gate-email" class="block text-xs font-bold text-ink">{{ __('ایمیل:') }}</label>
                         <input type="email" id="gate-email" name="email" required dir="ltr" autocomplete="email" maxlength="255" class="{{ $gateField }} text-start">

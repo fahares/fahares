@@ -1510,7 +1510,7 @@ class SuggestionWorkflowTest extends TestCase
         $guest = FieldSuggestion::create(['suggestable_type' => Manuscript::class, 'suggestable_id' => $m->id, 'kind' => 'field', 'field_name' => 'copy_place', 'suggested_value' => 'هرات', 'rationale_citation' => 'ترقیمه', 'status' => 'pending', 'guest_name' => 'پژوهشگر مهمان', 'guest_email' => 'Claimer@Example.com']);
 
         // Registering sends the verification link but claims nothing: anyone can type someone else's email
-        $this->post('/register', ['name' => 'مدعی', 'email' => 'claimer@example.com', 'password' => 'password123', 'password_confirmation' => 'password123'])->assertRedirect();
+        $this->post('/register', $this->openedForm() + ['name' => 'مدعی', 'email' => 'claimer@example.com', 'password' => 'password123', 'password_confirmation' => 'password123'])->assertRedirect();
         $user = User::where('email', 'claimer@example.com')->firstOrFail();
         \Illuminate\Support\Facades\Notification::assertSentTo($user, \Illuminate\Auth\Notifications\VerifyEmail::class);
         $this->assertNull($guest->fresh()->user_id);
