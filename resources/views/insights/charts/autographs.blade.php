@@ -20,7 +20,7 @@
                     @foreach($ag['items'] as $row)
                         <tr class="border-b border-line last:border-0 hover:bg-paper">
                             <td class="px-3 py-2 align-top">
-                                <a href="{{ route('people.show', $row['key']) }}" class="text-ink hover:text-cinnabar">{{ $row['name'] }}</a>
+                                <a href="{{ route('people.show', $row['key']) }}" class="text-ink hover:text-cinnabar">{{ \App\Support\InsightsShown::name($row['name']) }}</a>
                                 @if($row['death'])<span class="text-xs text-muted tabular-nums whitespace-nowrap"> · {{ __('د.') }} {{ Num::digits($row['death']) }}</span>@endif
                             </td>
                             <td class="px-3 py-2 align-top text-end"><a href="{{ $search('manuscripts', ['author_id' => $row['id'], 'scribe_id' => $row['id']]) }}" class="text-xs tabular-nums text-ink font-semibold hover:text-cinnabar">{{ Num::num($row['copies']) }}</a></td>
@@ -45,7 +45,7 @@
                         @foreach($ag['others'] as $row)
                             <tr class="border-b border-line last:border-0 hover:bg-paper">
                                 <td class="px-3 py-2 align-top">
-                                    <a href="{{ route('people.show', $row['key']) }}" class="text-ink hover:text-cinnabar">{{ $row['name'] }}</a>
+                                    <a href="{{ route('people.show', $row['key']) }}" class="text-ink hover:text-cinnabar">{{ \App\Support\InsightsShown::name($row['name']) }}</a>
                                     @if($row['death'])<span class="text-xs text-muted tabular-nums whitespace-nowrap"> · {{ __('د.') }} {{ Num::digits($row['death']) }}</span>@endif
                                 </td>
                                 <td class="px-3 py-2 align-top text-end"><a href="{{ $search('manuscripts', ['scribe_id' => $row['id']]) }}" class="text-xs tabular-nums text-ink font-semibold hover:text-cinnabar">{{ Num::num($row['others']) }}</a></td>

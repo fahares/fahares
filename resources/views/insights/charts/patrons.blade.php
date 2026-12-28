@@ -19,9 +19,9 @@
                 @foreach($pt['items'] as $row)
                     <li class="py-1.5 border-b border-line last:border-0 flex items-baseline gap-2">
                         @if($row['person'] ?? null)
-                            <a href="{{ route('people.show', $row['person']) }}" class="text-ink hover:text-cinnabar">{{ $row['name'] }}</a>
+                            <a href="{{ route('people.show', $row['person']) }}" class="text-ink hover:text-cinnabar">{{ \App\Support\InsightsShown::name($row['name']) }}</a>
                         @else
-                            <span class="text-ink">{{ $row['name'] }}</span>
+                            <span class="text-ink">{{ \App\Support\InsightsShown::name($row['name']) }}</span>
                         @endif
                         @if($row['centuries'])<span class="text-[11px] text-muted whitespace-nowrap">{{ $centuriesOf($row['centuries']) }}</span>@endif
                         <span class="leader" aria-hidden="true"></span>
@@ -59,7 +59,7 @@
                 @foreach($pt['courts'] as $row)
                     <li>
                         <span class="flex items-baseline gap-2">
-                            <span class="text-ink">{{ $row['name'] }}</span>
+                            <span class="text-ink">{{ \App\Support\InsightsShown::name($row['name']) }}</span>
                             <span class="text-[11px] text-muted truncate min-w-0">{{ $row['people'] > 1 ? __(':n نام، بیش از همه', ['n' => Num::num($row['people'])]) . ' ' : '' }}{{ $row['first'] }}</span>
                             <span class="leader" aria-hidden="true"></span>
                             <span class="text-xs text-muted tabular-nums">{{ Num::num($row['count']) }}</span>

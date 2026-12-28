@@ -20,8 +20,8 @@
                 @foreach($ls['items'] as $row)
                     <tr class="border-b border-line last:border-0 hover:bg-paper">
                         <td class="px-3 py-2 align-top">
-                            <a href="{{ route('libraries.show', $row['key']) }}" class="text-ink hover:text-cinnabar">{{ $row['name'] }}</a>
-                            <span class="block text-xs text-muted tabular-nums">{{ $row['city'] }} · {{ trans_choice(':count نسخه', $row['copies'], ['count' => Num::num($row['copies'])]) }}</span>
+                            <a href="{{ route('libraries.show', $row['key']) }}" class="text-ink hover:text-cinnabar">{{ \App\Support\InsightsShown::name($row['name']) }}</a>
+                            <span class="block text-xs text-muted tabular-nums">{{ \App\Support\InsightsShown::name($row['city']) }} · {{ trans_choice(':count نسخه', $row['copies'], ['count' => Num::num($row['copies'])]) }}</span>
                         </td>
                         <td class="px-3 py-2 align-top">
                             <ul class="flex flex-wrap gap-1.5 text-xs">

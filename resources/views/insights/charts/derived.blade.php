@@ -30,19 +30,19 @@
                     <tr class="border-b border-line last:border-0 hover:bg-paper">
                         <td class="px-3 sm:px-4 py-2.5 text-muted tabular-nums align-top">{{ Num::digits($i + 1) }}</td>
                         <td class="px-3 py-2.5 align-top">
-                            <a href="{{ route('works.show', $work['key']) }}" class="font-semibold text-ink hover:text-cinnabar transition">{{ $work['title'] }}</a>
+                            <a href="{{ route('works.show', $work['key']) }}" class="font-semibold text-ink hover:text-cinnabar transition">{{ \App\Support\InsightsShown::title($work) }}</a>
                             @if($work['author'])
                                 <span class="block text-xs text-muted mt-0.5">
                                     @if($work['author_key'])
-                                        <a href="{{ route('people.show', $work['author_key']) }}" class="hover:text-cinnabar">{{ $work['author'] }}</a>
+                                        <a href="{{ route('people.show', $work['author_key']) }}" class="hover:text-cinnabar">{{ \App\Support\InsightsShown::name($work['author']) }}</a>
                                     @else
-                                        {{ $work['author'] }}
+                                        {{ \App\Support\InsightsShown::name($work['author']) }}
                                     @endif
                                 </span>
                             @endif
                             <span class="block text-xs text-muted mt-0.5 tabular-nums">{{ implode(' · ', $parts) }}</span>
                         </td>
-                        <td class="px-3 sm:px-4 py-2.5 align-top" data-tip="{{ $work['title'] }}: {{ implode('، ', $parts) }}">
+                        <td class="px-3 sm:px-4 py-2.5 align-top" data-tip="{{ \App\Support\InsightsShown::title($work) }}: {{ implode('، ', $parts) }}">
                             <div class="flex items-center gap-2 justify-end">
                                 <span class="hidden sm:block flex-1 h-1.5 bg-line rounded-full overflow-hidden" aria-hidden="true">
                                     <span class="block h-full bg-cinnabar/70 rounded-full" style="width: {{ round($work['count'] * 100 / $maxDerived, 1) }}%"></span>
@@ -63,8 +63,8 @@
                     <p class="text-xs text-muted mb-3">{{ __('بیشترین :type', ['type' => __($typeNames[$type])]) }}</p>
                     <ol class="space-y-2 text-sm" data-derived-list="{{ $type }}">
                         @foreach($rows as $work)
-                            <li class="flex items-baseline gap-2" data-tip="{{ $work['title'] }}{{ $work['author'] ? '، ' . $work['author'] : '' }}: {{ Num::num($work['count']) }} {{ __($typeNames[$type]) }}">
-                                <a href="{{ route('works.show', $work['key']) }}" class="text-ink hover:text-cinnabar truncate">{{ $work['title'] }}</a>
+                            <li class="flex items-baseline gap-2" data-tip="{{ \App\Support\InsightsShown::title($work) }}{{ $work['author'] ? '، ' . $work['author'] : '' }}: {{ Num::num($work['count']) }} {{ __($typeNames[$type]) }}">
+                                <a href="{{ route('works.show', $work['key']) }}" class="text-ink hover:text-cinnabar truncate">{{ \App\Support\InsightsShown::title($work) }}</a>
                                 <span class="leader" aria-hidden="true"></span>
                                 <span class="text-xs text-muted tabular-nums">{{ Num::num($work['count']) }}</span>
                             </li>

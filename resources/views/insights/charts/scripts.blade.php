@@ -15,7 +15,7 @@
                 <li>
                     <a href="{{ $search('manuscripts', ['script_id' => $row['id']]) }}" class="group block">
                         <span class="flex items-baseline gap-2">
-                            <span class="text-ink group-hover:text-cinnabar transition">{{ $row['name'] }}</span>
+                            <span class="text-ink group-hover:text-cinnabar transition">{{ \App\Support\InsightsShown::name($row['name']) }}</span>
                             <span class="leader" aria-hidden="true"></span>
                             <span class="text-xs text-muted tabular-nums">{{ Num::num($row['count']) }} · {{ $pct(round($row['count'] * 100 / max(1, $s['counted']), 1)) }}</span>
                         </span>

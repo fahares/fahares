@@ -25,8 +25,8 @@
             <tbody>
                 @foreach($sb['items'] as $row)
                     <tr class="border-b border-line last:border-0 hover:bg-paper">
-                        <td class="px-3 py-2 align-top"><a href="{{ route('people.show', $row['key']) }}" class="text-ink hover:text-cinnabar">{{ $row['name'] }}</a></td>
-                        <td class="px-3 py-2 align-top text-xs text-muted tabular-nums">{{ $years($row) }}@if($years($row) !== '' && $row['city']) · @endif{{ $row['city'] }}</td>
+                        <td class="px-3 py-2 align-top"><a href="{{ route('people.show', $row['key']) }}" class="text-ink hover:text-cinnabar">{{ \App\Support\InsightsShown::name($row['name']) }}</a></td>
+                        <td class="px-3 py-2 align-top text-xs text-muted tabular-nums">{{ $years($row) }}@if($years($row) !== '' && $row['city']) · @endif{{ \App\Support\InsightsShown::name($row['city']) }}</td>
                         <td class="px-3 py-2 align-top text-end"><a href="{{ $search('manuscripts', ['scribe_id' => $row['id']]) }}" class="text-xs tabular-nums text-ink hover:text-cinnabar">{{ Num::num($row['count']) }}</a></td>
                     </tr>
                 @endforeach

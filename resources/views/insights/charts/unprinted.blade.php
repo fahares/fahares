@@ -21,10 +21,10 @@
                     <tr class="border-b border-line last:border-0 hover:bg-paper">
                         <td class="px-3 sm:px-4 py-2.5 text-muted tabular-nums align-top">{{ Num::digits($i + 1) }}</td>
                         <td class="px-3 py-2.5 align-top">
-                            <a href="{{ route('works.show', $work['key']) }}" class="font-semibold text-ink hover:text-cinnabar transition">{{ $work['title'] }}</a>
+                            <a href="{{ route('works.show', $work['key']) }}" class="font-semibold text-ink hover:text-cinnabar transition">{{ \App\Support\InsightsShown::title($work) }}</a>
                             @if($work['author'])
                                 <span class="block text-xs text-muted mt-0.5">
-                                    @if($work['author_key'])<a href="{{ route('people.show', $work['author_key']) }}" class="hover:text-cinnabar">{{ $work['author'] }}</a>@else{{ $work['author'] }}@endif
+                                    @if($work['author_key'])<a href="{{ route('people.show', $work['author_key']) }}" class="hover:text-cinnabar">{{ \App\Support\InsightsShown::name($work['author']) }}</a>@else{{ \App\Support\InsightsShown::name($work['author']) }}@endif
                                 </span>
                             @endif
                         </td>

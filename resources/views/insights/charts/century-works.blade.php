@@ -20,7 +20,7 @@
                     <ol class="space-y-1.5 text-sm">
                         @foreach($col['items'] as $work)
                             <li class="flex items-baseline gap-2">
-                                <a href="{{ route('works.show', $work['key']) }}" class="text-ink hover:text-cinnabar transition truncate min-w-0" title="{{ $work['title'] }}{{ $work['author'] ? ' — ' . $work['author'] : '' }}">{{ $work['title'] }}</a>
+                                <a href="{{ route('works.show', $work['key']) }}" class="text-ink hover:text-cinnabar transition truncate min-w-0" title="{{ \App\Support\InsightsShown::title($work) }}{{ $work['author'] ? ' — ' . $work['author'] : '' }}">{{ \App\Support\InsightsShown::title($work) }}</a>
                                 <span class="leader" aria-hidden="true"></span>
                                 <a href="{{ $search('manuscripts', ['work_id' => $work['id'], 'century' => $col['century']]) }}" class="text-xs text-muted tabular-nums hover:text-cinnabar">{{ Num::num($work['count']) }}</a>
                             </li>

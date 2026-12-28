@@ -43,7 +43,7 @@
                                 <li class="flex items-baseline gap-2">
                                     <span class="min-w-0">
                                         @foreach($pair['works'] as $work)
-                                            <a href="{{ route('works.show', $work['key']) }}" class="text-ink hover:text-cinnabar transition" title="{{ $work['author'] }}">{{ $work['title'] }}</a>@if(! $loop->last) <span class="text-muted">{{ __('و') }}</span> @endif
+                                            <a href="{{ route('works.show', $work['key']) }}" class="text-ink hover:text-cinnabar transition" title="{{ \App\Support\InsightsShown::name($work['author']) }}">{{ \App\Support\InsightsShown::title($work) }}</a>@if(! $loop->last) <span class="text-muted">{{ __('و') }}</span> @endif
                                         @endforeach
                                     </span>
                                     <span class="leader" aria-hidden="true"></span>
