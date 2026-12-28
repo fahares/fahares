@@ -20141,6 +20141,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **دام:** `pdfimages` پس از تکۀ ۹۹۹ نام چهاررقمی می‌دهد و ترتیب الفبایی نام‌ها برگ‌ها را به هم می‌ریزد؛ باید عددی مرتب شوند.
 - **پیکربندی:** `viewer` با `last_pages` ج ۲ تا ۱۲ و `missing [7 => [2, 4]]`. `columns` عوض نشد.
 - **ترتیب پروداکشن:** ۱. فرستادن تصویرها به `storage/app/public/catalogs/hadith-mss` پیش از انتشار؛ ۲. انتشار؛ ۳. با اجازۀ کاربر، `apply_step14_860.php` با `prod-run`: برداشتن کلید `images` از `metadata`، `facsimile_code = null` برای ج ۱، و `page_last` ج ۷، ۱۰ و ۱۲ (۵۳۶، ۶۲۴، ۶۳۵). پشتیبان را خودش در `/tmp/before_step14_860.json` می‌نویسد.
+- **پروداکشن (۷ دی ۱۴۰۵):** هر سه انجام شد. پشتیبان سطرهای پیشین: `backups/step13/before_step14_860_prod_20261228.json` (md5 `06cdf9b606fcd1fc7431e9a23ff9cf42`).
 
 ### گام ۱۴.۸۶۱: `AccountName`
 - **[AccountName](../app/Support/AccountName.php):** `rule()` نام دارای `http:`، `www.`، پیوند Markdown یا دامنه با پسوند رایج را رد می‌کند («Dr.Smith» پذیرفته است)؛ در `RegisterController` و `ProfileController`. `forMail()` نشانه‌های Markdown و HTML را برمی‌دارد، نام را به ۶۰ نویسه می‌برد و به‌جای نام دارای نشانی (مانند نام رسیده از گوگل) «پژوهشگر» می‌نویسد؛ در `VerifyEmail` و `ResetPassword` (`AppServiceProvider`).
@@ -20161,3 +20162,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **دستورها:** `fahares:rebuild-copies --file=database/data/tehran_univ_shelfmarks.json --apply` (۲۱؛ حدود ۳ دقیقه)؛ `sources:take-texts catalogue-459301b5ba0f --by-title` (۱۶) و `catalogue-0158c1b6a580` (۵)؛ `sources:retext --changed` برای `catalogue-459301b5ba0f` (۴۰) و `catalogue-ae0847c98256` (۴۵)؛ اجرای دوم همه ۰.
 - **صفحۀ نادرست در فنخا** (شماره درست است؛ دست نخورد): 2909/6 (چاپ ص ۱۷۵۶)، 2950/13 (۱۸۳۵)، 10725 (۲۳۸)، 11021 (۵۸۱)، 10742 (۲۶۸)، 10945 (۵۳۱).
 - **ج ۳، دست نخورد:** 926/5 و 870/1 در چاپ «۹۲۹» و «۷۸۰» است، ولی رساله‌های دیگر همان مجموعه‌ها نشان می‌دهد غلط از چاپ است. 128/1 و /2 در چاپ «۱۳۸» است و گواه دیگری نیست.
+### گام ۱۴.۸۶۵: برگه‌های `hadith-mss`، ج ۱
+- **فایل‌ها:** `v01.pdf` (md5 `bf513b8ce07fbadadfc9e3dd6356fd1c`، برگ = صفحه، ۵۵۴)، ساخت با همان `build_pages.py … 1`، `images-v01.md5` (۳۰ مگابایت). `v01-front.pdf` (۷۶ برگ): شناسنامه، مقدمه، مآخذ و نام کتابخانه‌ها با شماره‌گذاری جدا؛ به کار نرفت.
+- **ترتیب پروداکشن:** ۱. `v01` به `storage/app/public/catalogs/hadith-mss/v01`؛ ۲. انتشار؛ ۳. `apply_step14_865.php` با `prod-run`: `facsimile_code = 'hadith-mss'` و `page_last` از ۴۹۲ به ۵۵۴ برای ج ۱.
