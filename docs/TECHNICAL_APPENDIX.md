@@ -20196,3 +20196,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سنجش:** اجرای دوم `take-texts` و `retext --changed` هر دو منبع ۰؛ `fahares:reviewed-drift` پاک؛ در لاگ ممیزی تنها همین دو منبع.
 - **فایل‌ها و دستورهای پروداکشن:** `ocr-claude/load/razavi_vNN.jsonl.gz` (۱۱) و `sepahsalar_vNN.jsonl.gz` (۳) با md5. `sources:import-pages razavi|sepahsalar <فایل> --volume=N --extractor=razavi|sepahsalar`، سپس `sources:take-texts catalogue-86c8a806d584 --by-title` (۱۱٬۹۸۱) و `sources:take-texts catalogue-0ebf22c6bcd9 --by-title --shift=5:139-190:111` (۴٬۵۵۳).
 - **آزمون:** `RazaviCatalogueTest`، `SepahsalarCatalogueTest`.
+
+### گام ۱۴.۸۷۴: `SiteIdentity`
+- **ثابت‌ها:** `NAME`، `TAGLINE` و `INTRODUCTION` (با `@i18n`)؛ متدهای `name()`، `tagline()`، `title()` و `introduction()` ترجمه‌شده برمی‌گردانند. `Seo::SITE` و پیش‌فرض‌های `home.eyebrow`، `mail.subtitle` و `mail.salutation` به همین ثابت‌ها اشاره دارند. مقدار ثبت‌شده در پنل همچنان بر پیش‌فرض مقدم است.
+- **برای تغییر عنوان:** ثابت‌ها در `SiteIdentity`، عربی آن‌ها در `lang/ar.json`، و دستی: `docker/down/index.html`، `public/images/brand/og-image.jpg`، `public/llms.txt`، `README.md` و مقدارهای `@ar` در تنظیمات پنل.
+- **آزمون:** `SiteIdentityTest`؛ اگر عنوان دستی در قالب یا کلاسی نوشته شود، یا جملۀ معرفی یا صفحۀ «در دسترس نیست» با عنوان نخواند، می‌افتد.
