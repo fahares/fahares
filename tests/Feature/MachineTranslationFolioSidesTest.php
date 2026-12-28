@@ -28,6 +28,10 @@ class MachineTranslationFolioSidesTest extends TestCase
         $kept = $this->note('در 9ر-15پ بندی است', 'في 9ر-15پ فقرة');
         $wrong = $this->note('در برگهای 2ر تا 6ر فهرست', 'في الأوراق 2ظ إلى 6ظ الفهرس');
         $and = $this->note('فصل 2 و 3 را دارد، برگ 4ر', 'فيه الفصلان 2 و 3، الورقة 4و');
+        $latin = $this->note('Witnessed by x, fol. 6v, 18r', 'شهد عليها فلان، الورقة 6ظ، 18و');
+        $half = $this->note("برگ ۴۳۹\u{200C}پ: تمت", 'الورقة ۴۳۹ظ: تمت');
+        $date = $this->note('از سال 88 تا 98 (1088-1098ظ) ثبت شده', 'من سنة 88 إلى 98 (1088-1098ظ)');
+        $apart = $this->note('ص 146ب 147 از سفینه', 'ص 146 و 147 من السفينة');
         $person = $this->note('در برگ 8پ', 'في الورقة 8ظ', 'edited');
 
         $this->artisan('mt:folio-sides')->assertSuccessful();
@@ -41,6 +45,12 @@ class MachineTranslationFolioSidesTest extends TestCase
         // «2 و 3» is «and», not a recto
         $this->assertSame('فيه الفصلان 2 و 3، الورقة 4أ', $and->fresh()->value);
         $this->assertSame('في الورقة 8ظ', $person->fresh()->value);
+        // a «و» standing apart is «and» unless the text has that folio as a recto
+        $this->assertSame('ص 146 و 147 من السفينة', $apart->fresh()->value);
+        $this->assertSame('شهد عليها فلان، الورقة 6ب، 18أ', $latin->fresh()->value);
+        $this->assertSame('الورقة ۴۳۹ب: تمت', $half->fresh()->value);
+        // «ظ» for «ظاهراً» after a date is not a side
+        $this->assertSame('من سنة 88 إلى 98 (1088-1098ظ)', $date->fresh()->value);
 
         // a second run changes nothing
         $before = MachineTextTranslation::pluck('value', 'id')->all();
