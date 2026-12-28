@@ -18,13 +18,22 @@
     use App\Support\Jalali;
     use App\Support\VisitPeriod;
 
-    $link = fn (array $with = []) => route('admin.visit-stats.index', array_filter($with + ['tab' => $tab === 'overview' ? null : $tab] + $query, fn ($v) => $v !== null));
+    $link = fn (array $with = []) => route('admin.visit-stats.index', array_filter($with + ['tab' => in_array($tab, ['overview', 'page'], true) ? null : $tab] + $query, fn ($v) => $v !== null));
     $rawOff = array_diff_key($query, ['raw' => 1]);
-    $keep = array_filter(['tab' => $tab === 'overview' ? null : $tab, 'raw' => $raw ? 1 : null]);
+    // The links of the tabs leave the report of one page
+    $tabQuery = array_diff_key($query, ['page' => 1]);
+    $keep = array_filter(['tab' => in_array($tab, ['overview', 'page'], true) ? null : $tab, 'raw' => $raw ? 1 : null]) + $filter->query();
+    $selects = [
+        'country' => ['کشور', $countries],
+        'source' => ['راه ورود', \App\Support\Referrers::GROUPS],
+        'device' => ['دستگاه', \App\Support\VisitFilter::DEVICES],
+        'member' => ['کاربر', \App\Support\VisitFilter::MEMBERS],
+        'locale' => ['زبان', array_map(fn ($l) => $l['name'], array_filter(config('locales.supported'), fn ($l) => ($l['status'] ?? '') !== 'off'))],
+    ];
     $span = fn (VisitPeriod $p) => $p->length() === 1 ? Jalali::format($p->from, 'd MMMM') : Jalali::format($p->from, 'd MMMM') . ' تا ' . Jalali::format($p->to, 'd MMMM y');
 @endphp
 
-<div class="sticky top-0 z-20 bg-paper/95 backdrop-blur py-3 space-y-3 border-b border-line mb-5 text-xs">
+<div class="md:sticky top-0 z-20 bg-paper/95 backdrop-blur py-3 space-y-3 border-b border-line mb-5 text-xs">
     <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
         <nav class="flex flex-wrap items-center gap-1.5" aria-label="بازۀ گزارش">
             @foreach(VisitPeriod::PRESETS as $d => $label)
@@ -41,13 +50,31 @@
             <button class="px-3 py-1 border border-line bg-surface text-ink hover:border-cinnabar hover:text-cinnabar cursor-pointer">نمایش</button>
         </form>
         <span class="text-muted">
-            @if($before) درصدها در برابر {{ $span($before) }} است؛ امروز در مقایسه نیست.
-            @elseif($period->preset !== 1) برای دورۀ پیش از این بازه آمار کامل نیست، پس مقایسه نمی‌شود. @endif
+            @if($tab === 'live')
+            @elseif($before) درصدها در برابر {{ $span($before) }} است؛ امروز در مقایسه نیست.
+            @elseif($period->preset !== 1) با این بازه و فیلتر دورۀ پیش آمار کامل ندارد، پس مقایسه نمی‌شود. @endif
         </span>
     </div>
+    <form method="GET" action="{{ route('admin.visit-stats.index') }}" class="flex flex-wrap items-center gap-1.5" data-visit-filters>
+        @foreach(array_diff_key($period->query() + $keep, $selects) as $key => $value)<input type="hidden" name="{{ $key }}" value="{{ $value }}">@endforeach
+        @foreach($selects as $key => [$label, $values])
+            <select name="{{ $key }}" aria-label="{{ $label }}" onchange="this.form.requestSubmit()"
+                    class="px-2 py-1 border bg-surface text-ink {{ $filter->{$key} ? 'border-cinnabar text-cinnabar font-bold' : 'border-line' }}">
+                <option value="">{{ $label }}: همه</option>
+                @foreach($values as $value => $name)<option value="{{ $value }}" @selected($filter->{$key} === (string) $value)>{{ $name }}</option>@endforeach
+            </select>
+        @endforeach
+        <noscript><button class="px-3 py-1 border border-line bg-surface text-ink">اعمال</button></noscript>
+        @if($filter->general()->isActive())
+            <a href="{{ $link(['country' => null, 'device' => null, 'source' => null, 'locale' => null, 'member' => null]) }}" class="px-2 text-cinnabar hover:underline">حذف فیلترها</a>
+        @endif
+        @if($tab !== 'live')
+            <a href="{{ route('admin.visit-stats.export', $query) }}" class="ms-auto px-3 py-1 border border-line bg-surface text-ink hover:border-cinnabar hover:text-cinnabar">خروجی اکسل</a>
+        @endif
+    </form>
     <nav class="flex flex-wrap gap-x-5 gap-y-1 text-[13px]" aria-label="گزارش‌ها">
         @foreach(Stats::TABS as $key => $label)
-            <a href="{{ route('admin.visit-stats.index', ($key === 'overview' ? [] : ['tab' => $key]) + $query) }}" @if($tab === $key) aria-current="page" @endif
+            <a href="{{ route('admin.visit-stats.index', ($key === 'overview' ? [] : ['tab' => $key]) + $tabQuery) }}" @if($tab === $key) aria-current="page" @endif
                class="pb-1 border-b-2 {{ $tab === $key ? 'border-cinnabar text-cinnabar font-bold' : 'border-transparent text-muted hover:text-ink' }}">{{ $label }}</a>
         @endforeach
         <a href="{{ route('admin.search-stats.index', ['days' => in_array($period->preset, [7, 30, 90, 365], true) ? $period->preset : 30]) }}" class="pb-1 text-muted hover:text-cinnabar ms-auto">آمار جست‌وجو</a>
@@ -55,16 +82,23 @@
 </div>
 
 <div class="space-y-5 text-[13px]">
-    @if($crawledDays)
+    @if($crawledDays && ! in_array($tab, ['live', 'paths'], true))
         <x-admin.notice tone="warn">
             @if($raw)
                 این‌ها عددهای خام‌اند. در {{ Fa::num(count($crawledDays)) }} روز این بازه بیشترِ بازدیدها از ربات‌ها بوده است.
                 <a href="{{ route('admin.visit-stats.index', ['tab' => $tab] + $rawOff) }}" class="font-bold text-cinnabar hover:underline">نمایش بی ربات‌ها</a>
+            @elseif($filter->isActive())
+                {{ Fa::num(count($crawledDays)) }} روز این بازه که بیشترِ بازدیدشان از ربات‌ها بوده، با این فیلتر کنار گذاشته شده است.
+                <a href="{{ $link(['raw' => 1]) }}" class="font-bold text-cinnabar hover:underline">نمایش عددهای خام</a>
             @else
                 در {{ Fa::num(count($crawledDays)) }} روز این بازه ربات‌ها شمار بازدید را چند برابر کرده‌اند. شمار کل این روزها <strong>برآورد</strong> است، از روی بازدید موبایل که ربات‌ها در آن نبودند؛ سهم‌ها و فهرست صفحه‌ها فقط از روزهای دیگر حساب شده است.
                 <a href="{{ $link(['raw' => 1]) }}" class="font-bold text-cinnabar hover:underline">نمایش عددهای خام</a>
             @endif
         </x-admin.notice>
+    @endif
+
+    @if($filter->source)
+        <p class="text-xs text-muted">فیلتر «راه ورود» همۀ بازدیدهای کسانی را می‌شمارد که در همان روز دست‌کم یک بار از این راه آمده‌اند.</p>
     @endif
 
     @include('admin.visit_stats.tabs.' . $tab)

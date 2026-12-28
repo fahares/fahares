@@ -542,4 +542,114 @@ class VisitStatsTest extends TestCase
         $this->actingAs($admin)->get(route('admin.visit-stats.index', ['from' => \App\Support\Jalali::format(now()->parse('2026-12-07'), 'y/M/d')]))->assertOk()->assertSee('درصدها در برابر');
         $this->actingAs($admin)->get(route('admin.visit-stats.index', ['days' => 365]))->assertOk()->assertSee('مقایسه نمی‌شود');
     }
+
+    public function test_the_filters_count_only_the_views_they_let_through(): void
+    {
+        $work = Work::create(['primary_title' => 'اثر فیلتر آزمون', 'clean_title' => 'اثر فیلتر آزمون', 'slug' => 'visit-filter-' . uniqid(), 'volume_number' => 1, 'page_start' => 10]);
+        $row = fn (int $ago, string $visitor, array $more = []) => $more + ['day' => now(PageViews::TIMEZONE)->subDays($ago)->toDateString(), 'type' => 'page', 'ref' => 'home', 'visitor' => $visitor . $ago,
+            'referrer' => null, 'is_mobile' => false, 'is_member' => false, 'locale' => 'fa', 'country' => 'IR', 'noted_at' => now('UTC')->subDays($ago)->subMinutes(10)->startOfMinute()];
+        DB::table('page_views')->insert([
+            // Came from Google and went on inside the site: both views are of this way in
+            $row(0, 'a', ['referrer' => 'google.com', 'type' => 'work', 'ref' => (string) $work->id]), $row(0, 'a', ['referrer' => PageViews::SELF]),
+            $row(0, 'b', ['country' => 'IQ', 'is_mobile' => true, 'locale' => 'ar']), $row(0, 'c', ['country' => null, 'is_member' => true, 'locale' => null]),
+            $row(1, 'a', ['type' => 'work', 'ref' => (string) $work->id]), $row(1, 'd', ['type' => 'work', 'ref' => (string) $work->id]),
+        ]);
+        PageViews::aggregate();
+        $views = function (array $query) {
+            $request = \Illuminate\Http\Request::create('/', 'GET', $query);
+            $report = new \App\Support\VisitReport(\App\Support\VisitPeriod::fromRequest($request), false, \App\Support\VisitFilter::fromRequest($request));
+            $this->assertSame($report->totals()['views'], $report->kinds()->sum(), json_encode($query));
+
+            return $report->totals()['views'];
+        };
+        $this->assertSame([6, 2, 1, 1, 1, 1, 5, 1, 3, 1], array_map($views, [[], ['source' => 'google'], ['country' => 'IQ'], ['country' => 'unknown'], ['device' => 'mobile'], ['member' => 'member'],
+            ['locale' => 'fa'], ['locale' => 'ar'], ['page' => "work|{$work->id}"], ['page' => "work|{$work->id}", 'source' => 'google']]));
+        $this->assertSame(6, $views(['country' => "' OR 1", 'source' => 'x', 'page' => 'no|1', 'device' => ['mobile']]), 'what is not known is no filter');
+
+        $admin = User::create(['name' => 'مدیر فیلتر', 'email' => 'visit-filter@fahares.net', 'password' => 'password123', 'role' => 'admin']);
+        $this->actingAs($admin);
+        foreach (array_keys(\App\Http\Controllers\Admin\VisitStatsController::TABS) as $tab) {
+            $this->get(route('admin.visit-stats.index', ['tab' => $tab, 'source' => 'google', 'country' => 'IR', 'days' => 7]))->assertOk()->assertSee('حذف فیلترها');
+        }
+        $page = ['page' => "work|{$work->id}"];
+        $this->get(route('admin.visit-stats.index', $page))->assertOk()->assertSee('گزارش یک صفحه')->assertSee('اثر فیلتر آزمون')->assertSee('از آغاز آمار: ۳');
+        $this->get(route('admin.visit-stats.index', ['page' => 'work|999999999']))->assertOk();
+        $this->get(route('admin.visit-stats.index', ['tab' => 'content']))->assertOk()->assertSee(e(route('admin.visit-stats.index', $page)), false);
+        $this->get(route('works.show', $work))->assertSee(e(route('admin.visit-stats.index', $page)), false);
+        $this->get(route('admin.visit-stats.index', ['tab' => 'live']))->assertOk()->assertSee('بازدیدکننده در ۳۰ دقیقۀ اخیر، با ۴ بازدید');
+    }
+
+    public function test_a_filter_leaves_crawled_days_out_unless_it_leaves_the_crawlers_out(): void
+    {
+        $day = now(PageViews::TIMEZONE)->subDays(1)->toDateString();
+        config(['visits.crawled' => [[$day, $day]]]);
+        $row = fn (string $day, string $visitor, bool $mobile) => ['day' => $day, 'type' => 'page', 'ref' => 'home', 'visitor' => $visitor, 'is_mobile' => $mobile, 'country' => 'IR'];
+        DB::table('page_views')->insert([$row($day, 'a', false), $row($day, 'b', true), $row(PageViews::today(), 'c', false), $row(PageViews::today(), 'd', true)]);
+        $daily = function (array $query, bool $raw = false) {
+            $request = \Illuminate\Http\Request::create('/', 'GET', $query + ['days' => 7]);
+
+            return array_slice(array_column((new \App\Support\VisitReport(\App\Support\VisitPeriod::fromRequest($request), $raw, \App\Support\VisitFilter::fromRequest($request)))->daily(), 'views'), -2);
+        };
+        $this->assertSame([null, 2], $daily(['country' => 'IR']));
+        $this->assertSame([2, 2], $daily(['country' => 'IR'], true));
+        $this->assertSame([1, 1], $daily(['device' => 'mobile']));
+    }
+
+    public function test_the_workbook_holds_the_tables(): void
+    {
+        $library = $this->library();
+        DB::table('page_views')->insert(['day' => PageViews::today(), 'type' => 'library', 'ref' => (string) $library->id, 'visitor' => 'a', 'referrer' => 'google.com', 'country' => 'IR']);
+        $admin = User::create(['name' => 'مدیر اکسل', 'email' => 'visit-xlsx@fahares.net', 'password' => 'password123', 'role' => 'admin']);
+        $file = tempnam(sys_get_temp_dir(), 'visit-xlsx');
+        file_put_contents($file, $this->actingAs($admin)->get(route('admin.visit-stats.export', ['days' => 7, 'country' => 'IR']))->assertOk()->streamedContent());
+        $reader = new \OpenSpout\Reader\XLSX\Reader;
+        $reader->open($file);
+        $sheets = [];
+        foreach ($reader->getSheetIterator() as $sheet) {
+            foreach ($sheet->getRowIterator() as $row) {
+                $sheets[$sheet->getName()][] = $row->toArray();
+            }
+        }
+        $reader->close();
+        unlink($file);
+        $this->assertSame(['گزارش', 'روزها', 'راه‌های ورود', 'سایت‌های ارجاع‌دهنده', 'صفحه‌های فرود', 'صفحه‌ها', 'کشورها', 'دستگاه و کاربر', 'مرورگر و سیستم‌عامل', 'مسیرها', 'ساعت‌ها'], array_keys($sheets));
+        $this->assertContains(['کشور', 'ایران'], $sheets['گزارش']);
+        $this->assertSame(['کتابخانه‌ها', $library->display_name, route('libraries.show', $library), 1, 1], $sheets['صفحه‌ها'][1]);
+
+        $editor = User::create(['name' => 'ویراستار اکسل', 'email' => 'visit-xlsx-ed@fahares.net', 'password' => 'password123', 'role' => 'editor']);
+        $this->actingAs($editor)->get(route('admin.visit-stats.export'))->assertForbidden();
+    }
+
+    public function test_the_paths_of_the_visits(): void
+    {
+        $library = $this->library();
+        $at = now('UTC')->startOfMinute();
+        $day = PageViews::today();
+        $visit = function (string $session, array $pages, array $more = []) use ($at, $day) {
+            foreach ($pages as [$type, $ref]) {
+                DB::table('page_views')->insert($more + ['day' => $day, 'type' => $type, 'ref' => (string) $ref, 'visitor' => $session, 'session' => $session, 'country' => 'IR', 'noted_at' => $at]);
+            }
+        };
+        // The library is loaded twice: one step; a second search is a step
+        $visit('a', [['page', 'home'], ['search', 'works'], ['search', 'works'], ['library', $library->id], ['library', $library->id], ['page', 'home']]);
+        $visit('b', [['search', 'works']], ['country' => 'IQ']);
+        $visit('c', [['library', $library->id], ['search', 'works']]);
+        DB::table('page_views')->insert(['day' => $day, 'type' => 'page', 'ref' => 'home', 'visitor' => 'd']); // no session
+        $report = function (array $query) {
+            $request = \Illuminate\Http\Request::create('/', 'GET', $query + ['days' => 7]);
+
+            return new \App\Support\VisitReport(\App\Support\VisitPeriod::fromRequest($request), false, \App\Support\VisitFilter::fromRequest($request));
+        };
+        $this->assertEquals(['search' => ['' => 2, 'search' => 1, 'library' => 1], 'page' => ['' => 1, 'search' => 1], 'library' => ['page' => 1, 'search' => 1]], $report([])->paths());
+        $this->assertSame(['n' => 3, 'found' => 1, 'searches' => 4, 'opened' => 1, 'ended' => 2], $report([])->searching());
+        $this->assertSame(1, $report(['country' => 'IQ'])->searching()['n']);
+        $page = $report(['page' => "library|{$library->id}"]);
+        $this->assertSame([['search', 'works', 1]], $page->beside('from', 5)->map(fn ($row) => array_values((array) $row))->all());
+        $this->assertEqualsCanonicalizing(['page', 'search'], $page->beside('to', 5)->pluck('type')->all());
+
+        $this->actingAs(User::create(['name' => 'مدیر مسیر', 'email' => 'visit-paths@fahares.net', 'password' => 'password123', 'role' => 'admin']));
+        $this->get(route('admin.visit-stats.index', ['tab' => 'paths']))->assertOk()->assertSee('data-visit-paths', false)->assertSee('۴ بار جست‌وجو');
+        $this->get(route('admin.visit-stats.index', ['tab' => 'paths', 'country' => 'FR']))->assertOk()->assertDontSee('data-visit-paths', false);
+        $this->get(route('admin.visit-stats.index', ['page' => "library|{$library->id}"]))->assertOk()->assertSee('پس از این صفحه');
+    }
 }

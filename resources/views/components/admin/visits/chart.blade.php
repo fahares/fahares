@@ -1,4 +1,4 @@
-@props(['title', 'chart', 'note' => null])
+@props(['title', 'chart', 'note' => null, 'head' => 'روز'])
 @php use App\Support\Fa; @endphp
 {{-- A chart by day (resources/js/visit-charts.js), its legend whose items switch a line off, and its numbers as a table --}}
 <x-ui.card class="space-y-3" data-visit-figure>
@@ -20,7 +20,7 @@
         <div class="mt-2 max-h-80 overflow-auto border border-line">
             <table class="w-full text-right tabular-nums">
                 <thead class="sticky top-0 bg-paper text-muted"><tr>
-                    <th class="px-3 py-1.5">روز</th>
+                    <th class="px-3 py-1.5">{{ $head }}</th>
                     @foreach($chart['series'] as $series)<th class="px-3 py-1.5">{{ $series['name'] }}</th>@endforeach
                 </tr></thead>
                 <tbody class="divide-y divide-line">

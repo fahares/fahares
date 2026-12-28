@@ -185,6 +185,36 @@ class SearchExport
         }
     }
 
+    /** An xlsx of several sheets, right to left: name => [headers, rows of plain values] */
+    public static function writeSheets(array $sheets, string $target): void
+    {
+        $tempFolder = self::makeTempFolder();
+        $options = new XlsxOptions;
+        $options->setTempFolder($tempFolder);
+        $writer = new XlsxWriter($options);
+        try {
+            $writer->openToFile($target);
+            $first = true;
+            foreach ($sheets as $name => [$headers, $rows]) {
+                $sheet = $first ? $writer->getCurrentSheet() : $writer->addNewSheetAndMakeItCurrent();
+                $first = false;
+                // Excel takes 31 characters, none of these among them
+                $sheet->setName(mb_substr(str_replace(['\\', '/', '?', '*', ':', '[', ']'], ' ', $name), 0, 31));
+                $sheet->setSheetView((new SheetView)->setRightToLeft(true));
+                $writer->addRow(Row::fromValues($headers, (new Style)->setFontBold()));
+                foreach ($rows as $values) {
+                    $writer->addRow(Row::fromValues(array_map(self::fitCell(...), $values)));
+                }
+            }
+        } finally {
+            try {
+                $writer->close();
+            } finally {
+                self::removeTempFolder($tempFolder);
+            }
+        }
+    }
+
     /** Temporary folders of exports still being written, removed at shutdown if the request ends early */
     private static array $pendingTempFolders = [];
 

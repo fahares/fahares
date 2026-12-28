@@ -10,7 +10,7 @@
 <section class="space-y-2">
     <x-admin.tabs class="!mb-0" :options="collect(['' => 'همۀ راه‌ها'] + array_diff_key(Referrers::GROUPS, ['direct' => 1]))
         ->map(fn ($label, $key) => ['label' => $label, 'url' => $link(['group' => $key ?: null]), 'active' => (string) $group === (string) $key])->values()->all()" />
-    <x-admin.visits.pages title="صفحه‌های فرود" :pages="$landing" groups
+    <x-admin.visits.pages title="صفحه‌های فرود" :pages="$landing" :report="$link" groups
         note="صفحه‌هایی که خواننده از بیرون سایت به آن‌ها رسیده است. ورود مستقیم (بی ارجاع‌دهنده) در این فهرست نیست." />
 </section>
 
