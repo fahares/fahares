@@ -20147,3 +20147,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **علت:** خط‌های `MailMessage` به‌صورت Markdown خوانده می‌شود و `[متن](نشانی)` در نام، پیوند واقعی می‌شد.
 - **`ProjectsController::share`:** `public=true` بی ایمیل تأییدشده ۴۰۳ با پیام می‌دهد؛ قالب پروژه گزینه را خاموش و پیوند تأیید را نشان می‌دهد.
 - **آزمون:** `AccountNameTest`.
+
+### گام ۱۴.۸۶۳: به‌روزرسانی `composer.lock` و `package-lock.json`
+- **فرمان:** `composer update <۱۶ بسته> -W --minimal-changes`، سپس `laravel/pint`؛ `npm audit fix --package-lock-only`.
+- **نسخه‌ها:** `laravel/framework` ‏13.33.0 ← 13.49.0؛ `symfony/http-foundation`، `http-kernel`، `mailer`، `mime`، `routing` و `error-handler` ← 7.4.27؛ `guzzlehttp/guzzle` ← 8.9.1؛ `web-token/jwt-library` ← 4.4.0؛ `phpseclib` ← 4.0.5؛ `vite` ‏8.3.1 ← 8.4.6.
+- **تغییر رفتار:** از Laravel 13.45 به بعد `trustProxies(at: '*')` فقط `REMOTE_ADDR` را پروکسی مورد اعتماد می‌گیرد، نه همۀ نشانی‌ها را. پس `ip()` آخرین نشانی `X-Forwarded-For` است (آن‌که Traefik افزوده)، نه نخستین، که کاربر می‌تواند جعلش کند.
+- **مانده:** GHSA-fgmj-fm8m-jvvx برای `echarts` پیش از 6.1.0. تنها سری Lines با tooltip پیش‌فرض آسیب‌پذیر است و `echarts-stats.js` و `echarts-map.js` آن را import نمی‌کنند.
