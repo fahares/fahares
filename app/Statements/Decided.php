@@ -1,0 +1,71 @@
+<?php
+
+namespace App\Statements;
+
+use App\Models\AuditLog;
+use App\Models\Entity;
+use App\Models\Manuscript;
+use App\Models\Property;
+use App\Statements\Readers\ReviewedFill;
+use App\Statements\Readers\ScribeDecisions;
+
+/**
+ * A reviewer's decision about a copy's scribe reaches the statements in the same request (backlog item 206, step 7 of
+ * docs/plans/statement-model-phase2.md, step 14.873). Today's writers (an approved suggestion, a direct edit, setting
+ * or adding a scribe) write the record's columns and a «verify» entry of the audit log; that entry is what the
+ * statement model reads a decision from (`ScribeDecisions`). So the moment such an entry is written the copy's decisions
+ * are read (`ReviewedFill::decisions`) and the copy is refreshed, instead of waiting for the nightly sweep.
+ *
+ * While the scribe is at the stage «shadow» this only keeps the statements current: the columns are the writer's, and
+ * a failure here is reported and never fails the reviewer's request. At the stage «live» the refresh lays the
+ * statements out in the columns (`Projector::write`), so the page shows what the statements say at once; there a
+ * failure is the request's failure, and its transaction rolls back.
+ */
+final class Decided
+{
+    private static bool $busy = false;
+
+    /** Called for every audit log entry that is written (AppServiceProvider). */
+    public static function logged(AuditLog $log): void
+    {
+        if ($log->auditable_type !== Manuscript::class || $log->action !== 'verify' || ! $log->auditable_id) {
+            return;
+        }
+        $new = (array) $log->new_values;
+        if ($log->user_id === null && empty($new['direct_edit'])) {
+            return;
+        }
+        if (! array_intersect_key((array) $log->old_values, array_flip(ScribeDecisions::COLUMNS))) {
+            return;
+        }
+        self::copy((int) $log->auditable_id);
+    }
+
+    /** The copy's decisions about its scribe are read into the statements now, and the copy is refreshed. */
+    public static function copy(int $id): void
+    {
+        // the refresh of a live property writes an audit entry of its own: it is no decision
+        if (self::$busy || Registry::stage('scribe') === PropertyDefinition::STAGE_LEGACY) {
+            return;
+        }
+        $live = Registry::live('scribe');
+        self::$busy = true;
+        try {
+            if (! Property::query()->where('key', 'scribe')->exists() || ! ($copy = Manuscript::query()->find($id))) {
+                return;
+            }
+            $tally = (new ReviewedFill())->decisions(ids: [$id]);
+            if ($live && $tally['refused'] !== []) {
+                throw new Refused(implode('; ', $tally['refused']));
+            }
+            (new Refresh())->entity(Entity::for($copy));
+        } catch (\Throwable $e) {
+            if ($live) {
+                throw $e;
+            }
+            report($e);
+        } finally {
+            self::$busy = false;
+        }
+    }
+}

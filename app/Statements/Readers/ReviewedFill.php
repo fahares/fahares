@@ -40,12 +40,15 @@ final class ReviewedFill
     {
     }
 
-    /** @return array{copies: int, attested: int, judged: int, refused: array<int, string>} */
-    public function decisions(bool $dry = false): array
+    /**
+     * @param  list<int>|null  $ids  only these copies (a decision just made, `Decided`); null for every copy with one
+     * @return array{copies: int, attested: int, judged: int, refused: array<int, string>}
+     */
+    public function decisions(bool $dry = false, ?array $ids = null): array
     {
         $tally = ['copies' => 0, 'attested' => 0, 'judged' => 0, 'refused' => []];
         $property = Property::byKey('scribe')->id;
-        foreach (ScribeDecisions::of() as $id => $decision) {
+        foreach (ScribeDecisions::of($ids) as $id => $decision) {
             $copy = Manuscript::query()->find($id);
             if (! $copy) {
                 continue;
@@ -60,13 +63,18 @@ final class ReviewedFill
             $have = $standing->map(fn (Attestation $a) => RecordFill::signature($a->stance, $a->value_entity_id, $a->value_text, $a->raw_text, $a->certainty,
                 $a->hedge_raw, null, null, true))->all();
             $new = array_values(array_filter($now, fn (array $d) => ! in_array(RecordFill::ofDraft(['order' => null, 'named_as' => null] + $d, $people), $have, true)));
+            // what an earlier decision said and the record no longer holds: a later decision replaced it (step 14.873)
+            $said = array_map(fn (array $d) => RecordFill::ofDraft(['order' => null, 'named_as' => null] + $d, $people), $now);
+            $gone = $standing->filter(fn (Attestation $a) => ! in_array(RecordFill::signature($a->stance, $a->value_entity_id, $a->value_text, $a->raw_text,
+                $a->certainty, $a->hedge_raw, null, null, true), $said, true));
             if ($dry) {
                 $tally['attested'] += count($new);
 
                 continue;
             }
             try {
-                DB::transaction(function () use ($id, $copy, $entity, $decision, $now, $new, $property, &$tally) {
+                DB::transaction(function () use ($id, $copy, $entity, $decision, $now, $new, $gone, $property, &$tally) {
+                    $this->replaced($gone, $entity, $decision);
                     (new RecordFill($this->gateway, $this->reader))->scribes([$id]);
                     foreach ($new as $draft) {
                         $arguments = $this->reader->arguments(['order' => null, 'named_as' => null] + $draft, ['entry_id' => null], $id);
@@ -97,6 +105,36 @@ final class ReviewedFill
         }
 
         return $tally;
+    }
+
+    /**
+     * The sayings of earlier decisions that a later one replaced: the acceptance is taken back, and the saying stays as
+     * «قول دیگر» where the reviewer kept it so (the suggestion's standing), else it is withdrawn.
+     *
+     * @param  \Illuminate\Support\Collection<int, Attestation>  $gone
+     */
+    private function replaced($gone, Entity $entity, array $decision): void
+    {
+        foreach ($gone as $attestation) {
+            $kept = $attestation->suggestion_id
+                && DB::table('field_suggestions')->where('id', $attestation->suggestion_id)->value('standing') === 'alternative';
+            $accepted = $attestation->statement_id ? Judgement::query()->where('statement_id', $attestation->statement_id)->where('verdict', Judgement::ACCEPT)
+                ->whereNotIn('id', Judgement::query()->whereNotNull('undoes_id')->select('undoes_id'))->get() : collect();
+            foreach ($accepted as $judgement) {
+                $this->gateway->takeBack($judgement, $entity, $decision['user_id'], 'تصمیم تازۀ بازبین جای آن را گرفت');
+            }
+            if (! $kept) {
+                $this->gateway->retract($attestation);
+
+                continue;
+            }
+            $this->rebuild->of($entity->fresh());
+            $statement = Statement::query()->find($attestation->fresh()->statement_id);
+            if ($statement && $statement->status !== Statement::STATUS_ALTERNATIVE) {
+                $this->gateway->judge($statement, Judgement::ALTERNATIVE, $decision['user_id'], array_filter(['suggestion_id' => $attestation->suggestion_id,
+                    'decided_at' => $decision['decided_at']]));
+            }
+        }
     }
 
     /** @return array{suggestions: int, attested: int, judged: int, same_as_record: int, says_nothing: int, without_entry: int, refused: array<int, string>} */

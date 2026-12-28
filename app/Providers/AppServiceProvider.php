@@ -38,6 +38,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // a reviewer's decision about a copy's scribe reaches the statement model in the same request (step 14.873)
+        \App\Models\AuditLog::created(fn (\App\Models\AuditLog $log) => \App\Statements\Decided::logged($log));
+
         // an error page of an address no route matched speaks the language of its prefix (step 14.747)
         View::creator(['errors::*', 'errors.*'], fn () => \App\Support\Locales::ofUnmatchedAddress(request()));
 
