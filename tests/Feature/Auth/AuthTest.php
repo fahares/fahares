@@ -24,7 +24,7 @@ class AuthTest extends TestCase
     public function test_user_can_register(): void
     {
         $email = 'researcher-' . uniqid() . '@example.com';
-        $response = $this->post('/register', [
+        $response = $this->post('/register', $this->openedForm() + [
             'name' => 'پژوهشگر آزمایشی',
             'email' => $email,
             'password' => 'password123',

@@ -68,7 +68,7 @@ class MemberLanguageTest extends TestCase
     public function test_a_new_member_gets_the_language_of_the_page_they_registered_on()
     {
         $this->open();
-        $form = ['name' => 'عضو تازه', 'password' => 'password123', 'password_confirmation' => 'password123'];
+        $form = $this->openedForm() + ['name' => 'عضو تازه', 'password' => 'password123', 'password_confirmation' => 'password123'];
         $this->post('/ar/register', $form + ['email' => 'lang-ar-new@fahares.net']);
         $this->assertSame('ar', User::where('email', 'lang-ar-new@fahares.net')->firstOrFail()->locale);
 

@@ -20,6 +20,7 @@ class Extractors
         'moayyed' => MoayyedCatalogueExtractor::class,
         'bracketed_entries' => BracketedEntryCatalogueExtractor::class,
         'leading_shelfmarks' => LeadingShelfmarkCatalogueExtractor::class,
+        'numbered_works' => NumberedWorkCatalogueExtractor::class,
     ];
 
     /** @var array<int, array<int, string>> source_volumes.id => its pages, read once a request */

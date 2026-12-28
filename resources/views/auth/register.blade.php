@@ -27,6 +27,10 @@
         <!-- Form -->
         <form action="{{ route('register.post') }}" method="POST" class="space-y-4">
             @csrf
+            <x-form-guard />
+            @error('form')
+                <p role="alert" class="p-2.5 rounded-sm bg-red-50 dark:bg-red-950/30 text-xs text-red-700 dark:text-red-300 font-bold">{{ $message }}</p>
+            @enderror
 
             <!-- Name -->
             @include('auth.partials.name-field', ['autofocus' => true, 'inputClass' => 'w-full px-4 py-2.5 rounded-sm border ' . ($errors->has('name') ? 'border-red-400 bg-red-50/30' : 'border-line-strong bg-paper') . ' text-ink text-sm focus:border-cinnabar focus:ring-4 focus:ring-cinnabar/15 transition outline-none'])

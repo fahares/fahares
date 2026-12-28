@@ -76,7 +76,7 @@
         {{-- The button is closed after the first press, so a second press sends nothing (step 14.810) --}}
         <form method="POST" action="{{ route('contact.store') }}" class="space-y-4 text-xs" x-data="{ sending: false }" @submit="sending ? $event.preventDefault() : (sending = true)">
             @csrf
-            <input type="hidden" name="started" value="{{ $startedAt }}">
+            <x-form-guard />
             @guest
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div class="space-y-1">
@@ -99,8 +99,6 @@
                 <label for="contact-message" class="block font-semibold text-ink">{{ __('متن پیام:') }}</label>
                 <textarea id="contact-message" name="message" rows="6" required minlength="10" maxlength="5000" class="{{ $inputClass }}">{{ old('message') }}</textarea>
             </div>
-            {{-- Honeypot: hidden from people, filled by bots --}}
-            <div class="hidden" aria-hidden="true"><label>{{ __('وب‌سایت') }} <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
             <div class="flex justify-end">
                 <button type="submit" :disabled="sending" class="px-5 py-2.5 bg-cinnabar hover:opacity-90 text-on-cinnabar rounded-xl font-bold shadow-md transition disabled:opacity-60 disabled:cursor-wait">{{ __('ارسال پیام') }}</button>
             </div>

@@ -158,16 +158,16 @@ class SignedInSuggestionsTest extends TestCase
         $intended = '/manuscripts/1?suggest=field.copy_place';
 
         // The dialog's short form: no repeated password, a JSON answer with the address to follow
-        $this->postJson('/register', ['name' => 'علی آزمون', 'email' => 'dialog@example.com', 'password' => 'password123', 'phone' => '۰۹۱۲۱۲۳۴۵۶۷', 'intended' => $intended])
+        $this->postJson('/register', $this->openedForm() + ['name' => 'علی آزمون', 'email' => 'dialog@example.com', 'password' => 'password123', 'phone' => '۰۹۱۲۱۲۳۴۵۶۷', 'intended' => $intended])
             ->assertOk()->assertJson(['redirect' => url($intended)]);
         $this->assertSame('+989121234567', User::where('email', 'dialog@example.com')->value('phone'));
         $this->assertAuthenticated();
 
         // The full form still checks the repeated password; a bad phone is refused; another site is never a target
         $this->post('/logout');
-        $this->post('/register', ['name' => 'آزمون', 'email' => 'full@example.com', 'password' => 'password123', 'password_confirmation' => 'other-pass', 'phone' => '0912'])
+        $this->post('/register', $this->openedForm() + ['name' => 'آزمون', 'email' => 'full@example.com', 'password' => 'password123', 'password_confirmation' => 'other-pass', 'phone' => '0912'])
             ->assertSessionHasErrors(['password', 'phone']);
-        $this->postJson('/register', ['name' => 'آزمون', 'email' => 'far@example.com', 'password' => 'password123', 'intended' => '//evil.example/x'])
+        $this->postJson('/register', $this->openedForm() + ['name' => 'آزمون', 'email' => 'far@example.com', 'password' => 'password123', 'intended' => '//evil.example/x'])
             ->assertOk()->assertJson(['redirect' => route('home')]);
         $this->assertNull(User::where('email', 'far@example.com')->value('phone'));
     }
@@ -178,19 +178,19 @@ class SignedInSuggestionsTest extends TestCase
         Notification::fake();
 
         // No name: the account takes the part of the email before «@»; the answer carries the new session's token
-        $token = $this->postJson('/register', ['desk' => '1', 'email' => 'nameless@example.com', 'password' => 'password123'])
+        $token = $this->postJson('/register', $this->openedForm() + ['desk' => '1', 'email' => 'nameless@example.com', 'password' => 'password123'])
             ->assertOk()->assertJsonStructure(['redirect', 'csrf', 'name'])->assertJson(['name' => 'nameless'])->json('csrf');
         $this->assertSame(csrf_token(), $token);
         $this->assertSame('nameless', User::where('email', 'nameless@example.com')->value('name'));
 
         // The name written for the credit becomes the account's name
         $this->post('/logout');
-        $this->postJson('/register', ['desk' => '1', 'name' => 'زهرا آزمون', 'email' => 'named@example.com', 'password' => 'password123'])
+        $this->postJson('/register', $this->openedForm() + ['desk' => '1', 'name' => 'زهرا آزمون', 'email' => 'named@example.com', 'password' => 'password123'])
             ->assertOk()->assertJson(['name' => 'زهرا آزمون']);
 
         // The full sign-up page still needs a name
         $this->post('/logout');
-        $this->post('/register', ['email' => 'full2@example.com', 'password' => 'password123', 'password_confirmation' => 'password123'])
+        $this->post('/register', $this->openedForm() + ['email' => 'full2@example.com', 'password' => 'password123', 'password_confirmation' => 'password123'])
             ->assertSessionHasErrors(['name']);
         $this->assertNull(User::where('email', 'full2@example.com')->first());
     }
