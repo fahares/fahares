@@ -20,6 +20,7 @@ use App\Support\SearchExport;
 use App\Support\VisitFilter;
 use App\Support\VisitPeriod;
 use App\Support\VisitReport;
+use App\Support\WorldMap;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -430,7 +431,16 @@ class VisitStatsController extends Controller
         };
         $facts = fn (string $column) => ($found = $report->facts($column))->isEmpty() ? [] : $this->bars($found->all(), $found->sum(), 12);
 
+        $countries = $report->breakdown('_country')->filter();
+        [$mapped, $unmapped] = $countries->partition(fn ($n, $code) => WorldMap::has((string) $code));
+        $unknown = (int) ($countries[''] ?? 0);
+
         return [
+            'mapViews' => $mapped->map(fn ($n, $code) => ['label' => self::country((string) $code), 'n' => (int) $n])->all(),
+            'mapNote' => implode(' ', array_filter([
+                $unknown ? Fa::num($unknown) . ' بازدید کشور نامعلوم دارند.' : null,
+                $unmapped->sum() - $unknown ? Fa::num($unmapped->sum() - $unknown) . ' بازدید از جایی است که در نقشه نیست.' : null,
+            ])),
             'countryBars' => $this->bars($this->countryViews($report->breakdown('_country')), $whole, 20, $change('_country')),
             'geoipVersion' => GeoCountry::available() ? (GeoCountry::version() ?? '') : null,
             'deviceBars' => $this->bars($named('_device'), $whole, 5, $change('_device')),

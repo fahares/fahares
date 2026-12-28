@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Make resources/data/world-map.json, the map of the visit stats, from Natural Earth (public domain).
+
+    scripts/dev/world-map ne_50m_admin_0_countries.geojson
+
+The file: https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_50m_admin_0_countries.geojson
+Written: an SVG path of each country by its ISO code ('' for lands without one), in the Equal Earth projection,
+without Antarctica; and a point for the countries too small to be seen or clicked.
+"""
+import json
+import math
+import os
+import sys
+
+WIDTH = 1000
+TOLERANCE = 0.35  # of the map's 1000 units
+A = (1.340264, -0.081106, 0.000893, 0.003796)
+
+
+def equal_earth(lon, lat):
+    t = math.asin(math.sqrt(3) / 2 * math.sin(math.radians(lat)))
+    t2, t6 = t * t, t ** 6
+    x = 2 * math.sqrt(3) * math.radians(lon) * math.cos(t) / (3 * (9 * A[3] * t6 * t2 + 7 * A[2] * t6 + 3 * A[1] * t2 + A[0]))
+    return x, t * (A[3] * t6 * t2 + A[2] * t6 + A[1] * t2 + A[0])
+
+
+SCALE = WIDTH / (2 * equal_earth(180, 0)[0])
+TOP = equal_earth(0, 84)[1]
+
+
+def point(lon, lat):
+    x, y = equal_earth(lon, lat)
+    return WIDTH / 2 + x * SCALE, (TOP - y) * SCALE
+
+
+def simplify(points):
+    """Douglas-Peucker, without recursion"""
+    keep, stack = {0, len(points) - 1}, [(0, len(points) - 1)]
+    while stack:
+        a, b = stack.pop()
+        (ax, ay), (bx, by) = points[a], points[b]
+        length = math.hypot(bx - ax, by - ay)
+        far, at = 0, None
+        for i in range(a + 1, b):
+            x, y = points[i]
+            d = abs((bx - ax) * (ay - y) - (ax - x) * (by - ay)) / length if length else math.hypot(x - ax, y - ay)
+            if d > far:
+                far, at = d, i
+        if far > TOLERANCE:
+            keep.add(at)
+            stack += [(a, at), (at, b)]
+    return [points[i] for i in sorted(keep)]
+
+
+def area(ring):
+    return abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(ring, ring[1:]))) / 2
+
+
+def number(n):
+    return f'{n:.1f}'.rstrip('0').rstrip('.')
+
+
+countries, largest = {}, {}
+for feature in json.load(open(sys.argv[1], encoding='utf-8'))['features']:
+    p, g = feature['properties'], feature['geometry']
+    code = p['ISO_A2_EH'] if len(p['ISO_A2_EH']) == 2 and p['ISO_A2_EH'].isalpha() else ''
+    if code == 'AQ':
+        continue
+    for polygon in [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']:
+        rings = [[point(*c[:2]) for c in ring] for ring in polygon]
+        size = area(rings[0])
+        if size > largest.get(code, (0,))[0]:
+            xs, ys = zip(*rings[0])
+            largest[code] = (size, (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2)
+        for ring in rings:
+            if area(ring) < 0.25:
+                continue
+            ring = simplify(ring)
+            if len(ring) > 3:
+                countries[code] = countries.get(code, '') + 'M' + 'L'.join(f'{number(x)} {number(y)}' for x, y in ring[:-1]) + 'Z'
+
+dots = {code: [round(x, 1), round(y, 1)] for code, (size, x, y) in largest.items() if code and size < 5}
+height = math.ceil(point(0, -57)[1])
+target = os.path.join(os.path.dirname(__file__), '../../resources/data/world-map.json')
+os.makedirs(os.path.dirname(target), exist_ok=True)
+with open(target, 'w', encoding='utf-8') as out:
+    json.dump({'source': 'Natural Earth 5.1.2, 1:50m, public domain (scripts/dev/world-map)', 'width': WIDTH, 'height': height,
+               'countries': dict(sorted(countries.items())), 'dots': dict(sorted(dots.items()))}, out, separators=(',', ':'))
+print(len(countries), 'countries,', len(dots), 'points,', os.path.getsize(target), 'bytes')

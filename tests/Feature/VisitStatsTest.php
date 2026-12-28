@@ -652,4 +652,29 @@ class VisitStatsTest extends TestCase
         $this->get(route('admin.visit-stats.index', ['tab' => 'paths', 'country' => 'FR']))->assertOk()->assertDontSee('data-visit-paths', false);
         $this->get(route('admin.visit-stats.index', ['page' => "library|{$library->id}"]))->assertOk()->assertSee('پس از این صفحه');
     }
+
+    public function test_the_map_shows_the_countries_of_the_views(): void
+    {
+        foreach (['IR', 'IR', 'BH', null] as $i => $country) {
+            DB::table('page_views')->insert(['day' => PageViews::today(), 'type' => 'page', 'ref' => 'home', 'visitor' => "m$i", 'country' => $country]);
+        }
+        foreach (['IR', 'IQ', 'BH', 'QA', 'KW', 'PS', 'LB', 'SG', 'HK', 'XK', 'FR', 'NO'] as $code) {
+            $this->assertTrue(\App\Support\WorldMap::has($code), $code);
+        }
+        $this->assertFalse(\App\Support\WorldMap::has(''));
+        $this->actingAs(User::create(['name' => 'مدیر نقشه', 'email' => 'visit-map@fahares.net', 'password' => 'password123', 'role' => 'admin']));
+        $this->get(route('admin.visit-stats.index', ['tab' => 'audience', 'days' => 7]))->assertOk()->assertSee('data-visit-map', false)
+            ->assertSee('<title>ایران: ۲ بازدید</title>', false)->assertSee('<title>بحرین: ۱ بازدید</title>', false)
+            ->assertSee('۱ بازدید کشور نامعلوم دارند.')->assertDontSee('<title>عراق', false)
+            ->assertSee(e(route('admin.visit-stats.index', ['country' => 'IR', 'tab' => 'audience', 'days' => 7])), false);
+    }
+
+    public function test_views_of_days_without_countries_are_of_no_known_country(): void
+    {
+        $row = fn (string $type, string $ref, int $views, int $ago) => ['day' => now(PageViews::TIMEZONE)->subDays($ago)->toDateString(), 'type' => $type, 'ref' => $ref, 'views' => $views, 'visitors' => $views];
+        DB::table('page_view_daily')->insert([$row(PageViews::SITE, '', 10, 3), $row(PageViews::SITE, '', 5, 2), $row('_country', 'IR', 4, 2), $row('_country', '', 1, 2)]);
+        $request = \Illuminate\Http\Request::create('/', 'GET', ['days' => 7]);
+        $report = new \App\Support\VisitReport(\App\Support\VisitPeriod::fromRequest($request));
+        $this->assertSame(['' => 11, 'IR' => 4], $report->breakdown('_country')->all());
+    }
 }
