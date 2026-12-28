@@ -378,6 +378,10 @@
                             @if($autographPerson)
                                 <a href="{{ route('people.show', $autographPerson) }}" class="font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">{{ __('دستخط مؤلف') }} ({{ $autographPerson->tr('name') }}{{ $manuscript->autograph_hedge ? "، {$manuscript->autograph_hedge}" : "" }})</a>
                                 <x-ui.life :person="$autographPerson" />
+                                {{-- only part of the copy is in the author's hand: the cataloguer's words say which (step 14.857) --}}
+                                @if($partNote = $manuscript->scribeEntries->first()?->note)
+                                    <span class="text-[11px] font-normal text-muted"@datalang($dataLang)>({{ Num::digits($partNote) }})</span>
+                                @endif
                             @else
                                 <span class="font-semibold text-emerald-700 dark:text-emerald-400">{{ __('مؤلف (نسخۀ اصل)') }}</span>
                             @endif
