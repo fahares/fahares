@@ -20142,3 +20142,16 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **دستورها:** `fahares:rebuild-copies --file=database/data/tehran_univ_shelfmarks.json --apply` (۲۱؛ حدود ۳ دقیقه)؛ `sources:take-texts catalogue-459301b5ba0f --by-title` (۱۶) و `catalogue-0158c1b6a580` (۵)؛ `sources:retext --changed` برای `catalogue-459301b5ba0f` (۴۰) و `catalogue-ae0847c98256` (۴۵)؛ اجرای دوم همه ۰.
 - **صفحۀ نادرست در فنخا** (شماره درست است؛ دست نخورد): 2909/6 (چاپ ص ۱۷۵۶)، 2950/13 (۱۸۳۵)، 10725 (۲۳۸)، 11021 (۵۸۱)، 10742 (۲۶۸)، 10945 (۵۳۱).
 - **ج ۳، دست نخورد:** 926/5 و 870/1 در چاپ «۹۲۹» و «۷۸۰» است، ولی رساله‌های دیگر همان مجموعه‌ها نشان می‌دهد غلط از چاپ است. 128/1 و /2 در چاپ «۱۳۸» است و گواه دیگری نیست.
+### گام ۱۴.۸۶۰: برگه‌های `hadith-mss`، ج ۲ تا ۱۲
+- **فایل‌ها:** `../fahares-sources/hadith-mss-scan/`: `vNN.pdf` (`MD5SUMS`)، `vNN.map.json`، `build_pages.py`، `images/`، `images.md5` (۶٬۳۱۷ پرونده). شمار: ۴۶۸، ۴۸۸، ۵۳۶، ۵۴۳، ۵۷۶، ۵۳۴، ۶۵۷، ۶۵۹، ۶۲۴، ۵۹۷، ۶۳۵.
+- **نگاشت (برگ منهای صفحه):** ج ۲، ۹ و ۱۲: ۰؛ ج ۳ تا ۵: ۵؛ ج ۸، ۱۰ و ۱۱: ۲؛ ج ۷: ۳-، ولی ص ۱ برگ ۵۳۴ و ص ۳ برگ ۱ است. ج ۶ از `v06-300dpi.pdf`: ۱۱، با `extract_edition_pages.py --width 1000 --mupdf --keep-foot`.
+- **ساخت ده جلد دیگر:** هر برگ دو تکۀ JPEG است که روی هم گذاشته می‌شوند، بی بازنمونه‌گیری. شکل نشان از دو برگ سفید ج ۲ گرفته، در هر برگ هم‌تراز و بر آن تقسیم می‌شود؛ میانۀ همۀ برگ‌ها بس نبود، چون جای نشان چند پیکسل جابه‌جا می‌شود.
+- **دام:** `pdfimages` پس از تکۀ ۹۹۹ نام چهاررقمی می‌دهد و ترتیب الفبایی نام‌ها برگ‌ها را به هم می‌ریزد؛ باید عددی مرتب شوند.
+- **پیکربندی:** `viewer` با `last_pages` ج ۲ تا ۱۲ و `missing [7 => [2, 4]]`. `columns` عوض نشد.
+- **ترتیب پروداکشن:** ۱. فرستادن تصویرها به `storage/app/public/catalogs/hadith-mss` پیش از انتشار؛ ۲. انتشار؛ ۳. با اجازۀ کاربر، `apply_step14_860.php` با `prod-run`: برداشتن کلید `images` از `metadata`، `facsimile_code = null` برای ج ۱، و `page_last` ج ۷، ۱۰ و ۱۲ (۵۳۶، ۶۲۴، ۶۳۵). پشتیبان را خودش در `/tmp/before_step14_860.json` می‌نویسد.
+
+### گام ۱۴.۸۶۱: `AccountName`
+- **[AccountName](../app/Support/AccountName.php):** `rule()` نام دارای `http:`، `www.`، پیوند Markdown یا دامنه با پسوند رایج را رد می‌کند («Dr.Smith» پذیرفته است)؛ در `RegisterController` و `ProfileController`. `forMail()` نشانه‌های Markdown و HTML را برمی‌دارد، نام را به ۶۰ نویسه می‌برد و به‌جای نام دارای نشانی (مانند نام رسیده از گوگل) «پژوهشگر» می‌نویسد؛ در `VerifyEmail` و `ResetPassword` (`AppServiceProvider`).
+- **علت:** خط‌های `MailMessage` به‌صورت Markdown خوانده می‌شود و `[متن](نشانی)` در نام، پیوند واقعی می‌شد.
+- **`ProjectsController::share`:** `public=true` بی ایمیل تأییدشده ۴۰۳ با پیام می‌دهد؛ قالب پروژه گزینه را خاموش و پیوند تأیید را نشان می‌دهد.
+- **آزمون:** `AccountNameTest`.

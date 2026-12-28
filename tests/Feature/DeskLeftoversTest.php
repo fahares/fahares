@@ -21,7 +21,7 @@ class DeskLeftoversTest extends TestCase
 
     private function user(string $name = 'کاربر برچسب'): User
     {
-        return User::create(['name' => $name, 'email' => 'left-' . uniqid() . '@example.com', 'password' => 'password123', 'role' => 'researcher']);
+        return tap(User::create(['name' => $name, 'email' => 'left-' . uniqid() . '@example.com', 'password' => 'password123', 'role' => 'researcher']), fn (User $u) => $u->markEmailAsVerified());
     }
 
     private function work(string $title = 'اثر برچسب‌خورده'): Work

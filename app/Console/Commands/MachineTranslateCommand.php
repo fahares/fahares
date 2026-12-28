@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\DB;
  * The nightly Arabic translation of long texts (step 14.709, backlog item 138, docs/plans/i18n-machine-translation.md):
  * what `mt:export` would export (the works' descriptions, then the typed notes of the copies: step 14.757), sent to the language model as a Message Batch (half the price of single requests;
  * nothing is urgent at night), checked as scripts/dev/mt-translate checks it, and stored as `mt:import` stores it
- * (origin `machine`, prompt `fa-ar-3`).
+ * (origin `machine`, prompt `fa-ar-4`).
  *
  *   mt:translate [--limit=200] [--write] [--collect-only]
  *
