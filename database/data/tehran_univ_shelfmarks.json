@@ -1,0 +1,258 @@
+{
+ "from": "Fankha's number, which is another manuscript's or none of the library's",
+ "to": "the number of the entry in the printed catalogue of the University of Tehran, on the page Fankha cites; the title, and the leaves, measures or date, are the copy's own",
+ "records": [
+  {
+   "table": "manuscripts",
+   "id": 34904,
+   "shelfmark": "21427/1",
+   "v2": "1427/21 (University of Tehran catalogue, vol. 8, p. 101)",
+   "changes": {
+    "shelfmark": {
+     "from": "21427/1",
+     "to": "1427/21"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 102010,
+   "shelfmark": "14531/10",
+   "v2": "1531/10 (University of Tehran catalogue, vol. 8, p. 162)",
+   "changes": {
+    "shelfmark": {
+     "from": "14531/10",
+     "to": "1531/10"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 64728,
+   "shelfmark": "2420/2",
+   "v2": "2520/2 (University of Tehran catalogue, vol. 9, p. 1316)",
+   "changes": {
+    "shelfmark": {
+     "from": "2420/2",
+     "to": "2520/2"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 184044,
+   "shelfmark": "2420/3",
+   "v2": "2520/3 (University of Tehran catalogue, vol. 9, p. 1316)",
+   "changes": {
+    "shelfmark": {
+     "from": "2420/3",
+     "to": "2520/3"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 136595,
+   "shelfmark": "2420/4",
+   "v2": "2520/4 (University of Tehran catalogue, vol. 9, p. 1316)",
+   "changes": {
+    "shelfmark": {
+     "from": "2420/4",
+     "to": "2520/4"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 115946,
+   "shelfmark": "2420/5",
+   "v2": "2520/5 (University of Tehran catalogue, vol. 9, p. 1317)",
+   "changes": {
+    "shelfmark": {
+     "from": "2420/5",
+     "to": "2520/5"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 27826,
+   "shelfmark": "2420/6",
+   "v2": "2520/6 (University of Tehran catalogue, vol. 9, p. 1317)",
+   "changes": {
+    "shelfmark": {
+     "from": "2420/6",
+     "to": "2520/6"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 35643,
+   "shelfmark": "2572/1",
+   "v2": "2577/1 (University of Tehran catalogue, vol. 9, p. 1377)",
+   "changes": {
+    "shelfmark": {
+     "from": "2572/1",
+     "to": "2577/1"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 46816,
+   "shelfmark": "1663",
+   "v2": "2663 (University of Tehran catalogue, vol. 10, p. 1560)",
+   "changes": {
+    "shelfmark": {
+     "from": "1663",
+     "to": "2663"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 139940,
+   "shelfmark": "1685/1",
+   "v2": "2685/1 (University of Tehran catalogue, vol. 10, p. 1572)",
+   "changes": {
+    "shelfmark": {
+     "from": "1685/1",
+     "to": "2685/1"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 276834,
+   "shelfmark": "1581",
+   "v2": "2699 (University of Tehran catalogue, vol. 10, p. 1581)",
+   "changes": {
+    "shelfmark": {
+     "from": "1581",
+     "to": "2699"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 223097,
+   "shelfmark": "2725",
+   "v2": "2775 (University of Tehran catalogue, vol. 10, p. 1630)",
+   "changes": {
+    "shelfmark": {
+     "from": "2725",
+     "to": "2775"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 292462,
+   "shelfmark": "2591/1",
+   "v2": "2950/1 (University of Tehran catalogue, vol. 10, p. 1833)",
+   "changes": {
+    "shelfmark": {
+     "from": "2591/1",
+     "to": "2950/1"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 205859,
+   "shelfmark": "4364",
+   "v2": "3463 (University of Tehran catalogue, vol. 11, p. 2471)",
+   "changes": {
+    "shelfmark": {
+     "from": "4364",
+     "to": "3463"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 45338,
+   "shelfmark": "2864/13",
+   "v2": "3864/13 (University of Tehran catalogue, vol. 12, p. 2844)",
+   "changes": {
+    "shelfmark": {
+     "from": "2864/13",
+     "to": "3864/13"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 155727,
+   "shelfmark": "4223/26",
+   "v2": "4243/26 (University of Tehran catalogue, vol. 13, p. 3216)",
+   "changes": {
+    "shelfmark": {
+     "from": "4223/26",
+     "to": "4243/26"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 295163,
+   "shelfmark": "10413",
+   "v2": "10613 (University of Tehran catalogue, vol. 20, p. 71)",
+   "changes": {
+    "shelfmark": {
+     "from": "10413",
+     "to": "10613"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 203467,
+   "shelfmark": "10670/5",
+   "v2": "10760/5 (University of Tehran catalogue, vol. 20, p. 295)",
+   "changes": {
+    "shelfmark": {
+     "from": "10670/5",
+     "to": "10760/5"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 41454,
+   "shelfmark": "10688/4",
+   "v2": "10866/4 (University of Tehran catalogue, vol. 20, p. 435)",
+   "changes": {
+    "shelfmark": {
+     "from": "10688/4",
+     "to": "10866/4"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 122233,
+   "shelfmark": "10688/8",
+   "v2": "10866/8 (University of Tehran catalogue, vol. 20, p. 436)",
+   "changes": {
+    "shelfmark": {
+     "from": "10688/8",
+     "to": "10866/8"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 60204,
+   "shelfmark": "10945/12",
+   "v2": "10954/12 (University of Tehran catalogue, vol. 20, p. 540)",
+   "changes": {
+    "shelfmark": {
+     "from": "10945/12",
+     "to": "10954/12"
+    }
+   }
+  }
+ ]
+}

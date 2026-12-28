@@ -156,4 +156,10 @@ class LeadingShelfmarkCatalogueTest extends TestCase
         $this->assertSame("مجموعه\n۲. رسالۀ دوم (۱۱-۲۰)", $treatise['entry_text']);
         $this->assertStringContainsString('۱۷ سطر', $treatise['copy_text']);
     }
+
+    public function test_an_underscore_after_a_number_is_its_dash(): void
+    {
+        $pages = [42 => "* ۶۰۷۹، نستعلیق، ۲۰۰گ .\nمجموعه\n۱_ رسالۀ یکم (۱_۳۳) .\n۲_ رسالۀ دوم (۳۴_۷۵) .\n۳ـ رسالۀ سوم ."] + self::COPY_FIRST;
+        $this->assertSame("مجموعه\n۲_ رسالۀ دوم (۳۴_۷۵) .", $this->read($pages, '6079/2', 42)['entry_text']);
+    }
 }
