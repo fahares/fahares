@@ -16,6 +16,8 @@ use App\Support\GeoCountry;
 use App\Support\Jalali;
 use App\Support\PageViews;
 use App\Support\Referrers;
+use App\Support\SearchExport;
+use App\Support\VisitFilter;
 use App\Support\VisitPeriod;
 use App\Support\VisitReport;
 use Illuminate\Http\Request;
@@ -38,6 +40,7 @@ class VisitStatsController extends Controller
         'about' => 'درباره ما',
         'contact' => 'تماس با ما',
         'insights' => 'بینش‌ها',
+        'insights.topic' => 'موضوع بینش‌ها',
         'sources.index' => 'منابع و مراجع',
         'libraries.index' => 'کتابخانه‌ها',
         'subjects.index' => 'موضوعات',
@@ -65,17 +68,25 @@ class VisitStatsController extends Controller
         'content' => 'محتوا',
         'audience' => 'مخاطبان',
         'behaviour' => 'رفتار و ربات‌ها',
+        'live' => 'هم‌اکنون',
     ];
+
+    /** The week from its first day, as VisitReport::hours numbers it */
+    public const WEEK = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'];
+
+    /** Minutes shown as «now», and those a view may still wait in the buffer (PageViews::flush) */
+    private const LIVE_MINUTES = 30;
+
+    private const LIVE_DELAY = 3;
 
     public function index(Request $request)
     {
-        $firstDay = DB::table('page_view_daily')->min('day');
-        $firstDay = $firstDay ? Carbon::parse($firstDay)->toDateString() : null;
-        $period = VisitPeriod::fromRequest($request)->notBefore($firstDay);
-        $raw = $request->boolean('raw');
+        [$period, $raw, $filter, $firstDay] = $this->asked($request);
         $tab = $request->query('tab');
         $tab = is_string($tab) && isset(self::TABS[$tab]) ? $tab : 'overview';
-        $report = new VisitReport($period, $raw);
+        // One page has a report of its own, whatever the tab
+        $tab = $filter->page ? 'page' : $tab;
+        $report = new VisitReport($period, $raw, $filter);
 
         // The days that are over against as many before them, when views were counted then
         $whole = $period->whole();
@@ -83,8 +94,12 @@ class VisitStatsController extends Controller
         if (! $before || ! $firstDay || $before->since() < $firstDay) {
             $before = null;
         }
-        $now = $before ? new VisitReport($whole, $raw) : null;
-        $past = $before ? new VisitReport($before, $raw) : null;
+        $now = $before ? new VisitReport($whole, $raw, $filter) : null;
+        $past = $before ? new VisitReport($before, $raw, $filter) : null;
+        // With a filter a crawled day is not estimated but left out, and then nothing can be compared
+        if ($before && $filter->isActive() && ($now->estimatedDays() || $past->estimatedDays())) {
+            $before = $now = $past = null;
+        }
         // The shares and pages are compared only where no day of either side is an estimate
         $sharesCompare = $before && ! $now->estimatedDays() && ! $past->estimatedDays();
         [$sharesNow, $sharesPast] = $sharesCompare ? [$now, $past] : [null, null];
@@ -95,16 +110,176 @@ class VisitStatsController extends Controller
             'tab' => $tab,
             'before' => $before,
             'estimatedDays' => $report->estimatedDays(),
-            'crawledDays' => array_filter($period->days(), [VisitReport::class, 'isCrawled']),
-            'query' => $period->query() + ($raw ? ['raw' => 1] : []),
+            'crawledDays' => $filter->leavesCrawlersOut() ? [] : array_filter($period->days(), [VisitReport::class, 'isCrawled']),
+            'filter' => $filter,
+            'countries' => $this->countryOptions(),
+            'query' => $period->query() + ($raw ? ['raw' => 1] : []) + $filter->query(),
             'lastAggregated' => PageViews::lastAggregated(),
         ] + match ($tab) {
             'sources' => $this->sources($request, $report, $sharesNow, $sharesPast),
             'content' => $this->content($request, $report, $sharesCompare ? $before : null, $whole),
             'audience' => $this->audience($report, $sharesNow, $sharesPast),
             'behaviour' => $this->behaviour($report),
+            'live' => $this->live($filter),
+            'page' => $this->page($report, $now, $past),
             default => $this->overview($report, $now, $past, $sharesNow, $sharesPast),
         });
+    }
+
+    /** @return array{VisitPeriod, bool, VisitFilter, ?string} what is asked for, and the first day it can be told of */
+    private function asked(Request $request): array
+    {
+        $filter = VisitFilter::fromRequest($request);
+        $firstDay = DB::table($filter->isActive() ? 'page_views' : 'page_view_daily')->min('day');
+        $firstDay = $firstDay ? Carbon::parse($firstDay)->toDateString() : null;
+
+        return [VisitPeriod::fromRequest($request)->notBefore($firstDay), $request->boolean('raw'), $filter, $firstDay];
+    }
+
+    /** code => Persian name of the countries views came from, the most first */
+    private function countryOptions(): array
+    {
+        return DB::table('page_view_daily')->where('type', '_country')->where('ref', '<>', '')->select('ref')->groupBy('ref')
+            ->orderByRaw('SUM(views) DESC')->limit(60)->pluck('ref')->mapWithKeys(fn ($code) => [$code => self::country($code)])->all()
+            + [VisitFilter::UNKNOWN => 'نامعلوم'];
+    }
+
+    /** The report of one page or record */
+    private function page(VisitReport $report, ?VisitReport $now, ?VisitReport $past): array
+    {
+        [$type, $ref] = $report->filter->page;
+        $daily = $report->daily();
+        $totals = $report->totals();
+        $entries = $report->entries();
+        $visits = $report->visits();
+        $was = $past?->totals();
+        $is = $now?->totals();
+        $percent = fn (string $key) => $was && $was[$key] > 0 ? ['percent' => 100 * ($is[$key] / $was[$key] - 1)] : null;
+        $from = $this->groupBars($entries);
+        $from[] = ['label' => 'از صفحه‌های خود سایت', 'n' => $entries['internal'], 'share' => 0, 'color' => 'inside', 'change' => null];
+        $all = max(1, $entries['total'] + $entries['internal']);
+
+        return [
+            'subject' => $this->named(collect([(object) ['type' => $type, 'ref' => $ref]]))->first(),
+            'tiles' => [
+                ['label' => 'بازدید', 'value' => Fa::num($totals['views']), 'note' => 'از آغاز آمار: ' . Fa::num(PageViews::total($type, $ref)), 'change' => $percent('views'), 'line' => array_column($daily, 'views')],
+                ['label' => 'بازدیدکنندۀ روزانه', 'value' => Fa::num($totals['visitorDays']), 'note' => 'جمع بازدیدکنندۀ هر روز', 'change' => $percent('visitorDays'), 'line' => array_column($daily, 'visitors')],
+                ['label' => 'زمان خواندن', 'value' => $visits['pageSeconds'] ? self::duration($visits['pageSeconds']) : '—', 'note' => 'میانگین؛ ثبت از ۵ دی ۱۴۰۵', 'change' => null, 'line' => []],
+                ['label' => 'ژرفای خواندن', 'value' => $visits['pageSeconds'] ? Fa::digits((int) round($visits['scroll'])) . '٪' : '—', 'note' => 'میانگین بخشی از صفحه که دیده شده', 'change' => null, 'line' => []],
+            ],
+            'trend' => $this->chart('trend', $report, [
+                ['name' => 'بازدید', 'data' => array_column($daily, 'views'), 'color' => 0, 'area' => true],
+                ['name' => 'بازدیدکننده', 'data' => array_column($daily, 'visitors'), 'color' => 1],
+            ]),
+            'fromBars' => array_map(fn ($bar) => ['share' => 100 * $bar['n'] / $all, 'color' => $bar['color'] === 'inside' ? null : $bar['color']] + $bar, $from),
+            'siteBars' => $this->bars($entries['sites'], array_sum($entries['sites']), 15),
+            'countryBars' => $this->bars($this->countryViews($report->breakdown('_country')), $report->whole(), 12),
+            'deviceBars' => $this->bars($report->breakdown('_device')->mapWithKeys(fn ($n, $ref) => [VisitFilter::DEVICES[$ref] => $n])->all(), $report->whole(), 2),
+            'memberBars' => $this->bars($report->breakdown('_member')->mapWithKeys(fn ($n, $ref) => [VisitFilter::MEMBERS[$ref] => $n])->all(), $report->whole(), 2),
+        ];
+    }
+
+    /** The last half hour, as far as the views have been loaded */
+    private function live(VisitFilter $filter): array
+    {
+        $end = now('UTC')->startOfMinute()->subMinutes(self::LIVE_DELAY);
+        $start = $end->copy()->subMinutes(self::LIVE_MINUTES - 1);
+        $since = $start->copy()->setTimezone(PageViews::TIMEZONE)->toDateString();
+        $views = $filter->apply(DB::table('page_views')->whereBetween('day', [$since, PageViews::today()])->whereBetween('noted_at', [$start, $end]), $since, PageViews::today())
+            ->get(['type', 'ref', 'visitor', 'referrer', 'country', 'is_mobile', 'noted_at']);
+
+        $byMinute = $views->countBy(fn ($view) => substr($view->noted_at, 0, 16));
+        $labels = $data = [];
+        for ($at = $start->copy(); $at->lte($end); $at->addMinute()) {
+            $labels[] = Fa::digits($at->copy()->setTimezone(PageViews::TIMEZONE)->format('H:i'));
+            $data[] = $byMinute[$at->format('Y-m-d H:i')] ?? 0;
+        }
+        $pages = $views->groupBy(fn ($view) => "{$view->type}|{$view->ref}")
+            ->map(fn ($group) => (object) ['type' => $group[0]->type, 'ref' => $group[0]->ref, 'views' => $group->count()])->sortByDesc('views')->take(20)->values();
+        $ways = $views->countBy(fn ($view) => Referrers::group((string) $view->referrer));
+
+        return [
+            'liveViews' => $views->count(),
+            'liveVisitors' => $views->unique('visitor')->count(),
+            'liveChart' => ['kind' => 'stack', 'days' => array_map(fn ($label) => "ساعت $label", $labels), 'ticks' => $labels, 'marks' => [], 'bands' => [],
+                'series' => [['name' => 'بازدید', 'data' => $data, 'color' => 0]]],
+            'livePages' => $this->named($pages),
+            'liveCountries' => $this->bars($this->countryViews($views->countBy(fn ($view) => (string) $view->country)), $views->count(), 10),
+            'liveWays' => $this->bars(collect(Referrers::GROUPS)->mapWithKeys(fn ($label, $key) => [$label => $ways[$key] ?? 0])->sortDesc()->all(), $ways->only(array_keys(Referrers::GROUPS))->sum(), 5),
+        ];
+    }
+
+    /** All the tables of a period and filter as one workbook */
+    public function export(Request $request)
+    {
+        [$period, $raw, $filter] = $this->asked($request);
+        $report = new VisitReport($period, $raw, $filter);
+        $yes = fn (bool $is) => $is ? 'بله' : '';
+        $days = $period->days();
+        $pairs = fn (iterable $counts) => collect($counts)->map(fn ($n, $label) => [(string) $label, $n])->values()->all();
+        $names = VisitFilter::DEVICES + VisitFilter::MEMBERS;
+
+        $about = [['از', Jalali::format($period->from)], ['تا', Jalali::format($period->to)]];
+        foreach ($this->filterLabels($filter) as $label => $value) {
+            $about[] = [$label, $value];
+        }
+        if ($report->estimatedDays()) {
+            $about[] = ['روزهای آلوده به ربات', $filter->isActive() ? 'کنار گذاشته شده‌اند' : 'شمار کل برآورد است؛ سهم‌ها و فهرست صفحه‌ها فقط از روزهای دیگرند'];
+        }
+
+        $ways = $report->entriesDaily();
+        $pages = [];
+        foreach (array_keys(PageViews::TYPE_LABELS) as $type) {
+            $items = $report->top($type, 500);
+            $labels = $this->labels($type, $items->keys());
+            foreach ($items as $ref => $n) {
+                $pages[] = [PageViews::TYPE_LABELS[$type], $labels[$ref]['label'] ?? (string) $ref, $labels[$ref]['url'] ?? '', $n->views, $n->visitors];
+            }
+        }
+        $hours = [];
+        foreach ($report->hours() as $d => $row) {
+            $hours[] = [self::WEEK[$d], ...$row];
+        }
+
+        $sheets = [
+            'گزارش' => [['مورد', 'مقدار'], $about],
+            'روزها' => [['روز', 'میلادی', 'بازدید', 'بازدیدکننده', 'برآورد'], collect($report->daily())
+                ->map(fn ($n, $day) => [Jalali::format(Carbon::parse($day)), $day, $n['views'], $n['visitors'], $yes($n['estimated'])])->values()->all()],
+            'راه‌های ورود' => [['روز', ...array_values(Referrers::GROUPS)], array_map(fn ($i) => [Jalali::format(Carbon::parse($days[$i])), ...array_values(array_map(fn ($line) => $line[$i], $ways))], array_keys($days))],
+            'سایت‌های ارجاع‌دهنده' => [['سایت', 'ورود'], $pairs($report->entries()['sites'])],
+            'صفحه‌های فرود' => [['گونه', 'صفحه', 'نشانی', 'ورود از بیرون', 'از کجا'], $this->named($report->landing(500))->map(fn ($page) => [PageViews::TYPE_LABELS[$page->type] ?? $page->type, $page->label, $page->url ?? '', $page->views,
+                collect($page->groups)->map(fn ($n, $g) => (Referrers::GROUPS[$g] ?? $g) . ' ' . $n)->implode('، ')])->all()],
+            'صفحه‌ها' => [['گونه', 'صفحه', 'نشانی', 'بازدید', 'بازدیدکنندۀ روزانه'], $pages],
+            'کشورها' => [['کشور', 'بازدید'], $pairs($report->breakdown('_country')->mapWithKeys(fn ($n, $code) => [self::country((string) $code) => $n]))],
+            'دستگاه و کاربر' => [['مورد', 'بازدید'], $pairs($report->breakdown('_device')->union($report->breakdown('_member'))->mapWithKeys(fn ($n, $ref) => [$names[$ref] => $n])
+                ->union($report->breakdown('_locale')->mapWithKeys(fn ($n, $code) => ['زبان: ' . config("locales.supported.$code.name", $code) => $n])))],
+            'مرورگر و سیستم‌عامل' => [['مورد', 'بازدید'], $pairs($report->facts('browser')->union($report->facts('os')))],
+            'ساعت‌ها' => [['روز هفته', ...range(0, 23)], $hours],
+        ];
+
+        return response()->streamDownload(fn () => SearchExport::writeSheets($sheets, 'php://output'), "visits-{$period->since()}-{$period->until()}.xlsx",
+            ['Content-Type' => SearchExport::contentType('xlsx')]);
+    }
+
+    /** The filter in words: what is filtered => its value */
+    private function filterLabels(VisitFilter $filter): array
+    {
+        return array_filter([
+            'کشور' => $filter->country ? ($filter->country === VisitFilter::UNKNOWN ? 'نامعلوم' : self::country($filter->country)) : null,
+            'دستگاه' => $filter->device ? VisitFilter::DEVICES[$filter->device] : null,
+            'راه ورود' => $filter->source ? Referrers::GROUPS[$filter->source] : null,
+            'زبان صفحه' => $filter->locale ? config("locales.supported.{$filter->locale}.name", $filter->locale) : null,
+            'کاربر' => $filter->member ? VisitFilter::MEMBERS[$filter->member] : null,
+            'صفحه' => $filter->page ? $this->named(collect([(object) ['type' => $filter->page[0], 'ref' => $filter->page[1]]]))->first()->label : null,
+        ]);
+    }
+
+    /** «۱ دقیقه و ۵ ثانیه» */
+    public static function duration(float $seconds): string
+    {
+        $seconds = (int) round($seconds);
+
+        return $seconds >= 60 ? Fa::digits(intdiv($seconds, 60)) . ' دقیقه' . ($seconds % 60 ? ' و ' . Fa::digits($seconds % 60) . ' ثانیه' : '') : Fa::digits($seconds) . ' ثانیه';
     }
 
     private function overview(VisitReport $report, ?VisitReport $now, ?VisitReport $past, ?VisitReport $sharesNow, ?VisitReport $sharesPast): array
@@ -126,7 +301,7 @@ class VisitStatsController extends Controller
         return [
             'views' => $totals['views'],
             'tiles' => [
-                ['label' => 'بازدید صفحه', 'value' => Fa::num($totals['views']), 'note' => 'میانگین ' . Fa::num((int) round($totals['views'] / count($daily))) . ' در روز',
+                ['label' => 'بازدید صفحه', 'value' => Fa::num($totals['views']), 'note' => 'میانگین ' . Fa::num((int) round($totals['views'] / max(1, $totals['days']))) . ' در روز',
                     'change' => $percent('views'), 'line' => array_column($daily, 'views')],
                 ['label' => 'بازدیدکننده در روز', 'value' => self::decimal($totals['visitors']), 'note' => 'میانگین؛ بیشترین ' . Fa::num($totals['busiest']) . ' در یک روز',
                     'change' => $percent('visitors'), 'line' => array_column($daily, 'visitors')],
@@ -178,27 +353,25 @@ class VisitStatsController extends Controller
     {
         $kind = $request->query('kind');
         $kind = is_string($kind) && isset(PageViews::TYPE_LABELS[$kind]) ? $kind : null;
-        $since = $report->period->since();
-        $until = $report->period->until();
         $kinds = $report->kinds();
 
         $top = $details = [];
         foreach ($kind ? [$kind] : array_keys(PageViews::TYPE_LABELS) as $type) {
-            $items = PageViews::top($type, $since, $kind ? 100 : 10, $until, $report->leftOut());
+            $items = $report->top($type, $kind ? 100 : 10);
             if ($items->isNotEmpty()) {
                 $top[$type] = $this->withLabels($items, $this->labels($type, $items->keys()));
             }
         }
         // What the pages of many contents showed (step 14.813), by page
         foreach ($kind === null || $kind === 'page' ? self::DETAIL_LABELS : [] as $page => $label) {
-            $items = PageViews::topDetails($page, $since, 10, $until, $report->leftOut());
+            $items = $report->topDetails($page, 10);
             if ($items->isNotEmpty()) {
                 $details[$label] = $this->withLabels($items, $this->detailLabels($page, $items->keys()));
             }
         }
         $movers = [];
         if ($before && ! $kind) {
-            $compared = new VisitReport($whole);
+            $compared = new VisitReport($whole, false, $report->filter);
             $movers = ['رو به رشد' => $this->named($compared->movers($before, true)), 'رو به افت' => $this->named($compared->movers($before, false))];
         }
 
@@ -247,8 +420,7 @@ class VisitStatsController extends Controller
         return [
             'visits' => $report->visits(),
             'reading' => $report->reading(),
-            // At most the last 30 days: read from the single views
-            'networks' => PageViews::networks(max($report->period->since(), $report->period->to->copy()->subDays(29)->toDateString()), 30, $report->period->until())
+            'networks' => $report->networks(30)
                 ->each(fn ($n) => $n->country = self::country((string) $n->country)),
         ];
     }
@@ -310,7 +482,7 @@ class VisitStatsController extends Controller
     /** The most viewed records and pages of all kinds */
     private function topPages(VisitReport $report, int $limit): Collection
     {
-        $pages = collect(array_keys(PageViews::TYPE_LABELS))->flatMap(fn ($type) => PageViews::top($type, $report->period->since(), $limit, $report->period->until(), $report->leftOut())
+        $pages = collect(array_keys(PageViews::TYPE_LABELS))->flatMap(fn ($type) => $report->top($type, $limit)
             ->map(fn ($n, $ref) => (object) ['type' => $type, 'ref' => (string) $ref, 'views' => $n->views])->values());
 
         return $this->named($pages->sortByDesc('views')->take($limit)->values());
@@ -332,7 +504,7 @@ class VisitStatsController extends Controller
 
     private function withLabels(Collection $items, array $labels): Collection
     {
-        return $items->map(fn ($n, $ref) => (object) (['views' => $n->views, 'visitors' => $n->visitors] + ($labels[$ref] ?? ['label' => $ref, 'url' => null])));
+        return $items->map(fn ($n, $ref) => (object) (['views' => $n->views, 'visitors' => $n->visitors] + ($labels[$ref] ?? ['label' => $ref, 'url' => null]) + ['ref' => (string) $ref]));
     }
 
     private static function share(int|float $part, int|float $whole): string

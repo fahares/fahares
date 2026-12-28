@@ -1,4 +1,4 @@
-@props(['title', 'pages', 'note' => null, 'more' => null, 'groups' => false])
+@props(['title', 'pages', 'note' => null, 'more' => null, 'groups' => false, 'report' => null])
 @php use App\Support\Fa; use App\Support\PageViews; use App\Support\Referrers; @endphp
 {{-- A short list of records and pages with their views (and, for landing pages, the ways in; for movers, the change) --}}
 <x-ui.card class="space-y-2">
@@ -17,6 +17,7 @@
                     @else
                         <span class="text-muted">{{ $page->label }} (یافت نشد)</span>
                     @endif
+                    @if($report)<a href="{{ $report(['page' => $page->type . '|' . $page->ref]) }}" class="text-[11px] text-cinnabar hover:underline whitespace-nowrap ms-1.5" aria-label="گزارش {{ $page->label }}">گزارش</a>@endif
                     @if($groups)<span class="block text-[11px] text-muted">{{ collect($page->groups)->map(fn ($n, $g) => (Referrers::GROUPS[$g] ?? $g) . ' ' . Fa::num($n))->implode('، ') }}</span>@endif
                 </span>
                 @if(isset($page->now))

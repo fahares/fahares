@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
@@ -11,6 +12,9 @@ use Illuminate\Support\Facades\DB;
  * On the days config('visits.crawled') names, most views were crawlers'. Of those days the whole is estimated from the
  * phones' views, and every share (countries, ways in, kinds of page) is taken from the other days only, unless the
  * recorded counts themselves are asked for ($raw).
+ *
+ * With a filter (step 14.868) every number is counted from the single views; a crawled day is then left empty rather
+ * than estimated, unless the filter itself leaves the crawlers out.
  */
 final class VisitReport
 {
@@ -19,9 +23,43 @@ final class VisitReport
 
     private const TYPES = [PageViews::SITE, '_device', '_member', '_locale', '_country', '_referrer', PageViews::LANDING];
 
-    public function __construct(public readonly VisitPeriod $period, private readonly bool $raw = false)
+    private readonly bool $filtered;
+
+    public function __construct(public readonly VisitPeriod $period, private readonly bool $raw = false, public readonly VisitFilter $filter = new VisitFilter)
     {
-        $this->rows = PageViews::rows($period->since(), self::TYPES, $period->until())->groupBy('type')->all();
+        $this->filtered = $filter->isActive();
+        $rows = $this->filtered ? $this->filteredRows() : PageViews::rows($period->since(), self::TYPES, $period->until());
+        $this->rows = $rows->groupBy('type')->all();
+    }
+
+    /** What PageViews::rows gives, of the views the filter lets through */
+    private function filteredRows(): Collection
+    {
+        $keys = [
+            PageViews::SITE => "''", '_device' => "IF(is_mobile, 'mobile', 'desktop')", '_member' => "IF(is_member, 'member', 'guest')",
+            '_locale' => 'COALESCE(locale, ' . DB::getPdo()->quote((string) config('locales.default')) . ')', '_country' => "COALESCE(country, '')", '_referrer' => "COALESCE(referrer, '')",
+        ];
+        $count = 'COUNT(*) AS views, COUNT(DISTINCT visitor) AS visitors';
+        $rows = collect();
+        foreach ($keys as $type => $key) {
+            $rows = $rows->concat($this->single()->selectRaw("day, $key AS ref, $count")->groupBy('day', DB::raw('2'))->get()->each(fn ($row) => $row->type = $type));
+        }
+        $landing = $this->single()->whereNotNull('referrer')->where('referrer', '<>', PageViews::SELF)
+            ->select('day', 'type', 'ref', 'referrer')->selectRaw($count)->groupBy('day', 'type', 'ref', 'referrer')->get();
+        foreach ($landing as $row) {
+            $group = Referrers::group((string) $row->referrer);
+            if (isset(Referrers::GROUPS[$group]) && $group !== 'direct') {
+                $rows->push((object) ['day' => $row->day, 'type' => PageViews::LANDING, 'ref' => "$group|{$row->type}|{$row->ref}", 'views' => $row->views, 'visitors' => $row->visitors]);
+            }
+        }
+
+        return $rows;
+    }
+
+    /** A day whose counts are mostly crawlers' */
+    private function isTainted(string $day): bool
+    {
+        return ! $this->raw && self::isCrawled($day) && ! $this->filter->leavesCrawlersOut();
     }
 
     public static function isCrawled(string $day): bool
@@ -35,19 +73,19 @@ final class VisitReport
         return false;
     }
 
-    /** The days of the period whose readers are estimated */
+    /** The days of the period whose readers are estimated or, with a filter, left out */
     public function estimatedDays(): array
     {
-        return $this->raw ? [] : array_values(array_filter($this->period->days(), [self::class, 'isCrawled']));
+        return array_values(array_filter($this->period->days(), $this->isTainted(...)));
     }
 
     /** The ranges of days no share or list of pages is taken from */
     public function leftOut(): array
     {
-        return $this->raw ? [] : (array) config('visits.crawled');
+        return $this->raw || $this->filter->leavesCrawlersOut() ? [] : (array) config('visits.crawled');
     }
 
-    /** day => [views, visitors, estimated], every day of the period @return array<string, array> */
+    /** day => [views, visitors, estimated], every day of the period; null for a day left out @return array<string, array> */
     public function daily(): array
     {
         $site = $this->of(PageViews::SITE)->keyBy('day');
@@ -56,7 +94,12 @@ final class VisitReport
         foreach ($this->period->days() as $day) {
             $views = (int) ($site[$day]->views ?? 0);
             $visitors = (int) ($site[$day]->visitors ?? 0);
-            $estimated = ! $this->raw && $views > 0 && self::isCrawled($day);
+            if ($this->filtered && $this->isTainted($day)) {
+                $daily[$day] = ['views' => null, 'visitors' => null, 'estimated' => false];
+
+                continue;
+            }
+            $estimated = $views > 0 && $this->isTainted($day);
             if ($estimated) {
                 $ratio = self::ratio();
                 $views = min($views, (int) round(($phones[$day]->views ?? 0) * $ratio['views']));
@@ -92,7 +135,8 @@ final class VisitReport
         return [
             'views' => array_sum(array_column($daily, 'views')),
             'visitorDays' => array_sum(array_column($daily, 'visitors')),
-            'visitors' => array_sum(array_column($daily, 'visitors')) / max(1, count($daily)),
+            'days' => $counted = count(array_filter($daily, fn ($day) => $day['views'] !== null)),
+            'visitors' => array_sum(array_column($daily, 'visitors')) / max(1, $counted),
             'busiest' => max(0, ...array_column($daily, 'visitors')),
         ];
     }
@@ -108,7 +152,7 @@ final class VisitReport
     {
         $byDay = $this->clean($type)->where('ref', $ref)->pluck('views', 'day');
 
-        return array_map(fn ($day) => ! $this->raw && self::isCrawled($day) ? null : (int) ($byDay[$day] ?? 0), $this->period->days());
+        return array_map(fn ($day) => $this->isTainted($day) ? null : (int) ($byDay[$day] ?? 0), $this->period->days());
     }
 
     /** The views the shares are taken of: those of the days not estimated */
@@ -155,7 +199,7 @@ final class VisitReport
             }
         }
 
-        return array_map(fn ($line) => array_map(fn ($day) => ! $this->raw && self::isCrawled($day) ? null : $line[$day], $days), $lines);
+        return array_map(fn ($line) => array_map(fn ($day) => $this->isTainted($day) ? null : $line[$day], $days), $lines);
     }
 
     /** The pages reached from outside, most first: type, ref, views, groups. $group keeps one way in only */
@@ -185,6 +229,9 @@ final class VisitReport
                 $q->whereNotBetween('day', $range);
             }
         };
+        if ($this->filtered) {
+            return $this->single()->select('type')->selectRaw('COUNT(*) AS views')->groupBy('type')->pluck('views', 'type')->map(fn ($n) => (int) $n)->sortDesc();
+        }
         $folded = DB::table('page_view_daily')->tap($within)->where('day', '<=', $last)->select('type')->selectRaw('SUM(views) AS views')->groupBy('type')->get();
         $live = DB::table('page_views')->tap($within)->where('day', '>', $last)->select('type')->selectRaw('COUNT(*) AS views')->groupBy('type')->get();
 
@@ -197,8 +244,13 @@ final class VisitReport
         $change = 'SUM(IF(day >= ?, views, 0)) - SUM(IF(day < ?, views, 0))';
         $since = $this->period->since();
 
-        return DB::table('page_view_daily')->whereBetween('day', [$before->since(), $this->period->until()])
-            ->whereIn('type', array_keys(PageViews::TYPE_LABELS))->select('type', 'ref')
+        // One row a day of each page, or one a view
+        $counts = $this->filtered
+            ? DB::query()->fromSub($this->filter->apply(DB::table('page_views')->whereBetween('day', [$before->since(), $this->period->until()]), $before->since(), $this->period->until())
+                ->select('day', 'type', 'ref')->selectRaw('1 AS views'), 'v')
+            : DB::table('page_view_daily')->whereBetween('day', [$before->since(), $this->period->until()]);
+
+        return $counts->whereIn('type', array_keys(PageViews::TYPE_LABELS))->select('type', 'ref')
             ->selectRaw('SUM(IF(day >= ?, views, 0)) AS `now`, SUM(IF(day < ?, views, 0)) AS `before`', [$since, $since])
             ->groupBy('type', 'ref')->havingRaw($rising ? "$change >= 3" : "$change <= -3", [$since, $since])
             ->orderByRaw("$change " . ($rising ? 'DESC' : 'ASC'), [$since, $since])->limit($limit)->get();
@@ -231,12 +283,16 @@ final class VisitReport
     /** Readers seen in the period, and how many of them had also been seen on an earlier day */
     public function readers(): array
     {
-        $firsts = DB::table('page_views AS v')->whereIn('v.reader', $this->single()->whereNotNull('reader')->select('reader')->distinct())
-            ->where('v.day', '<=', $this->period->until())
-            ->select('v.reader')->selectRaw('MIN(v.day) AS first, MAX(v.day) AS last')->groupBy('v.reader');
-        $row = DB::query()->fromSub($firsts, 'r')->selectRaw('COUNT(*) AS n, COALESCE(SUM(first < last), 0) AS back')->first();
+        $counts = ['all' => 0, 'returning' => 0];
+        // In parts: a statement takes no more than 65,535 bindings
+        foreach ($this->single()->whereNotNull('reader')->distinct()->pluck('reader')->chunk(5000) as $readers) {
+            $days = DB::table('page_views')->whereIn('reader', $readers)->where('day', '<=', $this->period->until())
+                ->select('reader')->selectRaw('MIN(day) AS first, MAX(day) AS last')->groupBy('reader');
+            $counts['all'] += $readers->count();
+            $counts['returning'] += DB::query()->fromSub($days, 'r')->whereColumn('first', '<', 'last')->count();
+        }
 
-        return ['all' => (int) $row->n, 'returning' => (int) $row->back];
+        return $counts;
     }
 
     /** The visits (sessions): how many, pages in each, the share with one page; the time and depth pages were read */
@@ -258,9 +314,46 @@ final class VisitReport
             ->groupBy('type')->havingRaw('COUNT(*) >= 5')->orderByDesc('seconds')->get();
     }
 
-    private function single(): \Illuminate\Database\Query\Builder
+    /** The most viewed records or pages of a type: ref => views, visitors */
+    public function top(string $type, int $limit): Collection
     {
-        return DB::table('page_views')->whereBetween('day', [$this->period->since(), $this->period->until()]);
+        if (! $this->filtered) {
+            return PageViews::top($type, $this->period->since(), $limit, $this->period->until(), $this->leftOut());
+        }
+
+        return $this->ranked($this->single()->where('type', $type), 'ref', $limit);
+    }
+
+    /** The most opened contents of a page (PageViews::describe) */
+    public function topDetails(string $page, int $limit): Collection
+    {
+        if (! $this->filtered) {
+            return PageViews::topDetails($page, $this->period->since(), $limit, $this->period->until(), $this->leftOut());
+        }
+
+        return $this->ranked($this->single()->where('type', 'page')->where('ref', $page)->whereNotNull('detail'), 'detail', $limit);
+    }
+
+    private function ranked(Builder $views, string $column, int $limit): Collection
+    {
+        return $views->select($column)->selectRaw('COUNT(*) AS views, COUNT(DISTINCT day, visitor) AS visitors')->groupBy($column)
+            ->orderByDesc('views')->limit($limit)->get()
+            ->mapWithKeys(fn ($row) => [$row->{$column} => (object) ['views' => (int) $row->views, 'visitors' => (int) $row->visitors]]);
+    }
+
+    /** The networks with the most views, at most in the last 30 days of the period */
+    public function networks(int $limit): Collection
+    {
+        $since = max($this->period->since(), $this->period->to->copy()->subDays(29)->toDateString());
+
+        return PageViews::groupNetworks($this->single()->where('day', '>=', $since))->orderByDesc('views')->limit($limit)->get();
+    }
+
+    /** The single views of the period; with a filter, those it lets through, without the days left out */
+    private function single(): Builder
+    {
+        return $this->filter->apply(DB::table('page_views')->whereBetween('day', [$this->period->since(), $this->period->until()]),
+            $this->period->since(), $this->period->until(), $this->filtered ? $this->leftOut() : []);
     }
 
     private function of(string $type): Collection
@@ -270,6 +363,6 @@ final class VisitReport
 
     private function clean(string $type): Collection
     {
-        return $this->raw ? $this->of($type) : $this->of($type)->reject(fn ($row) => self::isCrawled($row->day));
+        return $this->of($type)->reject(fn ($row) => $this->isTainted((string) $row->day));
     }
 }
