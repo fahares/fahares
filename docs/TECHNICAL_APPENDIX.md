@@ -20167,6 +20167,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۸۶۵: برگه‌های `hadith-mss`، ج ۱
 - **فایل‌ها:** `v01.pdf` (md5 `bf513b8ce07fbadadfc9e3dd6356fd1c`، برگ = صفحه، ۵۵۴)، ساخت با همان `build_pages.py … 1`، `images-v01.md5` (۳۰ مگابایت). `v01-front.pdf` (۷۶ برگ): شناسنامه، مقدمه، مآخذ و نام کتابخانه‌ها با شماره‌گذاری جدا؛ به کار نرفت.
 - **ترتیب پروداکشن:** ۱. `v01` به `storage/app/public/catalogs/hadith-mss/v01`؛ ۲. انتشار؛ ۳. `apply_step14_865.php` با `prod-run`: `facsimile_code = 'hadith-mss'` و `page_last` از ۴۹۲ به ۵۵۴ برای ج ۱.
+
 ### گام ۱۴.۸۶۷: `host-watch.py`
 - **[host-watch.py](../scripts/server/host-watch.py):** پایتون بی وابستگی، با کاربر `tabib` (گروه docker) و بی root. توکن و گفت‌وگوی تلگرام از `/etc/fahares-backup/backup.env` می‌آید. وضعیت در `~/host-watch/state.json` است.
 - **آستانه‌ها:** دیسک و inode ‏۸۵٪؛ حافظۀ آزاد زیر ۷٪؛ گواهی کمتر از ۱۴ روز؛ `apt` بیش از ۳ روز؛ ایمیج بیش از ۱۲۰ روز.
