@@ -64,8 +64,23 @@ class InsightsTables
                 }
             }
         }
+        return self::shown(array_keys($names));
+    }
+
+    /**
+     * These Persian names as a page of another language shows them, [Persian name => shown name]; a name with no
+     * other form is left out.
+     *
+     * @param  array<int, string>  $names
+     * @return array<string, string>
+     */
+    public static function shown(array $names): array
+    {
+        if (app()->getLocale() === config('locales.default')) {
+            return [];
+        }
         $shown = $left = [];
-        foreach (array_keys($names) as $name) {
+        foreach ($names as $name) {
             $term = \App\Support\Vocab::term($name);
             $term !== $name ? $shown[$name] = $term : $left[] = $name;
         }

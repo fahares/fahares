@@ -27,9 +27,9 @@
                     @if(count($an['subjects']) > 0)
                         <ul class="space-y-2.5 text-sm" data-anonymous-subjects>
                             @foreach($an['subjects'] as $row)
-                                <li data-tip="{{ $row['name'] }}: {{ __(':n اثر بی مؤلف از :works اثر', ['n' => Num::num($row['anonymous']), 'works' => Num::num($row['works'])]) }}">
+                                <li data-tip="{{ \App\Support\InsightsShown::name($row['name']) }}: {{ __(':n اثر بی مؤلف از :works اثر', ['n' => Num::num($row['anonymous']), 'works' => Num::num($row['works'])]) }}">
                                     <span class="flex items-baseline gap-2">
-                                        <a href="{{ $search('works', ['subject_id' => $row['id']]) }}" class="text-ink hover:text-cinnabar">{{ $row['name'] }}</a>
+                                        <a href="{{ $search('works', ['subject_id' => $row['id']]) }}" class="text-ink hover:text-cinnabar">{{ \App\Support\InsightsShown::name($row['name']) }}</a>
                                         <span class="leader" aria-hidden="true"></span>
                                         <span class="text-xs text-muted tabular-nums">{{ $pct($row['share']) }}</span>
                                     </span>

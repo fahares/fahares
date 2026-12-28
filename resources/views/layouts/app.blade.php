@@ -94,13 +94,14 @@
                 <!-- Logo & Brand -->
                 <div class="flex items-center gap-4">
                     {{-- The way home on wide screens, where the nav has no «صفحه نخست» link --}}
-                    <a href="{{ route('home') }}" class="flex items-center gap-3 group shrink-0" title="{{ __('صفحه نخست') }}" aria-label="{{ __('فهارس، صفحه نخست') }}">
-                        <img src="{{ \App\Support\VersionedAsset::url('images/brand/shamseh-180.png') }}" alt="" width="48" height="48" class="h-12 w-12">
+                    <a href="{{ route('home') }}" class="flex items-center gap-2 sm:gap-3 group shrink-0" title="{{ __('صفحه نخست') }}" aria-label="{{ __('فهارس، صفحه نخست') }}">
+                        <img src="{{ \App\Support\VersionedAsset::url('images/brand/shamseh-180.png') }}" alt="" width="48" height="48" class="h-10 w-10 sm:h-12 sm:w-12">
                         <div class="flex flex-col">
                             <div class="flex items-center gap-2">
                                 <span class="font-naskh text-[28px] font-bold text-ink leading-none group-hover:text-cinnabar transition-colors">{{ __('فهارس') }}</span>
                             </div>
-                            <span class="text-[11px] text-muted font-medium mt-1 lg:hidden roomy:inline">{{ __('پایگاه جامع نسخه‌های خطی') }}</span>
+                            {{-- Under 34rem the buttons leave no room for the line (step 14.872): it was cut short, and in Arabic the name with it --}}
+                            <span class="text-[11px] text-muted font-medium mt-1 max-[34rem]:hidden lg:hidden roomy:inline">{{ __('پایگاه جامع نسخه‌های خطی') }}</span>
                         </div>
                     </a>
                 </div>
@@ -281,7 +282,9 @@
                             </div>
                         </div>
                     @else
-                        <a href="{{ route('register') }}" class="sm:hidden inline-flex items-center px-3.5 py-1.5 rounded-full bg-cinnabar hover:opacity-90 text-white text-xs font-bold whitespace-nowrap shadow-sm transition">{{ __('عضویت') }}</a>
+                        {{-- A narrow phone has no room for this button beside the name (step 14.872): the menu has the same link. The
+                             Arabic label is the longer one, so it goes sooner --}}
+                        <a href="{{ route('register') }}" class="sm:hidden {{ app()->getLocale() === 'ar' ? 'max-[26rem]:hidden' : 'max-[22rem]:hidden' }} inline-flex items-center px-2.5 min-[26rem]:px-3.5 py-1.5 rounded-full bg-cinnabar hover:opacity-90 text-white text-xs font-bold whitespace-nowrap shadow-sm transition">{{ __('عضویت') }}</a>
                         <a href="{{ route('login') }}" title="{{ __('ورود / عضویت') }}" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 whitespace-nowrap rounded-full border border-line-strong bg-paper text-xs font-bold text-ink hover:border-gold hover:text-cinnabar transition shadow-sm">
                             <svg class="w-3.5 h-3.5 text-stone-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
