@@ -20185,10 +20185,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **نشانی‌ها:** `?page=work|123` گزارش یک صفحه؛ `admin/visit-stats/export` خروجی با همان پارامترها (`SearchExport::writeSheets`).
 - **«هم‌اکنون»:** پنجرۀ ۳۰ دقیقه‌ای با سه دقیقه تأخیر، چون `flush` دو دقیقۀ آخر را نمی‌خواند.
 
-### گام ۱۴.۸۷۱: مسیر نشست‌ها
-- **`VisitReport::steps()`:** بازدیدهای دارای `session` با `LAG`/`LEAD` روی `(noted_at, id)` در هر نشست. بار دوم همان صفحه پشت سر هم یک گام است، ولی هر جست‌وجو گامی جداست، با ورق زدن و فیلتر. `paths()`، `searching()` و `beside()` از آن می‌خوانند.
-- **فیلترها:** فیلتر صفحه در `steps()` اعمال نمی‌شود، چون همسایه‌های همان صفحه خواسته شده‌اند. فیلتر زبان گام‌ها را فقط میان صفحه‌های همان زبان می‌شمارد.
-- **کارایی:** بازۀ یک سال روی نسخۀ محلی تولید، با سه روز نشست: ۰٫۲ ثانیه.
 ### گام ۱۴.۸۶۹: `razavi`، `sepahsalar` و `sources:take-texts --shift`
 - **پایۀ مشترک ([LinedCatalogueExtractor](../app/Sources/Extractors/LinedCatalogueExtractor.php)):** جلد یک بار به سطر شکسته می‌شود (پانوشت پس از `---` کنار می‌ماند) و `copies()` هر خواننده نسخه‌ها را به شماره می‌دهد. در حافظه تنها یک جلد می‌ماند و آرایۀ همان صفحه‌ها با نشانی‌اش شناخته می‌شود.
 - **`razavi` (`catalogue-86c8a806d584`، منبع ۱۰۰۰۲۷):** ج ۷ تا ۲۶: شمارۀ ردیف، عنوان و «(۳۷۹۰)» یا «(ض ۱۷۵۹۷)» هرکدام در سطر خود (ج ۱۱ بی پرانتز). ج ۴ و ۶: «۴۴۲ جام گیتی نما» و شمارۀ نسخه در پایان مدخل، «وقفی نائینی « ۴۰۴ »». «ض» شمارۀ دیگری است و جدا سنجیده می‌شود. رسالۀ مجموعه از بند شماره‌دار خودش متن می‌گیرد.
@@ -20200,3 +20196,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سنجش:** اجرای دوم `take-texts` و `retext --changed` هر دو منبع ۰؛ `fahares:reviewed-drift` پاک؛ در لاگ ممیزی تنها همین دو منبع.
 - **فایل‌ها و دستورهای پروداکشن:** `ocr-claude/load/razavi_vNN.jsonl.gz` (۱۱) و `sepahsalar_vNN.jsonl.gz` (۳) با md5. `sources:import-pages razavi|sepahsalar <فایل> --volume=N --extractor=razavi|sepahsalar`، سپس `sources:take-texts catalogue-86c8a806d584 --by-title` (۱۱٬۹۸۱) و `sources:take-texts catalogue-0ebf22c6bcd9 --by-title --shift=5:139-190:111` (۴٬۵۵۳).
 - **آزمون:** `RazaviCatalogueTest`، `SepahsalarCatalogueTest`.
+
+### گام ۱۴.۸۷۱: مسیر نشست‌ها
+- **`VisitReport::steps()`:** بازدیدهای دارای `session` با `LAG`/`LEAD` روی `(noted_at, id)` در هر نشست. بار دوم همان صفحه پشت سر هم یک گام است، ولی هر جست‌وجو گامی جداست، با ورق زدن و فیلتر. `paths()`، `searching()` و `beside()` از آن می‌خوانند.
+- **فیلترها:** فیلتر صفحه در `steps()` اعمال نمی‌شود، چون همسایه‌های همان صفحه خواسته شده‌اند. فیلتر زبان گام‌ها را فقط میان صفحه‌های همان زبان می‌شمارد.
+- **کارایی:** بازۀ یک سال روی نسخۀ محلی تولید، با سه روز نشست: ۰٫۲ ثانیه.
