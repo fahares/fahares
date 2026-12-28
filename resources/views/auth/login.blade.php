@@ -14,7 +14,7 @@
                 </svg>
             </div>
             <h2 class="font-naskh text-[28px] font-bold text-ink leading-relaxed">{{ __('ورود به حساب کاربری') }}</h2>
-            <p class="text-xs text-muted">{{ __('سامانه جامع نسخه‌های خطی و کتاب‌شناسی مکتوب فهارس') }}</p>
+            <p class="text-xs text-muted">{{ \App\Support\SiteIdentity::title() }}</p>
         </div>
 
         <!-- Session Flash Alerts -->

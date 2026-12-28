@@ -14,7 +14,7 @@
                 </svg>
             </div>
             <h2 class="font-naskh text-[28px] font-bold text-ink leading-relaxed">{{ __('ثبت‌نام پژوهشگر') }}</h2>
-            <p class="text-xs text-muted">{{ __('عضویت در پایگاه نسخه‌های خطی جهت ثبت اصلاحیات و یادداشت‌های علمی') }}</p>
+            <p class="text-xs text-muted">{{ __('عضویت در فهارس برای ثبت اصلاحات و یادداشت‌های علمی') }}</p>
         </div>
 
         <!-- Benefits Note -->
