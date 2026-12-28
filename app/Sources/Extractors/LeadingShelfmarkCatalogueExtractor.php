@@ -208,7 +208,7 @@ class LeadingShelfmarkCatalogueExtractor implements EntryTextExtractor
             foreach (preg_split('/\R/u', (string) $text) as $line) {
                 if (($line = trim($line)) !== '') {
                     $note = $note || $line === '---';
-                    $lines[] = ['page' => (int) $page, 'text' => $line, 'note' => $note, 'digits' => trim(preg_replace(['/\s*\[؟\]/u', '/[\x{200c}\x{200d}]+/u'], ['', ' '], Format::digits($line)))];
+                    $lines[] = ['page' => (int) $page, 'text' => $line, 'note' => $note, 'digits' => trim(preg_replace(['/\s*\[؟\]/u', '/[\x{200c}\x{200d}]+/u', '/^(\d{1,3})\s*_/u'], ['', ' ', '$1-'], Format::digits($line)))];
                 }
             }
         }
