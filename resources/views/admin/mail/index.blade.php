@@ -11,7 +11,7 @@
 @section('content')
 <div class="space-y-6 text-[13px]">
 
-    <p class="text-muted max-w-3xl leading-7">سربرگ (شمسه و نام فهارس)، امضا و پانویسی که همۀ ایمیل‌های سایت (تأیید ایمیل، بازیابی گذرواژه، اعلان‌ها و پیام‌ها) با آن فرستاده می‌شوند. متن خود هر ایمیل از اعلان مربوط به آن می‌آید.</p>
+    <p class="text-muted max-w-3xl leading-7">سربرگ (لوگو و نام فهارس)، امضا و پانویسی که همۀ ایمیل‌های سایت (تأیید ایمیل، بازیابی گذرواژه، اعلان‌ها و پیام‌ها) با آن فرستاده می‌شوند. متن خود هر ایمیل از اعلان مربوط به آن می‌آید. لوگو و عنوان زیر نام فهارس در <a href="{{ route('admin.identity.index') }}" class="text-cinnabar hover:underline">هویت سایت</a> تعیین می‌شود.</p>
 
     @if($errors->any())
         <x-admin.notice tone="error" class="space-y-1">

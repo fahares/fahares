@@ -345,6 +345,14 @@ Route::get('/s/{id}', function ($id) {
     return redirect()->route('subjects.show', $subject ?? (int) $id, 301);
 })->where('id', '[0-9]+')->name('subjects.permalink');
 
+// The web app manifest with the logo set in the panel (step 14.879); with the default logo pages link public/manifest.json
+Route::get('/site.webmanifest', function () {
+    $manifest = json_decode(file_get_contents(public_path('manifest.json')), true);
+    $manifest['icons'] = array_map(fn ($size) => ['src' => \App\Support\SiteIdentity::logo($size), 'sizes' => "{$size}x{$size}", 'type' => 'image/png'], [192, 512]);
+
+    return response()->json($manifest, 200, ['Content-Type' => 'application/manifest+json'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+})->name('manifest');
+
 // Dynamic Multi-part Sitemaps (Sitemap Index & Chunks)
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap.index');
 Route::get('/sitemap-{type}-{page}.xml', [SitemapController::class, 'chunk'])
@@ -579,6 +587,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
     // Home page content: texts, banner slides, featured images, home catalogers; and the emails' shared frame
     Route::middleware('can:home.manage')->group(function () {
+        Route::get('/site-identity', [\App\Http\Controllers\Admin\SiteIdentityController::class, 'index'])->name('identity.index');
+        Route::put('/site-identity', [\App\Http\Controllers\Admin\SiteIdentityController::class, 'update'])->name('identity.update');
         Route::get('/mail-template', [AdminMailTemplateController::class, 'index'])->name('mail.index');
         Route::put('/mail-template', [AdminMailTemplateController::class, 'update'])->name('mail.update');
         Route::get('/mail-template/preview', [AdminMailTemplateController::class, 'preview'])->name('mail.preview');

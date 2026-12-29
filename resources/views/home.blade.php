@@ -32,10 +32,10 @@
     <section class="max-w-5xl mx-auto px-4 sm:px-6 {{ $hero ? '-mt-14 sm:-mt-[110px]' : 'mt-10' }} relative z-20">
         <div class="relative bg-surface border border-gold shadow-[inset_0_0_0_4px_var(--surface),inset_0_0_0_5px_var(--line),0_20px_40px_-24px_rgb(0_0_0/0.45)] px-3 py-7 sm:px-10 sm:py-9 text-center space-y-4">
             <div class="flex flex-col items-center md:flex-row md:justify-center md:gap-8 md:pt-4">
-                <img src="{{ \App\Support\VersionedAsset::url('images/brand/shamseh-512.png') }}" alt="" width="176" height="176" class="h-24 w-24 sm:h-32 sm:w-32 md:h-44 md:w-44 shrink-0">
+                <img src="{{ \App\Support\SiteIdentity::logo(512) }}" alt="" width="176" height="176" class="h-24 w-24 sm:h-32 sm:w-32 md:h-44 md:w-44 shrink-0">
                 <div class="flex flex-col items-center mt-4 md:mt-0 md:items-start md:text-start">
                     <h1 class="font-naskh text-[32px] sm:text-[44px] font-bold text-ink leading-[1.3]">{{ __('فهارس') }}</h1>
-                    <p class="text-base sm:text-xl font-bold text-cinnabar"@datalang(SiteSetting::textLanguage('home.eyebrow'))>{{ SiteSetting::text('home.eyebrow') }}</p>
+                    <p class="text-base sm:text-xl font-bold text-cinnabar">{{ \App\Support\SiteIdentity::tagline() }}</p>
                     <p class="text-sm text-muted max-w-2xl leading-relaxed mt-2 md:mt-1"@datalang(SiteSetting::textLanguage('home.lede'))>{{ SiteSetting::text('home.lede') }}</p>
                 </div>
             </div>

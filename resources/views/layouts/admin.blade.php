@@ -15,7 +15,7 @@
     </script>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="{{ \App\Support\VersionedAsset::url('favicon.ico') }}">
+    <link rel="icon" href="{{ \App\Support\SiteIdentity::hasOwnLogo() ? \App\Support\SiteIdentity::logo(32) : \App\Support\VersionedAsset::url('favicon.ico') }}">
     
     <!-- Google Fonts: Vazirmatn for text, Noto Naskh Arabic for record titles and headings (font-naskh, .rubric), as on the
          public site; without it those fell back to a system font whose digits had another shape (backlog item 89) -->
@@ -41,7 +41,7 @@
            class="fixed inset-y-0 right-0 z-50 w-64 bg-surface border-l border-line flex flex-col transition-transform duration-200 ease-out motion-reduce:transition-none">
         <div class="h-16 flex items-center justify-between px-5 border-b border-line">
             <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5">
-                <img src="{{ \App\Support\VersionedAsset::url('images/brand/shamseh-64.png') }}" alt="" width="36" height="36" class="h-9 w-9">
+                <img src="{{ \App\Support\SiteIdentity::logo(64) }}" alt="" width="36" height="36" class="h-9 w-9">
                 <span>
                     <span class="font-naskh text-2xl font-bold text-ink leading-none block">فهارس</span>
                     <span class="text-[11px] text-gold">پنل مدیریت و داوری</span>

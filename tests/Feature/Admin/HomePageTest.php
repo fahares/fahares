@@ -103,13 +103,13 @@ class HomePageTest extends TestCase
 
     public function test_empty_setting_falls_back_to_default()
     {
-        SiteSetting::put('home.eyebrow', null);
-        $this->assertSame(SiteSetting::DEFAULTS['home.eyebrow'], SiteSetting::get('home.eyebrow'));
+        SiteSetting::put('home.headline', null);
+        $this->assertSame(SiteSetting::DEFAULTS['home.headline'], SiteSetting::get('home.headline'));
 
         $this->actingAs($this->admin)
-            ->put(route('admin.home.settings'), ['home__eyebrow' => 'سرعنوان تازه', 'home__slide_interval' => 5])
+            ->put(route('admin.home.settings'), ['home__headline' => 'سرعنوان تازه', 'home__slide_interval' => 5])
             ->assertRedirect();
-        $this->assertSame('سرعنوان تازه', SiteSetting::get('home.eyebrow'));
+        $this->assertSame('سرعنوان تازه', SiteSetting::get('home.headline'));
         $this->assertSame('5', SiteSetting::get('home.slide_interval'));
     }
 

@@ -29,7 +29,7 @@
     <meta property="og:description" content="@yield('meta_description', \App\Support\SiteIdentity::introduction())">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:type" content="@yield('og_type', 'website')">
-    <meta property="og:image" content="@yield('og_image', \App\Support\VersionedAsset::url('images/brand/og-image.jpg'))">
+    <meta property="og:image" content="@yield('og_image', \App\Support\SiteIdentity::shareImage())">
     @hasSection('og_image')@else
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -40,7 +40,7 @@
     <meta name="twitter:card" content="{{ $__env->hasSection('og_image') ? 'summary' : 'summary_large_image' }}">
     <meta name="twitter:title" content="@yield('title', \App\Support\SiteIdentity::title())">
     <meta name="twitter:description" content="@yield('meta_description', \App\Support\SiteIdentity::introduction())">
-    <meta name="twitter:image" content="@yield('og_image', \App\Support\VersionedAsset::url('images/brand/og-image.jpg'))">
+    <meta name="twitter:image" content="@yield('og_image', \App\Support\SiteIdentity::shareImage())">
 
     @stack('structured_data')
     
@@ -54,12 +54,14 @@
     </script>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="{{ \App\Support\VersionedAsset::url('favicon.ico') }}">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ \App\Support\VersionedAsset::url('images/brand/shamseh-32.png') }}">
-    <link rel="icon" type="image/png" sizes="256x256" href="{{ \App\Support\VersionedAsset::url('images/brand/shamseh-256.png') }}">
-    <link rel="apple-touch-icon" href="{{ \App\Support\VersionedAsset::url('images/brand/shamseh-180.png') }}">
+    @unless(\App\Support\SiteIdentity::hasOwnLogo())<link rel="icon" type="image/x-icon" href="{{ \App\Support\VersionedAsset::url('favicon.ico') }}">@endunless
+
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ \App\Support\SiteIdentity::logo(32) }}">
+    <link rel="icon" type="image/png" sizes="256x256" href="{{ \App\Support\SiteIdentity::logo(256) }}">
+    <link rel="apple-touch-icon" href="{{ \App\Support\SiteIdentity::logo(180) }}">
     {{-- Lets iPhone and iPad add the site to the home screen, where browser notifications work (backlog item 25) --}}
-    <link rel="manifest" href="/manifest.json">
+    <link rel="manifest" href="{{ \App\Support\SiteIdentity::hasOwnLogo() ? route('manifest') : '/manifest.json' }}">
+    <meta name="contact-email" content="{{ \App\Support\SiteIdentity::email() }}">
     <meta name="theme-color" content="#A23A26">
     @auth
         {{-- The edit mode of the record pages (backlog item 67), see the «edit» store in app.js --}}
@@ -95,7 +97,7 @@
                 <div class="flex items-center gap-4">
                     {{-- The way home on wide screens, where the nav has no «صفحه نخست» link --}}
                     <a href="{{ route('home') }}" class="flex items-center gap-2 sm:gap-3 group shrink-0" title="{{ __('صفحه نخست') }}" aria-label="{{ __('فهارس، صفحه نخست') }}">
-                        <img src="{{ \App\Support\VersionedAsset::url('images/brand/shamseh-180.png') }}" alt="" width="48" height="48" class="h-10 w-10 sm:h-12 sm:w-12">
+                        <img src="{{ \App\Support\SiteIdentity::logo(180) }}" alt="" width="48" height="48" class="h-10 w-10 sm:h-12 sm:w-12">
                         <div class="flex flex-col">
                             <div class="flex items-center gap-2">
                                 <span class="font-naskh text-[28px] font-bold text-ink leading-none group-hover:text-cinnabar transition-colors">{{ __('فهارس') }}</span>
@@ -437,11 +439,11 @@
                     </p>
                 </div>
                 <div class="shrink-0 flex flex-col sm:flex-row items-center gap-2.5 w-full md:w-auto">
-                    <a href="mailto:info@fahares.net" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cinnabar hover:opacity-90 text-on-cinnabar font-bold text-xs transition duration-150 shadow whitespace-nowrap">
+                    <a href="mailto:{{ \App\Support\SiteIdentity::email() }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cinnabar hover:opacity-90 text-on-cinnabar font-bold text-xs transition duration-150 shadow whitespace-nowrap">
                         <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                         </svg>
-                        <span>{{ __('مکاتبه:') }} info@fahares.net</span>
+                        <span>{{ __('مکاتبه:') }} {{ \App\Support\SiteIdentity::email() }}</span>
                     </a>
                     @guest
                         <a href="{{ route('register') }}" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-gold/60 hover:bg-cinnabar/15 text-amber-200 font-bold text-xs transition duration-150 whitespace-nowrap">
@@ -459,18 +461,18 @@
                 <!-- Col 1: About Platform -->
                 <div class="md:col-span-2 space-y-4">
                     <div class="flex items-center gap-3">
-                        <img src="{{ \App\Support\VersionedAsset::url('images/brand/shamseh-64.png') }}" alt="" width="40" height="40" class="h-10 w-10">
+                        <img src="{{ \App\Support\SiteIdentity::logo(64) }}" alt="" width="40" height="40" class="h-10 w-10">
                         <span class="font-naskh text-3xl font-bold text-amber-100">{{ __('فهارس') }}</span>
                     </div>
                     <p class="text-stone-400 text-sm leading-relaxed text-justify">
                         {{ \App\Support\SiteIdentity::introduction() }} {{ __('منابع تازه به‌تدریج افزوده می‌شوند.') }}
                     </p>
                     <div class="flex flex-wrap items-center gap-3 pt-2 text-xs text-amber-200/80">
-                        <a href="mailto:info@fahares.net" class="hover:text-amber-300 flex items-center gap-1.5 text-amber-300 font-sans font-medium">
+                        <a href="mailto:{{ \App\Support\SiteIdentity::email() }}" class="hover:text-amber-300 flex items-center gap-1.5 text-amber-300 font-sans font-medium">
                             <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                             </svg>
-                            <span class="font-mono">info@fahares.net</span>
+                            <span class="font-mono">{{ \App\Support\SiteIdentity::email() }}</span>
                         </a>
                         @if($telegramUrl = \App\Support\AnnouncementTelegram::channelUrl(app()->getLocale()) ?? \App\Support\AnnouncementTelegram::channelUrl())
                             <span>•</span>

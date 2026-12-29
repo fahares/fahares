@@ -46,6 +46,7 @@ class AdminNav
                 ['label' => 'موضوعات', 'route' => 'admin.subjects.index', 'active' => 'admin.subjects.*', 'can' => 'subjects.edit'],
             ]],
             ['title' => 'محتوای سایت', 'items' => [
+                ['label' => 'هویت سایت', 'route' => 'admin.identity.index', 'active' => 'admin.identity.*', 'can' => 'home.manage'],
                 ['label' => 'صفحۀ خانه', 'route' => 'admin.home.index', 'active' => 'admin.home.*', 'can' => 'home.manage'],
                 ['label' => 'صفحه‌ها', 'route' => ['admin.pages.edit', 'about'], 'active' => 'admin.pages.*', 'can' => 'pages.manage'],
                 ['label' => 'سپاس‌گزاری', 'route' => 'admin.acknowledgments.index', 'active' => 'admin.acknowledgments.*', 'can' => 'pages.manage'],

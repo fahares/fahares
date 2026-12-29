@@ -46,7 +46,7 @@ class ArabicEditorialCommandTest extends TestCase
         $slide = HomeItem::create(['section' => 'slides', 'title' => 'خبر', 'image_path' => 'home/slides/s.jpg', 'link_url' => 'https://fahares.net/posts/' . $post->id, 'sort_order' => 2, 'is_active' => true]);
 
         $this->data([
-            'settings' => ['home.eyebrow@ar' => 'الموقع الشامل للمخطوطات'],
+            'settings' => ['home.headline@ar' => 'الموقع الشامل للمخطوطات'],
             'pages' => ['about' => ['title' => 'من نحن', 'body' => 'نص عربي', 'fa_sha1' => sha1('متن فارسی')], 'nowhere' => ['title' => 'x', 'body' => 'y']],
             'home_items' => [['id' => $item->id, 'fa' => 'شمسه', 'title' => 'شمسة', 'subtitle' => 'الورقة الأولى', 'credit' => null]],
             'posts' => [['of' => $post->id, 'fa' => 'خبر', 'title' => 'نبأ', 'byline' => null, 'summary' => 'موجز', 'body' => 'نص النبأ', 'fa_sha1' => sha1('متن خبر')]],
@@ -65,7 +65,7 @@ class ArabicEditorialCommandTest extends TestCase
             ->assertSuccessful();
 
         $this->assertSame(0, $page->translations()->count());
-        $this->assertNull(SiteSetting::get('home.eyebrow@ar'));
+        $this->assertNull(SiteSetting::get('home.headline@ar'));
         $this->assertSame(1, Post::count());
         $this->assertSame(2, HomeItem::count());
     }
@@ -78,7 +78,7 @@ class ArabicEditorialCommandTest extends TestCase
             ->expectsOutputToContain('written: 7, kept: 0, missing: 1')
             ->assertSuccessful();
 
-        $this->assertSame('الموقع الشامل للمخطوطات', SiteSetting::text('home.eyebrow', 'ar'));
+        $this->assertSame('الموقع الشامل للمخطوطات', SiteSetting::text('home.headline', 'ar'));
         $this->assertSame('من نحن', $page->fresh()->tr('title', 'ar'));
         $this->assertSame('نص عربي', $page->fresh()->tr('body', 'ar'));
         $this->assertSame('درباره ما', $page->fresh()->title);
@@ -110,12 +110,12 @@ class ArabicEditorialCommandTest extends TestCase
     {
         [$page] = $this->seedContent();
         $page->setTranslation('title', 'ar', 'عن الموقع');
-        SiteSetting::put('home.eyebrow@ar', 'نص المشرف');
+        SiteSetting::put('home.headline@ar', 'نص المشرف');
 
         $this->artisan('editorial:arabic', ['--file' => $this->file, '--write' => true])->assertSuccessful();
 
         $this->assertSame('عن الموقع', $page->fresh()->tr('title', 'ar'));
-        $this->assertSame('نص المشرف', SiteSetting::text('home.eyebrow', 'ar'));
+        $this->assertSame('نص المشرف', SiteSetting::text('home.headline', 'ar'));
         $this->assertSame('نص عربي', $page->fresh()->tr('body', 'ar'));
     }
 

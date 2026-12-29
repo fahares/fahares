@@ -89,7 +89,7 @@ abstract class SuggestionNotification extends Notification implements ShouldQueu
         return (new WebPushMessage)
             ->title($this->title())
             ->body(self::short($this->placeLine(), 120))
-            ->icon(asset('images/brand/shamseh-192.png'))
+            ->icon(\App\Support\SiteIdentity::logo(192))
             ->tag(static::TYPE . '-' . $this->suggestion->id)
             ->data(['url' => $this->url($notifiable)])
             ->options(['TTL' => 86400, 'urgency' => 'normal']);

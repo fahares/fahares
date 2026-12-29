@@ -19,7 +19,7 @@ class PushTest extends Notification
         return (new WebPushMessage)
             ->title(__('اعلان آزمایشی فهارس'))
             ->body(__('اعلان مرورگر در این دستگاه کار می‌کند.'))
-            ->icon(asset('images/brand/shamseh-192.png'))
+            ->icon(\App\Support\SiteIdentity::logo(192))
             ->data(['url' => route('notifications.settings')]);
     }
 }
