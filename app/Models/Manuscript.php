@@ -289,7 +289,7 @@ class Manuscript extends Model
                 $death = CopyDateRange::namesAuthorTime($manuscript->copy_date_raw) ? self::authorDeaths([$manuscript->work_id])[$manuscript->work_id] ?? null : null;
                 $floor = CopyDateRange::shortYear($manuscript->copy_date_raw) !== null ? self::copyFloors([$manuscript->work_id])[$manuscript->work_id] ?? null : null;
                 // the same date on another treatise of its volume (its own row is not saved yet, so one other is enough)
-                $shared = $manuscript->collection_key !== null && (string) $manuscript->copy_date_raw !== ''
+                $shared = (string) $manuscript->collection_key !== '' && (string) $manuscript->copy_date_raw !== ''
                     && DB::table('manuscripts')->where('library_id', $manuscript->library_id)->where('collection_key', $manuscript->collection_key)
                         ->where('copy_date_raw', $manuscript->copy_date_raw)->when($manuscript->exists, fn ($q) => $q->where('id', '<>', $manuscript->id))->exists();
                 $years = self::volumeYears($manuscript->library_id, $manuscript->collection_key, $manuscript->id);
@@ -921,7 +921,8 @@ class Manuscript extends Model
     {
         $pattern = '/(?<!\p{L})(?:ن?سخ[هۀ]?(?:\x{200C}?(?:ی|های))?[\s\x{200C}]*اصلی?|اصل\s+نسخه|(?<=^|؛)\s*اصل)\s*:\s*([^؛\[\n]+)/mu';
         if (! preg_match($pattern, (string) $this->fankhaText(), $m)) {
-            return null;
+            // the words of another catalogue the copy was made from (catalogs:import-union, step 14.895)
+            return filled($this->metadata['original_note'] ?? null) ? (string) $this->metadata['original_note'] : null;
         }
         $note = preg_replace('/^[\s.،]+|[\s.،]+$/u', '', $m[1]);
         if ($note === '' || preg_match('/^((احتمالا|ظاهرا)\S*\s+)?همان\s+نسخه/u', $note)) {
@@ -1223,9 +1224,20 @@ class Manuscript extends Model
             && ! \App\Support\MelliSeries::arabic($rawText) && ! \App\Support\PhotoSeries::photo($rawText, $shelfmark);
     }
 
-    /** The collection_key a copy should hold: the volume its shelfmark names, else the linked key it has if that still fits, else null. */
+    /**
+     * The collection_key a copy should hold: the volume its shelfmark names, else the linked key it has if that still fits, else null.
+     *
+     * In some libraries (the schools of Mosul) the first number is a cabinet's: «3/13» is the thirteenth book of the third
+     * cabinet, not the treatise 13 of a volume 3, and «18/24/9» is the treatise 9 of the volume 18/24. The import that knows
+     * it (catalogs:import-union, step 14.895) stores '' for the one, which is in no volume, and «18/24» for the other, and
+     * both are kept.
+     */
     public static function resolvedCollectionKey(?string $shelfmark, ?string $rawText, ?string $stored): ?string
     {
+        if ($stored === '' || ($stored !== null && substr_count($stored, '/') === 1 && str_starts_with((string) $shelfmark, $stored . '/'))) {
+            return $stored;
+        }
+
         return self::collectionKeyOf($shelfmark, $rawText) ?? (self::keepsLinkedKey($stored, $shelfmark, $rawText) ? $stored : null);
     }
 
@@ -1348,7 +1360,7 @@ class Manuscript extends Model
         $key = $this->collection_key ?? self::collectionKeyOf($this->shelfmark, $this->fankhaText());
         // the copies of its «مجموعه» record (step 14.322); a copy with none yet, or of no library, is found by its key
         $linked = $this->collection_id !== null;
-        if ($key === null && ! $linked) {
+        if ((string) $key === '' && ! $linked) {
             return collect();
         }
         $base = self::collectionKey($this->shelfmark)['base'] ?? null;

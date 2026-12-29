@@ -177,9 +177,7 @@ class RecordSplitter
 
     private function recountTaxonomies(Work $work): void
     {
-        foreach (DB::table('subject_work')->where('work_id', $work->id)->pluck('subject_id') as $id) {
-            DB::table('subjects')->where('id', $id)->update(['works_count' => DB::table('subject_work')->where('subject_id', $id)->count()]);
-        }
+        RecordCreator::recountTerms('subjects', 'subject_work', 'subject_id', DB::table('subject_work')->where('work_id', $work->id)->pluck('subject_id')->all());
         foreach (DB::table('language_work')->where('work_id', $work->id)->pluck('language_id') as $id) {
             DB::table('languages')->where('id', $id)->update(['works_count' => DB::table('language_work')->where('language_id', $id)->count()]);
         }
