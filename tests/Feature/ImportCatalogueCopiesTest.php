@@ -513,7 +513,7 @@ class ImportCatalogueCopiesTest extends TestCase
             'princeton' => ['record' => $n, 'title' => 'Riyāḍ al-anwār', 'author' => 'ʻAṭṭār', 'work_key' => "ارشاد {$id}"]];
         $new = ['title' => "ارشاد آزمون {$id}", 'author_name' => 'ابراهیم بن حسین', 'language' => 'فارسی', 'key' => "princeton:ارشاد {$id}", 'reuse_key' => true];
         $code = "princeton-{$id}";
-        File::put($this->file, json_encode(['catalogue' => 'princeton', 'source' => ['code' => $code, 'kind' => 'union_catalogue', 'visibility' => 'always',
+        File::put($this->file, json_encode(['catalogue' => 'princeton', 'source' => ['code' => $code, 'kind' => 'library_catalogue', 'visibility' => 'always',
             'short_name' => 'پرینستون', 'title' => 'Princeton University Library Catalog', 'language' => 'en', 'links' => [['kind' => 'website', 'label' => null, 'url' => 'https://catalog.princeton.edu']]],
             'libraries' => [['library' => ['slug' => "icc-princeton-{$id}", 'name' => 'کتابخانۀ آزمون پرینستون', 'city' => 'پرینستون', 'country' => 'آمریکا', 'full_name' => 'کتابخانۀ آزمون پرینستون'],
                 'copies' => [$copy('9911', ['slug' => $this->riaz->slug]), $copy('9912', $new), $copy('9913', $new)]]]], JSON_UNESCAPED_UNICODE));
@@ -523,6 +523,8 @@ class ImportCatalogueCopiesTest extends TestCase
         $source = \App\Models\Source::where('code', $code)->firstOrFail();
         $this->assertSame(['en', 'https://catalog.princeton.edu'], [$source->language, $source->links[0]['url']]);
         $first = Manuscript::where('shelfmark', "Garrett no. 9911-{$id}")->firstOrFail();
+        // the library's own catalogue, not a second-hand one
+        $this->assertSame([$first->library_id, 10], [$source->library_id, $source->rank]);
         $this->assertSame([882, 884], [$first->copy_date_from, $first->copy_date_to]);
         $this->assertSame(1, Manuscript::whereIn('shelfmark', ["Garrett no. 9912-{$id}", "Garrett no. 9913-{$id}"])->distinct()->count('work_id'));
 
@@ -533,7 +535,7 @@ class ImportCatalogueCopiesTest extends TestCase
         File::delete($gz);
         $this->assertSame('شیراز', $first->refresh()->copy_place);
         $this->followingRedirects()->get(route('manuscripts.show', $first->id))->assertOk()->assertSee('Treatise on test matters.')
-            ->assertSee('فرادادۀ این نسخه از Princeton University Library')->assertSee('CC0 1.0')->assertSee('https://arks.princeton.edu/ark:/88435/x');
+            ->assertSee('فرادادۀ این نسخه از Princeton University Library')->assertSee('CC0 1.0')->assertDontSee('data-secondary-sources', false)->assertSee('https://arks.princeton.edu/ark:/88435/x');
 
         $this->artisan('catalogs:import-copies', ['file' => $this->file, '--undo' => true])->assertSuccessful();
         $this->assertNull(Manuscript::find($first->id));

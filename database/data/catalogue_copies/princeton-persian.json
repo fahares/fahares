@@ -3,7 +3,7 @@
  "catalogue": "princeton",
  "source": {
   "code": "princeton",
-  "kind": "union_catalogue",
+  "kind": "library_catalogue",
   "visibility": "always",
   "short_name": "پرینستون",
   "title": "Princeton University Library Catalog: نسخه‌های خطی اسلامی کتابخانۀ دانشگاه پرینستون",

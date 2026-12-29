@@ -316,7 +316,7 @@ class ImportCatalogueCopiesCommand extends Command
                 }
             }
             // a catalogue on the web as a source of the site: each copy's entry in it is its record there (step 14.498)
-            $online = isset($data['source']) && ! $dry ? $this->onlineSource($data['source']) : null;
+            $online = isset($data['source']) && ! $dry ? $this->onlineSource($data['source'], $library) : null;
             // the works made in this run, by the catalogue's key of the work; and, for a key the rules gave (reuse_key),
             // the work an earlier run made for it: one text the data of several libraries share (step 14.558)
             $made = $this->madeAcross ?? $this->worksByKey($data['copies']);
@@ -437,13 +437,16 @@ class ImportCatalogueCopiesCommand extends Command
         })();
     }
 
-    /** The catalogue on the web as a source of the site, made on the first run (step 14.498). */
-    private function onlineSource(array $spec): Source
+    /**
+     * The catalogue on the web as a source of the site, made on the first run (step 14.498). One a library keeps of its
+     * own copies (kind library_catalogue; Princeton, step 14.891) is that library's, first-hand; the others gather many.
+     */
+    private function onlineSource(array $spec, Library $library): Source
     {
         $kind = $spec['kind'] ?? Source::KIND_UNION_CATALOGUE;
 
         return Source::firstOrCreate(['code' => $spec['code']], collect($spec)->only(['title', 'short_name', 'visibility', 'publisher',
-            'publication_place', 'description', 'language', 'links'])->all() + ['kind' => $kind, 'rank' => Source::KIND_RANKS[$kind] ?? Source::KIND_RANKS[Source::KIND_OTHER],
+            'publication_place', 'description', 'language', 'links'])->all() + ['kind' => $kind, 'library_id' => $kind === Source::KIND_LIBRARY_CATALOGUE ? $library->id : null, 'rank' => Source::KIND_RANKS[$kind] ?? Source::KIND_RANKS[Source::KIND_OTHER],
                 'volumes_count' => 0]);
     }
 
