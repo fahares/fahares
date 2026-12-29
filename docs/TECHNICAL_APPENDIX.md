@@ -20354,11 +20354,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرای پروداکشن (۸ دی ۱۴۰۵):** پشتیبان `backups/step13/step14.894-marashi-before-20261229-2030.jsonl.gz` (۲۶٬۱۹۹ مدخل، ۲۹ نسخه و اثرشان، ۳٬۸۷۹ مجموعه). نوشته ۲۹، متن ۴۷، `retext` ۱ و ۳؛ اجرای دوم همه هیچ؛ همۀ ۶٬۰۶۸ سطر سنجش با `fahares_prod` یکی است؛ `fahares:reviewed-drift` پاک.
 - **آزمون:** `MarashiCatalogueTest`.
 
-### گام ۱۴.۹۰۳: `download_clicks`
-- **ثبت:** پیوندها `data-download` دارند؛ `page-view.js` با کلیک (دکمۀ چپ و میانی) برچسب بازدید صفحه و `f=<مورد>` را به `/visits/beacon` می‌فرستد. `PageViews::recordBeacon` آن را به `DownloadClicks::record` می‌دهد. مهلت مانند `leave` است (`LEAVE_LIFETIME`) و فقط برچسب صفحۀ `open-data` پذیرفته می‌شود.
-- **جدول:** `day`، `item`، `release`، `nonce` (همان `page_views.nonce`)، `visitor`، `reader`، `country`؛ یکتا روی `nonce` و `item`. مستقیم در پایگاه نوشته می‌شود، چون کم‌شمار است.
-- **شمار افراد:** `COUNT(DISTINCT COALESCE(reader, visitor))`، تنها برای پرونده‌ها.
-- **آزمون:** `VisitStatsTest::test_a_click_on_a_download_of_the_open_data_is_counted_once_an_opening`.
 ### گام ۱۴.۸۹۶: `vaziri`، `majlis_brief` و `tehran_ilahiyat`
 - **وزیری ([VaziriCatalogueExtractor](../app/Sources/Extractors/VaziriCatalogueExtractor.php)، `catalogue-0f74587b2c7c`، منبع ۱۰۰۰۲۶):** شمارۀ نسخه در پنج جلد پیاپی است و تنها در یک سطر می‌آید؛ بلندترین دنبالۀ افزایندۀ شماره‌ها گرفته می‌شود، با برگشت برگ جابه‌جاصحافی‌شده و غلط چاپی میان دو شمارۀ کناری («۱۴۵۲» میان ۱۲۵۳ و ۱۲۵۵ = ۱۲۵۴). در ج ۱ و ۲ اثر پیش از شرح نسخه است و در ج ۳ تا ۵ پس از «شمارۀ عمومی …». «همان کتاب» و نسخۀ بی‌عنوان عنوان اثر بالای خود را می‌گیرد. مدخل آخر (۳۹۵۰) در «پایان نسخه‌های خطی» تمام می‌شود، وگرنه نمایه‌های کتاب (۱۸۹ هزار نویسه) را می‌گرفت.
 - **مختصر مجلس ([BriefMajlisCatalogueExtractor](../app/Sources/Extractors/BriefMajlisCatalogueExtractor.php)، `catalogue-c799cf2caeda`، منبع ۱۰۰۰۵۰):** اثر با سطر «(موضوع - زبان)» شناخته می‌شود و هر نسخه سطر «[۱۳۷۲] ش ۸۹۴۴/۱ …» زیر آن است؛ «ط» (طباطبایی) و «س» از شمارۀ بی‌حرف جداست.
@@ -20384,3 +20379,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **داده و ابزار:** `../fahares-sources/iraq/first-hand/`؛ `units.py` (ارجاع به واحد فهرست و جلد)، `build_catalogues.py` (جدول فهرست‌ها)، `cover.py` (پوشش و ترتیب)، `ghbook_check.py` (سنجش با متن قائمیه).
 - **متن قائمیه:** هر صفحۀ چاپ با «ص: N» پایان می‌گیرد یا آغاز می‌شود (در فهرست‌های المتحف بیشتر متن پیش از نشان است)، پس سنجش هر دو سو را دید. نشانی: `download.ghbook.ir/downloads.php?id=<کتاب>&file=<پرونده>.htm`؛ شناسۀ جلد `10<کتاب پنج‌رقمی><جلد سه‌رقمی>`.
 - **برگ در برابر صفحه (برگ = صفحه + n):** موصل ج ۱: ۱؛ بغداد: ۰ (ج ۴ پس از ص ۳۶۸: ۱)؛ كاشف الغطاء [1286539]: ۱؛ كربلاء ج ۴ [1232084]: ۱؛ الطباطبائي [1231173]: ۳؛ الفلك [1122640]: ۲؛ الرجب ق ۳ [1135467]: −۱؛ الجلبي [1324028]: ۰؛ دار العلم [1203622]: ۳؛ الخوئي ج ۱ [1324811]: ۰.
+
+### گام ۱۴.۹۰۳: `download_clicks`
+- **ثبت:** پیوندها `data-download` دارند؛ `page-view.js` با کلیک (دکمۀ چپ و میانی) برچسب بازدید صفحه و `f=<مورد>` را به `/visits/beacon` می‌فرستد. `PageViews::recordBeacon` آن را به `DownloadClicks::record` می‌دهد. مهلت مانند `leave` است (`LEAVE_LIFETIME`) و فقط برچسب صفحۀ `open-data` پذیرفته می‌شود.
+- **جدول:** `day`، `item`، `release`، `nonce` (همان `page_views.nonce`)، `visitor`، `reader`، `country`؛ یکتا روی `nonce` و `item`. مستقیم در پایگاه نوشته می‌شود، چون کم‌شمار است.
+- **شمار افراد:** `COUNT(DISTINCT COALESCE(reader, visitor))`، تنها برای پرونده‌ها.
+- **آزمون:** `VisitStatsTest::test_a_click_on_a_download_of_the_open_data_is_counted_once_an_opening`.
