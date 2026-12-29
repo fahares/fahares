@@ -243,6 +243,12 @@
                     <input type="radio" name="person_pick" value="text" @checked($defaultPick === 'text') class="accent-cinnabar">
                     <span>فقط ذخیرۀ متن نام{{ $people['current'] ? ' (پیوند فعلی دست نمی‌خورد)' : ' (بدون پیوند)' }}</span>
                 </label>
+                @if($people['current'])
+                    <label class="flex items-center gap-2 py-1">
+                        <input type="radio" name="person_pick" value="unlink" @checked($defaultPick === 'unlink') class="accent-cinnabar">
+                        <span>ذخیرۀ نام بی پیوند: نام می‌ماند و پیوند فعلی برداشته می‌شود</span>
+                    </label>
+                @endif
                 <label class="flex items-center gap-2 py-1">
                     <input type="radio" name="person_pick" value="clear" @checked($defaultPick === 'clear') class="accent-cinnabar">
                     <span>خالی کردن فیلد: نام{{ $people['current'] ? ' و پیوند' : '' }} برداشته می‌شود{{ ! empty($field['autograph_column']) && $target?->{$field['autograph_column']} ? ' و نسخه دیگر «دستخط مؤلف» نیست' : '' }} (متن بالا نادیده گرفته می‌شود)</span>
