@@ -20296,3 +20296,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **فایل‌ها و دستورهای پروداکشن:** `ocr-claude/load/marashi_vNN.jsonl.gz` (۷ فایل، ۶٬۵۶۹ صفحه) با md5. `sources:import-pages marashi <فایل> --volume=N --extractor=marashi`، سپس `sources:take-texts catalogue-4c7c0fc2e037` (۵٬۹۹۲).
 - **اجرای پروداکشن (۸ دی ۱۴۰۵):** پشتیبان `backups/step13/step14.893-marashi-before-20261229-1858.jsonl.gz` (۲۶٬۱۹۹ مدخل؛ منبع پیش‌تر صفحه و متن نداشت). ۵٬۹۹۲ متن، md5 همه یکی با `fahares_prod`؛ اجرای دوم ۰؛ `fahares:reviewed-drift` پاک.
 - **آزمون:** `MarashiCatalogueTest`.
+### گام ۱۴.۸۹۱: متن‌های فارسی پرینستون
+- **پرونده‌ها:** `database/data/catalogue_copies/princeton-persian.json` (۱٬۱۰۷ نسخه، شکل `libraries`، تا `--undo` به ۶ نسخۀ پیشین کتابخانه از islamicworks دست نزند) و `database/data/catalogue_enrichment/princeton-persian.jsonl.gz` (۶٬۰۴۵ یادداشت انگلیسی و ستون‌های بسته).
+- **اجرا:** `catalogs:import-copies database/data/catalogue_copies/princeton-persian.json` و سپس `catalogs:enrich-copies database/data/catalogue_enrichment/princeton-persian.jsonl.gz`. هر دو `--dry-run` و `--undo` دارند.
+- **ساختن (`../fahares-sources/princeton/`):** `tools/shelfmarks.py entries.json > shelfmarks.tsv`، `tools/build_import.py persian 14.891`، `tools/enrich.py persian <json> <gz>`. تصمیم‌های خوانده‌شده در `persian/decisions.txt`، اصلاح تاریخ و کاتب در `persian/corrections.tsv`، نام‌ها و پیوند مؤلفان در `names.tsv` و `author_links.tsv`، و کنارگذاشته‌ها با دلیل در `persian/skipped.tsv`.
+- **شمارۀ متن‌های مجموعه:** «Garrett no. 115W/2»، به ترتیب فهرست خود مجموعه (774) و میان متن‌های همۀ زبان‌ها، تا مرحله‌های بعدی شماره‌ای را جابه‌جا نکند.
+- **تطبیق:** ۷۳۲ نسخه زیر ۴۳۳ اثر موجود. ۴۵۹ تا خودکار ماند و ۲۷۳ تا با خواندن تعیین شد. همۀ نامک‌های اثر و شخص در تولید هست (پرس‌وجوی فقط‌خواندنی). از ۳۷۵ نسخۀ زیر اثر تازه، ۳۷ تا به شخص سایت پیوند دارد.
+- **خطای تطبیق عنوان و مؤلف:** قاعدۀ `title_author` با یک واژۀ مشترک نام هم می‌پذیرد («ظفرنامه»ی شرف‌الدین علی یزدی زیر اثر مظفر یزدی، «سرور المؤمنین» نائینی زیر نائینی دیگر). در مرحلۀ عربی، هر تطبیقی که سال وفات تأییدش نکند باید خوانده شود.
+- **تاریخ:** سایت بازۀ میلادی بیش از ۵۰ سال را فقط با سال پایانش می‌خواند و از «۱۴۷۸ یا ۱۴۷۹م» سال هجری ۱۴۷۸ می‌سازد (`HijriYear::otherCalendar`، `CopyDateRange`). پرونده این‌ها را «سدۀ ۱۸ و ۱۹م» و «۱۴۷۸-۱۴۷۹م» می‌نویسد. «سدۀ ۱۸م» به بازۀ هجری خوانده نمی‌شود، مثل حدود ۲۶ هزار نسخۀ vHMML و Fihrist که همین شکل را دارند.
+- **پوشش ۱٬۱۰۷ نسخه:** تاریخ ۱٬۰۱۳، برگ ۹۳۳، خط ۸۱۰، اندازه ۷۹۹، کاغذ ۷۶۰، سطر ۶۹۴، آغاز ۶۲۶، کاتب ۱۹۴، انجام ۷۴، پیوند تصویر ۲۳.
+- **نوع منبع:** `library_catalogue` و نه `union_catalogue`، چون فهرستِ خود کتابخانه است. با `union_catalogue` صفحۀ نسخه آن را زیر «مأخذ دست دوم» می‌آورد. منبع برخطِ این نوع به کتابخانۀ خودش پیوند می‌خورد.
+- **تمرین روی کپی محلی:** ورود ۶٫۵ دقیقه و یادداشت‌ها کمتر از یک دقیقه (بی موتور جست‌وجو). اجرای دوم هر دو چیزی را تغییر نداد (۱٬۱۰۷ `unchanged`).
+- **کد:** `princeton` در `CATALOGUES` هر دو فرمان، `Manuscript::ONLINE_CATALOGUES` و `Tables`؛ منبع برخط حالا `language` و `links` را از پرونده می‌گیرد.
