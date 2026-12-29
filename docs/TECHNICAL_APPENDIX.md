@@ -20265,6 +20265,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **متن به هر جلد (گرفته از ارجاع):** ج ۲: ۱٬۷۵۸ از ۱٬۸۴۳؛ ج ۳: ۱٬۴۷۸/۱٬۵۵۳؛ ج ۴: ۷۷۰/۸۱۹؛ ج ۵: ۲٬۳۴۶/۲٬۵۴۱؛ ج ۶: ۷۰۵/۷۸۴؛ ج ۷: ۳٬۹۱۳/۴٬۲۲۸؛ ج ۱۱: ۱٬۰۵۴/۱٬۱۰۱؛ ج ۱۳: ۱٬۲۶۵/۱٬۳۰۳؛ یکی هم مدخل بی شمارۀ جلد. ج ۱، ۹ و ۱۰ متن OCR ندارند.
 - **سنجش:** اجرای دوم `take-texts` و `retext --changed` هر دو ۰؛ `fahares:reviewed-drift` پاک؛ حدود ۱۵۰ متن تصادفی و ناهم‌خوان با چشم دیده شد. در ۵٪ متن‌ها هیچ واژه‌ای از عنوان فنخا نیست: بیشتر عنوان‌های کلی‌اند، یا نامی دیگر برای همان اثر («الاربعون حدیثاً» و «شرح الاربعین»).
 - **فایل‌ها و دستورهای پروداکشن:** `ocr-claude/load/tehran-univ-nashriyye_vNN.jsonl.gz` (۸ فایل، ۵٬۲۱۶ صفحه) با md5. `sources:import-pages tehran-univ-nashriyye <فایل> --volume=N --extractor=nashriyye`، سپس `sources:take-texts catalogue-37ef5a7d7428` (۱۳٬۲۹۰).
+- **اجرای پروداکشن (۸ دی ۱۴۰۵):** پشتیبان `backups/step13/step14.884-nashriyye-before-20261229-1816.jsonl.gz` (۱۴٬۳۵۹ مدخل؛ منبع پیش‌تر صفحه و متن نداشت). ۱۳٬۲۹۰ متن، md5 همه یکی با `fahares_prod`؛ اجرای دوم ۰؛ `fahares:reviewed-drift` پاک.
 - **آزمون:** `NashriyyeCatalogueTest`.
 
 ### گام ۱۴.۸۸۸: سنجش پرینستون
