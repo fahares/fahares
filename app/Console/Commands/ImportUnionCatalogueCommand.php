@@ -46,6 +46,12 @@ use Illuminate\Support\Str;
  * Safe to run again: a work whose copies are there is passed over, so a run cut short goes on. A work and its
  * copies are made in one transaction. Indexing is held back, and done for each volume at its end.
  *
+ * One library's own catalogue may come the same way where it is too large for catalogs:import-copies: «فهرس مخطوطات
+ * مكتبة الأزهر الشريف», 49,361 entries (step 14.915). Its source.json says «existing»: the source, with its volumes and
+ * page texts, is on the site already and stays there after an undo. As with any library's catalogue, only the copies take
+ * entries, each with its printed text («entry», the heading, and «text»), and a guessed work puts ⓘ on the copy's. A copy
+ * the library has under another number is named by it («twin»). A new work standing in several volumes has one key.
+ *
  * Undo takes back every copy the command made but those someone has changed since, then the works it made that have no
  * copy left, the libraries it made that are empty, and the source.
  *
@@ -62,7 +68,7 @@ class ImportUnionCatalogueCommand extends Command
         {--reindex : Only the counts and the search index of all it has made, after a run that broke off}
         {--undo : Take back what this command made}';
 
-    protected $description = 'Make the works and copies of a union catalogue (معجم المخطوطات العراقیة)';
+    protected $description = 'Make the works and copies of a union catalogue (معجم المخطوطات العراقیة) or a large library catalogue (الأزهر)';
 
     private const CHUNK = 200;
 
@@ -114,6 +120,11 @@ class ImportUnionCatalogueCommand extends Command
         }
         $this->spec = json_decode(file_get_contents("$dir/source.json"), true, 512, JSON_THROW_ON_ERROR);
         $this->source = Source::where('code', $this->spec['code'])->first();
+        if (! empty($this->spec['existing']) && ! $this->source) {
+            $this->error("The source {$this->spec['code']} is not on the site.");
+
+            return self::FAILURE;
+        }
         DB::connection()->disableQueryLog();
 
         return Work::withoutSyncingToSearch(fn () => Manuscript::withoutSyncingToSearch(fn () => Person::withoutSyncingToSearch(
@@ -175,6 +186,9 @@ class ImportUnionCatalogueCommand extends Command
         }
         foreach (['works' => Work::class, 'copies' => Manuscript::class] as $kind => $class) {
             $this->touched[$kind] = array_fill_keys(DB::table('source_entries')->where('source_id', $this->source->id)->where('citable_type', $class)->distinct()->pluck('citable_id')->all(), true);
+        }
+        foreach (array_chunk(array_keys($this->touched['copies']), 1000) as $chunk) {
+            $this->touched['works'] += array_fill_keys(DB::table('manuscripts')->whereIn('id', $chunk)->distinct()->pluck('work_id')->filter()->all(), true);
         }
         foreach (array_chunk(array_keys($this->touched['works']), 1000) as $chunk) {
             $this->touched['people'] += array_fill_keys(DB::table('work_people')->whereIn('work_id', $chunk)->distinct()->pluck('person_id')->all(), true);
@@ -301,11 +315,16 @@ class ImportUnionCatalogueCommand extends Command
         }
         if ($this->source) {
             $this->volumeIds = DB::table('source_volumes')->where('source_id', $this->source->id)->pluck('id', 'volume_number')->map(fn ($id) => (int) $id)->all();
-            $this->mine = DB::table('works AS w')->join('audit_logs AS a', fn ($j) => $j->on('a.auditable_id', '=', 'w.id')->where('a.auditable_type', Work::class)->where('a.action', 'create'))
-                ->whereIn('w.id', DB::table('source_entries')->where('source_id', $this->source->id)->where('citable_type', Work::class)->select('citable_id'))
-                ->whereRaw("json_value(a.new_values, '$.union') = ?", [$this->spec['code']])
-                ->pluck('w.id', DB::raw("json_value(a.new_values, '$.key') AS k"))->map(fn ($id) => (int) $id)->all();
+            $this->mine = $this->made();
         }
+    }
+
+    /** @return array<string, int> the works on the site this command made, by their key */
+    private function made(): array
+    {
+        return DB::table('works AS w')->join('audit_logs AS a', fn ($j) => $j->on('a.auditable_id', '=', 'w.id')->where('a.auditable_type', Work::class)->where('a.action', 'create'))
+            ->whereRaw("json_value(a.new_values, '$.union') = ?", [$this->spec['code']])
+            ->pluck('w.id', DB::raw("json_value(a.new_values, '$.key') AS k"))->map(fn ($id) => (int) $id)->all();
     }
 
     /** Some works of a volume: those already in are told apart by one query, then the rest are made. */
@@ -346,17 +365,18 @@ class ImportUnionCatalogueCommand extends Command
                 $this->count(isset($w['slug']) || $there || isset($this->mine[$w['key']]) ? 'work_matched' : 'work_made');
                 $w['decision'] === 'guess' && $this->count('work_guess');
                 $this->count('copy_made', count($new));
+                isset($w['slug']) || $this->mine[$w['key']] ??= 0;
 
                 continue;
             }
-            $ready[] = [$w, $new, $there ? (int) reset($there)->work_id : (isset($w['slug']) ? null : $this->mine[$w['key']] ?? null)];
+            $ready[] = [$w, $new, $there ? (int) reset($there)->work_id : null];
         }
         // a few works to a transaction: one for each spends more on the commits than on the writing
         foreach (array_chunk($ready, self::TOGETHER) as $some) {
-            [$counts, $touched] = [$this->counts, $this->touched];
-            $this->again(fn () => DB::transaction(function () use ($volume, $some, $counts, $touched) {
+            [$counts, $touched, $mine] = [$this->counts, $this->touched, $this->mine];
+            $this->again(fn () => DB::transaction(function () use ($volume, $some, $counts, $touched, $mine) {
                 // run again, it starts from the same counts
-                [$this->counts, $this->touched] = [$counts, $touched];
+                [$this->counts, $this->touched, $this->mine] = [$counts, $touched, $mine];
                 Collections::later(function () use ($volume, $some) {
                     foreach ($some as [$w, $new, $workId]) {
                         $this->work($volume, $w, $new, $workId);
@@ -387,15 +407,16 @@ class ImportUnionCatalogueCommand extends Command
     {
         $guess = $w['decision'] === 'guess';
         $made = false;
-        $workId ??= isset($w['slug']) ? $this->works[$w['slug']] : null;
+        $workId ??= isset($w['slug']) ? $this->works[$w['slug']] : ($this->mine[$w['key']] ?? null);
         if ($workId === null) {
-            $workId = $this->makeWork($w);
+            $workId = $this->mine[$w['key']] = $this->makeWork($w);
             $made = true;
         }
         $this->count($made ? 'work_made' : 'work_matched');
         $guess && $this->count('work_guess');
-        if ($made || ! SourceEntry::where('citable_type', Work::class)->where('citable_id', $workId)->where('source_id', $this->source->id)
-            ->where('volume_number', $volume)->where('page_start', $w['page'])->exists()) {
+        // the place of a copy in its library's catalogue is the copy's alone
+        if (empty($this->spec['existing']) && ($made || ! SourceEntry::where('citable_type', Work::class)->where('citable_id', $workId)->where('source_id', $this->source->id)
+            ->where('volume_number', $volume)->where('page_start', $w['page'])->exists())) {
             $this->entry(Work::class, $workId, $volume, $w['page'], null, ['entry_text' => $w['entry'] ?? null], $guess);
         }
         $ids = [];
@@ -464,10 +485,11 @@ class ImportUnionCatalogueCommand extends Command
     {
         $library = $this->libraries[$c['lib']];
         $union = ['source' => $this->spec['code'], 'key' => $c['key']];
+        $printed = ['entry_text' => $c['entry'] ?? null, 'copy_text' => $c['text'] ?? null];
         if (isset($this->older[$library->id]) && preg_match('/\d/', $c['mark'])
-            && ($twin = Manuscript::where('library_id', $library->id)->where('work_id', $workId)->where('shelfmark_key', $c['mark'])->first()) && empty($twin->metadata['union'])) {
+            && ($twin = Manuscript::where('library_id', $library->id)->where('work_id', $workId)->whereIn('shelfmark_key', array_filter([$c['mark'], $c['twin'] ?? null]))->first()) && empty($twin->metadata['union'])) {
             DB::table('manuscripts')->where('id', $twin->id)->update(['metadata' => json_encode(($twin->metadata ?? []) + ['union' => $union + ['added' => true]], JSON_UNESCAPED_UNICODE)]);
-            $this->entry(Manuscript::class, $twin->id, $volume, $c['page'], $c['n'] ?? null, ['copy_text' => $c['text'] ?? null], $guess);
+            $this->entry(Manuscript::class, $twin->id, $volume, $c['page'], $c['n'] ?? null, $printed, $guess);
             $this->count('copy_added');
             $this->touched['copies'][$twin->id] = true;
 
@@ -528,7 +550,7 @@ class ImportUnionCatalogueCommand extends Command
                 'typed_by' => 'catalogue', 'lang' => $this->spec['language'], 'created_at' => now(), 'updated_at' => now()];
         }
         $notes && DB::table('manuscript_notes')->insert($notes);
-        $this->entry(Manuscript::class, $copy->id, $volume, $c['page'], $c['n'] ?? null, ['copy_text' => $c['text'] ?? null], $guess);
+        $this->entry(Manuscript::class, $copy->id, $volume, $c['page'], $c['n'] ?? null, $printed, $guess);
         $this->count('copy_made');
         $this->touched['copies'][$copy->id] = true;
 
@@ -619,6 +641,14 @@ class ImportUnionCatalogueCommand extends Command
             ->when($volumes, fn ($q) => $q->whereIn('volume_number', $volumes));
         $copyIds = $entries(Manuscript::class)->distinct()->pluck('citable_id')->all();
         $workIds = $entries(Work::class)->distinct()->pluck('citable_id')->all();
+        // where the copies alone have entries: their works, and those an undo that broke off left without copies
+        if (! empty($this->spec['existing'])) {
+            $workIds = $volumes ? [] : array_values($this->made());
+            foreach (array_chunk($copyIds, 1000) as $chunk) {
+                array_push($workIds, ...DB::table('manuscripts')->whereIn('id', $chunk)->distinct()->pluck('work_id')->filter()->all());
+            }
+            $workIds = array_values(array_unique($workIds));
+        }
         $done = ['copies' => 0, 'kept' => 0, 'added' => 0, 'works' => 0, 'works_kept' => 0];
         $kept = [];
         foreach (array_chunk($copyIds, 300) as $chunk) {
@@ -696,7 +726,7 @@ class ImportUnionCatalogueCommand extends Command
         $this->undoLibraries($code);
         $this->settle();
         $this->forget();
-        if (DB::table('source_entries')->where('source_id', $this->source->id)->doesntExist()) {
+        if (empty($this->spec['existing']) && DB::table('source_entries')->where('source_id', $this->source->id)->doesntExist()) {
             DB::table('source_volumes')->where('source_id', $this->source->id)->delete();
             $this->source->delete();
             $this->line('undo: source removed');
