@@ -40,6 +40,7 @@ the halves are left as cut at the gutter.
 7 s of CPU per page at 1100 px, MuPDF about 1 s. The output is the same size and goes through the same trims.
 """
 import argparse
+import functools
 import json
 import os
 import subprocess
@@ -143,6 +144,14 @@ def pad_trim(page):
     return page[top:page.shape[0] - bottom, left:page.shape[1] - right]
 
 
+@functools.lru_cache(maxsize=1)
+def document(pdf):
+    """The PDF, kept open for the worker's next pages: with large embedded fonts (al-Azhar, step 14.898) the first page
+    drawn after opening takes 7 seconds and every other one 0.04."""
+    import pymupdf
+    return pymupdf.open(pdf)
+
+
 def render(job):
     pdf, leaf, width, target, edges, pad, foot = job[:7]
     mupdf = len(job) > 7 and job[7]
@@ -159,7 +168,7 @@ def render(job):
             x = round(x / (crop[2] - crop[0]))  # the box comes out --width wide
         if mupdf:
             import pymupdf
-            page = pymupdf.open(pdf)[leaf - 1]
+            page = document(pdf)[leaf - 1]
             z = x / page.rect.width
             pm = page.get_pixmap(matrix=pymupdf.Matrix(z, z), colorspace=pymupdf.csGRAY)
             Image.frombytes('L', (pm.width, pm.height), pm.samples).save(base + '.pgm')

@@ -60,8 +60,8 @@
         <h2 class="font-naskh text-xl font-bold text-ink">{{ __('دریافت') }}</h2>
         <p class="text-sm text-muted leading-7">{!! __('تازه‌ترین انتشار: :release، ساخته‌شده در :date.', ['release' => '<b class="text-ink" dir="ltr">' . e(Num::digits($od['release'])) . '</b>', 'date' => e(LocalDate::format($released, 'long'))]) !!}</p>
         <div class="flex flex-wrap gap-3">
-            <a href="{{ $releaseUrl }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cinnabar hover:opacity-90 text-on-cinnabar font-bold text-sm" data-open-data-release>{{ __('دریافت از گیت‌هاب') }}</a>
-            <a href="{{ $doiUrl }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-line hover:border-cinnabar text-ink font-bold text-sm">{{ __('رکورد در Zenodo') }}</a>
+            <a href="{{ $releaseUrl }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cinnabar hover:opacity-90 text-on-cinnabar font-bold text-sm" data-open-data-release data-download="github">{{ __('دریافت از گیت‌هاب') }}</a>
+            <a href="{{ $doiUrl }}" data-download="zenodo" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-line hover:border-cinnabar text-ink font-bold text-sm">{{ __('رکورد در Zenodo') }}</a>
             <a href="{{ $od['repository'] }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-line hover:border-cinnabar text-ink font-bold text-sm">{{ __('مخزن: راهنما، شرح ستون‌ها و نمونه') }}</a>
         </div>
         <ul class="p-0 list-none divide-y divide-line border border-line rounded-sm bg-surface">
@@ -70,7 +70,7 @@
                     <b class="text-ink">{{ $formats[$key][0] }}</b>
                     <span class="text-xs text-muted">{{ __(':size مگابایت', ['size' => Num::num((int) round($bytes / 1048576))]) }}</span>
                     <span class="text-xs text-muted basis-full">{{ $formats[$key][1] }}</span>
-                    <a href="{{ $od['releases'] }}/download/{{ $od['release'] }}/{{ $file }}" class="text-xs text-cinnabar hover:underline" dir="ltr">{{ $file }}</a>
+                    <a href="{{ $od['releases'] }}/download/{{ $od['release'] }}/{{ $file }}" data-download="{{ $key }}" class="text-xs text-cinnabar hover:underline" dir="ltr">{{ $file }}</a>
                 </li>
             @endforeach
         </ul>
