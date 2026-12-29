@@ -20213,3 +20213,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **داده:** `ne_50m_admin_0_countries.geojson` از Natural Earth 5.1.2 (مالکیت عمومی، ۳ مگابایت، sha256 ‏`3e458fc0…`). `scripts/dev/world-map` آن را به `resources/data/world-map.json` (۱۴۳ کیلوبایت، فشرده ۵۴) بدل می‌کند: مسیر SVG هر کشور با کد ISO، تصویر Equal Earth، ساده‌سازی Douglas–Peucker، بی جنوبگان. سرزمین‌های بی کد (سومالی‌لند، قبرس شمالی) رنگ خنثا دارند.
 - **نمایش:** `<x-admin.visits.map>` یک SVG بی جاوااسکریپت می‌سازد؛ پله‌ها در `WorldMap::STEPS`.
 - **نامعلوم‌ها:** `page_view_daily` پیش از ۱۹ دسامبر ۲۰۲۶ ردیف کامل `_country` ندارد. `breakdown('_country')` تفاوت با کل را به `''` می‌افزاید.
+
+### گام ۱۴.۸۷۶: `DeskUsage`
+- **جدول:** `desk_events_daily` (`user_id`، `day` به وقت تهران، `event`، `n`)؛ با حذف حساب پاک می‌شود و پس از ۳۶۵ روز با `fahares:flush-site-metrics --prune`.
+- **ثبت در سرور:** `RecordDeskUse` پس از پاسخ، از نام مسیر `desk.*` رویداد را می‌سازد (`DeskUsage::eventsOf`). پاسخ ۴۰۰ به بالا، جز ۴۰۱ و ۴۰۴، `fail.<امکان>` است. مسیر تازۀ میز کار باید در `DeskUsage::ROUTES` بیاید تا شمرده شود. `projects.choices` شمرده نمی‌شود، چون منوی نشان خودش آن را می‌خواند.
+- **ثبت از صفحه:** `$dispatch('desk-event', '…')` که `x-quick-note` به `desk.event` می‌فرستد؛ تنها `CLIENT_EVENTS` پذیرفته می‌شود.
+- **گزارش:** `admin/desk-stats` با دسترسی `visits.stats`. «مانده در میز کار» و جدول هفتگی از خود جدول‌های میز کارند و حذف‌شده‌ها را ندارند. متن پاسخ‌ها را تنها دارندۀ `suggestions.review` می‌بیند.
+- **آزمون:** `DeskUsageTest`.

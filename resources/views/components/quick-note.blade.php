@@ -18,7 +18,18 @@
             if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input, textarea, select, [contenteditable]')) return;
             e.preventDefault(); this.show();
         },
+        // what the server would not see, for the desk's use stats: only the kind of thing, no page and no text (step 14.876)
+        used(event) {
+            fetch(@js(route('desk.event')), { method: 'POST', keepalive: true, body: JSON.stringify({ event }),
+                headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': this.csrf } }).catch(() => null);
+        },
+        close() {
+            if (! this.open) return;
+            this.open = false;
+            if (this.body.trim()) this.used('leave.note');
+        },
         async show() {
+            if (! this.open) this.used('open.note');
             this.open = true;
             this.$nextTick(() => this.$refs.body.focus());
             if (this.ctx && this.earlier === null) await this.loadEarlier();
@@ -45,7 +56,7 @@
             this.busy = false;
         },
      }"
-     @keydown.window="key($event)" @quick-note.window="show()" @keydown.escape.window="open = false"
+     @keydown.window="key($event)" @quick-note.window="show()" @keydown.escape.window="close()" @desk-event.window="used($event.detail)"
      data-quick-note>
     <button type="button" x-show="! open" @click="show()" title="{{ __('یادداشت سریع (کلید n)') }}" aria-label="{{ __('یادداشت سریع') }}"
             class="fixed bottom-4 start-4 z-30 w-11 h-11 rounded-full bg-surface border border-line-strong shadow-lg text-muted hover:text-cinnabar hover:border-gold transition flex items-center justify-center opacity-80 hover:opacity-100 print:hidden">
@@ -57,7 +68,7 @@
         <header class="flex items-center gap-2 px-4 py-2.5 border-b border-line">
             <h2 class="font-bold text-sm text-ink">{{ __('یادداشت سریع') }}</h2>
             <a href="{{ route('desk') }}" class="text-[11px] text-muted hover:text-cinnabar">{{ __('میز کار ←') }}</a>
-            <button type="button" @click="open = false" class="ms-auto text-muted hover:text-cinnabar text-lg leading-none" aria-label="{{ __('بستن') }}">×</button>
+            <button type="button" @click="close()" class="ms-auto text-muted hover:text-cinnabar text-lg leading-none" aria-label="{{ __('بستن') }}">×</button>
         </header>
         <form class="p-4 space-y-2" @submit.prevent="save()">
             <template x-if="ctx">
