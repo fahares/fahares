@@ -5,8 +5,12 @@ namespace App\Statements\Readers;
 use App\Models\Attestation;
 use App\Models\Entity;
 use App\Models\Property;
+use App\Models\Statement;
 use App\Statements\Gateway;
+use App\Statements\Projector;
+use App\Statements\Refresh;
 use App\Statements\Refused;
+use App\Statements\Registry;
 use App\Statements\Value;
 use Illuminate\Support\Facades\DB;
 
@@ -27,11 +31,11 @@ final class RecordFill
 
     /**
      * @param  iterable<int>  $ids  manuscripts
-     * @return array{copies: int, kept: int, added: int, retracted: int, refused: array<int, string>}
+     * @return array{copies: int, kept: int, added: int, retracted: int, echoed: int, refused: array<int, string>}
      */
     public function scribes(iterable $ids, bool $dry = false): array
     {
-        $tally = ['copies' => 0, 'kept' => 0, 'added' => 0, 'retracted' => 0, 'refused' => []];
+        $tally = ['copies' => 0, 'kept' => 0, 'added' => 0, 'retracted' => 0, 'echoed' => 0, 'refused' => []];
         $read = $this->reader->many($ids);
         $standing = $this->standing(array_keys($read), $read);
         $people = array_filter(array_unique(array_merge(...array_map(fn (array $r) => array_column($r['drafts'], 'person_id'), array_values($read)) ?: [[]])));
@@ -54,6 +58,18 @@ final class RecordFill
             }
             $tally['retracted'] += count($left);
             $tally['added'] += count($new);
+            // with the property live the columns are written from the statements: a change found in columns that hold
+            // just what the statements give is the model's own writing (a verdict on another source's saying, a new
+            // reading), not something the record's entry said, and is not read back (step 14.886). Columns that differ
+            // from the statements were written by other code, and are read as before.
+            if (($left !== [] || $new !== []) && $this->echoed($id)) {
+                $tally['kept'] += count($left);
+                $tally['retracted'] -= count($left);
+                $tally['added'] -= count($new);
+                $tally['echoed']++;
+
+                continue;
+            }
             if ($dry || ($left === [] && $new === [])) {
                 continue;
             }
@@ -74,6 +90,24 @@ final class RecordFill
         }
 
         return $tally;
+    }
+
+    /** Whether the copy's columns are, with the property live, exactly what its statements give. */
+    private function echoed(int $id): bool
+    {
+        if (! Registry::live('scribe')) {
+            return false;
+        }
+        $entity = Entity::query()->where('type', Entity::MANUSCRIPT)->where('record_id', $id)->whereNull('merged_into_id')->first();
+        if (! $entity || ! Statement::query()->where('subject_entity_id', $entity->id)->exists()) {
+            return false;
+        }
+        if ($entity->projected_version < $entity->statements_version) {
+            (new Refresh())->entity($entity);
+            $entity->refresh();
+        }
+
+        return (new Projector())->differences($entity) === [];
     }
 
     /**
