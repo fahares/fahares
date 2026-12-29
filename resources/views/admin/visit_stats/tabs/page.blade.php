@@ -10,6 +10,8 @@
 
 <x-admin.visits.chart title="بازدید در هر روز" :chart="$trend" />
 
+@if($downloads)<x-admin.visits.downloads :downloads="$downloads" />@endif
+
 <div class="grid gap-4 lg:grid-cols-2 items-start">
     <x-admin.visits.pages title="پیش از این صفحه" :pages="$pagesBefore" :report="$link" note="در همان نشست؛ ثبت از ۵ دی ۱۴۰۵" />
     <x-admin.visits.pages title="پس از این صفحه" :pages="$pagesAfter" :report="$link" note="در همان نشست؛ ثبت از ۵ دی ۱۴۰۵" />

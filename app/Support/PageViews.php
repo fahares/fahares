@@ -140,6 +140,11 @@ final class PageViews
 
                 return;
             }
+            if ($request->has('f')) {
+                self::recordDownload($request, $subject);
+
+                return;
+            }
             // A tag older than TAG_LIFETIME is not counted: a browser sends it the moment the page has run
             $age = now()->getTimestamp() - (int) $subject[3];
             if ($age > self::TAG_LIFETIME || $age < -60) {
@@ -230,6 +235,16 @@ final class PageViews
         // Never longer than the page has existed
         $seconds = min(max(0, (int) $request->input('t')), max(0, $age) + 60, self::MAX_SECONDS);
         self::note('leave', json_encode([(string) $subject[4], $seconds, min(100, max(0, (int) $request->input('d')))]));
+    }
+
+    /** Notes a click on a download link of the open-data page (step 14.903), as long after its opening as a leave */
+    private static function recordDownload(Request $request, array $subject): void
+    {
+        $age = now()->getTimestamp() - (int) $subject[3];
+        if ($age < -60 || $age > self::LEAVE_LIFETIME || [$subject[0], $subject[1]] !== ['page', DownloadClicks::PAGE]) {
+            return;
+        }
+        DownloadClicks::record($request, (string) $subject[4], self::today(), self::browserFacts($request)['reader'] ?? null);
     }
 
     /** Appends a line to the current minute's file of its kind */

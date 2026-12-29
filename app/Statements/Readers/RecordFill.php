@@ -29,9 +29,10 @@ final class RecordFill
 
     /**
      * @param  iterable<int>  $ids  manuscripts
+     * @param  bool  $force  read the columns even where they are as the model left them (`Refresh`, for a record of which nothing is said)
      * @return array{copies: int, kept: int, added: int, retracted: int, echoed: int, refused: array<int, string>}
      */
-    public function scribes(iterable $ids, bool $dry = false): array
+    public function scribes(iterable $ids, bool $dry = false, bool $force = false): array
     {
         $tally = ['copies' => 0, 'kept' => 0, 'added' => 0, 'retracted' => 0, 'echoed' => 0, 'refused' => []];
         $read = $this->reader->many($ids);
@@ -60,7 +61,7 @@ final class RecordFill
             // the model left them is the model's own writing (a verdict on another source's saying, a new reading), not
             // something the record's entry said, and is not read back (step 14.886). Columns that are not were written
             // by other code, and are read as before.
-            if (($left !== [] || $new !== []) && $this->echoed($id)) {
+            if (! $force && ($left !== [] || $new !== []) && $this->echoed($id)) {
                 $tally['kept'] += count($left);
                 $tally['retracted'] -= count($left);
                 $tally['added'] -= count($new);
@@ -77,7 +78,11 @@ final class RecordFill
                         $this->gateway->retract($attestation);
                     }
                     foreach ($new as $draft) {
-                        $this->gateway->attest(...$this->reader->arguments($draft, $one, $id));
+                        $attestation = $this->gateway->attest(...$this->reader->arguments($draft, $one, $id));
+                        // one reading in the place of one: the new one says which it replaced (a corrected wording)
+                        if (count($new) === 1 && count($left) === 1) {
+                            $attestation->forceFill(['replaces_id' => array_key_first($left)])->save();
+                        }
                     }
                 });
             } catch (Refused $e) {

@@ -11,6 +11,7 @@ use App\Models\Post;
 use App\Models\Source;
 use App\Models\Subject;
 use App\Models\Work;
+use App\Support\DownloadClicks;
 use App\Support\Fa;
 use App\Support\GeoCountry;
 use App\Support\Jalali;
@@ -180,6 +181,7 @@ class VisitStatsController extends Controller
 
         return [
             'subject' => $this->named(collect([(object) ['type' => $type, 'ref' => $ref]]))->first(),
+            'downloads' => [$type, $ref] === ['page', DownloadClicks::PAGE] ? $this->downloads($report->period) : null,
             'tiles' => [
                 ['label' => 'بازدید', 'value' => Fa::num($totals['views']), 'note' => 'از آغاز آمار: ' . Fa::num(PageViews::total($type, $ref)), 'change' => $percent('views'), 'line' => array_column($daily, 'views')],
                 ['label' => 'بازدیدکنندۀ روزانه', 'value' => Fa::num($totals['visitorDays']), 'note' => 'جمع بازدیدکنندۀ هر روز', 'change' => $percent('visitorDays'), 'line' => array_column($daily, 'visitors')],
@@ -412,6 +414,20 @@ class VisitStatsController extends Controller
             'movers' => array_filter($movers, fn ($pages) => $pages->isNotEmpty()),
             'top' => $top,
             'details' => $details,
+            'downloads' => $kind === null || $kind === 'page' ? $this->downloads($report->period) : null,
+        ];
+    }
+
+    /** The clicks on the open data's download links (step 14.903); the filters of the views do not reach them */
+    private function downloads(VisitPeriod $period): array
+    {
+        $clicks = DownloadClicks::report($period);
+
+        return [
+            'files' => $clicks['files'],
+            'people' => $clicks['people'],
+            'itemBars' => $this->bars($clicks['items'], array_sum($clicks['items']), 10),
+            'countryBars' => $this->bars($this->countryViews($clicks['countries']), $clicks['countries']->sum(), 10),
         ];
     }
 

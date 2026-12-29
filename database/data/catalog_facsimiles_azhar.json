@@ -1,0 +1,573 @@
+{
+ "volumes": [
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 1,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 624,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد اول"
+   },
+   "source": {
+    "code": "azhar",
+    "short_name": "فهرست الازهر",
+    "language": "ar",
+    "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+    "publication_place": "قاهره",
+    "description": "فهرست ۴۹٬۳۶۱ نسخۀ خطی کتابخانۀ الازهر در قاهره، در ۲۸ جلد (چاپ اول، ۱۴۳۷ق / ۲۰۱۶م). جلدهای ۱ تا ۲۰ به ترتیب موضوع است، از مصاحف و علوم قرآن تا زبان‌های شرقی، جلدهای ۲۱ تا ۲۴ مجموعه‌هاست و جلدهای ۲۵ تا ۲۸ نمایه‌ها."
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v01.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 2,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 416,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد دوم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v02.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 3,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 528,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد سوم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v03.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 4,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 576,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد چهارم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v04.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 5,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 704,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد پنجم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v05.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 6,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 704,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد ششم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v06.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 7,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 704,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد هفتم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v07.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 8,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 432,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد هشتم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v08.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 9,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 432,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد نهم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v09.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 10,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 432,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد دهم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v10.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 11,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 400,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد یازدهم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v11.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 12,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 400,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد دوازدهم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v12.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 13,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 528,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد سیزدهم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v13.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 14,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 608,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد چهاردهم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v14.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 15,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 624,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد پانزدهم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v15.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 16,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 624,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد شانزدهم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v16.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 17,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 512,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد هفدهم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v17.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 18,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 704,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد هجدهم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v18.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 19,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 528,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد نوزدهم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v19.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 20,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 448,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد بیستم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v20.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 21,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 544,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد بیست و یکم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v21.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 22,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 528,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد بیست و دوم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v22.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 23,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 528,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد بیست و سوم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v23.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 24,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 544,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد بیست و چهارم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v24.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 25,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 528,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد بیست و پنجم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v25.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 26,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 672,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد بیست و ششم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v26.pdf"
+     ],
+     "step": "14.898",
+     "note": "Leaf 641 of the PDF repeats page 626 and is left out; from there leaf = page + 1."
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 27,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 512,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد بیست و هفتم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v27.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  },
+  {
+   "library_slug": "eg-cairo-al-azhar",
+   "volume_number": 28,
+   "facsimile_code": "azhar",
+   "page_first": 1,
+   "page_last": 528,
+   "publication_year": "۲۰۱۶",
+   "publisher": "الأزهر الشریف، قاهره؛ سقیفة الصفا العلمیة، مالزی",
+   "create": {
+    "title": "فهرس مخطوطات مكتبة الأزهر الشريف - جلد بیست و هشتم"
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "azhar/pdf/v28.pdf"
+     ],
+     "step": "14.898"
+    }
+   }
+  }
+ ]
+}

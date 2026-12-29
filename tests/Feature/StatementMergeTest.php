@@ -15,6 +15,7 @@ use App\Statements\Registry;
 use App\Suggestions\RecordMerger;
 use App\Suggestions\RecordSplitter;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 /**
@@ -132,5 +133,53 @@ class StatementMergeTest extends TestCase
         $tally = (new \App\Statements\Readers\ReviewedFill())->decisions();
         $this->assertSame([0, 0, 0, []], [$tally['attested'], $tally['judged'], $tally['withdrawn'], $tally['refused']]);
         $this->assertSame([$done['created_id'], 'محمد', []], $this->after($copy));
+    }
+
+    public function test_the_undo_of_a_merge_of_two_copies_gives_both_back(): void
+    {
+        $x = $this->person('کاتب مبدأ');
+        $y = $this->person('کاتب مقصد');
+        $target = $this->copy(['scribe_id' => $y->id, 'scribe_name' => $y->name]);
+        $source = $this->copy(['scribe_id' => $x->id, 'scribe_name' => $x->name], $target->work);
+        $merger = new RecordMerger();
+
+        // the merge form has no row for the scribe: the removed copy's scribes are added to the kept one's rows
+        $old = $merger->mergeManuscript($source, $target);
+        $merged = [$target->fresh()->scribe_id, $target->fresh()->scribe_name];
+        $this->assertSame([...$merged, []], $this->after($target));
+        $this->assertSame([$y->id, $x->id], DB::table('manuscript_people')->where('manuscript_id', $target->id)->where('role', 'scribe')
+            ->orderBy('position')->pluck('person_id')->all());
+
+        $back = $merger->undoManuscriptMerge($target->fresh(), ['source_id' => $source->id] + $old);
+        $this->assertSame([$y->id, $y->name, []], $this->after($target));
+        $this->assertSame([$x->id, $x->name, []], $this->after($back));
+        $this->assertSame([$y->id], DB::table('manuscript_people')->where('manuscript_id', $target->id)->where('role', 'scribe')->pluck('person_id')->all());
+    }
+
+    public function test_the_rollback_of_a_merge_of_two_people_stays_after_a_refresh(): void
+    {
+        $from = $this->person('کاتب تکراری');
+        $into = $this->person('کاتب اصلی');
+        [$fromName, $fromId] = [$from->name, $from->id];
+        $copy = $this->copy(['scribe_id' => $from->id, 'scribe_name' => $from->name]);
+        $log = (new PersonMerger())->merge($from, $into, $this->admin->id);
+        $this->assertSame([$into->id, $into->name, []], $this->after($copy));
+
+        $this->post("/admin/audit-logs/{$log->id}/rollback")->assertSessionHas('success');
+
+        $this->assertSame([$fromId, $fromName, []], $this->after($copy));
+    }
+
+    public function test_the_model_never_empties_columns_of_which_it_holds_no_saying(): void
+    {
+        $x = $this->person('کاتب');
+        $copy = $this->copy(['scribe_id' => $x->id, 'scribe_name' => $x->name]);
+        $this->assertSame([$x->id, $x->name, []], $this->after($copy));
+        // what was read is lost, by whatever fault, and the columns are still as the model left them
+        $entity = Entity::for($copy);
+        DB::table('attestations')->update(['retracted_at' => now()]);
+        DB::table('entities')->where('id', $entity->id)->increment('statements_version');
+
+        $this->assertSame([$x->id, $x->name, []], $this->after($copy));
     }
 }

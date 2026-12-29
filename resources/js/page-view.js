@@ -41,11 +41,22 @@ function zone() {
     }
 }
 
+// A click on a download link says which file (step 14.903); the middle button opens it too
+function watchDownloads(beacon) {
+    const clicked = (event) => {
+        const item = event.target.closest?.('[data-download]')?.dataset.download;
+        if (item && event.button < 2) beacon({ f: item, ...ids() });
+    };
+    document.addEventListener('click', clicked);
+    document.addEventListener('auxclick', clicked);
+}
+
 export default function pageView() {
     const meta = document.querySelector('meta[name="fahares-view"]');
     if (!meta || !navigator.sendBeacon) return;
 
     const beacon = (fields) => navigator.sendBeacon(meta.dataset.url, new URLSearchParams({ v: meta.content, ...fields }));
+    watchDownloads(beacon);
     let shownAt = null, total = 0, depth = 0, sent = -1;
 
     const measure = () => {

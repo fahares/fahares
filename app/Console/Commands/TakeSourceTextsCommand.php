@@ -197,6 +197,10 @@ class TakeSourceTextsCommand extends Command
             return null;
         }
         [$volume, $found] = reset($places);
+        // the brief Majlis catalogue names a scrap by no more than «یادداشتهای متفرقه», Fankha «متفرقات», «احادیث», «اشعار»
+        if ($entry->source->extractor === 'majlis_brief' && preg_match('/^\W*یادداشت/u', (string) $found['entry_text'])) {
+            return [$volume, $found];
+        }
         // the print runs words together, «قواعدالاحکام»: a longer word counts inside another too
         $words = ClaimShelfmarksCommand::words($found['entry_text'] . ' ' . $found['copy_text']);
         $all = implode(' ', $words);
