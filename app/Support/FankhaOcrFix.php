@@ -345,6 +345,11 @@ class FankhaOcrFix
             }
         }
 
+        // a scribe's corrected wording replaces the old reading in the statement model now (step 14.897)
+        if ($s['record'] === 'copy' && $written !== []) {
+            \App\Statements\Decided::written([(int) $s['site_id']]);
+        }
+
         return ['written' => $written, 'works' => $s['record'] === 'work' ? [(int) $s['site_id']] : [], 'copies' => $s['record'] === 'copy' ? [(int) $s['site_id']] : []];
     }
 
