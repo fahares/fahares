@@ -20428,3 +20428,26 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **شمارۀ حفظ:** «(ویژه موضوع) عام مجموعه، رسالة رقم: N». `work` شمارۀ مدخلی است که عنوان دارد.
 - **گزارش:** `entries/report.json`؛ هر چه خوانده نشد آنجاست (۱۰ برچسب ناشناخته در متن مدخل‌ها، هیچ شمارۀ جاافتاده).
 - **آزمون:** `tests/test_azhar_cases.py` در `fahares-corpus`.
+
+### گام ۱۴.۹۰۷: `closed_shelfmarks`، `headed_copies` و `ashnayi`
+- **شماره در پایان وصف ([ClosedShelfmarkCatalogueExtractor](../app/Sources/Extractors/ClosedShelfmarkCatalogueExtractor.php)):** امام صادق چالوس («[شمارۀ ۴۰۷]»، «[شماره‌های ۲۰۴ تا ۲۱۱ و ۱۶۷]»)، امام صادق قزوین ج ۲ («[شماره ۱۱۱۴/۱]») و آستانۀ قم («(۴ : ۱۳۵-۵۸۴۲)»، که عدد آخر شمارۀ نسخه است). قرآن‌های موزۀ قم تنها «(۱۳۸)» یا «(۲۰۶تا۲۱۰)» دارند و وقف‌نامه زیر آن می‌آید.
+- **شماره بر سر وصف ([HeadedCopyCatalogueExtractor](../app/Sources/Extractors/HeadedCopyCatalogueExtractor.php)):** گوهرشاد ج ۳ و ۵، نواب، نمازی خوی (جلدهای یک اثر: «ش ۲۷۹: از اول کتاب …» با عنوان مشترک) و ملی ج ۶ و ۱۰ («۲۵۵۰/ف (دینی)»، که رساله‌ها گاه تنها با تکرار همان سرشماره می‌آیند).
+- **آشنایی با چند نسخۀ خطی ([AshnayiCatalogueExtractor](../app/Sources/Extractors/AshnayiCatalogueExtractor.php)):** چند فهرست کوتاه پشت هم با شماره‌های مستقل؛ نسخه با صفحۀ ارجاع یافته می‌شود. رساله‌های مجموعه گاه پیش از سطر شماره‌اند («۶۴ - به چند قلم :»).
+- **حقوق تهران:** با `tehran_adabiyat`؛ شمارۀ رساله به حروف («شمارۀ سوم دفتر است») هم خوانده می‌شود. این تغییر یک متن ادبیات تهران ج ۱ (گام ۱۴.۹۰۱) را هم درست کرد: 24/2-ب، «تاریخ طبرستان» (#447245)، که پیش‌تر یک سطر از فهرست نسخه‌های دیگر آن کتاب را می‌گرفت.
+
+| فهرست | منبع | خواننده | متن گرفت | از |
+| :--- | :---: | :--- | ---: | ---: |
+| چالوس ج ۱ | 100106 | `closed_shelfmarks` | ۹۵۹ | ۹۷۰ |
+| قزوین ج ۲ | 100092 | `closed_shelfmarks` | ۸۲۴ | ۸۳۱ |
+| آستانۀ قم ج ۱ | 100107 | `closed_shelfmarks` | ۹۶۸ | ۱٬۰۰۴ |
+| گوهرشاد ج ۳ و ۵ | 100069 | `headed_copies` | ۲٬۰۶۳ | ۲٬۰۷۵ |
+| نواب ج ۱ | 100079 | `headed_copies` | ۱٬۰۱۲ | ۱٬۰۲۰ |
+| نمازی خوی ج ۱ | 100094 | `headed_copies` | ۱٬۱۶۵ | ۱٬۱۷۰ |
+| ملی ج ۶ و ۱۰ | 100038 | `headed_copies` | ۱٬۹۴۲ | ۱٬۹۷۹ |
+| آشنایی قم ج ۱ | 100084 | `ashnayi` | ۸۲۹ | ۸۵۳ |
+| حقوق تهران ج ۱ | 100057 | `tehran_adabiyat` | ۹۱۸ | ۹۳۸ |
+
+- **بی متن می‌ماند:** ملی ج ۶، شماره‌های ۳۰۶۴ تا ۳۰۸۳ (ارجاع به ص ۸۶۴ تا ۸۷۹، که در برگه‌های سایت نمایه است)؛ نسخه‌های «بدون شماره»؛ و چند شمارۀ ناخوانا.
+- **متن مشترک:** رساله‌های 1900-ع ملی (ص ۵۵۲) در یک بند پیوسته آمده‌اند، پس ۲۹ نسخه وصف کامل مجموعه را دارند.
+- **اجرای دوم هیچ؛ `fahares:reviewed-drift` پاک.** آزمون: `ClosedHeadedAshnayiCatalogueTest`.
+- **فایل‌ها:** `ocr-claude/load/{chalus-imam-sadiq_v01,qazvin-imam-sadiq_v02,masumiye_v01,goharshad_v03,goharshad_v05,navab_v01,namazi-khoy_v01,melli_v06,melli_v10,ashnayi-qom_v01,tehran-hoquq_v01}.jsonl.gz` با md5؛ `sources:import-pages`، سپس `sources:take-texts <منبع> --by-title`.
