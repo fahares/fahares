@@ -96,6 +96,71 @@ abstract class LinedCatalogueExtractor implements EntryTextExtractor
         return [$places[0], $end];
     }
 
+    /**
+     * The numbers that head the copies, out of all the numbers that could: the longest run that grows through the volume.
+     *
+     * @param  list<array{0: int, 1: int}>  $all  line and number
+     * @param  int  $reach  how far the next number may be
+     * @return list<array{0: int, 1: int}>
+     */
+    protected static function growing(array $all, int $reach = 60): array
+    {
+        $best = $before = [];
+        foreach ($all as $k => [, $number]) {
+            [$best[$k], $before[$k]] = [1, null];
+            for ($j = max(0, $k - 300); $j < $k; $j++) {
+                $step = $number - $all[$j][1];
+                $gain = $step === 1 ? 3 : ($step > 1 && $step < $reach ? 1 : 0);
+                if ($gain && $best[$j] + $gain > $best[$k]) {
+                    [$best[$k], $before[$k]] = [$best[$j] + $gain, $j];
+                }
+            }
+        }
+        $run = [];
+        for ($k = $best ? array_search(max($best), $best, true) : null; $k !== null; $k = $before[$k]) {
+            array_unshift($run, $all[$k]);
+        }
+
+        return $run;
+    }
+
+    /**
+     * A run with its misread numbers: «۳۹۴» and nothing else between ۳۸۳ and ۳۸۵ is ۳۸۴.
+     *
+     * @param  list<array{0: int, 1: int}>  $run
+     * @param  list<array{0: int, 1: int}>  $all
+     * @return list<array{0: int, 1: int}>
+     */
+    protected static function repaired(array $run, array $all): array
+    {
+        $more = [];
+        foreach (array_slice($run, 1) as $k => [$i, $number]) {
+            $gap = $number - $run[$k][1] - 1;
+            if ($gap > 0) {
+                $between = array_values(array_filter($all, fn ($a) => $a[0] > $run[$k][0] && $a[0] < $i));
+                foreach (count($between) === $gap ? $between : [] as $n => $a) {
+                    $more[] = [$a[0], $run[$k][1] + 1 + $n];
+                }
+            }
+        }
+        $run = [...$run, ...$more];
+        sort($run);
+
+        return $run;
+    }
+
+    /** Where the last copy ends: the lists that follow it, «فهرست الفبائی …», or pages the volume lacks. */
+    protected static function finish(array $lines, int $from): int
+    {
+        for ($i = $from; $i < count($lines); $i++) {
+            if (preg_match('/^\W*(?:پایان\W*$|نمایه|فهرست\s*(?:الفبا|نسخه|نام|اعلام|کتاب|مجموع|عنوان|مندرجات))/u', $lines[$i]['digits']) || $lines[$i]['page'] - $lines[max($i - 1, $from)]['page'] > 1) {
+                return $i;
+            }
+        }
+
+        return $i;
+    }
+
     protected static function join(array $lines, array $ids): ?string
     {
         return implode("\n", array_map(fn ($i) => $lines[$i]['text'], $ids)) ?: null;
