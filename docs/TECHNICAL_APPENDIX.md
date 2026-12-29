@@ -20318,6 +20318,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **نوع منبع:** `library_catalogue` و نه `union_catalogue`، چون فهرستِ خود کتابخانه است. با `union_catalogue` صفحۀ نسخه آن را زیر «مأخذ دست دوم» می‌آورد. منبع برخطِ این نوع به کتابخانۀ خودش پیوند می‌خورد.
 - **تمرین روی کپی محلی:** ورود ۶٫۵ دقیقه و یادداشت‌ها کمتر از یک دقیقه (بی موتور جست‌وجو). اجرای دوم هر دو چیزی را تغییر نداد (۱٬۱۰۷ `unchanged`).
 - **کد:** `princeton` در `CATALOGUES` هر دو فرمان، `Manuscript::ONLINE_CATALOGUES` و `Tables`؛ منبع برخط حالا `language` و `links` را از پرونده می‌گیرد.
+- **اجرا در تولید (با تأیید کاربر):** ورود و یادداشت‌ها در یک `prod-run` در ۸ دی ۱۴۰۵، ۲۰:۴۹ تا ۲۰:۵۶ تهران: ۱٬۱۰۷ نسخه (۳۷۵ زیر ۳۷۴ اثر تازه)، سپس ۱٬۱۰۳ نسخه با ۶٬۰۴۵ یادداشت، بی خطا؛ `reviewed-drift` بی مورد. شناسۀ منبع `100392`، و کتابخانه اکنون ۱٬۱۱۳ نسخه دارد. پشتیبان کامل روی میزبان: `~/backups/before_step14_891_princeton_20261229_2039.sql.gz`، ۶۴۷٬۸۴۰٬۶۳۱ بایت، `gzip -t` درست، «Dump completed»، ۱۲۱ جدول، md5 `96940a7cc0b98ac5783953b4b4d2cfbe`. برگرداندن: نخست `catalogs:enrich-copies … --undo`، سپس `catalogs:import-copies … --undo`.
 
 ### گام ۱۴.۸۹۲: اتصال‌دهندۀ داوری (`/mcp/review`)
 - **مسیرها (`routes/ai.php`):** `Mcp::oauthRoutes()` با سقف ۲۰ درخواست در دقیقه (کشف در `/.well-known/oauth-*` و ثبت کلاینت در `POST /oauth/register`)، و `Mcp::web('/mcp/review', ReviewServer::class)` با `auth:api`، `can:suggestions.review` و سقف ۱۲۰ در دقیقه. `oauth/*`، `mcp/*` و `.well-known/*` پیشوند زبان نمی‌گیرند (`locales.unlocalized`).
