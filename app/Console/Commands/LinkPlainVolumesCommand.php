@@ -56,7 +56,8 @@ class LinkPlainVolumesCommand extends Command
             ->orderBy('manuscripts.id')->chunkById(5000, function ($rows) use (&$plain, &$keyed) {
                 foreach ($rows as $row) {
                     $lib = $row->library_id ?? (trim((string) $row->library) !== '' ? 'n:' . trim($row->library) : null);
-                    if ($lib === null) {
+                    // '' is a copy known to be in no volume (Manuscript::resolvedCollectionKey)
+                    if ($lib === null || $row->collection_key === '') {
                         continue;
                     }
                     $range = $row->range_from_number !== null ? [(int) $row->range_from_number, (int) ($row->range_to_number ?? $row->range_from_number)] : null;

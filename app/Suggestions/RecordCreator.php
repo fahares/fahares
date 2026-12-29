@@ -220,7 +220,10 @@ class RecordCreator
         if ($table !== 'subjects' || ! $ids) {
             return;
         }
-        foreach (DB::table('subjects')->whereIn('id', $ids)->whereNotNull('parent_id')->pluck('parent_id')->unique() as $parentId) {
+        // a parent named among them itself is one of these too: its own links alone would drop its children's works (step 14.895)
+        $parents = DB::table('subjects')->whereIn('id', $ids)->whereNotNull('parent_id')->pluck('parent_id')
+            ->merge(DB::table('subjects')->whereIn('parent_id', $ids)->pluck('parent_id'))->unique();
+        foreach ($parents as $parentId) {
             $family = DB::table('subjects')->where('parent_id', $parentId)->pluck('id')->push($parentId)->all();
             DB::table('subjects')->where('id', $parentId)->update(['works_count' => DB::table('subject_work')->whereIn('subject_id', $family)->distinct()->count('work_id')]);
         }

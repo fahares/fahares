@@ -208,14 +208,7 @@ class RecordRemover
             $people = self::contributors($pivots, 'manuscript_people', 'manuscript_scribe', ManuscriptPerson::SCRIBE);
         } elseif ($class === Work::class) {
             $subjects = array_column($pivots['subject_work'] ?? [], 'subject_id');
-            foreach ($subjects as $id) {
-                DB::table('subjects')->where('id', $id)->update(['works_count' => DB::table('subject_work')->where('subject_id', $id)->count()]);
-            }
-            // Parent subjects carry the distinct count of their own and their children's works
-            foreach (DB::table('subjects')->whereIn('id', $subjects)->whereNotNull('parent_id')->pluck('parent_id')->unique() as $parentId) {
-                $family = DB::table('subjects')->where('parent_id', $parentId)->pluck('id')->push($parentId)->all();
-                DB::table('subjects')->where('id', $parentId)->update(['works_count' => DB::table('subject_work')->whereIn('subject_id', $family)->distinct()->count('work_id')]);
-            }
+            RecordCreator::recountTerms('subjects', 'subject_work', 'subject_id', $subjects);
             foreach (array_column($pivots['language_work'] ?? [], 'language_id') as $id) {
                 DB::table('languages')->where('id', $id)->update(['works_count' => DB::table('language_work')->where('language_id', $id)->count()]);
             }
