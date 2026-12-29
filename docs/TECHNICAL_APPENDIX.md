@@ -20352,3 +20352,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **بی متن می‌ماند (۸):** 12807/6 (چاپ به غلط «۱۲۸۰۶/۶»)؛ 14789/2 تا /4 (در چاپ جزو مدخل 14789)؛ 15309 و 15668/1 (شمارۀ ج ۳۹ که متن ندارد)؛ 11429 و 2437/3 (شماره در این هفت جلد نیست).
 - **دستورهای پروداکشن:** `fahares:rebuild-copies --file=database/data/marashi_shelfmarks.json --apply` (۲۹)؛ `sources:take-texts catalogue-4c7c0fc2e037 --by-title` (۴۷)؛ `sources:retext --changed --source=catalogue-4c7c0fc2e037` (۱)؛ همان با `--entry=667326 --entry=472222 --entry=714813` (۳).
 - **آزمون:** `MarashiCatalogueTest`.
+
+### گام ۱۴.۹۰۰: `princeton-arabic1`
+- **پرونده‌ها:** `database/data/catalogue_copies/princeton-arabic1.json` (۴٬۱۸۱ نسخه) و `database/data/catalogue_enrichment/princeton-arabic1.jsonl.gz` (۱۶٬۹۹۲ یادداشت انگلیسی و ستون‌های بسته). کد تغییری نکرد.
+- **اجرا:** `catalogs:import-copies database/data/catalogue_copies/princeton-arabic1.json` و سپس `catalogs:enrich-copies database/data/catalogue_enrichment/princeton-arabic1.jsonl.gz`. برگرداندن: نخست `catalogs:enrich-copies … --undo`، سپس `catalogs:import-copies … --undo`.
+- **ساختن (`../fahares-sources/princeton/`):** `tools/pick.py arabic1` از `safe.tsv`، `rest.tsv`، `rejects.txt`، `moves.txt` و `hold.txt` پروندۀ `matches.tsv` (۴٬۱۸۲) و `next.tsv` (۲۱۳) را می‌سازد؛ سپس `tools/build_import.py arabic1 14.900` و `tools/enrich.py arabic1 <json> <gz>`.
+- **خطای تطبیق با سال وفات:** سال وفات یکسان (با مدارای چند سال) و عنوان عام، ۳۱ تطبیق نادرست ساخته بود، مثل «حاشیة المطول» حسن فناری (۸۸۶) زیر ملا خسرو (۸۸۵)، «شرح تهذیب المنطق» دوانی زیر حفید تفتازانی (۹۱۶) و «الخلاف» طوسی (۴۶۰) زیر بیهقی (۴۵۸). با این سنجه پیدا شد: نام دو مؤلف پس از کنار گذاشتن نام‌های رایج واژۀ مشترک ندارد. این سنجه روی همۀ ۴٬۱۸۲ تطبیق اجرا و فهرستش (۲۶۴ زوج) خوانده شد.
+- **دو نسخۀ پیشین کتابخانه:** «Garrett no. 746H» از islamicworks هست و فقط مدخل و رکورد پرینستون را می‌گیرد. «Garrett no. 14Ge» کنار گذاشته شد، چون پنج برگش با شمارۀ «14 G (a)» تا «(e)» در سایت است.
+- **پوشش ۴٬۱۸۱ نسخه:** تاریخ ۴٬۰۷۶، آغاز ۳٬۲۹۹، اندازه ۱٬۱۸۰، برگ ۱٬۰۵۷، سطر ۱٬۰۴۲، انجام ۸۰۶، کاغذ ۶۹۲، خط ۵۴۹، کاتب ۵۴۴. برگ و اندازه بسیار کمتر از مرحلۀ فارسی است، چون رکوردهای بیشتر این نسخه‌ها آن‌ها را ندارد.
+- **وارسی تولید (فقط خواندنی):** هر ۱٬۶۹۴ نامک اثر هست و تنها شمارۀ تکراری همان 746H است.
+@@REH@@
