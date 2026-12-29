@@ -20362,3 +20362,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **بی متن می‌ماند (۱۸۶):** وزیری ۵۲ (در اسکن ج ۴ صفحه‌های شمارۀ ۲۱۲۵ تا ۲۱۳۴ نیست و شمارۀ صفحۀ ۱۱۷۱ تا ۱۱۷۴ در چاپ دو بار آمده؛ بقیه بیشتر صفحۀ نادرست فنخاست)؛ مختصر مجلس ۶۷ («بدون شماره»، شمارۀ نادرست، و شماره‌ای که در چاپ از اثر دیگری است)؛ الهیات ۶۷ (صفحه یا حرف نادرست).
 - **فایل‌ها و دستورهای پروداکشن:** `ocr-claude/load/{vaziri_v01…v05,majlis-mokhtasar_v01,tehran-ilahiyat_v01}.jsonl.gz` (۴٬۴۴۲ صفحه) با md5. `sources:import-pages <کد> <فایل> --volume=N --extractor=<خواننده>`، سپس `sources:take-texts <منبع> --by-title` برای هر سه منبع.
 - **آزمون:** `VaziriMajlisIlahiyatCatalogueTest`.
+
+### گام ۱۴.۸۹۹: `majlis_sena`، `mashhad_ilahiyat` و `feyziye`
+- **سنا ([SenateCatalogueExtractor](../app/Sources/Extractors/SenateCatalogueExtractor.php)، `catalogue-a524cf28e464`، منبع ۱۰۰۱۹۵):** ترتیب شمارۀ نسخه؛ در ج ۱ شماره تنها در یک سطر است و در ج ۲ آغاز سطر شرح نسخه («۹۱۵، نسخ …»). شرح نسخه با شمارۀ ثبت در کمان بسته می‌شود و اثر پس از آن می‌آید. «۱۵۰و۱۴۹» یک نسخه با دو شماره است؛ «4/352/6» فنخا رسالۀ ۶ شمارۀ ۳۵۲ خوانده می‌شود.
+- **الهیات مشهد ([MashhadIlahiyatCatalogueExtractor](../app/Sources/Extractors/MashhadIlahiyatCatalogueExtractor.php)، `catalogue-253dd9a6aff3`، منبع ۱۰۰۰۲۱):** مدخل با شمارۀ خود آغاز و با شمارۀ نسخه در کروشه بسته می‌شود («[شماره ۳۱۷]»، «[۲۲۶۷۷]»). نسخه‌های عکسی پایان ج ۳ جز شمارۀ مدخل شماره‌ای ندارند («68 عکسی»). مدخل بی شمارۀ نسخه با شمارۀ مدخل شناخته می‌شود (686 ج ۱).
+- **فیضیه ([FeyziyeCatalogueExtractor](../app/Sources/Extractors/FeyziyeCatalogueExtractor.php)، `catalogue-585773391c0a`، منبع ۱۰۰۰۲۳):** ج ۱ و ۲ اثر با موضوع در کمان، و زیر آن سطرهای «○ ش ۱۱۴۲ ، …»؛ ج ۳ (مجموعه‌ها) شماره، رساله‌ها و «○ شرح نسخه». خوانندۀ «نشریه» هم آزموده شد: عنوان اثر بعدی را گاهی به شرح نسخه می‌چسباند.
+- **[LinedCatalogueExtractor](../app/Sources/Extractors/LinedCatalogueExtractor.php):** `growing()` (بلندترین دنبالۀ افزاینده، پیش‌تر در `vaziri`)، `repaired()` (شمارۀ بدخوانده میان دو همسایه) و `finish()` (پایان مدخل آخر پیش از نمایه یا برگ‌های افتاده).
+- **نتیجۀ تمرین (`fahares_prod`):** سنا ۳٬۲۶۵ از ۳٬۲۷۹؛ الهیات مشهد ۳٬۶۷۹ از ۳٬۷۱۲؛ فیضیه ۲٬۸۳۴ از ۲٬۸۷۸. ۱۱ نسخه صفحۀ دیگر گرفتند. اجرای دوم هیچ؛ `fahares:reviewed-drift` پاک؛ متن وزیری پس از جابه‌جایی `growing()` همان است.
+- **بی متن می‌ماند (۹۱):** شماره‌ای که در چاپ نیست یا نادرست است، «نامعلوم» و «بی شماره» (۷، فیضیه)، و شمارۀ ۱۹۲۵ و ۲۰۳۸ و ۲۰۳۹ فیضیه.
+- **فایل‌ها و دستورهای پروداکشن:** `ocr-claude/load/{majlis-sena_v01…v02,mashhad-ilahiyat_v01…v03,feyziye_v01…v03}.jsonl.gz` (۳٬۵۹۷ صفحه) با md5؛ `sources:import-pages <کد> <فایل> --volume=N --extractor=<خواننده>`، سپس `sources:take-texts <منبع> --by-title`.
+- **آزمون:** `SenateMashhadFeyziyeCatalogueTest`.

@@ -116,21 +116,7 @@ class VaziriCatalogueExtractor extends LinedCatalogueExtractor
                 $all[] = [$i, (int) $m[1]];
             }
         }
-        $best = $before = [];
-        foreach ($all as $k => [, $number]) {
-            [$best[$k], $before[$k]] = [1, null];
-            for ($j = max(0, $k - 60); $j < $k; $j++) {
-                $step = $number - $all[$j][1];
-                $gain = $step === 1 ? 3 : ($step > 1 && $step < 60 ? 1 : 0);
-                if ($gain && $best[$j] + $gain > $best[$k]) {
-                    [$best[$k], $before[$k]] = [$best[$j] + $gain, $j];
-                }
-            }
-        }
-        $run = [];
-        for ($k = $best ? array_search(max($best), $best, true) : null; $k !== null; $k = $before[$k]) {
-            array_unshift($run, $all[$k]);
-        }
+        $run = self::growing($all);
         // a sheet bound out of its place: a number the run lacks, beside its neighbour or with its stars
         $has = array_column($run, 0, 1);
         foreach ($all as $k => [$i, $number]) {
