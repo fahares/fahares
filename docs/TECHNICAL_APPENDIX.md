@@ -20375,6 +20375,16 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **فایل‌ها و دستورهای پروداکشن:** `ocr-claude/load/{majlis-sena_v01…v02,mashhad-ilahiyat_v01…v03,feyziye_v01…v03}.jsonl.gz` (۳٬۵۹۷ صفحه) با md5؛ `sources:import-pages <کد> <فایل> --volume=N --extractor=<خواننده>`، سپس `sources:take-texts <منبع> --by-title`.
 - **آزمون:** `SenateMashhadFeyziyeCatalogueTest`.
 
+### گام ۱۴.۹۰۰: `princeton-arabic1`
+- **پرونده‌ها:** `database/data/catalogue_copies/princeton-arabic1.json` (۴٬۱۸۱ نسخه) و `database/data/catalogue_enrichment/princeton-arabic1.jsonl.gz` (۱۶٬۹۹۲ یادداشت انگلیسی و ستون‌های بسته). کد تغییری نکرد.
+- **اجرا:** `catalogs:import-copies database/data/catalogue_copies/princeton-arabic1.json` و سپس `catalogs:enrich-copies database/data/catalogue_enrichment/princeton-arabic1.jsonl.gz`. برگرداندن: نخست `catalogs:enrich-copies … --undo`، سپس `catalogs:import-copies … --undo`.
+- **ساختن (`../fahares-sources/princeton/`):** `tools/pick.py arabic1` از `safe.tsv`، `rest.tsv`، `rejects.txt`، `moves.txt` و `hold.txt` پروندۀ `matches.tsv` (۴٬۱۸۲) و `next.tsv` (۲۱۳) را می‌سازد؛ سپس `tools/build_import.py arabic1 14.900` و `tools/enrich.py arabic1 <json> <gz>`.
+- **خطای تطبیق با سال وفات:** سال وفات یکسان (با مدارای چند سال) و عنوان عام، ۳۱ تطبیق نادرست ساخته بود، مثل «حاشیة المطول» حسن فناری (۸۸۶) زیر ملا خسرو (۸۸۵)، «شرح تهذیب المنطق» دوانی زیر حفید تفتازانی (۹۱۶) و «الخلاف» طوسی (۴۶۰) زیر بیهقی (۴۵۸). با این سنجه پیدا شد: نام دو مؤلف پس از کنار گذاشتن نام‌های رایج واژۀ مشترک ندارد. این سنجه روی همۀ ۴٬۱۸۲ تطبیق اجرا و فهرستش (۲۶۴ زوج) خوانده شد.
+- **دو نسخۀ پیشین کتابخانه:** «Garrett no. 746H» از islamicworks هست و فقط مدخل و رکورد پرینستون را می‌گیرد. «Garrett no. 14Ge» کنار گذاشته شد، چون پنج برگش با شمارۀ «14 G (a)» تا «(e)» در سایت است.
+- **پوشش ۴٬۱۸۱ نسخه:** تاریخ ۴٬۰۷۶، آغاز ۳٬۲۹۹، اندازه ۱٬۱۸۰، برگ ۱٬۰۵۷، سطر ۱٬۰۴۲، انجام ۸۰۶، کاغذ ۶۹۲، خط ۵۴۹، کاتب ۵۴۴. برگ و اندازه بسیار کمتر از مرحلۀ فارسی است، چون رکوردهای بیشتر این نسخه‌ها آن‌ها را ندارد.
+- **وارسی تولید (فقط خواندنی):** هر ۱٬۶۹۴ نامک اثر هست و تنها شمارۀ تکراری همان 746H است.
+- **تمرین روی کپی محلی:** ورود ۲۳ دقیقه و یادداشت‌ها ۱٫۵ دقیقه (بی موتور جست‌وجو). اجرای دوم هر دو چیزی را تغییر نداد (۴٬۱۸۱ `unchanged`). یک اجرای نیمه‌کاره (۶۷۸ نسخه) هم با `--undo` کامل پس گرفته شد.
+
 ### گام ۱۴.۹۰۲: منابع دست‌اول معجم المخطوطات العراقية
 - **داده و ابزار:** `../fahares-sources/iraq/first-hand/`؛ `units.py` (ارجاع به واحد فهرست و جلد)، `build_catalogues.py` (جدول فهرست‌ها)، `cover.py` (پوشش و ترتیب)، `ghbook_check.py` (سنجش با متن قائمیه).
 - **متن قائمیه:** هر صفحۀ چاپ با «ص: N» پایان می‌گیرد یا آغاز می‌شود (در فهرست‌های المتحف بیشتر متن پیش از نشان است)، پس سنجش هر دو سو را دید. نشانی: `download.ghbook.ir/downloads.php?id=<کتاب>&file=<پرونده>.htm`؛ شناسۀ جلد `10<کتاب پنج‌رقمی><جلد سه‌رقمی>`.
