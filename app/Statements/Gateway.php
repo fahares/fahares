@@ -282,6 +282,40 @@ final class Gateway
         });
     }
 
+    /**
+     * A reviewer split a person in two and these records went to the new one (step 14.890): what was said of them with
+     * the old person as the value now names the new one. The saying is the same, about a man the table held as one
+     * with another; the split's own audit entry keeps which records moved, and its undo calls this the other way.
+     *
+     * @param  list<int>  $copies  manuscripts
+     * @return int how many attestations
+     */
+    public function valueSplit(Entity $from, Entity $to, array $copies): int
+    {
+        if ($copies === [] || $from->is($to)) {
+            return 0;
+        }
+
+        return DB::transaction(function () use ($from, $to, $copies) {
+            $subjects = Entity::query()->where('type', Entity::MANUSCRIPT)->whereIn('record_id', $copies)->get();
+            $entries = DB::table('source_entries')->where('citable_type', \App\Models\Manuscript::class)->whereIn('citable_id', $copies)->pluck('id');
+            $attestations = Attestation::query()->standing()->where('value_entity_id', $from->id)
+                ->where(fn ($q) => $q->whereIn('subject_entity_id', $subjects->pluck('id'))
+                    ->orWhere(fn ($q) => $q->whereNull('subject_entity_id')->whereIn('source_entry_id', $entries)))->get();
+            foreach ($attestations as $attestation) {
+                $attestation->forceFill(['value_entity_id' => $to->id,
+                    'value_key' => preg_replace('/^e:' . $from->id . '(?=$|\|)/', 'e:' . $to->id, (string) $attestation->value_key)])->save();
+            }
+            foreach ($subjects as $subject) {
+                $this->changed($subject);
+            }
+            $this->changed($from);
+            $this->changed($to);
+
+            return $attestations->count();
+        });
+    }
+
     /** The entity an attestation is about now. */
     public function subjectOf(Attestation $attestation): Entity
     {

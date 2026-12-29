@@ -22,10 +22,20 @@ final class Refresh
 
     public function entity(Entity $entity): void
     {
+        $projector = new Projector();
+        // columns that are not as the model left them were written by other code (a merge of two people, a split, a
+        // batch command): they are read as the record's saying before the model writes, so it does not undo them (step 14.890)
+        $held = $projector->held($entity);
+        if ($held !== null && $held !== $entity->laid_hash && $entity->type === Entity::MANUSCRIPT) {
+            (new Readers\RecordFill())->scribes([$entity->record_id]);
+        }
         $version = $this->rebuild->of($entity);
         // a property at the stage «live» is laid out in today's columns here, in the same request (step 14.866)
-        (new Projector())->write($entity);
+        $projector->write($entity);
         Entity::query()->whereKey($entity->id)->where('projected_version', '<', $version)->update(['projected_version' => $version]);
+        if ($held !== null) {
+            Entity::query()->whereKey($entity->id)->update(['laid_hash' => $projector->held($entity)]);
+        }
     }
 
     /** The entities whose statements are behind what was said: the queue. */

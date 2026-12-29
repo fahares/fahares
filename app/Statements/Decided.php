@@ -43,6 +43,42 @@ final class Decided
         self::copy((int) $log->auditable_id);
     }
 
+    /**
+     * Other code wrote these copies' scribe columns just now (a split of a person and its undo, step 14.890): the columns
+     * are read as the record's saying and the copies are refreshed in the same request.
+     *
+     * @param  iterable<int>  $ids
+     * @param  ?int  $fromPerson  the person these copies were split from, and
+     * @param  ?int  $toPerson  the one they went to
+     */
+    public static function written(iterable $ids, ?int $fromPerson = null, ?int $toPerson = null): void
+    {
+        if (self::$busy || Registry::stage('scribe') === PropertyDefinition::STAGE_LEGACY || ! Property::query()->where('key', 'scribe')->exists()) {
+            return;
+        }
+        $live = Registry::live('scribe');
+        self::$busy = true;
+        try {
+            $ids = collect($ids)->map(fn ($id) => (int) $id)->unique()->values()->all();
+            // a split: what was said of these copies with the old person as the value names the new one
+            $from = $fromPerson ? Entity::query()->where('type', Entity::PERSON)->where('record_id', $fromPerson)->first() : null;
+            if ($from && $toPerson && ($to = \App\Models\Person::query()->find($toPerson))) {
+                (new Gateway())->valueSplit($from, Entity::for($to), $ids);
+            }
+            (new \App\Statements\Readers\RecordFill())->scribes($ids);
+            foreach (Manuscript::query()->whereIn('id', $ids)->get() as $copy) {
+                (new Refresh())->entity(Entity::for($copy));
+            }
+        } catch (\Throwable $e) {
+            if ($live) {
+                throw $e;
+            }
+            report($e);
+        } finally {
+            self::$busy = false;
+        }
+    }
+
     /** The copy's decisions about its scribe are read into the statements now, and the copy is refreshed. */
     public static function copy(int $id): void
     {
