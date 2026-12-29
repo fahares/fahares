@@ -53,13 +53,13 @@ class StatementDecidedTest extends TestCase
         return $copy;
     }
 
-    private function approveScribe(Manuscript $copy, string $name, ?Person $person = null): void
+    private function approveScribe(Manuscript $copy, string $name, ?Person $person = null, ?string $pick = null): void
     {
         $this->suggestJson(['type' => SuggestionRegistry::typeKey(Manuscript::class), 'id' => $copy->id, 'kind' => 'field', 'field_name' => 'scribe_name',
             'suggested_value' => $name, 'rationale_citation' => 'ترقیمه'] + ($person ? ['person_id' => $person->id] : []))->assertOk();
         $suggestion = FieldSuggestion::where('suggestable_type', Manuscript::class)->where('suggestable_id', $copy->id)->where('status', 'pending')->latest('id')->firstOrFail();
         $this->actingAs($this->admin)->post("/admin/suggestions/{$suggestion->id}/approve", ['applied_value' => $name,
-            'revision_category' => 'scholarly_correction', 'previous_standing' => 'superseded', 'public_note' => 'ترقیمه چنین می‌گوید', 'person_pick' => $person ? 'p:' . $person->id : 'text'])->assertRedirect('/admin/suggestions');
+            'revision_category' => 'scholarly_correction', 'previous_standing' => 'superseded', 'public_note' => 'ترقیمه چنین می‌گوید', 'person_pick' => $pick ?? ($person ? 'p:' . $person->id : 'text')])->assertRedirect('/admin/suggestions');
     }
 
     /** What the copy's page shows beside «کاتب» (the page also lists the suggestion's history, with the old name). */
@@ -158,5 +158,36 @@ class StatementDecidedTest extends TestCase
         $shown = $this->scribeOnPage($copy->fresh());
         $this->assertStringContainsString($old->name, $shown);
         $this->assertStringNotContainsString($new->name, $shown);
+    }
+
+    public function test_a_name_kept_without_its_link_names_no_person_on_the_record_or_in_the_statements(): void
+    {
+        config(['statements.live' => ['scribe']]);
+        $old = $this->person('کاتب پیشین');
+        $copy = $this->copy(['scribe_id' => $old->id, 'scribe_name' => $old->name]);
+        $old->recountContributions();
+
+        // «text» corrects the record's wording and keeps the person
+        $this->approveScribe($copy, 'کاتب پیشین اصفهانی');
+        $this->assertSame([$old->id, 'کاتب پیشین اصفهانی'], [$copy->fresh()->scribe_id, $copy->fresh()->scribe_name]);
+
+        // «unlink» says the scribe is this name and no person of the table
+        $this->approveScribe($copy, 'عبدالله بن حسین تفرشی', pick: 'unlink');
+
+        $copy->refresh();
+        $this->assertSame([null, 'عبدالله بن حسین تفرشی'], [$copy->scribe_id, $copy->scribe_name]);
+        $this->assertSame(0, DB::table('manuscript_people')->where('manuscript_id', $copy->id)->where('role', 'scribe')->whereNotNull('person_id')->count());
+        $this->assertSame(0, $old->fresh()->manuscripts_count);
+        $this->assertSame([], (new Projector())->differences(Entity::for($copy)));
+        $this->assertSame(1, Statement::query()->where('subject_entity_id', Entity::for($copy)->id)->where('status', Statement::STATUS_ACCEPTED)
+            ->where('value_key', 'like', 'n:%')->count());
+        $shown = $this->scribeOnPage($copy);
+        $this->assertStringContainsString('عبدالله بن حسین تفرشی', $shown);
+        $this->assertStringNotContainsString('کاتب پیشین', $shown);
+
+        // and its rollback brings the person back
+        $this->rollBack($copy);
+        $this->assertSame($old->id, $copy->fresh()->scribe_id);
+        $this->assertSame([], (new Projector())->differences(Entity::for($copy)));
     }
 }

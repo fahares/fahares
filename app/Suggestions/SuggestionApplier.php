@@ -20,7 +20,7 @@ use InvalidArgumentException;
 class SuggestionApplier
 {
     /** clear: no one is named any more, the name, its link and (for a scribe) the autograph mark go */
-    public const PERSON_ACTIONS = ['link', 'create', 'text', 'clear'];
+    public const PERSON_ACTIONS = ['link', 'create', 'text', 'unlink', 'clear'];
 
     /**
      * @param  array  $input  applied_value, plus hijri_year (hijri_date) or person_action/person_id (person)
@@ -575,6 +575,17 @@ class SuggestionApplier
             }
 
             return ['person_action' => 'clear'];
+        }
+
+        // the name stays as text and the link to the person goes: the reviewer says «this name, and no person of the
+        // table» (step 14.882). «text» keeps the link, for a correction of the record's wording of the same person.
+        if ($action === 'unlink') {
+            if ($name === null) {
+                throw new InvalidArgumentException('برای ذخیرۀ نام بی پیوند، نام لازم است.');
+            }
+            $record->{$field['id_column']} = null;
+
+            return ['person_action' => 'unlink'];
         }
 
         return ['person_action' => 'text'];
