@@ -164,6 +164,8 @@ class ManuscriptCreator
                         'lines', 'script_names', 'script_style', ...array_keys(self::FLAGS)]), fn ($v) => $v !== null && $v !== false),
                 'ip_address' => $ip,
             ]);
+            // what the new copy's columns say of its scribe is read into the statement model now (step 14.897)
+            \App\Statements\Decided::written([$manuscript->id]);
 
             return $manuscript;
         });

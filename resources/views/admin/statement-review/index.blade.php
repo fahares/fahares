@@ -8,7 +8,8 @@
     $url = fn (array $change) => route('admin.statement-review.index', array_filter(array_merge(['reason' => $reason, 'view' => $closed ? 'closed' : null], $change)));
     $statusLabels = ['candidate' => 'داوری‌نشده', 'accepted' => 'پذیرفته', 'alternative' => 'قول دیگر', 'rejected' => 'ردشده'];
     $methodLabels = ['record' => 'رکورد', 'rule' => 'خوانده از فهرست', 'manual' => 'بازبین یا کاربر', 'merged_record' => 'رکورد ادغام‌شده'];
-    $whyLabels = [Judgement::WHY_NEW_SUPPORT => 'منبع تازه‌ای همین را می‌گوید', Judgement::WHY_SPLIT => 'گواهی‌هایش از هم جدا شده‌اند', Judgement::WHY_CONFLICT => 'دو داوری ناسازگار بر آن است'];
+    $whyLabels = [Judgement::WHY_NEW_SUPPORT => 'منبع تازه‌ای همین را می‌گوید', Judgement::WHY_SPLIT => 'گواهی‌هایش از هم جدا شده‌اند', Judgement::WHY_CONFLICT => 'دو داوری ناسازگار بر آن است',
+        Judgement::WHY_WITHDRAWN => 'عبارت منبع اصلاح شده و گفتۀ پیشین پس گرفته شده است'];
     $verdicts = [Judgement::ACCEPT => 'پذیرش', Judgement::ALTERNATIVE => 'قول دیگر', Judgement::REJECT => 'رد'];
 @endphp
 

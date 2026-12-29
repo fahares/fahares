@@ -78,7 +78,11 @@ final class RecordFill
                         $this->gateway->retract($attestation);
                     }
                     foreach ($new as $draft) {
-                        $this->gateway->attest(...$this->reader->arguments($draft, $one, $id));
+                        $attestation = $this->gateway->attest(...$this->reader->arguments($draft, $one, $id));
+                        // one reading in the place of one: the new one says which it replaced (a corrected wording)
+                        if (count($new) === 1 && count($left) === 1) {
+                            $attestation->forceFill(['replaces_id' => array_key_first($left)])->save();
+                        }
                     }
                 });
             } catch (Refused $e) {

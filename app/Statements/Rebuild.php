@@ -365,7 +365,7 @@ final class Rebuild
         }
         // where everything a judgement saw stands now: also what is about another entity today
         $saw = DB::table('judgement_attestations')->join('attestations', 'attestations.id', '=', 'attestation_id')
-            ->whereIn('judgement_id', $judgements->pluck('id'))->get(['judgement_id', 'attestation_id', 'statement_id'])->groupBy('judgement_id');
+            ->whereIn('judgement_id', $judgements->pluck('id'))->get(['judgement_id', 'attestation_id', 'statement_id', 'retracted_at'])->groupBy('judgement_id');
         $here = $attestations->keyBy('id');
         $undone = Judgement::query()->whereIn('undoes_id', $judgements->pluck('id'))->pluck('undoes_id')->flip();
 
@@ -373,7 +373,13 @@ final class Rebuild
             $homes = $saw->get($judgement->id, collect())->map(fn ($row) => isset($here[$row->attestation_id])
                 ? $here[$row->attestation_id]->statement_id : $row->statement_id)->unique();
             $one = $homes->count() === 1 && $homes->first() !== null;
-            $this->mark($judgement, $one ? $homes->first() : null, $one ? null : Judgement::WHY_SPLIT);
+            // a verdict for a reading that was replaced by a corrected one (the fix of a misread word, step 14.897) is
+            // not in force: it waits for a reviewer. A saying that was only withdrawn, or read again as it was, is not this.
+            $rested = $saw->get($judgement->id, collect());
+            $withdrawn = $one && $judgement->verdict !== Judgement::REJECT && $rested->isNotEmpty() && $rested->every(fn ($row) => $row->retracted_at !== null)
+                && ! $attestations->contains(fn (Attestation $a) => $a->statement_id === $homes->first() && $a->retracted_at === null)
+                && Attestation::query()->standing()->whereIn('replaces_id', $rested->pluck('attestation_id'))->exists();
+            $this->mark($judgement, $one ? $homes->first() : null, $one ? ($withdrawn ? Judgement::WHY_WITHDRAWN : null) : Judgement::WHY_SPLIT);
         }
 
         // the decisions on each statement that are in force: not taken back, and placed
