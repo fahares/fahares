@@ -20409,3 +20409,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **شمارۀ حفظ:** «(ویژه موضوع) عام مجموعه، رسالة رقم: N». `work` شمارۀ مدخلی است که عنوان دارد.
 - **گزارش:** `entries/report.json`؛ هر چه خوانده نشد آنجاست (۱۰ برچسب ناشناخته در متن مدخل‌ها، هیچ شمارۀ جاافتاده).
 - **آزمون:** `tests/test_azhar_cases.py` در `fahares-corpus`.
+
+### گام ۱۴.۹۰۳: `download_clicks`
+- **ثبت:** پیوندها `data-download` دارند؛ `page-view.js` با کلیک (دکمۀ چپ و میانی) برچسب بازدید صفحه و `f=<مورد>` را به `/visits/beacon` می‌فرستد. `PageViews::recordBeacon` آن را به `DownloadClicks::record` می‌دهد. مهلت مانند `leave` است (`LEAVE_LIFETIME`) و فقط برچسب صفحۀ `open-data` پذیرفته می‌شود.
+- **جدول:** `day`، `item`، `release`، `nonce` (همان `page_views.nonce`)، `visitor`، `reader`، `country`؛ یکتا روی `nonce` و `item`. مستقیم در پایگاه نوشته می‌شود، چون کم‌شمار است.
+- **شمار افراد:** `COUNT(DISTINCT COALESCE(reader, visitor))`، تنها برای پرونده‌ها.
+- **آزمون:** `VisitStatsTest::test_a_click_on_a_download_of_the_open_data_is_counted_once_an_opening`.
