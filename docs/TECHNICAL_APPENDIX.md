@@ -20416,15 +20416,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **متن قائمیه:** هر صفحۀ چاپ با «ص: N» پایان می‌گیرد یا آغاز می‌شود (در فهرست‌های المتحف بیشتر متن پیش از نشان است)، پس سنجش هر دو سو را دید. نشانی: `download.ghbook.ir/downloads.php?id=<کتاب>&file=<پرونده>.htm`؛ شناسۀ جلد `10<کتاب پنج‌رقمی><جلد سه‌رقمی>`.
 - **برگ در برابر صفحه (برگ = صفحه + n):** موصل ج ۱: ۱؛ بغداد: ۰ (ج ۴ پس از ص ۳۶۸: ۱)؛ كاشف الغطاء [1286539]: ۱؛ كربلاء ج ۴ [1232084]: ۱؛ الطباطبائي [1231173]: ۳؛ الفلك [1122640]: ۲؛ الرجب ق ۳ [1135467]: −۱؛ الجلبي [1324028]: ۰؛ دار العلم [1203622]: ۳؛ الخوئي ج ۱ [1324811]: ۰.
 
-### گام ۱۴.۹۰۵: ورود فهرست‌های دست‌اول عراق، مرحلۀ ۱
-- **داده:** `catalog_facsimiles_iraq_awqaf.json` (۷ جلد، بی وابستگی) و `catalog_facsimiles_iraq.json` (۱۰ جلد، نیازمند کتابخانه‌های `iq-*`)، هر دو ساختۀ `../fahares-sources/iraq/first-hand/make_facsimiles.py`. از `catalog_facsimiles.json` جدایند تا انتشار دیگری پیش از رسیدن تصویرها ثبتشان نکند.
-- **`catalogs:set-facsimiles`:** جلدی که کتابخانۀ یگانه ندارد (`library_slug` تهی) با `create.title` و `source.code` ساخته می‌شود. اگر منبعی با آن کد هست، جلد به آن می‌پیوندد و منبع خالی `catalogue-…` که hook همان دم ساخته بود پاک می‌شود (موصل ۸ و ۹ به `mosul-awqaf`).
-- **`SourceEntry::viewer()`:** اگر `origin` مدخل در `metadata.facsimile.other_printing_for` جلد باشد، تصویری باز نمی‌شود. موصل ۱ و بغداد ۳: `bibliography`؛ موصل ۷ و ۸: `bibliography`، `catalogue` و `match`.
-- **فهرست‌نگاران:** سالم عبدالرزاق احمد و عبدالله الجبوري به ردیف‌های موصل ۲ تا ۵ و بغداد ۱، ۲ و ۴ در `catalog_facsimiles.json` هم افزوده شد.
-- **نقشۀ برگ‌ها:** `mosul-awqaf/v01`، `v07`، `v08`، `v09.map.json` و `rajab-baghdad/v03.map.json`. فاصلۀ ثابت (برگ = صفحه + n): كاشف الغطاء، كربلاء ۴ و النوادر ۱؛ الفلك ۲؛ الطباطبائي و دار العلم ۳؛ موصل ۶، بغداد ۳، الجلبي، الخوئي و البغدادي ۰.
-- **مجله‌ها (برگ − صفحه):** المورد ۳ و ۴: ۲۲؛ ۵: ۱۱؛ ۹: ۴۱؛ ۲۱: −۲؛ ۳۱: −۹؛ ۳۴ و ۷۸: ۲؛ ۴۴ تا ۴۶، ۶۲، ۶۳، ۶۵ تا ۶۷ و ۷۷: ۱؛ بقیه ۰. معهد المخطوطات ۱: ۳، بقیه ۰. المجمع ۱۵: ۶؛ ۳: −۲۲۴. الذخائر ۶ و ۷: ۱۷۲۷؛ ۴: ۱۰۵۶.
-- **تمرین:** روی `fahares_firsthand` (ساختار `fahares_prod` با منابع، جلدها و کتابخانه‌ها، و ۹ کتابخانۀ `iq-*` ساختگی). پروندۀ نخست: ۳ ساخته، ۴ به‌روز؛ منبع‌ها ۳۰۷ به ۳۰۸؛ اجرای دوم ۷ بی‌تغییر. پروندۀ دوم: بی کتابخانه‌ها می‌ایستد؛ با آن‌ها ۱۰ ساخته و سپس ۱۰ بی‌تغییر. ۹ ارجاع فنخا تصویری باز نمی‌کنند و ۲۷۸ ارجاع جلدهای دیگر مانند پیش باز می‌کنند.
-- **آزمون:** `SetCatalogFacsimilesTest`.
 ### گام ۱۴.۹۰۳: `download_clicks`
 - **ثبت:** پیوندها `data-download` دارند؛ `page-view.js` با کلیک (دکمۀ چپ و میانی) برچسب بازدید صفحه و `f=<مورد>` را به `/visits/beacon` می‌فرستد. `PageViews::recordBeacon` آن را به `DownloadClicks::record` می‌دهد. مهلت مانند `leave` است (`LEAVE_LIFETIME`) و فقط برچسب صفحۀ `open-data` پذیرفته می‌شود.
 - **جدول:** `day`، `item`، `release`، `nonce` (همان `page_views.nonce`)، `visitor`، `reader`، `country`؛ یکتا روی `nonce` و `item`. مستقیم در پایگاه نوشته می‌شود، چون کم‌شمار است.
@@ -20437,3 +20428,23 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **شمارۀ حفظ:** «(ویژه موضوع) عام مجموعه، رسالة رقم: N». `work` شمارۀ مدخلی است که عنوان دارد.
 - **گزارش:** `entries/report.json`؛ هر چه خوانده نشد آنجاست (۱۰ برچسب ناشناخته در متن مدخل‌ها، هیچ شمارۀ جاافتاده).
 - **آزمون:** `tests/test_azhar_cases.py` در `fahares-corpus`.
+
+### گام ۱۴.۹۰۵: ورود فهرست‌های دست‌اول عراق، مرحلۀ ۱
+- **داده:** `catalog_facsimiles_iraq_awqaf.json` (۷ جلد، بی وابستگی) و `catalog_facsimiles_iraq.json` (۱۰ جلد، نیازمند کتابخانه‌های `iq-*`)، هر دو ساختۀ `../fahares-sources/iraq/first-hand/make_facsimiles.py`. از `catalog_facsimiles.json` جدایند تا انتشار دیگری پیش از رسیدن تصویرها ثبتشان نکند.
+- **`catalogs:set-facsimiles`:** جلدی که کتابخانۀ یگانه ندارد (`library_slug` تهی) با `create.title` و `source.code` ساخته می‌شود. اگر منبعی با آن کد هست، جلد به آن می‌پیوندد و منبع خالی `catalogue-…` که hook همان دم ساخته بود پاک می‌شود (موصل ۸ و ۹ به `mosul-awqaf`).
+- **`SourceEntry::viewer()`:** اگر `origin` مدخل در `metadata.facsimile.other_printing_for` جلد باشد، تصویری باز نمی‌شود. موصل ۱ و بغداد ۳: `bibliography`؛ موصل ۷ و ۸: `bibliography`، `catalogue` و `match`.
+- **فهرست‌نگاران:** سالم عبدالرزاق احمد و عبدالله الجبوري به ردیف‌های موصل ۲ تا ۵ و بغداد ۱، ۲ و ۴ در `catalog_facsimiles.json` هم افزوده شد.
+- **نقشۀ برگ‌ها:** `mosul-awqaf/v01`، `v07`، `v08`، `v09.map.json` و `rajab-baghdad/v03.map.json`. فاصلۀ ثابت (برگ = صفحه + n): كاشف الغطاء، كربلاء ۴ و النوادر ۱؛ الفلك ۲؛ الطباطبائي و دار العلم ۳؛ موصل ۶، بغداد ۳، الجلبي، الخوئي و البغدادي ۰.
+- **مجله‌ها (برگ − صفحه):** المورد ۳ و ۴: ۲۲؛ ۵: ۱۱؛ ۹: ۴۱؛ ۲۱: −۲؛ ۳۱: −۹؛ ۳۴ و ۷۸: ۲؛ ۴۴ تا ۴۶، ۶۲، ۶۳، ۶۵ تا ۶۷ و ۷۷: ۱؛ بقیه ۰. معهد المخطوطات ۱: ۳، بقیه ۰. المجمع ۱۵: ۶؛ ۳: −۲۲۴. الذخائر ۶ و ۷: ۱۷۲۷؛ ۴: ۱۰۵۶.
+- **تمرین:** روی `fahares_firsthand` (ساختار `fahares_prod` با منابع، جلدها و کتابخانه‌ها، و ۹ کتابخانۀ `iq-*` ساختگی). پروندۀ نخست: ۳ ساخته، ۴ به‌روز؛ منبع‌ها ۳۰۷ به ۳۰۸؛ اجرای دوم ۷ بی‌تغییر. پروندۀ دوم: بی کتابخانه‌ها می‌ایستد؛ با آن‌ها ۱۰ ساخته و سپس ۱۰ بی‌تغییر. ۹ ارجاع فنخا تصویری باز نمی‌کنند و ۲۷۸ ارجاع جلدهای دیگر مانند پیش باز می‌کنند.
+- **آزمون:** `SetCatalogFacsimilesTest`.
+
+### گام ۱۴.۹۰۹: دفترهای ۵۳ تا ۹۶ تراثنا
+- **داده:** `catalog_facsimiles_turathuna.json` و `turathuna_pages_step14_909/turathona-NN.jsonl.gz` (۴٫۷ مگابایت)، ساختۀ `../fahares-sources/turathuna/make_volumes.py` از `text/turathona-NN.jsonl`. شمارۀ جلد، نخستین شمارۀ دفتر است.
+- **سال:** چهار شماره در سال؛ سال مجله = سال هجری − ۱۴۰۵. در متن سایت سال دفترهای ۵۷، ۵۸، ۷۱–۷۲ و ۸۹–۹۰ با شماره‌های کناری نمی‌خواند و از ترتیب گرفته شد.
+- **`metadata.articles`:** از فهرست چاپی صفحه‌های ۲ تا ۴؛ در `catalog_volumes` نوشته می‌شود تا `SourceEntrySync::syncVolume` آن را نگه دارد. این تابع همۀ `metadata` و ناشر و سال جلد را از `catalog_volumes` بازنویسی می‌کند. اجرای آزمایشی `fahares:fill-source-imprints` روی `fahares_prod` ۳۶ جلد و ۱۸ منبع را متفاوت با پروندۀ ۱۴.۳۹۴ نشان می‌دهد (شاید بخشی از آن‌ها تغییر بعدی و درست باشد).
+- **`catalogs:set-facsimiles`:** `facsimile_code` تهی پذیرفته می‌شود. جلد بی‌کتابخانه و بی‌تصویر با عنوان دقیق و شماره پیدا می‌شود و با اجرای بعدی کد تصویر می‌گیرد.
+- **`sources:import-pages`:** برای جلد بی‌تصویر، کد منبع به‌جای `facsimile_code` می‌آید.
+- **تصویر:** `extract_edition_pages.py --offset 2 --width 900 --mupdf`؛ ۶۸: ۲۷۱ صفحه، ۷۱: ۴۳۸ صفحه. صفحه‌های دوستونی «من أنباء التراث» در `config/catalogs.php`: ۶۸ از ۲۵۱ و ۷۱ از ۴۱۹.
+- **ترتیب در پروداکشن:** تصویرهای `turathuna/v68` و `v71`؛ `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_turathuna.json`؛ `sources:import-pages catalogue-cddd31891851 <پرونده> --volume=N` برای ۲۲ دفتر و `sources:import-pages turathuna …` برای ۶۸ و ۷۱؛ `fahares:fill-source-imprints --file=database/data/source_imprints_turathuna.json --apply` (سال منبع).
+- **آزمون:** `SetCatalogFacsimilesTest::test_a_volume_without_images_is_made_takes_its_page_texts_and_later_its_images`.
