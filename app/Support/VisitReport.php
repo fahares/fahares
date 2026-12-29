@@ -286,6 +286,19 @@ final class VisitReport
             ->groupBy($column)->orderByDesc('n')->limit($limit)->pluck('n', $column)->map(fn ($n) => (int) $n);
     }
 
+    /**
+     * The clock of the device against the address (step 14.880): rows of the zone's country ('' for UTC), the
+     * country of the IP ('' when not known) and views, the most first; only of views whose browser named its zone.
+     * The two are kept apart: a VPN changes the address and not the clock, but a clock can be set to anything.
+     */
+    public function clocks(): Collection
+    {
+        return $this->single()->whereNotNull('zone')->select('zone')->selectRaw("COALESCE(country, '') AS country, COUNT(*) AS n")->groupBy('zone', DB::raw('2'))->get()
+            ->groupBy(fn ($row) => PageViews::zoneCountry($row->zone) . '|' . $row->country)
+            ->map(fn ($rows, $key) => (object) ['clock' => explode('|', $key)[0], 'country' => explode('|', $key)[1], 'views' => (int) $rows->sum('n')])
+            ->sortByDesc('views')->values();
+    }
+
     /** Readers seen in the period, and how many of them had also been seen on an earlier day */
     public function readers(): array
     {

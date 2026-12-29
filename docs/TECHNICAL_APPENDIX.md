@@ -20242,3 +20242,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **ایمیل در اسکریپت‌ها:** از `<meta name="contact-email">`؛ نشانی صندوق ورودی (`notifications.inbox.address`) جداست.
 - **`SiteSetting`:** با `Cache::memo()` در هر درخواست یک بار خوانده می‌شود. کلیدهای `home.eyebrow` و `mail.subtitle` دیگر خوانده نمی‌شوند؛ ردیف‌های `@ar` آن‌ها در پروداکشن بی‌اثر مانده‌اند.
 - **آزمون:** `SiteIdentityPanelTest`.
+### گام ۱۴.۸۸۰: `page_views.zone`
+- **ثبت:** فیلد `z` در beacon از `Intl.DateTimeFormat().resolvedOptions().timeZone`؛ `PageViews::zoneCountry()` با `IntlTimeZone::getRegion` کشور آن را می‌دهد (نام‌های کهنه مثل `Asia/Calcutta` هم)، و نامی که ICU نشناسد ثبت نمی‌شود. `UTC` کشور ندارد.
+- **مهاجرت:** یک ستون `varchar(40)` تهی‌پذیر؛ روی نسخۀ محلی تولید با ۲۵۷ هزار ردیف ۰٫۳ ثانیه.
+- **گزارش:** `VisitReport::clocks()`: کشور ساعت، کشور IP و شمار بازدید.
