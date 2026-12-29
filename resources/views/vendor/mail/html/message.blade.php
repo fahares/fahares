@@ -10,13 +10,11 @@
 <table align="center" cellpadding="0" cellspacing="0" role="presentation" style="margin: 0 auto;">
 <tr>
 @if($site::get('mail.show_logo') === '1')
-<td style="padding-left: 12px; vertical-align: middle;"><img src="{{ asset('images/brand/shamseh-180.png') }}" width="52" height="52" alt="" style="display: block; width: 52px; height: 52px; border: 0;"></td>
+<td style="padding-left: 12px; vertical-align: middle;"><img src="{{ \App\Support\SiteIdentity::logo(180) }}" width="52" height="52" alt="" style="display: block; width: 52px; height: 52px; border: 0;"></td>
 @endif
 <td style="vertical-align: middle; text-align: right;">
 <span class="header-name">{{ __('فهارس') }}</span>
-@if(filled($site::text('mail.subtitle')))
-<span class="header-subtitle">{{ $site::text('mail.subtitle') }}</span>
-@endif
+<span class="header-subtitle">{{ \App\Support\SiteIdentity::tagline() }}</span>
 </td>
 </tr>
 </table>

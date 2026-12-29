@@ -306,7 +306,7 @@
                                     @if($work->effective_composition_year)<span>{{ __('تألیف :year ق', ['year' => Num::digits($work->effective_composition_year)]) }}</span>
                                     @elseif($filters->get('estimates') && ($estimate = \App\Support\DateEstimates\EstimateText::for('work', $work->id, 'composition')))<span class="text-muted">{{ __('تألیف :year (تخمینی)', ['year' => Num::digits($estimate['text'])]) }}</span>@endif
                                     @if($work->work_form)<span>{{ $work->work_form_label }}</span>@endif
-                                    @if($work->composition_place)<span>{{ $work->composition_place }}</span>@endif
+                                    @if($work->composition_place)<span>{{ \App\Support\CopyTerms::place($work->composition_place) }}</span>@endif
                                     @if(! empty($work->copy_century_text))<span class="text-muted">{{ __('نسخه‌ها') }} {{ Num::digits($work->copy_century_text) }}</span>@endif
                                     @if($work->has_autograph)<x-ui.chip tone="good" class="!text-[11px] !py-0">{{ __('دستخط مؤلف') }}</x-ui.chip>@endif
                                 </div>
@@ -342,7 +342,7 @@
                                         <span>{{ __('کاتب:') }} <span class="text-emerald-700 dark:text-emerald-300">{{ __('مؤلف') }}{{ $ms->autograph_hedge ? " ({$ms->autograph_hedge})" : "" }}</span></span>
                                     @endif
                                     @if($ms->copy_date_raw)
-                                        <span>{{ __('کتابت') }} {{ Num::digits($ms->copy_date_raw) }}</span>
+                                        <span>{{ __('کتابت') }} {{ Num::digits($ms->shown_copy_date) }}</span>
                                     @endif
                                     @if($ms->commissioned_by)<span>{{ __('به سفارش') }} {{ $ms->commissioned_by }}</span>@endif
                                     @if($ms->catalog_citation)<span class="text-muted" title="{{ __('شماره و ارجاع در فهرست اصلی کتابخانه') }}">{{ $ms->catalog_citation }}</span>@endif

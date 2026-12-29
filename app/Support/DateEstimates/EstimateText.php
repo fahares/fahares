@@ -2,6 +2,8 @@
 
 namespace App\Support\DateEstimates;
 
+use App\Support\CopyTerms;
+use App\Support\Vocab;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -261,6 +263,6 @@ final class EstimateText
         }
         $copy = DB::table('manuscripts')->where('id', $id)->first(['city', 'library', 'shelfmark', 'copy_date_raw']);
 
-        return $copy ? ['title' => implode('، ', array_filter([$copy->city, $copy->library, $copy->shelfmark ? __('ش') . ' ' . $copy->shelfmark : null, $copy->copy_date_raw]))] : null;
+        return $copy ? ['title' => implode(__('، '), array_filter([Vocab::term($copy->city), Vocab::term($copy->library), $copy->shelfmark ? __('ش') . ' ' . $copy->shelfmark : null, CopyTerms::shown($copy->copy_date_raw, 'copy_date')]))] : null;
     }
 }

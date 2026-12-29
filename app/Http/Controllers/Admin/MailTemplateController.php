@@ -22,7 +22,7 @@ use Illuminate\Validation\ValidationException;
 class MailTemplateController extends Controller
 {
     /** The settings that are text, and so have a value for each language */
-    private const TEXTS = ['mail.subtitle', 'mail.salutation', 'mail.footer'];
+    private const TEXTS = ['mail.salutation', 'mail.footer'];
 
     public function index()
     {

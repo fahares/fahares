@@ -54,7 +54,7 @@ class FormerLocation
         $folios = (int) ($former['folios'] ?? 0);
         $count = $folios > 0 ? trans_choice(':count برگ', $folios, ['count' => Num::num($folios)]) : null;
         if ($from !== '' && $to !== '') {
-            return __('برگ :from تا :to', ['from' => Num::digits($from), 'to' => Num::digits($to)]) . ($count ? ' (' . $count . ')' : '');
+            return __('برگ :from تا :to', ['from' => Num::digits(CopyTerms::folio($from)), 'to' => Num::digits(CopyTerms::folio($to))]) . ($count ? ' (' . $count . ')' : '');
         }
 
         return $count;

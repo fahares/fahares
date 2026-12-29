@@ -1,7 +1,7 @@
 // Visit stats (step 14.473): a page is counted once it has run in a browser. The page carries a signed tag
 // (RecordPageView); it is sent back with the page's own referrer, which only the browser knows here. Since step
 // 14.838 the browser also sends a random id of its own and one of the visit, the screen's width and the link's
-// campaign; and, each time the page is hidden or left, how long it has been in view and how far it was scrolled.
+// campaign (and, since step 14.880, the time zone the device is set to); and, each time the page is hidden or left, how long it has been in view and how far it was scrolled.
 const VISIT_IDLE = 30 * 60 * 1000;
 
 const randomId = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('');
@@ -31,6 +31,16 @@ function campaign() {
     return parts.some(Boolean) ? { c: parts.join('|') } : {};
 }
 
+function zone() {
+    try {
+        const name = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+        return name ? { z: name } : {};
+    } catch {
+        return {};
+    }
+}
+
 export default function pageView() {
     const meta = document.querySelector('meta[name="fahares-view"]');
     if (!meta || !navigator.sendBeacon) return;
@@ -55,7 +65,7 @@ export default function pageView() {
     };
 
     const start = () => {
-        beacon({ r: document.referrer, w: window.screen.width, ...ids(), ...campaign() });
+        beacon({ r: document.referrer, w: window.screen.width, ...ids(), ...campaign(), ...zone() });
         measure();
         if (document.visibilityState === 'visible') show();
         window.addEventListener('scroll', measure, { passive: true });

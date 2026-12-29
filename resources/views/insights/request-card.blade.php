@@ -57,7 +57,7 @@
                 } else if (res.status === 429) {
                     this.errors = { form: '{{ __('تعداد درخواست‌های ارسالی زیاد است. لطفاً کمی بعد دوباره تلاش کنید.') }}' };
                 } else {
-                    this.errors = { form: '{{ __('ارسال با خطا روبه‌رو شد. لطفاً به info@fahares.net بنویسید.') }}' };
+                    this.errors = { form: '{{ __('ارسال با خطا روبه‌رو شد. لطفاً به :email بنویسید.', ['email' => \App\Support\SiteIdentity::email()]) }}' };
                 }
             } catch (e) {
                 this.errors = { form: '{{ __('ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.') }}' };

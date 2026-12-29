@@ -612,7 +612,7 @@ class VisitStatsTest extends TestCase
         }
         $reader->close();
         unlink($file);
-        $this->assertSame(['گزارش', 'روزها', 'راه‌های ورود', 'سایت‌های ارجاع‌دهنده', 'صفحه‌های فرود', 'صفحه‌ها', 'کشورها', 'دستگاه و کاربر', 'مرورگر و سیستم‌عامل', 'مسیرها', 'ساعت‌ها'], array_keys($sheets));
+        $this->assertSame(['گزارش', 'روزها', 'راه‌های ورود', 'سایت‌های ارجاع‌دهنده', 'صفحه‌های فرود', 'صفحه‌ها', 'کشورها', 'دستگاه و کاربر', 'مرورگر و سیستم‌عامل', 'مسیرها', 'ساعت دستگاه', 'ساعت‌ها'], array_keys($sheets));
         $this->assertContains(['کشور', 'ایران'], $sheets['گزارش']);
         $this->assertSame(['کتابخانه‌ها', $library->display_name, route('libraries.show', $library), 1, 1], $sheets['صفحه‌ها'][1]);
 
@@ -676,5 +676,27 @@ class VisitStatsTest extends TestCase
         $request = \Illuminate\Http\Request::create('/', 'GET', ['days' => 7]);
         $report = new \App\Support\VisitReport(\App\Support\VisitPeriod::fromRequest($request));
         $this->assertSame(['' => 11, 'IR' => 4], $report->breakdown('_country')->all());
+    }
+
+    public function test_the_clock_of_the_device_is_kept_beside_the_country_of_the_address(): void
+    {
+        $this->assertSame(['IR', 'IR', 'IN', '', null, null], array_map(PageViews::zoneCountry(...), ['Asia/Tehran', 'Iran', 'Asia/Calcutta', 'UTC', 'Mars/Base', "Asia/Tehran' --"]));
+
+        $page = route('libraries.show', $this->library());
+        $this->beacon($page, ['z' => 'Asia/Tehran']);
+        $this->beacon($page, ['z' => '<b>x</b>']);
+        $this->beacon($page, []);
+        $this->assertSame(3, PageViews::flush(true));
+        $this->assertEqualsCanonicalizing(['Asia/Tehran', null, null], DB::table('page_views')->pluck('zone')->all());
+        DB::table('page_views')->delete();
+
+        foreach ([['Asia/Tehran', 'DE', 3], ['Iran', 'DE', 1], ['Europe/Berlin', 'DE', 4], ['Asia/Tehran', 'IR', 5], ['UTC', null, 1], [null, 'US', 7]] as [$zone, $country, $n]) {
+            for ($i = 0; $i < $n; $i++) {
+                DB::table('page_views')->insert(['day' => PageViews::today(), 'type' => 'page', 'ref' => 'home', 'visitor' => "z$i", 'country' => $country, 'zone' => $zone]);
+            }
+        }
+        $this->actingAs(User::create(['name' => 'مدیر ساعت', 'email' => 'visit-zone@fahares.net', 'password' => 'password123', 'role' => 'admin']));
+        $this->get(route('admin.visit-stats.index', ['tab' => 'audience', 'days' => 7]))->assertOk()
+            ->assertSee('از ۸ بازدید با IP خارجی، <b>۵۰٪</b>', false)->assertSee('از روی IP: ۵، از روی ساعت دستگاه: ۹؛ از ۱۴ بازدیدی');
     }
 }

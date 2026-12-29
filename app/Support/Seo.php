@@ -258,7 +258,7 @@ class Seo
                 '@id' => $home.'#organization',
                 'name' => self::SITE,
                 'url' => $home,
-                'logo' => VersionedAsset::url('images/brand/shamseh-256.png'),
+                'logo' => SiteIdentity::logo(256),
             ],
         ];
     }

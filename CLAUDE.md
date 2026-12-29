@@ -39,7 +39,9 @@ until it is whole.
   (`__($many ? 'جلدهای :numbers' : 'جلد :numbers', …)`), not a key with the word as a placeholder. `scripts/dev/i18n-left <template>` lists the lines of a template that still hold
   bare Persian text.
 - The site's name, title and one-sentence introduction are in `App\Support\SiteIdentity` (step 14.874): print
-  `SiteIdentity::name()`, `tagline()`, `title()` or `introduction()`, never the wording itself (`SiteIdentityTest`).
+  `SiteIdentity::name()`, `tagline()`, `title()` or `introduction()`, never the wording itself (`SiteIdentityTest`). The
+  panel sets them, with the logo, the share image, the site's email and phones («هویت سایت», step 14.879): take those from
+  `SiteIdentity::logo($size)`, `shareImage()`, `email()` and `phones()`, not from a file or an address written by hand.
 - One sentence is one key, even with a link, a tag or a live value in the middle: pass that piece as a placeholder and
   print the sentence raw, with every value escaped by hand:
   `{!! __('نام شما پس از :link منتشر می‌شود.', ['link' => '<a href="' . e($url) . '">' . e($text) . '</a>']) !!}`;
@@ -97,6 +99,11 @@ until it is whole.
   Arabic drafts are in `lang/ar/source-terms.php` by the Persian value; a volume's title is read by rule
   (`App\Support\SourceTerms::volumeTitle`: the book's title, then «المجلد …»), and one the rule cannot read stays whole.
   Citations to copy, exports and the suggestion forms keep the stored value.
+- The short fields of a copy are shown in the page's language by a glossary (step 14.883): `CopyTerms::shown($value,
+  'binding')` (also `paper`, `script_style`, `dimensions`, `extent`, `lines`), `$manuscript->shown_copy_date`,
+  `CopyTerms::place($copyPlace)` and `CopyTerms::folio($leaf)` for a leaf with its side. The Arabic drafts are in
+  `lang/ar/copy-terms.php` by field and Persian word; a phrase with a word that is not there stays as it was written.
+  Stored values, index fields, exports and the suggestion forms keep the cataloguer's words.
 - Other data (titles, a name with no person record, a cataloguer's text, source text) is never wrapped or translated. A cataloguer's text or a source's text
   says its language on a page of another one: `<div class="…"@datalang($sources->language())>` on the element that holds
   it, and `:lang` on its `<x-ui.section>` for the note beside the heading (`App\Support\DataLang`). The language is the

@@ -313,38 +313,38 @@ class EditorialLocalesTest extends TestCase
 
     public function test_a_setting_text_is_the_languages_own_or_the_default(): void
     {
-        $this->assertSame(SiteSetting::DEFAULTS['home.eyebrow'], SiteSetting::text('home.eyebrow'));
-        $this->assertSame(SiteSetting::DEFAULTS['home.eyebrow'], SiteSetting::text('home.eyebrow', 'ar'));
-        $this->assertSame('fa', SiteSetting::textLanguage('home.eyebrow', 'ar'));
-        $this->assertNull(SiteSetting::get('home.eyebrow@ar'));
+        $this->assertSame(SiteSetting::DEFAULTS['home.headline'], SiteSetting::text('home.headline'));
+        $this->assertSame(SiteSetting::DEFAULTS['home.headline'], SiteSetting::text('home.headline', 'ar'));
+        $this->assertSame('fa', SiteSetting::textLanguage('home.headline', 'ar'));
+        $this->assertNull(SiteSetting::get('home.headline@ar'));
 
-        SiteSetting::put('home.eyebrow@ar', 'قاعدة المخطوطات');
-        $this->assertSame('قاعدة المخطوطات', SiteSetting::text('home.eyebrow', 'ar'));
-        $this->assertSame('ar', SiteSetting::textLanguage('home.eyebrow', 'ar'));
-        $this->assertSame(SiteSetting::DEFAULTS['home.eyebrow'], SiteSetting::text('home.eyebrow', 'fa'));
-        $this->assertSame('fa', SiteSetting::textLanguage('home.eyebrow', 'fa'));
+        SiteSetting::put('home.headline@ar', 'قاعدة المخطوطات');
+        $this->assertSame('قاعدة المخطوطات', SiteSetting::text('home.headline', 'ar'));
+        $this->assertSame('ar', SiteSetting::textLanguage('home.headline', 'ar'));
+        $this->assertSame(SiteSetting::DEFAULTS['home.headline'], SiteSetting::text('home.headline', 'fa'));
+        $this->assertSame('fa', SiteSetting::textLanguage('home.headline', 'fa'));
 
-        SiteSetting::put('home.eyebrow@ar', '');
-        $this->assertSame(SiteSetting::DEFAULTS['home.eyebrow'], SiteSetting::text('home.eyebrow', 'ar'));
+        SiteSetting::put('home.headline@ar', '');
+        $this->assertSame(SiteSetting::DEFAULTS['home.headline'], SiteSetting::text('home.headline', 'ar'));
     }
 
     public function test_the_home_texts_form_saves_the_texts_of_other_languages(): void
     {
         $this->open();
-        $this->actingAs($this->admin)->get(route('admin.home.index'))->assertOk()->assertSee('localized[ar][home__eyebrow]', false);
-        $this->put(route('admin.home.settings'), ['localized' => ['ar' => ['home__eyebrow' => 'قاعدة المخطوطات', 'home__lede' => '']]])->assertSessionHasNoErrors();
-        $this->assertSame('قاعدة المخطوطات', SiteSetting::get('home.eyebrow@ar'));
+        $this->actingAs($this->admin)->get(route('admin.home.index'))->assertOk()->assertSee('localized[ar][home__headline]', false);
+        $this->put(route('admin.home.settings'), ['localized' => ['ar' => ['home__headline' => 'قاعدة المخطوطات', 'home__lede' => '']]])->assertSessionHasNoErrors();
+        $this->assertSame('قاعدة المخطوطات', SiteSetting::get('home.headline@ar'));
         $this->assertNull(SiteSetting::get('home.lede@ar'));
 
         $html = $this->get('/ar')->assertOk()->getContent();
         $this->assertStringContainsString('قاعدة المخطوطات', $html);
         // the lede has no Arabic: the Persian one, marked
         $this->assertStringContainsString('lang="fa">' . e(SiteSetting::DEFAULTS['home.lede']), $html);
-        $this->assertStringNotContainsString(e(SiteSetting::DEFAULTS['home.eyebrow']), $html);
+        $this->assertStringNotContainsString(e(SiteSetting::DEFAULTS['home.headline']), $html);
 
         // an empty value removes it again
-        $this->put(route('admin.home.settings'), ['localized' => ['ar' => ['home__eyebrow' => '']]]);
-        $this->assertNull(SiteSetting::get('home.eyebrow@ar'));
-        $this->assertSame(SiteSetting::DEFAULTS['home.eyebrow'], SiteSetting::text('home.eyebrow', 'ar'));
+        $this->put(route('admin.home.settings'), ['localized' => ['ar' => ['home__headline' => '']]]);
+        $this->assertNull(SiteSetting::get('home.headline@ar'));
+        $this->assertSame(SiteSetting::DEFAULTS['home.headline'], SiteSetting::text('home.headline', 'ar'));
     }
 }

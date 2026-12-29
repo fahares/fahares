@@ -86,7 +86,7 @@ abstract class SiteNotification extends Notification implements ShouldQueue
         return (new WebPushMessage)
             ->title(isset(NotificationPreferences::types()[$this->type()]['label']) ? __(NotificationPreferences::types()[$this->type()]['label']) : __('فهارس'))
             ->body(__('برای دیدن جزئیات بزنید.'))
-            ->icon(asset('images/brand/shamseh-192.png'))
+            ->icon(\App\Support\SiteIdentity::logo(192))
             ->data(['url' => $this->url($notifiable)])
             ->options(['TTL' => 86400, 'urgency' => 'normal']);
     }
