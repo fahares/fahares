@@ -20427,6 +20427,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **بی متن می‌ماند:** رشت و همدان، حدود ۷۴۰ نسخه با صفحۀ پیش از ۱۲۴۲ (بی اسکن) یا بی صفحه؛ و حدود ۷۰ نسخه با شمارۀ «عکسی» که به ج ۱ و ۲ فهرست خطی دائرةالمعارف ارجاع دارند و گویا باید به فهرست عکسی بروند (بررسی نشده).
 - **شمارۀ نادرست در فنخا:** رسالۀ ۱۰، ۲۰ و مانند آن در چند شماره «۱۰۰»، «۲۰۰» نوشته شده است (۱۰۷۰/۱۰۰، ۲۱۰۰/۲۰۰، ۱۹۲۴/۱۰۰، ۱۷۴۰/۱۰۰، ۱۷۸۶/۱۰۰، ۲۱۲۷/۱۰۰، ۴۳۰/۱۰۰، ۱۲۶۷/۱۰۰، ۴۷۰۷/۱۰۰، ۷۷۰۲/۱۰۰). خواننده رسالۀ درست را می‌یابد؛ شمارۀ رکورد دست نخورد.
 - **فایل‌ها و دستورهای پروداکشن:** `ocr-claude/load/{dairat_v01…v03,dairat-akasi_v01…v02,tehran-adabiyat_v01…v03,rasht-hamedan_v01}.jsonl.gz` (۴٬۲۲۷ صفحه) با md5؛ `sources:import-pages <کد> <فایل> --volume=N --extractor=<خواننده>` (هر دو فهرست دائرةالمعارف با `dairat`)، سپس `sources:take-texts <منبع> --by-title`.
+- **اجرا در پروداکشن (۹ دی ۱۴۰۵، ۰۰:۱۶ تا ۰۰:۲۹، با تأیید کاربر):** ۳٬۲۳۳، ۲٬۷۱۴، ۲٬۲۷۱ و ۲٬۱۹۳ متن (۱۰٬۴۱۱)؛ اجرای دوم هیچ؛ `fahares:reviewed-drift` پاک. پشتیبان: `step14.901-readers-before-20261229-2359.jsonl.gz`.
+- **فرق با تمرین محلی، دو نسخۀ عکسی:** متن محلی از پیش از آخرین اصلاح خواننده مانده بود. 178/2 (#657355) در پروداکشن وصف خودش را در ص ۲۷۵ گرفت، و 1601/15 (#504719) بی متن ماند؛ چاپ در ص ۱۴۹ این رساله (ص ۱۵۵ تا ۱۶۵ مجموعه) را «(۱۷)۱۶۰۱» نوشته است. نسخۀ محلی با پروداکشن یکی شد.
 - **آزمون:** `DairatAdabiyatRashtCatalogueTest`.
 
 ### گام ۱۴.۹۰۲: منابع دست‌اول معجم المخطوطات العراقية
@@ -20490,3 +20492,25 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تصویر:** `extract_edition_pages.py --offset 2 --width 900 --mupdf`؛ ۶۸: ۲۷۱ صفحه، ۷۱: ۴۳۸ صفحه. صفحه‌های دوستونی «من أنباء التراث» در `config/catalogs.php`: ۶۸ از ۲۵۱ و ۷۱ از ۴۱۹.
 - **ترتیب در پروداکشن:** تصویرهای `turathuna/v68` و `v71`؛ `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_turathuna.json`؛ `sources:import-pages catalogue-cddd31891851 <پرونده> --volume=N` برای ۲۲ دفتر و `sources:import-pages turathuna …` برای ۶۸ و ۷۱؛ `fahares:fill-source-imprints --file=database/data/source_imprints_turathuna.json --apply` (سال منبع).
 - **آزمون:** `SetCatalogFacsimilesTest::test_a_volume_without_images_is_made_takes_its_page_texts_and_later_its_images`.
+### گام ۱۴.۹۰۷: `closed_shelfmarks`، `headed_copies` و `ashnayi`
+- **شماره در پایان وصف ([ClosedShelfmarkCatalogueExtractor](../app/Sources/Extractors/ClosedShelfmarkCatalogueExtractor.php)):** امام صادق چالوس («[شمارۀ ۴۰۷]»، «[شماره‌های ۲۰۴ تا ۲۱۱ و ۱۶۷]»)، امام صادق قزوین ج ۲ («[شماره ۱۱۱۴/۱]») و آستانۀ قم («(۴ : ۱۳۵-۵۸۴۲)»، که عدد آخر شمارۀ نسخه است). قرآن‌های موزۀ قم تنها «(۱۳۸)» یا «(۲۰۶تا۲۱۰)» دارند و وقف‌نامه زیر آن می‌آید.
+- **شماره بر سر وصف ([HeadedCopyCatalogueExtractor](../app/Sources/Extractors/HeadedCopyCatalogueExtractor.php)):** گوهرشاد ج ۳ و ۵، نواب، نمازی خوی (جلدهای یک اثر: «ش ۲۷۹: از اول کتاب …» با عنوان مشترک) و ملی ج ۶ و ۱۰ («۲۵۵۰/ف (دینی)»، که رساله‌ها گاه تنها با تکرار همان سرشماره می‌آیند).
+- **آشنایی با چند نسخۀ خطی ([AshnayiCatalogueExtractor](../app/Sources/Extractors/AshnayiCatalogueExtractor.php)):** چند فهرست کوتاه پشت هم با شماره‌های مستقل؛ نسخه با صفحۀ ارجاع یافته می‌شود. رساله‌های مجموعه گاه پیش از سطر شماره‌اند («۶۴ - به چند قلم :»).
+- **حقوق تهران:** با `tehran_adabiyat`؛ شمارۀ رساله به حروف («شمارۀ سوم دفتر است») هم خوانده می‌شود. این تغییر یک متن ادبیات تهران ج ۱ (گام ۱۴.۹۰۱) را هم درست کرد: 24/2-ب، «تاریخ طبرستان» (#447245)، که پیش‌تر یک سطر از فهرست نسخه‌های دیگر آن کتاب را می‌گرفت.
+
+| فهرست | منبع | خواننده | متن گرفت | از |
+| :--- | :---: | :--- | ---: | ---: |
+| چالوس ج ۱ | 100106 | `closed_shelfmarks` | ۹۵۹ | ۹۷۰ |
+| قزوین ج ۲ | 100092 | `closed_shelfmarks` | ۸۲۴ | ۸۳۱ |
+| آستانۀ قم ج ۱ | 100107 | `closed_shelfmarks` | ۹۶۸ | ۱٬۰۰۴ |
+| گوهرشاد ج ۳ و ۵ | 100069 | `headed_copies` | ۲٬۰۶۳ | ۲٬۰۷۵ |
+| نواب ج ۱ | 100079 | `headed_copies` | ۱٬۰۱۲ | ۱٬۰۲۰ |
+| نمازی خوی ج ۱ | 100094 | `headed_copies` | ۱٬۱۶۵ | ۱٬۱۷۰ |
+| ملی ج ۶ و ۱۰ | 100038 | `headed_copies` | ۱٬۹۴۲ | ۱٬۹۷۹ |
+| آشنایی قم ج ۱ | 100084 | `ashnayi` | ۸۲۹ | ۸۵۳ |
+| حقوق تهران ج ۱ | 100057 | `tehran_adabiyat` | ۹۱۸ | ۹۳۸ |
+
+- **بی متن می‌ماند:** ملی ج ۶، شماره‌های ۳۰۶۴ تا ۳۰۸۳ (ارجاع به ص ۸۶۴ تا ۸۷۹، که در برگه‌های سایت نمایه است)؛ نسخه‌های «بدون شماره»؛ و چند شمارۀ ناخوانا.
+- **متن مشترک:** رساله‌های 1900-ع ملی (ص ۵۵۲) در یک بند پیوسته آمده‌اند، پس ۲۹ نسخه وصف کامل مجموعه را دارند.
+- **اجرای دوم هیچ؛ `fahares:reviewed-drift` پاک.** آزمون: `ClosedHeadedAshnayiCatalogueTest`.
+- **فایل‌ها:** `ocr-claude/load/{chalus-imam-sadiq_v01,qazvin-imam-sadiq_v02,masumiye_v01,goharshad_v03,goharshad_v05,navab_v01,namazi-khoy_v01,melli_v06,melli_v10,ashnayi-qom_v01,tehran-hoquq_v01}.jsonl.gz` با md5؛ `sources:import-pages`، سپس `sources:take-texts <منبع> --by-title`.
