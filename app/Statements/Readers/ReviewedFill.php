@@ -42,13 +42,15 @@ final class ReviewedFill
 
     /**
      * @param  list<int>|null  $ids  only these copies (a decision just made, `Decided`); null for every copy with one
-     * @return array{copies: int, attested: int, judged: int, refused: array<int, string>}
+     * @return array{copies: int, attested: int, judged: int, withdrawn: int, refused: array<int, string>}
      */
     public function decisions(bool $dry = false, ?array $ids = null): array
     {
         $tally = ['copies' => 0, 'attested' => 0, 'judged' => 0, 'refused' => []];
         $property = Property::byKey('scribe')->id;
-        foreach (ScribeDecisions::of($ids) as $id => $decision) {
+        $decisions = ScribeDecisions::of($ids);
+        $tally['withdrawn'] = $dry ? 0 : $this->withdrawn($ids, array_keys($decisions));
+        foreach ($decisions as $id => $decision) {
             $copy = Manuscript::query()->find($id);
             if (! $copy) {
                 continue;
@@ -105,6 +107,52 @@ final class ReviewedFill
         }
 
         return $tally;
+    }
+
+    /**
+     * The copies that hold a reviewer's saying or verdict from a decision and have no decision any more (it was rolled
+     * back in the panel, step 14.878): the saying is withdrawn and the verdicts taken back, so the sources speak again.
+     * A verdict given on the panel's review page (`via`) is not a decision of the record's columns and stays.
+     *
+     * @param  list<int>|null  $ids  only these copies; null for every copy
+     * @param  list<int>  $decided  the copies that still have a decision
+     * @return int how many copies
+     */
+    private function withdrawn(?array $ids, array $decided): int
+    {
+        $property = Property::byKey('scribe')->id;
+        $entities = Entity::query()->where('type', Entity::MANUSCRIPT)->whereNull('merged_into_id')
+            ->when($ids !== null, fn ($q) => $q->whereIn('record_id', $ids ?: [0]))
+            ->whereNotIn('record_id', $decided ?: [0])
+            ->where(fn ($q) => $q
+                ->whereIn('id', Attestation::query()->standing()->where('property_id', $property)->where('method', self::MANUAL)->select('subject_entity_id'))
+                // a decision that emptied the scribe left no saying, only the rejection of the source's
+                ->orWhereIn('id', Statement::query()->where('property_id', $property)->whereIn('id', Judgement::query()->where('verdict', Judgement::REJECT)
+                    ->whereNull('via')->whereNotNull('statement_id')->whereNotIn('id', Judgement::query()->whereNotNull('undoes_id')->select('undoes_id'))
+                    ->select('statement_id'))->select('subject_entity_id')))
+            ->get();
+        foreach ($entities as $entity) {
+            DB::transaction(function () use ($entity, $property) {
+                $statements = Statement::query()->where('subject_entity_id', $entity->id)->where('property_id', $property)->pluck('id');
+                $verdicts = Judgement::query()->whereIn('statement_id', $statements)->whereIn('verdict', [Judgement::ACCEPT, Judgement::REJECT, Judgement::ALTERNATIVE])
+                    ->whereNull('via')->whereNotIn('id', Judgement::query()->whereNotNull('undoes_id')->select('undoes_id'))->get()
+                    // the «قول دیگر» of a merged record is the merge's, not the rolled-back decision's
+                    ->reject(fn (Judgement $j) => $j->verdict === Judgement::ALTERNATIVE
+                        && Attestation::query()->where('statement_id', $j->statement_id)->where('method', self::MERGED)->exists());
+                foreach ($verdicts as $judgement) {
+                    $this->gateway->takeBack($judgement, $entity, auth()->id(), 'تصمیم بازبین بازگردانده شد');
+                }
+                foreach (Attestation::query()->standing()->where('property_id', $property)->where('subject_entity_id', $entity->id)
+                    ->where('method', self::MANUAL)->get() as $attestation) {
+                    $this->gateway->retract($attestation);
+                }
+                // the record's columns are the source's again
+                (new RecordFill($this->gateway, $this->reader))->scribes([$entity->record_id]);
+                $this->rebuild->of($entity->fresh());
+            });
+        }
+
+        return $entities->count();
     }
 
     /**
