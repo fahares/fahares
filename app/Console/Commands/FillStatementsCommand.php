@@ -50,7 +50,7 @@ class FillStatementsCommand extends Command
         if ($this->option('reviewed')) {
             $fill = new \App\Statements\Readers\ReviewedFill();
             $refused = [];
-            foreach (['decisions', 'alternatives'] as $part) {
+            foreach (['decisions', 'alternatives', 'readings'] as $part) {
                 $tally = $fill->{$part}($dry);
                 $refused += $tally['refused'];
                 $this->info(($dry ? '[dry run] ' : '') . $part . ': ' . collect($tally)->except('refused')->map(fn ($n, $k) => "{$n} {$k}")->implode(', ')

@@ -190,4 +190,35 @@ class StatementDecidedTest extends TestCase
         $this->assertSame($old->id, $copy->fresh()->scribe_id);
         $this->assertSame([], (new Projector())->differences(Entity::for($copy)));
     }
+
+    public function test_a_suggestion_kept_as_another_opinion_is_in_the_statements_at_once_and_leaves_them_when_adopted(): void
+    {
+        $old = $this->person('کاتب پیشین');
+        $copy = $this->copy(['scribe_id' => $old->id, 'scribe_name' => $old->name]);
+        $this->suggestJson(['type' => SuggestionRegistry::typeKey(Manuscript::class), 'id' => $copy->id, 'kind' => 'field', 'field_name' => 'scribe_name',
+            'suggested_value' => 'عبدالله تفرشی', 'rationale_citation' => 'ترقیمه'])->assertOk();
+        $suggestion = FieldSuggestion::where('suggestable_id', $copy->id)->where('status', 'pending')->latest('id')->firstOrFail();
+
+        $this->actingAs($this->admin)->post("/admin/suggestions/{$suggestion->id}/approve", ['applied_value' => 'عبدالله تفرشی', 'outcome' => 'alternative',
+            'public_note' => 'با سپاس؛ به‌عنوان قول دیگر ثبت شد.'])->assertSessionHasNoErrors();
+
+        // the record is as it was, and the other opinion stands beside it
+        $this->assertSame('alternative', $suggestion->fresh()->standing);
+        $this->assertSame($old->id, $copy->fresh()->scribe_id);
+        $entity = Entity::for($copy);
+        $said = Attestation::query()->standing()->where('method', ReviewedFill::SUGGESTED)->where('subject_entity_id', $entity->id)->sole();
+        $this->assertSame([Attestation::KIND_USER, $suggestion->id], [$said->kind, $said->suggestion_id]);
+        $this->assertSame(Statement::STATUS_ALTERNATIVE, Statement::query()->findOrFail($said->statement_id)->status);
+        $this->assertSame([], (new Projector())->differences($entity));
+
+        // a second reading writes nothing
+        $tally = (new ReviewedFill())->readings();
+        $this->assertSame([0, 0, 0], [$tally['attested'], $tally['judged'], $tally['withdrawn']]);
+
+        // no longer «قول دیگر»: its saying and the verdict on it go
+        $suggestion->fresh()->update(['standing' => 'superseded']);
+        $this->assertSame(0, Attestation::query()->standing()->where('method', ReviewedFill::SUGGESTED)->count());
+        $this->assertSame(0, Statement::query()->where('subject_entity_id', $entity->id)->where('status', Statement::STATUS_ALTERNATIVE)->count());
+        $this->assertSame($old->id, $copy->fresh()->scribe_id);
+    }
 }
