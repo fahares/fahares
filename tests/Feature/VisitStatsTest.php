@@ -595,6 +595,46 @@ class VisitStatsTest extends TestCase
         $this->assertSame([1, 1], $daily(['device' => 'mobile']));
     }
 
+    /** Step 14.903 */
+    public function test_a_click_on_a_download_of_the_open_data_is_counted_once_an_opening(): void
+    {
+        GeoCountry::fake(fn () => 'IR');
+        $open = function (string $url) {
+            $response = $this->flushHeaders()->withServerVariables(['REMOTE_ADDR' => self::IP])->withHeaders(self::BROWSER)->get($url)->assertOk();
+
+            return [$this->tag($response), $response];
+        };
+        $click = fn (array $tag, string $item, array $more = [], array $headers = []) => $this->flushHeaders()->withServerVariables(['REMOTE_ADDR' => self::IP])
+            ->withHeaders($headers + self::BROWSER)->post($tag['url'], ['v' => $tag['v'], 'f' => $item] + $more)->assertNoContent();
+
+        [$first, $page] = $open(route('open-data'));
+        foreach (['github', 'zenodo', ...array_keys(config('open-data.files'))] as $item) {
+            $page->assertSee('data-download="' . $item . '"', false);
+        }
+        $reader = ['i' => '0123456789abcdef'];
+        $click($first, 'csv', $reader);
+        $click($first, 'csv', $reader);
+        $click($first, 'sqlite', $reader);
+        $click($first, 'github', $reader);
+        // The same browser on another opening of the page
+        $click($open(route('open-data'))[0], 'csv', $reader);
+        // No such file, a bad tag, a crawler, and the tag of another page
+        $click($first, 'exe');
+        $click(['v' => $first['v'] . '0'] + $first, 'jsonl');
+        $click($first, 'jsonl', [], ['User-Agent' => 'Mozilla/5.0 (compatible; bingbot/2.0)']);
+        $click($open(route('about'))[0], 'jsonl');
+
+        $this->assertSame(['csv', 'csv', 'github', 'sqlite'], DB::table('download_clicks')->orderBy('item')->pluck('item')->all());
+        $this->assertSame([config('open-data.release'), 'IR', $reader['i']], array_values((array) DB::table('download_clicks')->select('release', 'country', 'reader')->first()));
+        $this->assertSame('', $this->noted(), 'a click is no view');
+
+        $admin = User::create(['name' => 'مدیر دانلود', 'email' => 'visit-downloads@fahares.net', 'password' => 'password123', 'role' => 'admin']);
+        foreach ([['tab' => 'content'], ['page' => 'page|open-data']] as $query) {
+            $this->actingAs($admin)->get(route('admin.visit-stats.index', $query))->assertOk()
+                ->assertSee('۳ کلیک روی پرونده‌ها، از حدود ۱ نفر')->assertSeeInOrder(['کلیک روی هر پیوند', 'CSV', 'کشور دانلودکنندگان', 'ایران']);
+        }
+    }
+
     public function test_the_workbook_holds_the_tables(): void
     {
         $library = $this->library();

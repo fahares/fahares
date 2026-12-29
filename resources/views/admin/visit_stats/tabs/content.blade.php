@@ -34,4 +34,5 @@
         </section>
     @endforeach
 </div>
+@if($downloads && $downloads['itemBars'])<x-admin.visits.downloads :downloads="$downloads" />@endif
 @if(! $top)<p class="py-10 text-center text-muted">در این بازه بازدیدی ثبت نشده است.</p>@endif
