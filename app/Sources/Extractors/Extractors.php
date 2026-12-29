@@ -23,6 +23,7 @@ class Extractors
         'numbered_works' => NumberedWorkCatalogueExtractor::class,
         'razavi' => RazaviCatalogueExtractor::class,
         'sepahsalar' => SepahsalarCatalogueExtractor::class,
+        'nashriyye' => NashriyyeCatalogueExtractor::class,
     ];
 
     /** @var array<int, array<int, string>> source_volumes.id => its pages, read once a request */
@@ -57,7 +58,7 @@ class Extractors
             return null;
         }
         $samePlace = $page === $entry->text_page && $entry->text_status !== SourceEntry::TEXT_STALE;
-        $hints = ['strict_part' => $strictPart ?? (string) $shelfmark !== (string) $own, 'title' => fn () => $entry->citable?->work?->primary_title]
+        $hints = ['strict_part' => $strictPart ?? (string) $shelfmark !== (string) $own, 'title' => fn () => $entry->citable?->work?->primary_title, 'cited' => (int) $entry->getOriginal('page_start')]
             + ($samePlace ? ['entry_number' => $entry->entry_number, 'shelfmark_page' => $entry->shelfmark_page] : []);
 
         return $extractor->extract(self::pages($entry->source_volume_id), (string) $shelfmark, $page, $hints);
