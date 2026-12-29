@@ -5516,6 +5516,14 @@
    "facsimile_code": "mosul-awqaf",
    "page_first": 1,
    "page_last": 487,
+   "catalogers": [
+    {
+     "slug": "سالم-عبدالرزاق-احمد",
+     "name": "سالم عبدالرزاق احمد",
+     "name_ar": "سالم عبد الرزاق أحمد",
+     "role": "cataloger"
+    }
+   ],
    "metadata": {
     "facsimile": {
      "files": [
@@ -5533,6 +5541,14 @@
    "facsimile_code": "mosul-awqaf",
    "page_first": 1,
    "page_last": 356,
+   "catalogers": [
+    {
+     "slug": "سالم-عبدالرزاق-احمد",
+     "name": "سالم عبدالرزاق احمد",
+     "name_ar": "سالم عبد الرزاق أحمد",
+     "role": "cataloger"
+    }
+   ],
    "metadata": {
     "facsimile": {
      "files": [
@@ -5550,6 +5566,14 @@
    "facsimile_code": "mosul-awqaf",
    "page_first": 1,
    "page_last": 352,
+   "catalogers": [
+    {
+     "slug": "سالم-عبدالرزاق-احمد",
+     "name": "سالم عبدالرزاق احمد",
+     "name_ar": "سالم عبد الرزاق أحمد",
+     "role": "cataloger"
+    }
+   ],
    "metadata": {
     "facsimile": {
      "files": [
@@ -5567,6 +5591,14 @@
    "facsimile_code": "mosul-awqaf",
    "page_first": 1,
    "page_last": 452,
+   "catalogers": [
+    {
+     "slug": "سالم-عبدالرزاق-احمد",
+     "name": "سالم عبدالرزاق احمد",
+     "name_ar": "سالم عبد الرزاق أحمد",
+     "role": "cataloger"
+    }
+   ],
    "metadata": {
     "facsimile": {
      "files": [
@@ -5584,6 +5616,14 @@
    "facsimile_code": "baghdad-awqaf",
    "page_first": 1,
    "page_last": 798,
+   "catalogers": [
+    {
+     "slug": "عبدالله-الجبوری",
+     "name": "عبدالله الجبوری",
+     "name_ar": "عبد الله الجبوري",
+     "role": "cataloger"
+    }
+   ],
    "metadata": {
     "facsimile": {
      "files": [
@@ -5601,6 +5641,14 @@
    "facsimile_code": "baghdad-awqaf",
    "page_first": 1,
    "page_last": 655,
+   "catalogers": [
+    {
+     "slug": "عبدالله-الجبوری",
+     "name": "عبدالله الجبوری",
+     "name_ar": "عبد الله الجبوري",
+     "role": "cataloger"
+    }
+   ],
    "metadata": {
     "facsimile": {
      "files": [
@@ -5618,6 +5666,14 @@
    "facsimile_code": "baghdad-awqaf",
    "page_first": 1,
    "page_last": 604,
+   "catalogers": [
+    {
+     "slug": "عبدالله-الجبوری",
+     "name": "عبدالله الجبوری",
+     "name_ar": "عبد الله الجبوري",
+     "role": "cataloger"
+    }
+   ],
    "metadata": {
     "facsimile": {
      "files": [

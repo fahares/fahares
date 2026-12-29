@@ -1,0 +1,365 @@
+{
+ "volumes": [
+  {
+   "library_slug": "iq-najaf-kashif-al-ghita-foundation",
+   "volume_number": 1,
+   "facsimile_code": "kashif-dalil",
+   "page_first": 1,
+   "page_last": 460,
+   "publication_year": "۲۰۱۳",
+   "publisher": "مؤسسة کاشف الغطاء العامة، نجف",
+   "edition_label": "ویراست پنجم",
+   "create": {
+    "title": "دلیل مخطوطات مؤسسة کاشف الغطاء العامة - جلد 1"
+   },
+   "source": {
+    "code": "kashif-dalil",
+    "short_name": "دلیل کاشف الغطاء",
+    "language": "ar",
+    "publisher": "مؤسسة کاشف الغطاء العامة",
+    "publication_place": "نجف",
+    "description": "فهرست نام‌گوی نسخه‌های خطی مؤسسۀ کاشف الغطاء در نجف، به ترتیب الفبا، با شمارۀ نسخه."
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "docibox/دليل مخطوطات موسسه کاشف الغطاء العامة - الاول - 2013 [1286539].pdf"
+     ],
+     "step": "14.905",
+     "note": "برگ = صفحه + ۱"
+    }
+   }
+  },
+  {
+   "library_slug": "iq-karbala-rawda-husayniyya",
+   "volume_number": 4,
+   "facsimile_code": "makhtutat-karbala",
+   "page_first": 1,
+   "page_last": 531,
+   "publication_year": "۱۳۹۲",
+   "publisher": "کتابخانۀ تخصصی تاریخ اسلام و ایران، قم",
+   "create": {
+    "title": "مخطوطات کربلاء - جلد 4"
+   },
+   "source": {
+    "code": "makhtutat-karbala",
+    "short_name": "مخطوطات کربلاء",
+    "language": "ar",
+    "publisher": "کتابخانۀ تخصصی تاریخ اسلام و ایران",
+    "publication_place": "قم",
+    "description": "فهرست نسخه‌های خطی کتابخانه‌های کربلا؛ جلد ۴ دربارۀ کتابخانۀ روضۀ حسینی است."
+   },
+   "catalogers": [
+    {
+     "slug": "سلمان-هادی-آل-طعمه",
+     "name": "سلمان هادی آل طعمه",
+     "name_ar": "سلمان هادي آل طعمة",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "docibox/مخطوطات کربلاء  فهرس مخطوطات مکتبه الروضه الحسينيه المقدسه - 4 - 1392 [1232084].pdf"
+     ],
+     "step": "14.905",
+     "note": "برگ = صفحه + ۱"
+    }
+   }
+  },
+  {
+   "library_slug": "iq-karbala-muhammad-baqir-tabatabai",
+   "volume_number": 1,
+   "facsimile_code": "tabatabai-karbala",
+   "page_first": 1,
+   "page_last": 288,
+   "publication_year": "۱۹۸۵",
+   "publisher": "معهد المخطوطات العربیة، کویت",
+   "create": {
+    "title": "مخطوطات السید محمد باقر الطباطبائی فی کربلاء"
+   },
+   "source": {
+    "code": "tabatabai-karbala",
+    "short_name": "مخطوطات طباطبائی، کربلا",
+    "language": "ar",
+    "publisher": "معهد المخطوطات العربیة",
+    "publication_place": "کویت",
+    "description": "فهرست نسخه‌های خطی کتابخانۀ سید محمدباقر طباطبائی در کربلا."
+   },
+   "catalogers": [
+    {
+     "slug": "سلمان-هادی-آل-طعمه",
+     "name": "سلمان هادی آل طعمه",
+     "name_ar": "سلمان هادي آل طعمة",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "docibox/مخطوطات السيد محمد باقر الطباطبائي في کربلاء - 1985 [1231173].pdf"
+     ],
+     "step": "14.905",
+     "note": "برگ = صفحه + ۳"
+    }
+   }
+  },
+  {
+   "library_slug": "iq-baghdad-dar-al-makhtutat",
+   "volume_number": 1,
+   "facsimile_code": "falak-iraq",
+   "page_first": 1,
+   "page_last": 336,
+   "publication_year": "۱۹۸۲",
+   "publisher": "دار الرشید للنشر، بغداد",
+   "create": {
+    "title": "مخطوطات الفلک والتنجیم فی مکتبة المتحف العراقی"
+   },
+   "source": {
+    "code": "falak-iraq",
+    "short_name": "نجوم موزۀ عراق",
+    "language": "ar",
+    "publisher": "دار الرشید للنشر",
+    "publication_place": "بغداد",
+    "description": "فهرست نسخه‌های خطی نجوم و احکام نجوم کتابخانۀ موزۀ عراق در بغداد، که اکنون در دار المخطوطات است."
+   },
+   "catalogers": [
+    {
+     "slug": "اسامه-ناصر-النقشبندی",
+     "name": "اسامه ناصر النقشبندی",
+     "name_ar": "أسامة ناصر النقشبندي",
+     "role": "cataloger"
+    },
+    {
+     "slug": "ظمیاء-محمد-عباس",
+     "name": "ظمیاء محمد عباس",
+     "name_ar": "ظمياء محمد عباس",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "docibox/مخطوطات الفلک و التنجيم فی مکتبه المتحف العراقی - 1982 [1122640].pdf"
+     ],
+     "step": "14.905",
+     "note": "برگ = صفحه + ۲"
+    }
+   }
+  },
+  {
+   "library_slug": "iq-najaf-imam-khoei",
+   "volume_number": 1,
+   "facsimile_code": "khoei-najaf",
+   "page_first": 1,
+   "page_last": 728,
+   "publication_year": "۲۰۱۰",
+   "publisher": "مکتبة ودار مخطوطات العتبة العباسیة المقدسة، کربلا",
+   "create": {
+    "title": "فهرس مخطوطات مکتبة الإمام الخوئی فی النجف الأشرف - جلد 1"
+   },
+   "source": {
+    "code": "khoei-najaf",
+    "short_name": "مکتبة الإمام الخوئی، نجف",
+    "language": "ar",
+    "publisher": "مکتبة ودار مخطوطات العتبة العباسیة المقدسة",
+    "publication_place": "کربلا",
+    "description": "فهرست نسخه‌های خطی کتابخانۀ امام خوئی در نجف."
+   },
+   "catalogers": [
+    {
+     "slug": "احمد-علی-مجید-الحلی",
+     "name": "احمد علی مجید الحلی",
+     "name_ar": "أحمد علي مجيد الحلي",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "docibox/فهرس مخطوطات مکتبه الامام الخوئی فی النجف الاشرف - الاول - 2010 [1324811].pdf"
+     ],
+     "step": "14.905",
+     "note": "برگ = صفحه؛ تاریخ شناسنامه ۲۰۱۰ است و تاریخ مقدمه ۲۰۱۳"
+    }
+   }
+  },
+  {
+   "library_slug": "iq-najaf-imam-khoei",
+   "volume_number": 1,
+   "facsimile_code": "dar-ilm-najaf",
+   "page_first": 1,
+   "page_last": 176,
+   "publication_year": "۱۳۸۶",
+   "publisher": "مجمع ذخائر اسلامی، قم",
+   "create": {
+    "title": "فهرست نسخه‌های خطی کتابخانۀ دار العلم آیت الله العظمی خوئی (نجف اشرف، عراق)"
+   },
+   "source": {
+    "code": "dar-ilm-najaf",
+    "short_name": "دار العلم خوئی، نجف",
+    "language": "fa",
+    "publisher": "مجمع ذخائر اسلامی",
+    "publication_place": "قم",
+    "description": "فهرست نسخه‌های خطی کتابخانۀ مدرسۀ دار العلم آیت الله خوئی در نجف؛ شمارۀ ۴۹ مجموعۀ «معرفی میراث مخطوط»."
+   },
+   "catalogers": [
+    {
+     "slug": "سید-جعفر-حسینی-اشکوری",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "docibox/معرفي ميراث مخطوط فهرست نسخه هاي خطي کتابخانه دارالعلم آيت الله العظمي خوئي(نجف اشرف-عراق) - جلد چهل و نه - 1386 [1203622].pdf"
+     ],
+     "step": "14.905",
+     "note": "برگ = صفحه + ۳"
+    }
+   }
+  },
+  {
+   "library_slug": "iq-baghdad-qasim-al-rajab",
+   "volume_number": 1,
+   "facsimile_code": "rajab-baghdad",
+   "page_first": 3,
+   "page_last": 29,
+   "publication_year": "۱۹۶۵",
+   "create": {
+    "title": "فهرست المخطوطات العربیة فی خزانة قاسم محمد الرجب ببغداد - جلد 1"
+   },
+   "source": {
+    "code": "rajab-baghdad",
+    "short_name": "خزانۀ قاسم محمد الرجب",
+    "language": "ar",
+    "publisher": null,
+    "publication_place": "بغداد",
+    "description": "فهرست نسخه‌های خطی عربی خزانۀ قاسم محمد الرجب در بغداد، در سه بخش (۱۹۶۵–۱۹۷۱)."
+   },
+   "catalogers": [
+    {
+     "slug": "کورکیس-عواد",
+     "name": "کورکیس عواد",
+     "name_ar": "كوركيس عواد",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "iraq/first-hand/files/archive/فهرست المخطوطات العربية في خزانة قاسم محمد الرجب ببغداد- كوركيس عواد.pdf"
+     ],
+     "step": "14.905",
+     "note": "اسکن چاپ مجله است با ص ۱۶۵ تا ۱۹۱؛ شمارۀ تصویرها شمارۀ چاپ جداگانه است که به آن ارجاع می‌دهند (صفحۀ مجله − ۱۶۲)"
+    }
+   }
+  },
+  {
+   "library_slug": "iq-baghdad-qasim-al-rajab",
+   "volume_number": 3,
+   "facsimile_code": "rajab-baghdad",
+   "page_first": 3,
+   "page_last": 30,
+   "publication_year": "۱۹۷۱",
+   "publisher": "مطابع لبنان، بیروت",
+   "create": {
+    "title": "فهرست المخطوطات العربیة فی خزانة قاسم محمد الرجب ببغداد - جلد 3"
+   },
+   "source": {
+    "code": "rajab-baghdad",
+    "short_name": "خزانۀ قاسم محمد الرجب",
+    "language": "ar",
+    "publisher": null,
+    "publication_place": "بغداد",
+    "description": "فهرست نسخه‌های خطی عربی خزانۀ قاسم محمد الرجب در بغداد، در سه بخش (۱۹۶۵–۱۹۷۱)."
+   },
+   "catalogers": [
+    {
+     "slug": "کورکیس-عواد",
+     "name": "کورکیس عواد",
+     "name_ar": "كوركيس عواد",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "docibox/فهرست المخطوطات العربيه في خزانه قاسم محمد الرجب ببغداد - الثالث - 1971 [1135467].pdf"
+     ],
+     "leaf_maps": [
+      "rajab-baghdad/v03.map.json"
+     ],
+     "step": "14.905",
+     "note": "برگ = صفحه − ۱؛ ص ۴ و ۲۹ سفید است و در اسکن نیست"
+    }
+   }
+  },
+  {
+   "library_slug": "iq-najaf-muhammad-al-baghdadi",
+   "volume_number": 1,
+   "facsimile_code": "baghdadi-najaf",
+   "page_first": 1,
+   "page_last": 191,
+   "publication_year": "۱۹۶۴",
+   "publisher": "مطبعة القضاء، نجف",
+   "create": {
+    "title": "مخطوطات مکتبة آیة الله السید محمد البغدادی الحسنی فی النجف الأشرف"
+   },
+   "source": {
+    "code": "baghdadi-najaf",
+    "short_name": "مکتبة البغدادی، نجف",
+    "language": "ar",
+    "publisher": "مطبعة القضاء",
+    "publication_place": "نجف",
+    "description": "معرفی نسخه‌های خطی کتابخانۀ سید محمد بغدادی حسنی در نجف."
+   },
+   "catalogers": [
+    {
+     "slug": "محمدهادی-امینی",
+     "name": "محمدهادی امینی",
+     "name_ar": "محمد هادي الأميني",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "docibox/مخطوطات مکتبه آیه الله السید محمد البغدادی الحسنی فی النجف الاشرف - 1964 [1331842].pdf"
+     ],
+     "step": "14.905",
+     "note": "برگ = صفحه"
+    }
+   }
+  },
+  {
+   "library_slug": "iq-najaf-imam-hakim",
+   "volume_number": 1,
+   "facsimile_code": "nawadir-hakim",
+   "page_first": 1,
+   "page_last": 205,
+   "publication_year": "۱۹۶۲",
+   "publisher": "مطبعة النجف، نجف",
+   "create": {
+    "title": "من نوادر مخطوطات مکتبة آیة الله الحکیم العامة"
+   },
+   "source": {
+    "code": "nawadir-hakim",
+    "short_name": "نوادر مکتبة الحکیم",
+    "language": "ar",
+    "publisher": "مطبعة النجف",
+    "publication_place": "نجف",
+    "description": "معرفی گزیده‌ای از نسخه‌های خطی نفیس کتابخانۀ آیت الله حکیم در نجف، با تصویر برگ‌هایی از آن‌ها."
+   },
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "docibox/من نوادر مخطوطات مکتبه آیه الله الحکیم العامه - 1962 [1331493].pdf"
+     ],
+     "step": "14.905",
+     "note": "برگ = صفحه + ۱؛ از ص ۱۵۹ به بعد لوحه‌های بی‌شماره است"
+    }
+   }
+  }
+ ]
+}

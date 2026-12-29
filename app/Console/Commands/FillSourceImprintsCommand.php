@@ -19,6 +19,8 @@ use Illuminate\Support\Facades\DB;
  * Each field named in the file is set to its value, and null clears it (a volume's «مخطوط» that hid the source's year).
  * `metadata` is merged key by key: a journal's `periodical` flag and each issue's `articles` (first page, title,
  * author, «تحقيق» role), which SourceReference cites a journal's page by; other keys stay as they are.
+ * Only the registry (sources, source_volumes) is written, not catalog_volumes: SourceEntrySync::syncVolume and
+ * sources:backfill leave what the registry holds alone (step 14.912).
  * A field already holding the value is left alone, so a run can be repeated. Without --apply it only reports.
  */
 class FillSourceImprintsCommand extends Command

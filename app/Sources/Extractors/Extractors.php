@@ -34,6 +34,9 @@ class Extractors
         'dairat' => DairatCatalogueExtractor::class,
         'tehran_adabiyat' => TehranAdabiyatCatalogueExtractor::class,
         'rasht_hamedan' => RashtHamedanCatalogueExtractor::class,
+        'closed_shelfmarks' => ClosedShelfmarkCatalogueExtractor::class,
+        'headed_copies' => HeadedCopyCatalogueExtractor::class,
+        'ashnayi' => AshnayiCatalogueExtractor::class,
     ];
 
     /** @var array<int, array<int, string>> source_volumes.id => its pages, read once a request */

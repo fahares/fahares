@@ -424,6 +424,8 @@ class SuggestionController extends Controller
         $validated = $request->validate([
             'keep' => 'nullable|in:target,source',
             'fields' => 'nullable|array',
+            'keep_place' => 'nullable|boolean',
+            'place_note' => 'nullable|string|max:500',
             'admin_notes' => 'nullable|string|max:1000',
             'public_note' => 'nullable|string|max:2000',
         ]);
@@ -474,10 +476,13 @@ class SuggestionController extends Controller
                     $fields = (array) $request->input('fields.' . ($validated['keep'] ?? 'target'), []);
                     // One copy described in two catalogues, under the library it left and the one it is in now (step
                     // 14.713): the removed record's place stays on the kept one as a former location
+                    // The suggestion says so (payload keep_place), or the reviewer does at the approval (step 14.910)
                     $former = null;
-                    if ($source instanceof Manuscript && ! empty($suggestion->payload['keep_place']) && $source->is($record)
+                    $keepPlace = array_key_exists('keep_place', $validated) && $validated['keep_place'] !== null
+                        ? (bool) $validated['keep_place'] : ! empty($suggestion->payload['keep_place']);
+                    if ($source instanceof Manuscript && $keepPlace && $source->is($record)
                         && (int) $source->library_id !== (int) $kept->library_id) {
-                        $former = \App\Support\FormerLocation::of($source, $suggestion->payload['place_note'] ?? null);
+                        $former = \App\Support\FormerLocation::of($source, trim((string) ($validated['place_note'] ?? '')) ?: ($suggestion->payload['place_note'] ?? null));
                         \App\Support\FormerLocation::add($kept, $former);
                         $kept->save();
                     }
@@ -1362,6 +1367,23 @@ class SuggestionController extends Controller
     {
         abort_unless($suggestion->status === 'pending', 409, 'فقط پیشنهاد در انتظار داوری را می‌توان تبدیل کرد.');
         $this->guardRevision($request, $suggestion);
+
+        return $this->compose($request, $suggestion);
+    }
+
+    /**
+     * A suggestion the reviewer writes with no other one behind it (step 14.910): what the reviewer found while
+     * checking the data, put in the queue to be decided like any other, with the same fields as a conversion. It has
+     * no submitter; its credit is `credit_name`, or the site's.
+     */
+    public function raise(Request $request)
+    {
+        return $this->compose($request, null);
+    }
+
+    /** Builds a suggestion from the convert form's fields: out of $suggestion, or, with none, as the reviewer's own. */
+    private function compose(Request $request, ?FieldSuggestion $suggestion)
+    {
         $validated = $request->validate([
             'kind' => ['required', Rule::in(SuggestionRegistry::KINDS)],
             'target_type' => ['required_unless:kind,feedback', 'nullable', Rule::in(array_keys(SuggestionRegistry::TYPES))],
@@ -1379,7 +1401,10 @@ class SuggestionController extends Controller
             'note' => 'nullable|array',
             'clear' => 'nullable|boolean',
             'close_original' => 'nullable|boolean',
+            'credit_name' => 'nullable|string|max:120',
         ]);
+        // what ties the new suggestion to its origin: the one it was made from, or the reviewer who wrote it
+        $origin = $suggestion ? ['derived_from' => $suggestion->id] : ['opened_by' => auth()->id()];
 
         $value = trim(str_replace(["\r\n", "\r"], "\n", (string) ($validated['suggested_value'] ?? '')));
         $record = null;
@@ -1392,14 +1417,14 @@ class SuggestionController extends Controller
                 return back()->withInput()->withErrors(['suggested_value' => 'متن بازخورد را بنویسید.']);
             }
             $attributes = ['field_name' => $validated['field_name'], 'suggested_value' => $value, 'current_value' => null,
-                'payload' => array_intersect_key($suggestion->kind === 'feedback' ? (array) $suggestion->payload : [], array_flip(['url', 'title'])) + ['derived_from' => $suggestion->id]];
+                'payload' => array_intersect_key($suggestion?->kind === 'feedback' ? (array) $suggestion->payload : [], array_flip(['url', 'title'])) + $origin];
         } else {
             $type = $validated['target_type'];
             $record = self::convertTarget($suggestion, $type, (string) ($validated['target_ref'] ?? ''));
             if (! $record) {
                 return back()->withInput()->withErrors(['target_ref' => 'رکورد مقصد پیدا نشد. پیوند یا شناسۀ فهارس را بنویسید.']);
             }
-            $attributes = ['current_value' => null, 'payload' => ['derived_from' => $suggestion->id]];
+            $attributes = ['current_value' => null, 'payload' => $origin];
         }
 
         try {
@@ -1432,7 +1457,7 @@ class SuggestionController extends Controller
                         return back()->withInput()->withErrors(['field_name' => 'این نوع یادداشت برای رکورد مقصد تعریف نشده است.']);
                     }
                     $values = NoteTypes::clean($validated['field_name'], (array) ($validated['note'] ?? []));
-                    $attributes = ['field_name' => $validated['field_name'], 'suggested_value' => NoteTypes::summary($validated['field_name'], $values), 'current_value' => null, 'payload' => $values + ['derived_from' => $suggestion->id]];
+                    $attributes = ['field_name' => $validated['field_name'], 'suggested_value' => NoteTypes::summary($validated['field_name'], $values), 'current_value' => null, 'payload' => $values + $origin];
                     break;
                 case 'relation':
                     // The other record of the relation: a pasted link, an id, or one picked from the lookup
@@ -1443,7 +1468,7 @@ class SuggestionController extends Controller
                         return back()->withInput()->withErrors(['relation_target' => 'پیوند یا شناسۀ رکورد مقصد خوانا نیست.']);
                     }
                     ['relation' => $relation, 'payload' => $payload] = RelationInput::validate($type, $record, ['target_id' => $otherId, 'suggested_value' => $value] + $validated);
-                    $attributes = ['field_name' => $relation['key'], 'suggested_value' => $value !== '' ? $value : $relation['label'], 'current_value' => null, 'payload' => $payload + ['derived_from' => $suggestion->id]];
+                    $attributes = ['field_name' => $relation['key'], 'suggested_value' => $value !== '' ? $value : $relation['label'], 'current_value' => null, 'payload' => $payload + $origin];
                     break;
                 default:
                     if ($value === '') {
@@ -1460,16 +1485,22 @@ class SuggestionController extends Controller
             'suggestable_id' => $record?->id,
             'kind' => $validated['kind'],
             'rationale_citation' => trim($validated['rationale_citation'] ?? '') ?: null,
-            'user_id' => $suggestion->user_id,
-            'guest_name' => $suggestion->guest_name,
-            'guest_email' => $suggestion->guest_email,
-            'credit_name' => $suggestion->credit_name,
-            'notify_submitter' => $suggestion->notify_submitter,
+            'user_id' => $suggestion?->user_id,
+            'guest_name' => $suggestion?->guest_name,
+            'guest_email' => $suggestion?->guest_email,
+            'credit_name' => $suggestion ? $suggestion->credit_name : (trim((string) ($validated['credit_name'] ?? '')) ?: 'فهارس'),
+            'notify_submitter' => $suggestion ? $suggestion->notify_submitter : false,
             'status' => 'pending',
         ]);
         // The contribution keeps its own date
-        $derived->created_at = $suggestion->created_at;
+        if ($suggestion) {
+            $derived->created_at = $suggestion->created_at;
+        }
         $derived->save();
+
+        if (! $suggestion) {
+            return redirect()->route('admin.suggestions.show', $derived)->with('success', "پیشنهاد #{$derived->id} ساخته شد و در انتظار داوری است.");
+        }
 
         $resolution = $suggestion->resolution ?? [];
         $resolution['converted_to'] = array_values(array_unique(array_merge($resolution['converted_to'] ?? [], [$derived->id])));
@@ -1502,14 +1533,15 @@ class SuggestionController extends Controller
     public function discardDerived(Request $request, FieldSuggestion $suggestion)
     {
         $sourceId = $suggestion->payload['derived_from'] ?? null;
-        abort_unless($sourceId, 422, 'فقط پیشنهادی را که داور از روی پیشنهاد دیگری ساخته می‌توان پس گرفت.');
+        // one the reviewer wrote with nothing behind it (raise) is taken back the same way
+        abort_unless($sourceId || ! empty($suggestion->payload['opened_by']), 422, 'فقط پیشنهادی را که داور خود ساخته می‌توان پس گرفت.');
         abort_unless($suggestion->status === 'pending', 409, 'فقط پیشنهاد در انتظار داوری را می‌توان پس گرفت.');
         abort_if(! empty($suggestion->resolution['converted_to']), 409, 'از روی این پیشنهاد پیشنهاد دیگری ساخته شده است.');
         abort_if((bool) $suggestion->thread?->messages()->exists(), 409, 'این پیشنهاد گفت‌وگو دارد و پس گرفته نمی‌شود.');
 
         $reopened = false;
         DB::transaction(function () use ($request, $suggestion, $sourceId, &$reopened) {
-            if ($source = FieldSuggestion::find($sourceId)) {
+            if ($sourceId && ($source = FieldSuggestion::find($sourceId))) {
                 $resolution = $source->resolution ?? [];
                 $left = array_values(array_diff($resolution['converted_to'] ?? [], [$suggestion->id]));
                 $resolution['converted_to'] = $left;
@@ -1523,23 +1555,27 @@ class SuggestionController extends Controller
                 'auditable_id' => $suggestion->id,
                 'action' => 'discard',
                 'old_values' => $suggestion->only(['suggestable_type', 'suggestable_id', 'kind', 'field_name', 'suggested_value', 'rationale_citation', 'payload']),
-                'new_values' => ['derived_from' => $sourceId],
+                'new_values' => array_filter(['derived_from' => $sourceId, 'opened_by' => $suggestion->payload['opened_by'] ?? null]),
                 'ip_address' => $request->ip(),
             ]);
             $suggestion->thread?->delete();
             $suggestion->delete();
         });
 
+        if (! $sourceId) {
+            return redirect()->route('admin.suggestions.index')->with('success', "پیشنهاد #{$suggestion->id} پس گرفته شد.");
+        }
+
         return redirect()->route('admin.suggestions.show', $sourceId)
             ->with('success', "پیشنهاد #{$suggestion->id} پس گرفته شد" . ($reopened ? ' و این پیشنهاد دوباره در انتظار داوری است.' : '.'));
     }
 
     /** The record a conversion lands on: the suggestion's own when no other is named, else a pasted link or id. */
-    private static function convertTarget(FieldSuggestion $suggestion, string $type, string $ref)
+    private static function convertTarget(?FieldSuggestion $suggestion, string $type, string $ref)
     {
         $class = SuggestionRegistry::modelClass($type);
         $ref = trim($ref);
-        $id = $ref === '' && $suggestion->suggestable_type === $class ? $suggestion->suggestable_id : self::recordId($type, $ref);
+        $id = $ref === '' && $suggestion?->suggestable_type === $class ? $suggestion->suggestable_id : self::recordId($type, $ref);
 
         return $id ? $class::find($id) : null;
     }

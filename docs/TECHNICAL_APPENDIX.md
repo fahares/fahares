@@ -20371,6 +20371,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرای تولید (`run/go.sh`):** `prepare`، `dry 1-16`، `import 1-4` تا `13-16`، و `undo` وارون. md5 داده در ظرف سنجیده می‌شود (`md5sum -c -s`؛ BusyBox گزینۀ `--quiet` ندارد) و پس از هر دسته اجرای خشک باید همه را `unchanged` بگوید. با `statements:nightly` (۰۱:۱۰ تهران) هم‌زمان نشود: در تمرین با بن‌بست قفل ایستاد.
 - **نمایه:** جلد ۱۶ با Meilisearch جدا: ۴٬۶۵۲ نسخه و ۱٬۸۶۴ اثر، ورود ۶ تا ۷ دقیقه؛ پس از `--undo` ۰ نسخه و تنها ۵۹۶ اثر پیشین.
 - **آزمون:** `ImportUnionCatalogueTest`.
+
 ### گام ۱۴.۸۹۶: `vaziri`، `majlis_brief` و `tehran_ilahiyat`
 - **وزیری ([VaziriCatalogueExtractor](../app/Sources/Extractors/VaziriCatalogueExtractor.php)، `catalogue-0f74587b2c7c`، منبع ۱۰۰۰۲۶):** شمارۀ نسخه در پنج جلد پیاپی است و تنها در یک سطر می‌آید؛ بلندترین دنبالۀ افزایندۀ شماره‌ها گرفته می‌شود، با برگشت برگ جابه‌جاصحافی‌شده و غلط چاپی میان دو شمارۀ کناری («۱۴۵۲» میان ۱۲۵۳ و ۱۲۵۵ = ۱۲۵۴). در ج ۱ و ۲ اثر پیش از شرح نسخه است و در ج ۳ تا ۵ پس از «شمارۀ عمومی …». «همان کتاب» و نسخۀ بی‌عنوان عنوان اثر بالای خود را می‌گیرد. مدخل آخر (۳۹۵۰) در «پایان نسخه‌های خطی» تمام می‌شود، وگرنه نمایه‌های کتاب (۱۸۹ هزار نویسه) را می‌گرفت.
 - **مختصر مجلس ([BriefMajlisCatalogueExtractor](../app/Sources/Extractors/BriefMajlisCatalogueExtractor.php)، `catalogue-c799cf2caeda`، منبع ۱۰۰۰۵۰):** اثر با سطر «(موضوع - زبان)» شناخته می‌شود و هر نسخه سطر «[۱۳۷۲] ش ۸۹۴۴/۱ …» زیر آن است؛ «ط» (طباطبایی) و «س» از شمارۀ بی‌حرف جداست.
@@ -20419,6 +20420,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پوشش ۴٬۱۸۱ نسخه:** تاریخ ۴٬۰۷۶، آغاز ۳٬۲۹۹، اندازه ۱٬۱۸۰، برگ ۱٬۰۵۷، سطر ۱٬۰۴۲، انجام ۸۰۶، کاغذ ۶۹۲، خط ۵۴۹، کاتب ۵۴۴. برگ و اندازه بسیار کمتر از مرحلۀ فارسی است، چون رکوردهای بیشتر این نسخه‌ها آن‌ها را ندارد.
 - **وارسی تولید (فقط خواندنی):** هر ۱٬۶۹۴ نامک اثر هست و تنها شمارۀ تکراری همان 746H است.
 - **تمرین روی کپی محلی:** ورود ۲۳ دقیقه و یادداشت‌ها ۱٫۵ دقیقه (بی موتور جست‌وجو). اجرای دوم هر دو چیزی را تغییر نداد (۴٬۱۸۱ `unchanged`). یک اجرای نیمه‌کاره (۶۷۸ نسخه) هم با `--undo` کامل پس گرفته شد.
+- **اجرا در تولید (با تأیید کاربر):** ورود و یادداشت‌ها در یک `prod-run`، تا ۰۰:۱۶ بامداد ۹ دی ۱۴۰۵: ۴٬۱۸۰ نسخه، ۱۶٬۹۹۲ یادداشت، `reviewed-drift` بی مورد. کتابخانه اکنون ۵٬۲۹۳ نسخه دارد. پشتیبان کامل روی میزبان: `~/backups/before_step14_900_princeton_20261229_2337.sql.gz`، ۶۶۱٬۷۴۰٬۶۴۷ بایت، `gzip -t` درست، «Dump completed»، ۱۲۲ جدول، md5 `b9f7f89da3ea93a5c5300b52a2749d86`.
+- **خطا: `catalogs:enrich-copies` همۀ فایل‌های یک فهرست را با هم می‌خواهد.** هر نسخۀ همان فهرست که در فایل‌های داده‌شده سطری ندارد پس گرفته می‌شود (`taken back: no line now`). با فایل تنهای عربی، یادداشت‌ها و ستون‌های ۱٬۱۰۳ نسخۀ فارسی گام ۱۴.۸۹۱ برداشته شد. تمرین محلی نشانش نداد، چون `fahares_prod` مرحلۀ فارسی را نداشت. دستور درست، برای ترمیم و همۀ دسته‌های بعد: `catalogs:enrich-copies database/data/catalogue_enrichment/princeton-persian.jsonl.gz database/data/catalogue_enrichment/princeton-arabic1.jsonl.gz`. پیش از هر اجرا `--dry-run` در خود تولید لازم است و `taken back` نباید بیاید (حفاظ آن: گام ۱۴.۹۱۳).
+- **ترمیم در تولید (با تأیید کاربر، ۰۰:۵۵ بامداد ۹ دی ۱۴۰۵):** همان دستور با هر دو فایل: ۱٬۱۰۳ نسخه، ۶٬۰۴۵ یادداشت و همۀ ستون‌های بسته؛ ۴٬۱۸۵ نسخۀ دیگر `unchanged`؛ `reviewed-drift` بی مورد. پس از آن یادداشت‌های هر نسخه با سطرش در فایل سنجیده شد: ۶٬۰۴۵ و ۱۶٬۹۹۲ یادداشت، بی هیچ تفاوت. پشتیبان پیش از ترمیم: `~/backups/before_step14_900_persian_notes_20261230_0018.sql.gz`، ۶۷۱٬۴۵۵٬۱۲۵ بایت، md5 `87625fe05c5330b5784261e6d08ef31c`.
 
 ### گام ۱۴.۹۰۱: `dairat`، `tehran_adabiyat` و `rasht_hamedan`
 - **دائرةالمعارف ([DairatCatalogueExtractor](../app/Sources/Extractors/DairatCatalogueExtractor.php)؛ خطی `catalogue-33a15e7808c5` منبع ۱۰۰۰۹۰، عکسی `catalogue-e1a7c9ee7712` منبع ۱۰۰۰۹۱):** زیر عنوان هر اثر سطر آوانویسی لاتین است و زیر آن نسخه‌ها با شمارۀ خود: «(۲)۲۷۴، …» رسالۀ ۲ شمارۀ ۲۷۴ است، «۷۰۴(۱۰)» هم همان ترتیب را وارونه دارد. شمارۀ «عکسی» در فهرست خطی یافته نمی‌شود، تا نسخۀ فهرست دیگر متن نادرست نگیرد.
@@ -20428,6 +20432,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **بی متن می‌ماند:** رشت و همدان، حدود ۷۴۰ نسخه با صفحۀ پیش از ۱۲۴۲ (بی اسکن) یا بی صفحه؛ و حدود ۷۰ نسخه با شمارۀ «عکسی» که به ج ۱ و ۲ فهرست خطی دائرةالمعارف ارجاع دارند و گویا باید به فهرست عکسی بروند (بررسی نشده).
 - **شمارۀ نادرست در فنخا:** رسالۀ ۱۰، ۲۰ و مانند آن در چند شماره «۱۰۰»، «۲۰۰» نوشته شده است (۱۰۷۰/۱۰۰، ۲۱۰۰/۲۰۰، ۱۹۲۴/۱۰۰، ۱۷۴۰/۱۰۰، ۱۷۸۶/۱۰۰، ۲۱۲۷/۱۰۰، ۴۳۰/۱۰۰، ۱۲۶۷/۱۰۰، ۴۷۰۷/۱۰۰، ۷۷۰۲/۱۰۰). خواننده رسالۀ درست را می‌یابد؛ شمارۀ رکورد دست نخورد.
 - **فایل‌ها و دستورهای پروداکشن:** `ocr-claude/load/{dairat_v01…v03,dairat-akasi_v01…v02,tehran-adabiyat_v01…v03,rasht-hamedan_v01}.jsonl.gz` (۴٬۲۲۷ صفحه) با md5؛ `sources:import-pages <کد> <فایل> --volume=N --extractor=<خواننده>` (هر دو فهرست دائرةالمعارف با `dairat`)، سپس `sources:take-texts <منبع> --by-title`.
+- **اجرا در پروداکشن (۹ دی ۱۴۰۵، ۰۰:۱۶ تا ۰۰:۲۹، با تأیید کاربر):** ۳٬۲۳۳، ۲٬۷۱۴، ۲٬۲۷۱ و ۲٬۱۹۳ متن (۱۰٬۴۱۱)؛ اجرای دوم هیچ؛ `fahares:reviewed-drift` پاک. پشتیبان: `step14.901-readers-before-20261229-2359.jsonl.gz`.
+- **فرق با تمرین محلی، دو نسخۀ عکسی:** متن محلی از پیش از آخرین اصلاح خواننده مانده بود. 178/2 (#657355) در پروداکشن وصف خودش را در ص ۲۷۵ گرفت، و 1601/15 (#504719) بی متن ماند؛ چاپ در ص ۱۴۹ این رساله (ص ۱۵۵ تا ۱۶۵ مجموعه) را «(۱۷)۱۶۰۱» نوشته است. نسخۀ محلی با پروداکشن یکی شد.
 - **آزمون:** `DairatAdabiyatRashtCatalogueTest`.
 
 ### گام ۱۴.۹۰۲: منابع دست‌اول معجم المخطوطات العراقية
@@ -20448,6 +20454,39 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **گزارش:** `entries/report.json`؛ هر چه خوانده نشد آنجاست (۱۰ برچسب ناشناخته در متن مدخل‌ها، هیچ شمارۀ جاافتاده).
 - **آزمون:** `tests/test_azhar_cases.py` در `fahares-corpus`.
 
+### گام ۱۴.۹۰۵: ورود فهرست‌های دست‌اول عراق، مرحلۀ ۱
+- **داده:** `catalog_facsimiles_iraq_awqaf.json` (۷ جلد، بی وابستگی) و `catalog_facsimiles_iraq.json` (۱۰ جلد، نیازمند کتابخانه‌های `iq-*`)، هر دو ساختۀ `../fahares-sources/iraq/first-hand/make_facsimiles.py`. از `catalog_facsimiles.json` جدایند تا انتشار دیگری پیش از رسیدن تصویرها ثبتشان نکند.
+- **`catalogs:set-facsimiles`:** جلدی که کتابخانۀ یگانه ندارد (`library_slug` تهی) با `create.title` و `source.code` ساخته می‌شود. اگر منبعی با آن کد هست، جلد به آن می‌پیوندد و منبع خالی `catalogue-…` که hook همان دم ساخته بود پاک می‌شود (موصل ۸ و ۹ به `mosul-awqaf`).
+- **`SourceEntry::viewer()`:** اگر `origin` مدخل در `metadata.facsimile.other_printing_for` جلد باشد، تصویری باز نمی‌شود. موصل ۱ و بغداد ۳: `bibliography`؛ موصل ۷ و ۸: `bibliography`، `catalogue` و `match`.
+- **فهرست‌نگاران:** سالم عبدالرزاق احمد و عبدالله الجبوري به ردیف‌های موصل ۲ تا ۵ و بغداد ۱، ۲ و ۴ در `catalog_facsimiles.json` هم افزوده شد.
+- **نقشۀ برگ‌ها:** `mosul-awqaf/v01`، `v07`، `v08`، `v09.map.json` و `rajab-baghdad/v03.map.json`. فاصلۀ ثابت (برگ = صفحه + n): كاشف الغطاء، كربلاء ۴ و النوادر ۱؛ الفلك ۲؛ الطباطبائي و دار العلم ۳؛ موصل ۶، بغداد ۳، الجلبي، الخوئي و البغدادي ۰.
+- **مجله‌ها (برگ − صفحه):** المورد ۳ و ۴: ۲۲؛ ۵: ۱۱؛ ۹: ۴۱؛ ۲۱: −۲؛ ۳۱: −۹؛ ۳۴ و ۷۸: ۲؛ ۴۴ تا ۴۶، ۶۲، ۶۳، ۶۵ تا ۶۷ و ۷۷: ۱؛ بقیه ۰. معهد المخطوطات ۱: ۳، بقیه ۰. المجمع ۱۵: ۶؛ ۳: −۲۲۴. الذخائر ۶ و ۷: ۱۷۲۷؛ ۴: ۱۰۵۶.
+- **تمرین:** روی `fahares_firsthand` (ساختار `fahares_prod` با منابع، جلدها و کتابخانه‌ها، و ۹ کتابخانۀ `iq-*` ساختگی). پروندۀ نخست: ۳ ساخته، ۴ به‌روز؛ منبع‌ها ۳۰۷ به ۳۰۸؛ اجرای دوم ۷ بی‌تغییر. پروندۀ دوم: بی کتابخانه‌ها می‌ایستد؛ با آن‌ها ۱۰ ساخته و سپس ۱۰ بی‌تغییر. ۹ ارجاع فنخا تصویری باز نمی‌کنند و ۲۷۸ ارجاع جلدهای دیگر مانند پیش باز می‌کنند.
+- **آزمون:** `SetCatalogFacsimilesTest`.
+
+### گام ۱۴.۹۰۷: `closed_shelfmarks`، `headed_copies` و `ashnayi`
+- **شماره در پایان وصف ([ClosedShelfmarkCatalogueExtractor](../app/Sources/Extractors/ClosedShelfmarkCatalogueExtractor.php)):** امام صادق چالوس («[شمارۀ ۴۰۷]»، «[شماره‌های ۲۰۴ تا ۲۱۱ و ۱۶۷]»)، امام صادق قزوین ج ۲ («[شماره ۱۱۱۴/۱]») و آستانۀ قم («(۴ : ۱۳۵-۵۸۴۲)»، که عدد آخر شمارۀ نسخه است). قرآن‌های موزۀ قم تنها «(۱۳۸)» یا «(۲۰۶تا۲۱۰)» دارند و وقف‌نامه زیر آن می‌آید.
+- **شماره بر سر وصف ([HeadedCopyCatalogueExtractor](../app/Sources/Extractors/HeadedCopyCatalogueExtractor.php)):** گوهرشاد ج ۳ و ۵، نواب، نمازی خوی (جلدهای یک اثر: «ش ۲۷۹: از اول کتاب …» با عنوان مشترک) و ملی ج ۶ و ۱۰ («۲۵۵۰/ف (دینی)»، که رساله‌ها گاه تنها با تکرار همان سرشماره می‌آیند).
+- **آشنایی با چند نسخۀ خطی ([AshnayiCatalogueExtractor](../app/Sources/Extractors/AshnayiCatalogueExtractor.php)):** چند فهرست کوتاه پشت هم با شماره‌های مستقل؛ نسخه با صفحۀ ارجاع یافته می‌شود. رساله‌های مجموعه گاه پیش از سطر شماره‌اند («۶۴ - به چند قلم :»).
+- **حقوق تهران:** با `tehran_adabiyat`؛ شمارۀ رساله به حروف («شمارۀ سوم دفتر است») هم خوانده می‌شود. این تغییر یک متن ادبیات تهران ج ۱ (گام ۱۴.۹۰۱) را هم درست کرد: 24/2-ب، «تاریخ طبرستان» (#447245)، که پیش‌تر یک سطر از فهرست نسخه‌های دیگر آن کتاب را می‌گرفت.
+
+| فهرست | منبع | خواننده | متن گرفت | از |
+| :--- | :---: | :--- | ---: | ---: |
+| چالوس ج ۱ | 100106 | `closed_shelfmarks` | ۹۵۹ | ۹۷۰ |
+| قزوین ج ۲ | 100092 | `closed_shelfmarks` | ۸۲۴ | ۸۳۱ |
+| آستانۀ قم ج ۱ | 100107 | `closed_shelfmarks` | ۹۶۸ | ۱٬۰۰۴ |
+| گوهرشاد ج ۳ و ۵ | 100069 | `headed_copies` | ۲٬۰۶۳ | ۲٬۰۷۵ |
+| نواب ج ۱ | 100079 | `headed_copies` | ۱٬۰۱۲ | ۱٬۰۲۰ |
+| نمازی خوی ج ۱ | 100094 | `headed_copies` | ۱٬۱۶۵ | ۱٬۱۷۰ |
+| ملی ج ۶ و ۱۰ | 100038 | `headed_copies` | ۱٬۹۴۲ | ۱٬۹۷۹ |
+| آشنایی قم ج ۱ | 100084 | `ashnayi` | ۸۲۹ | ۸۵۳ |
+| حقوق تهران ج ۱ | 100057 | `tehran_adabiyat` | ۹۱۸ | ۹۳۸ |
+
+- **بی متن می‌ماند:** ملی ج ۶، شماره‌های ۳۰۶۴ تا ۳۰۸۳ (ارجاع به ص ۸۶۴ تا ۸۷۹، که در برگه‌های سایت نمایه است)؛ نسخه‌های «بدون شماره»؛ و چند شمارۀ ناخوانا.
+- **متن مشترک:** رساله‌های 1900-ع ملی (ص ۵۵۲) در یک بند پیوسته آمده‌اند، پس ۲۹ نسخه وصف کامل مجموعه را دارند.
+- **اجرای دوم هیچ؛ `fahares:reviewed-drift` پاک.** آزمون: `ClosedHeadedAshnayiCatalogueTest`.
+- **فایل‌ها:** `ocr-claude/load/{chalus-imam-sadiq_v01,qazvin-imam-sadiq_v02,masumiye_v01,goharshad_v03,goharshad_v05,navab_v01,namazi-khoy_v01,melli_v06,melli_v10,ashnayi-qom_v01,tehran-hoquq_v01}.jsonl.gz` با md5؛ `sources:import-pages`، سپس `sources:take-texts <منبع> --by-title`.
+
 ### گام ۱۴.۹۰۸: تطبیق آثار و مؤلفان الازهر
 - **جا:** `../fahares-sources/azhar/tools/` (ابزار)، `match/` (نتیجه)، `judge/` (دسته‌های داوری). تصمیم نهایی در `match/final.tsv` است: هر عنوان با `decision` برابر `link`، `guess` یا `new`، و `how` که راه آن را می‌گوید.
 - **مؤلف (`authors.py`):** ۶٬۷۹۴ صورت نام. `ref` (ارجاع فهرست به صفحۀ الأعلام یا کحاله که در سایت به شخص پیوند دارد) ۲۶٬۸۲۱ مدخل، `name_death` (نام و سال وفات) ۲٬۴۲۴؛ این دو استوارند و به ۹۵۸ شخص می‌رسند. `name` (۵۹۹) نزدیک ۸۰٪ درست است و استوار شمرده نمی‌شود، `doubt` ۲٬۸۵۰ و `new` ۱۲٬۵۲۴ است. ترتیب نسب سنجیده می‌شود تا پدر و پسر یکی نشوند.
@@ -20458,3 +20497,35 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **نمونه‌های خوانده‌شده:** `title_author` ۵۰ از ۵۰، `title_near` ۴۸ از ۵۰، `ref` ۴۹ از ۵۰، `incipit` ۴۷ از ۵۰ (خطاها بی‌عنوان بودند و به داوری رفتند)، داوری استوار ۵۸ از ۶۰ و در سه دستۀ آخر ۴۰ مورد بی خطای آشکار، حدس نزدیک ۴۰ از ۵۰.
 - **اثر تازه:** ۱۳٬۲۶۳ عنوان؛ ۱۰٬۱۰۰ تای آن مؤلف دارد و در ۹٬۱۶۱ گروه عنوان و مؤلف می‌نشیند، و ۳٬۱۶۳ تا بی‌مؤلف است.
 - **خواننده:** `stray()` در `azhar_pages.py` حرف‌های بی‌پهنایی را که پس از «لا» روی فاصله نوشته شده‌اند کنار می‌گذارد.
+
+### گام ۱۴.۹۰۹: دفترهای ۵۳ تا ۹۶ تراثنا
+- **داده:** `catalog_facsimiles_turathuna.json` و `turathuna_pages_step14_909/turathona-NN.jsonl.gz` (۴٫۷ مگابایت)، ساختۀ `../fahares-sources/turathuna/make_volumes.py` از `text/turathona-NN.jsonl`. شمارۀ جلد، نخستین شمارۀ دفتر است.
+- **سال:** چهار شماره در سال؛ سال مجله = سال هجری − ۱۴۰۵. در متن سایت سال دفترهای ۵۷، ۵۸، ۷۱–۷۲ و ۸۹–۹۰ با شماره‌های کناری نمی‌خواند و از ترتیب گرفته شد.
+- **`metadata.articles`:** از فهرست چاپی صفحه‌های ۲ تا ۴؛ در `catalog_volumes` نوشته می‌شود تا `SourceEntrySync::syncVolume` آن را نگه دارد. این تابع همۀ `metadata` و ناشر و سال جلد را از `catalog_volumes` بازنویسی می‌کند. اجرای آزمایشی `fahares:fill-source-imprints` روی `fahares_prod` ۳۶ جلد و ۱۸ منبع را متفاوت با پروندۀ ۱۴.۳۹۴ نشان می‌دهد (شاید بخشی از آن‌ها تغییر بعدی و درست باشد).
+- **`catalogs:set-facsimiles`:** `facsimile_code` تهی پذیرفته می‌شود. جلد بی‌کتابخانه و بی‌تصویر با عنوان دقیق و شماره پیدا می‌شود و با اجرای بعدی کد تصویر می‌گیرد.
+- **`sources:import-pages`:** برای جلد بی‌تصویر، کد منبع به‌جای `facsimile_code` می‌آید.
+- **تصویر:** `extract_edition_pages.py --offset 2 --width 900 --mupdf`؛ ۶۸: ۲۷۱ صفحه، ۷۱: ۴۳۸ صفحه. صفحه‌های دوستونی «من أنباء التراث» در `config/catalogs.php`: ۶۸ از ۲۵۱ و ۷۱ از ۴۱۹.
+- **ترتیب در پروداکشن:** تصویرهای `turathuna/v68` و `v71`؛ `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_turathuna.json`؛ `sources:import-pages catalogue-cddd31891851 <پرونده> --volume=N` برای ۲۲ دفتر و `sources:import-pages turathuna …` برای ۶۸ و ۷۱؛ `fahares:fill-source-imprints --file=database/data/source_imprints_turathuna.json --apply` (سال منبع).
+- **آزمون:** `SetCatalogFacsimilesTest::test_a_volume_without_images_is_made_takes_its_page_texts_and_later_its_images`.
+
+### گام ۱۴.۹۱۰: `raise` و `keep_place` در داوری
+- **`SuggestionController::compose(Request, ?FieldSuggestion)`:** بدنۀ `convert` به این تابع رفت؛ `convert` پس از وارسی وضعیت و `revision` آن را با پیشنهاد مبدأ صدا می‌زند و `raise` بی آن. بی مبدأ: `payload.opened_by` (شناسۀ داور) به‌جای `derived_from`، `user_id` و نام مهمان تهی، `credit_name` از ورودی یا «فهارس»، `notify_submitter` نادرست، تاریخ ساخت همان لحظه؛ `target_ref` باید رکورد را بگوید.
+- **`discardDerived`:** پیشنهاد دارای `opened_by` را هم پس می‌گیرد (ثبت `discard` در `audit_logs`، بازگشت به فهرست).
+- **`approveRelation`:** ورودی `keep_place` (بولی) و `place_note` (تا ۵۰۰ نویسه)؛ اگر `keep_place` داده شود بر `payload.keep_place` مقدم است، و `place_note` تهی به یادداشت payload برمی‌گردد. شرط‌های پیشین می‌ماند: رکورد حذف‌شونده رکورد خود پیشنهاد باشد و دو کتابخانه یکی نباشند.
+- **`ReviewDesk::ACTIONS`:** `raise` بی شناسۀ پیشنهاد، با مجوز `suggestions.review`. مسیر پنل ندارد؛ فقط از `ReviewDesk` (فرمان و MCP) صدا زده می‌شود.
+
+### گام ۱۴.۹۱۲: `SourceEntrySync::syncVolume` و `sources:backfill`
+- **`syncVolume`:** برای جلدی که در `source_volumes` هست تنها ستون‌های `getDirty()` نوشته می‌شود. رویداد `saved` پیش از `syncOriginal()` می‌آید، پس مدل هنوز تغییرهای همان ذخیره را می‌داند. `metadata` کلید به کلید می‌رود (`changedMetadata`). ذخیره‌ای که ستونی از رجیستری را عوض نکند (مثل `manuscripts_count` در `recountVolumesAndCatalogers`) چیزی نمی‌نویسد.
+- **`sources:backfill`:** برای جلد موجود تنها `source_id` و `edition_of_id` نوشته می‌شود. در منبع‌های پیکربندی و فهرست‌های مشترک، `compiler`، `publisher` و `edition_label` تنها جای خالی را پر می‌کنند؛ `edition_label` خالی وقتی محل یا سال ثبت است خالی می‌ماند. فهرست کتابخانه ناشر و برچسب جلد اول را تنها هنگام ساخته شدن می‌گیرد، و `metadata` آن کلیدهای دیگرش را نگه می‌دارد. عنوان، نام کوتاه، نوع و رتبه مانند پیش بازنویسی می‌شوند.
+- **`fahares:fill-source-imprints`:** تنها رجیستری را می‌نویسد. `catalog_volumes` دست نمی‌خورد، چون `catalogs:set-facsimiles` مقدار آن را با فایل خود می‌سنجد و تغییرش را دوباره به رجیستری می‌برد.
+- **امضای خطا:** `updated_at` جلدهای تراثنا پس از ۱۲ آذر برابر `catalog_volumes.updated_at` بود (`2026-11-24 19:08:46`)، و این را تنها `sources:backfill` کپی می‌کند. رونوشت‌های محلی `fahares_prod_*` با تمرین نشست‌ها عوض شده‌اند، پس پشتیبان‌های میزبان سنجیده شد.
+- **بازگردانی در تولید (پس از انتشار، با اجازۀ کاربر):** پشتیبان `sources` و `source_volumes`، سپس `fahares:fill-source-imprints` (انتظار: ۱۸ منبع، ۳۶ جلد، ۸۳ فیلد)، سپس همان با `--apply`؛ اجرای سوم باید صفر تغییر بدهد.
+- **آزمون:** `FillSourceImprintsTest` (دو آزمون تازه).
+
+### گام ۱۴.۹۱۳: `--take-back` در `catalogs:enrich-copies` و `works:link-decisions`
+- **`catalogs:enrich-copies`:** پیش از نخستین نوشتن، نسخه‌هایی که `metadata.enriched.catalogue` آن‌ها از فهرست‌های فایل‌هاست ولی هیچ سطری نامشان را نمی‌برد شمرده می‌شود (`unnamed()`، `loss()`). خروجی: «would be taken back: N copies the files do not name, with N notes and N fields (…)». بی `--take-back` فرمان با کد ۱ تمام می‌شود و چیزی نمی‌نویسد؛ `--dry-run` هم همان خروجی و کد را دارد.
+- **`--undo`:** پیش از این نسخه‌های بی‌سطر را هم پس می‌گرفت؛ اکنون آن‌ها را «left alone» می‌شمارد و فقط با `--take-back` پس می‌گیرد.
+- **فهرست‌ها:** vHMML، Fihrist و پرینستون همه از همین مسیر می‌گذرند. vHMML و Fihrist یک فایل کامل دارند و خطرشان تنها فایل ساخته‌شدۀ ناقص است؛ حفاظ آن را هم می‌گیرد.
+- **`works:link-decisions`:** همۀ سطرها و رابطه‌های `model` را از نو می‌سنجد، پس فایل بی دورهای پیشین آن‌ها را برمی‌داشت. اکنون می‌ایستد، مگر با `--take-back`.
+- **بی خطر، با خواندن کد:** `catalogs:import-copies --undo` فقط شماره‌های خود فایل را می‌بیند (`ids` از `shelfmarks`). `fahares:import-copy-notes`، `ImportFrontPages`، `RebuildCopies`، `SetCatalogueVolumes`، `ImportVolumeParts` و فرمان‌های `Fix…` فقط رکوردهای نام‌برده در فایل یا پشتیبان خود را عوض می‌کنند. `TieItemsByTitle`، `TieLivesToPeople`، `SyncOtherCitations` و `ProposeLifePeriods` از خود پایگاه داده حساب می‌شوند، نه از فایل.
+- **آزمون:** `EnrichCatalogueCopiesTest::test_a_run_with_one_of_a_catalogue_s_files_stops_before_taking_back_the_others` و `LinkDecidedWorksTest`.
