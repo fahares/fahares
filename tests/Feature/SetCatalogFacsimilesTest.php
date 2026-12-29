@@ -210,4 +210,29 @@ class SetCatalogFacsimilesTest extends TestCase
         $path = $this->data([$volume(10, ['source' => []])]);
         $this->artisan('catalogs:set-facsimiles', ['--data' => $path])->expectsOutputToContain('needs its exact title')->assertFailed();
     }
+
+    /** Step 14.909: issues of a journal the site has as text; the images of one come with a later run of the same data. */
+    public function test_a_volume_without_images_is_made_takes_its_page_texts_and_later_its_images()
+    {
+        $code = 'journal-' . uniqid();
+        $source = \App\Models\Source::create(['code' => $code, 'kind' => 'library_catalogue', 'rank' => 10, 'title' => "مجلة {$code}", 'volumes_count' => 0]);
+        $volume = fn (int $n, ?string $images) => ['library_slug' => null, 'volume_number' => $n, 'facsimile_code' => $images, 'page_first' => 1,
+            'page_last' => 2, 'create' => ['title' => "مجلة {$code} - ({$n})"], 'source' => ['code' => $code]];
+        $path = $this->data([$volume(53, null), $volume(55, null)]);
+        $this->artisan('catalogs:set-facsimiles', ['--data' => $path])->expectsOutputToContain('2 created')->assertSuccessful();
+        $this->artisan('catalogs:set-facsimiles', ['--data' => $path])->expectsOutputToContain('2 unchanged')->assertSuccessful();
+        $this->assertSame([53, 55], $source->volumes()->orderBy('volume_number')->pluck('volume_number')->all());
+
+        $pages = tempnam(sys_get_temp_dir(), 'pages') . '.jsonl';
+        file_put_contents($pages, '{"page": 1, "text": "محتويات العدد"}' . "\n" . '{"page": 2, "text": "كلمة التحرير"}' . "\n");
+        $this->artisan('sources:import-pages', ['volume' => $code, 'pages' => $pages])->assertFailed();
+        $this->artisan('sources:import-pages', ['volume' => $code, 'pages' => $pages, '--volume' => 55])->assertSuccessful();
+        unlink($pages);
+        $made = $source->volumes()->where('volume_number', 55)->sole();
+        $this->assertSame(2, \Illuminate\Support\Facades\DB::table('source_pages')->where('source_volume_id', $made->id)->count());
+
+        $path = $this->data([$volume(55, $code)]);
+        $this->artisan('catalogs:set-facsimiles', ['--data' => $path])->expectsOutputToContain('1 updated')->assertSuccessful();
+        $this->assertSame([$made->id, $code], [$source->volumes()->where('volume_number', 55)->sole()->id, $made->fresh()->facsimile_code]);
+    }
 }

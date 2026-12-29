@@ -1,0 +1,10 @@
+{
+ "_comment": "Step 14.909: the years of the Turathuna issues on the site, once nos. 53-68 and 71-96 are added. Run after catalogs:set-facsimiles --data=database/data/catalog_facsimiles_turathuna.json: php artisan fahares:fill-source-imprints --file=database/data/source_imprints_turathuna.json --apply",
+ "sources": {
+  "catalogue-cddd31891851": {
+   "set": {
+    "publication_year": "1407-1429 ق"
+   }
+  }
+ }
+}

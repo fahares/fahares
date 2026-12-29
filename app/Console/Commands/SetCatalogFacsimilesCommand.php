@@ -52,7 +52,8 @@ class SetCatalogFacsimilesCommand extends Command
         $dry = (bool) $this->option('dry-run');
         $specs = json_decode(File::get($path), true)['volumes'] ?? [];
 
-        $folders = collect($specs)->map(fn ($s) => $s['facsimile_code'] . '/' . $s['volume_number']);
+        // a volume with page texts and no page images has no folder (step 14.909)
+        $folders = collect($specs)->filter(fn ($s) => filled($s['facsimile_code'] ?? null))->map(fn ($s) => $s['facsimile_code'] . '/' . $s['volume_number']);
         if ($folders->duplicates()->isNotEmpty()) {
             $this->error('Two volumes share an image folder: ' . $folders->duplicates()->implode(', '));
 
@@ -83,7 +84,7 @@ class SetCatalogFacsimilesCommand extends Command
 
             $state = ! $volume->exists ? 'create' : ($volume->isDirty() ? 'update' : 'unchanged');
             $counts[$state]++;
-            $this->line("{$state}: {$spec['facsimile_code']}/v{$spec['volume_number']} → " . ($volume->exists ? "#{$volume->id} " : '') . $volume->title);
+            $this->line("{$state}: " . ($spec['facsimile_code'] ?? 'no images') . "/v{$spec['volume_number']} → " . ($volume->exists ? "#{$volume->id} " : '') . $volume->title);
             if (! $dry && $state !== 'unchanged') {
                 $volume->save();
             }
@@ -166,13 +167,18 @@ class SetCatalogFacsimilesCommand extends Command
     private function find(?Library $library, array $spec): CatalogVolume|null|false
     {
         $inLibrary = fn ($q) => $library ? $q->where('library_id', $library->id) : $q->whereNull('library_id');
-        // a volume made by an earlier run is known by its image folder
-        $made = CatalogVolume::where($inLibrary)->where('facsimile_code', $spec['facsimile_code'])
-            ->where('volume_number', $spec['volume_number'])->first();
+        $title = $spec['title'] ?? $spec['create']['title'] ?? null;
+        // a volume made by an earlier run is known by its image folder, or by its exact title when it was made
+        // without images (step 14.909); its images may come with a later run
+        $made = filled($spec['facsimile_code'] ?? null) ? CatalogVolume::where($inLibrary)->where('facsimile_code', $spec['facsimile_code'])
+            ->where('volume_number', $spec['volume_number'])->first() : null;
+        if (! $made && ! $library && isset($spec['create'])) {
+            $made = CatalogVolume::whereNull('library_id')->whereNull('facsimile_code')->whereNull('edition_of_id')
+                ->where('volume_number', $spec['volume_number'])->where('title', $title)->first();
+        }
         if ($made) {
             return $made;
         }
-        $title = $spec['title'] ?? $spec['create']['title'] ?? null;
         $rows = CatalogVolume::where($inLibrary)->whereNull('edition_of_id')
             ->where('volume_number', $spec['volume_number'])
             ->when($title !== null, fn ($q) => $q->where('title', $title))->get();
