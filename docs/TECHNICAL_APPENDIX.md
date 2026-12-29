@@ -20372,3 +20372,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **بی متن می‌ماند (۹۱):** شماره‌ای که در چاپ نیست یا نادرست است، «نامعلوم» و «بی شماره» (۷، فیضیه)، و شمارۀ ۱۹۲۵ و ۲۰۳۸ و ۲۰۳۹ فیضیه.
 - **فایل‌ها و دستورهای پروداکشن:** `ocr-claude/load/{majlis-sena_v01…v02,mashhad-ilahiyat_v01…v03,feyziye_v01…v03}.jsonl.gz` (۳٬۵۹۷ صفحه) با md5؛ `sources:import-pages <کد> <فایل> --volume=N --extractor=<خواننده>`، سپس `sources:take-texts <منبع> --by-title`.
 - **آزمون:** `SenateMashhadFeyziyeCatalogueTest`.
+
+### گام ۱۴.۹۰۱: `dairat`، `tehran_adabiyat` و `rasht_hamedan`
+- **دائرةالمعارف ([DairatCatalogueExtractor](../app/Sources/Extractors/DairatCatalogueExtractor.php)؛ خطی `catalogue-33a15e7808c5` منبع ۱۰۰۰۹۰، عکسی `catalogue-e1a7c9ee7712` منبع ۱۰۰۰۹۱):** زیر عنوان هر اثر سطر آوانویسی لاتین است و زیر آن نسخه‌ها با شمارۀ خود: «(۲)۲۷۴، …» رسالۀ ۲ شمارۀ ۲۷۴ است، «۷۰۴(۱۰)» هم همان ترتیب را وارونه دارد. شمارۀ «عکسی» در فهرست خطی یافته نمی‌شود، تا نسخۀ فهرست دیگر متن نادرست نگیرد.
+- **ادبیات تهران ([TehranAdabiyatCatalogueExtractor](../app/Sources/Extractors/TehranAdabiyatCatalogueExtractor.php)، `catalogue-cd2ea8948ede`، منبع ۱۰۰۰۵۵):** در ج ۱ شماره در کروشه («[۱۰۲ - ب]») وصف اثر را می‌بندد و وصف نسخه پس از آن می‌آید. ج ۲ و ۳ ساختار «نشریه» را دارند و به `NashriyyeCatalogueExtractor` سپرده می‌شوند.
+- **رشت و همدان ([RashtHamedanCatalogueExtractor](../app/Sources/Extractors/RashtHamedanCatalogueExtractor.php)، `catalogue-280c7b8c9ca4`، منبع ۱۰۰۰۹۸):** مجموعه‌ها («۴۵۵۴- نسخ ، دارای دو کتاب :»)، بخش‌هایی با شماره در کروشه («مفاتیح الشرایع [۷۶]»)، و باقی با خوانندۀ «نشریه». شمارۀ حرف‌دار («62الف») از کتابخانۀ رشت است، پیش از صفحه‌های موجود، و خوانده نمی‌شود؛ در تمرین نخست به کتابخانه‌های همدان می‌رسید.
+- **نتیجۀ تمرین (`fahares_prod`):** دائرةالمعارف خطی ۳٬۲۳۳ از ۳٬۳۷۲، عکسی ۲٬۷۱۵ از ۲٬۷۳۲، ادبیات تهران ۲٬۲۷۱ از ۲٬۳۴۶، رشت و همدان ۲٬۱۹۳ از ۲٬۹۶۲. اجرای دوم هیچ؛ `fahares:reviewed-drift` پاک.
+- **بی متن می‌ماند:** رشت و همدان، حدود ۷۴۰ نسخه با صفحۀ پیش از ۱۲۴۲ (بی اسکن) یا بی صفحه؛ و حدود ۷۰ نسخه با شمارۀ «عکسی» که به ج ۱ و ۲ فهرست خطی دائرةالمعارف ارجاع دارند و گویا باید به فهرست عکسی بروند (بررسی نشده).
+- **شمارۀ نادرست در فنخا:** رسالۀ ۱۰، ۲۰ و مانند آن در چند شماره «۱۰۰»، «۲۰۰» نوشته شده است (۱۰۷۰/۱۰۰، ۲۱۰۰/۲۰۰، ۱۹۲۴/۱۰۰، ۱۷۴۰/۱۰۰، ۱۷۸۶/۱۰۰، ۲۱۲۷/۱۰۰، ۴۳۰/۱۰۰، ۱۲۶۷/۱۰۰، ۴۷۰۷/۱۰۰، ۷۷۰۲/۱۰۰). خواننده رسالۀ درست را می‌یابد؛ شمارۀ رکورد دست نخورد.
+- **فایل‌ها و دستورهای پروداکشن:** `ocr-claude/load/{dairat_v01…v03,dairat-akasi_v01…v02,tehran-adabiyat_v01…v03,rasht-hamedan_v01}.jsonl.gz` (۴٬۲۲۷ صفحه) با md5؛ `sources:import-pages <کد> <فایل> --volume=N --extractor=<خواننده>` (هر دو فهرست دائرةالمعارف با `dairat`)، سپس `sources:take-texts <منبع> --by-title`.
+- **آزمون:** `DairatAdabiyatRashtCatalogueTest`.
