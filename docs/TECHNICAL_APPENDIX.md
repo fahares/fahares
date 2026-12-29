@@ -20517,7 +20517,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`sources:backfill`:** برای جلد موجود تنها `source_id` و `edition_of_id` نوشته می‌شود. در منبع‌های پیکربندی و فهرست‌های مشترک، `compiler`، `publisher` و `edition_label` تنها جای خالی را پر می‌کنند؛ `edition_label` خالی وقتی محل یا سال ثبت است خالی می‌ماند. فهرست کتابخانه ناشر و برچسب جلد اول را تنها هنگام ساخته شدن می‌گیرد، و `metadata` آن کلیدهای دیگرش را نگه می‌دارد. عنوان، نام کوتاه، نوع و رتبه مانند پیش بازنویسی می‌شوند.
 - **`fahares:fill-source-imprints`:** تنها رجیستری را می‌نویسد. `catalog_volumes` دست نمی‌خورد، چون `catalogs:set-facsimiles` مقدار آن را با فایل خود می‌سنجد و تغییرش را دوباره به رجیستری می‌برد.
 - **امضای خطا:** `updated_at` جلدهای تراثنا پس از ۱۲ آذر برابر `catalog_volumes.updated_at` بود (`2026-11-24 19:08:46`)، و این را تنها `sources:backfill` کپی می‌کند. رونوشت‌های محلی `fahares_prod_*` با تمرین نشست‌ها عوض شده‌اند، پس پشتیبان‌های میزبان سنجیده شد.
-- **بازگردانی در تولید (پس از انتشار، با اجازۀ کاربر):** پشتیبان `sources` و `source_volumes`، سپس `fahares:fill-source-imprints` (انتظار: ۱۸ منبع، ۳۶ جلد، ۸۳ فیلد)، سپس همان با `--apply`؛ اجرای سوم باید صفر تغییر بدهد.
+- **بازگردانی در تولید (۹ دی ۱۴۰۵، با اجازۀ کاربر، با `prod-run`):** پشتیبان دو جدول در `../fahares-sources/backups/step13/step14_912_sources_before.json.gz` (۳۰۸ منبع، ۱٬۵۸۰ جلد). اجرای خشک `fahares:fill-source-imprints` سطر به سطر با تمرین یکی بود (۱۸ منبع، ۳۶ جلد، ۸۳ فیلد)؛ سپس `--apply`. اجرای سوم صفر تغییر داد و `fahares:reviewed-drift` پاک بود.
 - **آزمون:** `FillSourceImprintsTest` (دو آزمون تازه).
 
 ### گام ۱۴.۹۱۳: `--take-back` در `catalogs:enrich-copies` و `works:link-decisions`
