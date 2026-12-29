@@ -20,13 +20,13 @@
                     <tr class="border-b border-line last:border-0 hover:bg-paper">
                         <td class="px-3 sm:px-4 py-2.5 text-muted tabular-nums align-top">{{ Num::digits($i + 1) }}</td>
                         <td class="px-3 py-2.5 align-top">
-                            <a href="{{ route('works.show', $work['key']) }}" class="font-semibold text-ink hover:text-cinnabar transition">{{ $work['title'] }}</a>
+                            <a href="{{ route('works.show', $work['key']) }}" class="font-semibold text-ink hover:text-cinnabar transition">{{ \App\Support\InsightsShown::title($work) }}</a>
                             @if($work['author'])
                                 <span class="block text-xs text-muted mt-0.5">
                                     @if($work['author_key'])
-                                        <a href="{{ route('people.show', $work['author_key']) }}" class="hover:text-cinnabar">{{ $work['author'] }}</a>
+                                        <a href="{{ route('people.show', $work['author_key']) }}" class="hover:text-cinnabar">{{ \App\Support\InsightsShown::name($work['author']) }}</a>
                                     @else
-                                        {{ $work['author'] }}
+                                        {{ \App\Support\InsightsShown::name($work['author']) }}
                                     @endif
                                 </span>
                             @endif
@@ -48,7 +48,7 @@
         <p class="mt-3 text-xs text-muted leading-relaxed">
             {{ __('رکوردهای بی‌پدیدآوری که عنوانشان نام یک گونۀ متن است، نه یک اثر معین، در جدول نیامده‌اند:') }}
             @foreach($data['top_works']['skipped'] as $work)
-                <a href="{{ route('works.show', $work['key']) }}" class="text-ink hover:text-cinnabar underline decoration-line-strong">{{ $work['title'] }}</a> ({{ Num::num($work['count']) }}){{ $loop->last ? '.' : '،' }}
+                <a href="{{ route('works.show', $work['key']) }}" class="text-ink hover:text-cinnabar underline decoration-line-strong">{{ \App\Support\InsightsShown::title($work) }}</a> ({{ Num::num($work['count']) }}){{ $loop->last ? '.' : '،' }}
             @endforeach
         </p>
     @endif

@@ -167,40 +167,40 @@ class InsightsNotes
         if ($first = $dy['items'][0] ?? null) {
             $city = $first['cities'][0];
             $examples[] = __('بیشترین نسخه از روزگار :name است: :n نسخه، یعنی :share نسخه‌های این نمودار، از سال :from تا :to. از این شمار :city_n نسخه در :city کتابت شده است.', [
-                'name' => $first['name'], 'n' => self::n($first['count']), 'share' => self::share($first['count'], $dy['ruled']),
-                'from' => Num::digits($first['from']), 'to' => Num::digits($first['to']), 'city_n' => self::n($city['count']), 'city' => $city['name'],
+                'name' => InsightsShown::name($first['name']), 'n' => self::n($first['count']), 'share' => self::share($first['count'], $dy['ruled']),
+                'from' => Num::digits($first['from']), 'to' => Num::digits($first['to']), 'city_n' => self::n($city['count']), 'city' => InsightsShown::name($city['name']),
             ]);
         }
         if (($second = $dy['items'][1] ?? null) && ($times = self::times($first['count'], $second['count']))) {
             $examples[] = __('پس از آن :second است با :n نسخه؛ نسخه‌های :first :times آن است.', [
-                'second' => $second['name'], 'n' => self::n($second['count']), 'first' => $first['name'], 'times' => $times,
+                'second' => InsightsShown::name($second['name']), 'n' => self::n($second['count']), 'first' => InsightsShown::name($first['name']), 'times' => $times,
             ]);
         }
         // The count and the density tell two stories: the densest rule among those with enough copies, when it is not the largest
         $firm = array_filter($dy['items'], fn ($row) => $row['count'] >= (int) config('insights.min_sample'));
         if ($first && ($dense = self::top($firm, 'density')) && $dense['name'] !== $first['name']) {
             $examples[] = __('ولی به نسبت سال‌های حکومت، :dense پیش است: در :years سال حکومتش :n نسخه کتابت شده، یعنی :density نسخه در هر ده سال؛ برای :first این عدد :first_density است.', [
-                'dense' => $dense['name'], 'years' => self::n($dense['years']), 'n' => self::n($dense['count']), 'density' => self::n($dense['density']),
-                'first' => $first['name'], 'first_density' => self::n($first['density']),
+                'dense' => InsightsShown::name($dense['name']), 'years' => self::n($dense['years']), 'n' => self::n($dense['count']), 'density' => self::n($dense['density']),
+                'first' => InsightsShown::name($first['name']), 'first_density' => self::n($first['density']),
             ]);
         } elseif ($first && $second) {
             $examples[] = __('به نسبت سال‌های حکومت هم :first پیش است: :density نسخه در هر ده سال، در برابر :second_density برای :second.', [
-                'first' => $first['name'], 'density' => self::n($first['density']), 'second_density' => self::n($second['density']), 'second' => $second['name'],
+                'first' => InsightsShown::name($first['name']), 'density' => self::n($first['density']), 'second_density' => self::n($second['density']), 'second' => InsightsShown::name($second['name']),
             ]);
         }
         if ($first) {
-            $examples[] = __('از همۀ نسخه‌های سال‌دار و شهردار که در سال‌های :name در هر جا کتابت شده‌اند، :pct در قلمرو آن بوده است.', ['name' => $first['name'], 'pct' => self::pct($first['share'])]);
+            $examples[] = __('از همۀ نسخه‌های سال‌دار و شهردار که در سال‌های :name در هر جا کتابت شده‌اند، :pct در قلمرو آن بوده است.', ['name' => InsightsShown::name($first['name']), 'pct' => self::pct($first['share'])]);
         }
         if (($composed = $dy['works']['items'][0] ?? null) && $dy['works']['ruled'] >= (int) config('insights.min_sample')) {
             $examples[] = __('با دکمۀ «آثار (تألیف)»، همین سه سنجه برای آثاری می‌آید که در قلمرو و روزگار هر سلسله تألیف شده‌اند: بیشترینشان از روزگار :name است، :n اثر از :ruled اثری که سال و شهر تألیف دارند.', [
-                'name' => $composed['name'], 'n' => self::n($composed['count']), 'ruled' => self::n($dy['works']['ruled']),
+                'name' => InsightsShown::name($composed['name']), 'n' => self::n($composed['count']), 'ruled' => self::n($dy['works']['ruled']),
             ]);
         }
         // A dynasty whose copies come mostly from one city
         foreach ($dy['items'] as $row) {
             if ($row['count'] >= 50 && $row['cities'][0]['count'] * 2 > $row['count'] && $row !== $first) {
                 $examples[] = __('نسخه‌های روزگار :name بیشتر از یک شهر است: :n نسخه از :total نسخه در :city کتابت شده است.', [
-                    'name' => $row['name'], 'n' => self::n($row['cities'][0]['count']), 'total' => self::n($row['count']), 'city' => $row['cities'][0]['name'],
+                    'name' => InsightsShown::name($row['name']), 'n' => self::n($row['cities'][0]['count']), 'total' => self::n($row['count']), 'city' => InsightsShown::name($row['cities'][0]['name']),
                 ]);
                 break;
             }
@@ -299,7 +299,7 @@ class InsightsNotes
         $examples = [];
         $first = self::top($cities);
         if ($first) {
-            $text = __('بزرگ‌ترین دایره :name است، با :n نسخه، یعنی :share نسخه‌های روی نقشه.', ['name' => $first['name'], 'n' => self::n($first['count']), 'share' => self::share($first['count'], $p['mapped'])]);
+            $text = __('بزرگ‌ترین دایره :name است، با :n نسخه، یعنی :share نسخه‌های روی نقشه.', ['name' => InsightsShown::name($first['name']), 'n' => self::n($first['count']), 'share' => self::share($first['count'], $p['mapped'])]);
             if ($first['centuries']) {
                 $c = array_search(max($first['centuries']), $first['centuries'], true);
                 $text .= ' ' . __('اوج کتابت در این شهر :century است، با :n نسخه.', ['century' => self::century((int) $c), 'n' => self::n($first['centuries'][$c])]);
@@ -326,17 +326,17 @@ class InsightsNotes
             ]);
         }
         if (($scribed = self::top($cities, 'scribes')) && $scribed['scribes'] > 1) {
-            $examples[] = __('در لایۀ «کاتبان»، نخستین شهر :name است: :n کاتبِ شناخته دست‌کم یک نسخه در آن کتابت کرده‌اند.', ['name' => $scribed['name'], 'n' => self::n($scribed['scribes'])]);
+            $examples[] = __('در لایۀ «کاتبان»، نخستین شهر :name است: :n کاتبِ شناخته دست‌کم یک نسخه در آن کتابت کرده‌اند.', ['name' => InsightsShown::name($scribed['name']), 'n' => self::n($scribed['scribes'])]);
         }
         if (($origin = self::top($cities, 'origins')) && $origin['origins'] > 1) {
             $examples[] = __($origin['scribes'] > 0 ? 'در لایۀ «خاستگاه»، نخستین شهر :name است: نام :n مؤلف و کاتب نسبتِ این شهر را دارد، در برابر :scribes کاتبی که نسخه‌ای در خود این شهر نوشته‌اند.'
                 : 'در لایۀ «خاستگاه»، نخستین شهر :name است: نام :n مؤلف و کاتب نسبتِ این شهر را دارد.',
-                ['name' => $origin['name'], 'n' => self::n($origin['origins']), 'scribes' => self::n($origin['scribes'])]);
+                ['name' => InsightsShown::name($origin['name']), 'n' => self::n($origin['origins']), 'scribes' => self::n($origin['scribes'])]);
         }
         $composed = self::top($cities, 'works');
         if ($composed) {
             $examples[] = __('در لایۀ «محل تألیف»، نخستین شهر :name است، با :n اثر. این لایه تنها بر :mapped اثر تکیه دارد.', [
-                'name' => $composed['name'], 'n' => self::n($composed['works']), 'mapped' => self::n($p['composition']['mapped']),
+                'name' => InsightsShown::name($composed['name']), 'n' => self::n($composed['works']), 'mapped' => self::n($p['composition']['mapped']),
             ]);
         }
 
@@ -354,7 +354,7 @@ class InsightsNotes
             $away = self::top(array_filter($origin['items'], fn ($r) => $r['name'] !== $origin['name']));
             $examples[] = __($away ? 'از :total نسخه‌ای که در :name کتابت شده‌اند، :stayed نسخه (:share) هنوز در کتابخانه‌های همان شهرند، و :n نسخه (:away_share) اکنون در :away هستند.'
                 : 'از :total نسخه‌ای که در :name کتابت شده‌اند، :stayed نسخه (:share) هنوز در کتابخانه‌های همان شهرند.', [
-                    'total' => self::n($origin['total']), 'name' => $origin['name'], 'stayed' => self::n($origin['stayed']), 'share' => self::share($origin['stayed'], $origin['total']),
+                    'total' => self::n($origin['total']), 'name' => InsightsShown::name($origin['name']), 'stayed' => self::n($origin['stayed']), 'share' => self::share($origin['stayed'], $origin['total']),
                     'n' => self::n($away['count'] ?? 0), 'away_share' => self::share($away['count'] ?? 0, $origin['total']), 'away' => $away['name'] ?? '',
                 ]);
         }
@@ -362,7 +362,7 @@ class InsightsNotes
             $from = self::top(array_filter($destination['items'], fn ($r) => $r['name'] !== $destination['name']));
             if ($from) {
                 $examples[] = __('در جهت دیگر: از :total نسخۀ دارای محل کتابت در کتابخانه‌های :name، :n نسخه در :from کتابت شده‌اند و :stayed نسخه در خود :name.', [
-                    'total' => self::n($destination['total']), 'name' => $destination['name'], 'n' => self::n($from['count']), 'from' => $from['name'], 'stayed' => self::n($destination['stayed']),
+                    'total' => self::n($destination['total']), 'name' => InsightsShown::name($destination['name']), 'n' => self::n($from['count']), 'from' => InsightsShown::name($from['name']), 'stayed' => self::n($destination['stayed']),
                 ]);
             }
         }
@@ -392,7 +392,7 @@ class InsightsNotes
         $best = array_search(max(array_column($cells, 'share')), array_column($cells, 'share', null), true);
         $c = array_keys($cells)[$best];
         $examples[] = __('پرشمارترین ردیف «:name» است، با :total نسخه. بیشترین سهمش در :century است: :n نسخه، یعنی :pct نسخه‌های آن سده.', [
-            'name' => $row['name'], 'total' => self::n($row['total']), 'century' => self::century($c), 'n' => self::n($cells[$c]['count']), 'pct' => self::pct($cells[$c]['share']),
+            'name' => InsightsShown::name($row['name']), 'total' => self::n($row['total']), 'century' => self::century($c), 'n' => self::n($cells[$c]['count']), 'pct' => self::pct($cells[$c]['share']),
         ]);
 
         $swing = null;
@@ -447,7 +447,7 @@ class InsightsNotes
             ? ($row['from'] === $row['to'] ? __('سال :n', ['n' => Num::digits($row['from'])]) : __('سال‌های :from تا :to', ['from' => Num::digits($row['from']), 'to' => Num::digits($row['to'])]))
             : null;
         if ($first = $sb['items'][0] ?? null) {
-            $args = ['name' => $first['name'], 'n' => self::n($first['count']), 'years' => $years($first), 'city' => $first['city']];
+            $args = ['name' => InsightsShown::name($first['name']), 'n' => self::n($first['count']), 'years' => $years($first), 'city' => InsightsShown::name($first['city'])];
             $examples[] = match (true) {
                 (bool) $years($first) && $first['city'] => __('نخستین ردیف :name است، با :n نسخه. نسخه‌های سال‌دارش از :years است، و بیشترین نسخه‌اش در :city کتابت شده است.', $args),
                 (bool) $years($first) => __('نخستین ردیف :name است، با :n نسخه. نسخه‌های سال‌دارش از :years است.', $args),
@@ -478,12 +478,12 @@ class InsightsNotes
         $copies = $ta['by_copies'][0] ?? null;
         if ($works) {
             $examples[] = __('پراثرترین مؤلف :name است، با :works اثر و :copies نسخه؛ یعنی هر اثرش به‌طور میانگین :mean نسخه دارد.', [
-                'name' => $works['name'], 'works' => self::n($works['works']), 'copies' => self::n($works['copies']), 'mean' => self::dec(round($works['copies'] / max(1, $works['works']), 1)),
+                'name' => InsightsShown::name($works['name']), 'works' => self::n($works['works']), 'copies' => self::n($works['copies']), 'mean' => self::dec(round($works['copies'] / max(1, $works['works']), 1)),
             ]);
         }
         if ($copies && $works && $copies['id'] !== $works['id']) {
             $examples[] = __('پرنسخه‌ترین مؤلف :name است، با :copies نسخه از :works اثر؛ یعنی هر اثرش به‌طور میانگین :mean نسخه دارد.', [
-                'name' => $copies['name'], 'copies' => self::n($copies['copies']), 'works' => self::n($copies['works']), 'mean' => self::dec(round($copies['copies'] / max(1, $copies['works']), 1)),
+                'name' => InsightsShown::name($copies['name']), 'copies' => self::n($copies['copies']), 'works' => self::n($copies['works']), 'mean' => self::dec(round($copies['copies'] / max(1, $copies['works']), 1)),
             ]);
         }
         $both = count(array_intersect(array_column($ta['by_works'], 'id'), array_column($ta['by_copies'], 'id')));
@@ -509,7 +509,7 @@ class InsightsNotes
             arsort($first['kinds']);
             $kind = array_key_first($first['kinds']);
             $examples[] = __('پرشمارترین شهر :name است: دورۀ زندگی :people تن در آن ثبت شده، و بیشترینش «:kind» است (:n تن).', [
-                'name' => $first['name'], 'people' => self::n($first['people']), 'kind' => __($kinds[$kind]), 'n' => self::n($first['kinds'][$kind]),
+                'name' => InsightsShown::name($first['name']), 'people' => self::n($first['people']), 'kind' => __($kinds[$kind]), 'n' => self::n($first['kinds'][$kind]),
             ]);
         }
         foreach (['study', 'teaching'] as $kind) {
@@ -518,7 +518,7 @@ class InsightsNotes
             if (count($rows) > 1) {
                 $examples[] = __($kind === 'study' ? 'در «تحصیل» نخستین شهر :first است (:n تن) و پس از آن :second (:m تن).'
                     : 'در «تدریس» نخستین شهر :first است (:n تن) و پس از آن :second (:m تن).', [
-                        'first' => $rows[0]['name'], 'n' => self::n($rows[0]['kinds'][$kind]), 'second' => $rows[1]['name'], 'm' => self::n($rows[1]['kinds'][$kind]),
+                        'first' => InsightsShown::name($rows[0]['name']), 'n' => self::n($rows[0]['kinds'][$kind]), 'second' => InsightsShown::name($rows[1]['name']), 'm' => self::n($rows[1]['kinds'][$kind]),
                     ]);
             }
         }
@@ -544,13 +544,13 @@ class InsightsNotes
         if ($first = $ag['items'][0] ?? null) {
             $examples[] = __($first['of_works'] > $first['works'] ? 'نخستین ردیف :name است: :n نسخه به خط خودش، از :works اثر، در حالی که :of_works اثر به نامش ثبت است.'
                 : 'نخستین ردیف :name است: :n نسخه به خط خودش، از :works اثر.', [
-                    'name' => $first['name'], 'n' => self::n($first['copies']), 'works' => self::n($first['works']), 'of_works' => self::n($first['of_works']),
+                    'name' => InsightsShown::name($first['name']), 'n' => self::n($first['copies']), 'works' => self::n($first['works']), 'of_works' => self::n($first['of_works']),
                 ]);
         }
         if ($other = $ag['others'][0] ?? null) {
             $examples[] = __($other['own'] > 0 ? 'در فهرست دوم، :name :n نسخه از آثار دیگران کتابت کرده است و :own نسخه از آثار خودش.'
                 : 'در فهرست دوم، :name :n نسخه از آثار دیگران کتابت کرده است.', [
-                    'name' => $other['name'], 'n' => self::n($other['others']), 'own' => self::n($other['own']),
+                    'name' => InsightsShown::name($other['name']), 'n' => self::n($other['others']), 'own' => self::n($other['own']),
                 ]);
         }
         if ($ag['author_scribes'] > 0) {
@@ -588,7 +588,7 @@ class InsightsNotes
             $high = $an['subjects'][0];
             $low = $an['subjects'][count($an['subjects']) - 1];
             $examples[] = __('در میان موضوع‌ها، «:high» بیشترین سهم اثر بی مؤلف را دارد (:share از :works اثر) و «:low» کمترین را (:low_share).', [
-                'high' => $high['name'], 'share' => self::pct($high['share']), 'works' => self::n($high['works']), 'low' => $low['name'], 'low_share' => self::pct($low['share']),
+                'high' => InsightsShown::name($high['name']), 'share' => self::pct($high['share']), 'works' => self::n($high['works']), 'low' => InsightsShown::name($low['name']), 'low_share' => self::pct($low['share']),
             ]);
         }
 
@@ -605,19 +605,19 @@ class InsightsNotes
         $examples = [];
         if (($first = $ls['items'][0] ?? null) && ($subject = $first['subjects'][0] ?? null)) {
             $examples[] = __('در :library، :share نسخه‌ها از «:subject» است (:n نسخه)، در حالی که سهم این موضوع در همۀ کتابخانه‌ها :overall است؛ یعنی :ratio برابر.', [
-                'library' => $first['name'], 'share' => self::pct($subject['share']), 'subject' => $subject['name'], 'n' => self::n($subject['count']),
+                'library' => InsightsShown::name($first['name']), 'share' => self::pct($subject['share']), 'subject' => InsightsShown::name($subject['name']), 'n' => self::n($subject['count']),
                 'overall' => self::pct($subject['overall']), 'ratio' => $ratio($subject['ratio']),
             ]);
         }
-        $rows = array_merge(...array_map(fn ($l) => array_map(fn ($s) => $s + ['library' => $l['name']], $l['subjects']), $ls['items']) ?: [[]]);
+        $rows = array_merge(...array_map(fn ($l) => array_map(fn ($s) => $s + ['library' => InsightsShown::name($l['name'])], $l['subjects']), $ls['items']) ?: [[]]);
         if ($peak = self::top($rows, 'ratio')) {
             $examples[] = __('بزرگ‌ترین نسبت این جدول از :library است: «:subject» با :share نسخه‌هایش، :ratio برابر سهم همین موضوع در کل.', [
-                'library' => $peak['library'], 'subject' => $peak['name'], 'share' => self::pct($peak['share']), 'ratio' => $ratio($peak['ratio']),
+                'library' => $peak['library'], 'subject' => InsightsShown::name($peak['name']), 'share' => self::pct($peak['share']), 'ratio' => $ratio($peak['ratio']),
             ]);
         }
         if ($row = $ls['subjects'][0] ?? null) {
             $examples[] = __('در فهرست دوم، «:subject» بیشترین سهم را در :library دارد: :share، در برابر :overall در کل.', [
-                'subject' => $row['name'], 'library' => $row['library']['name'], 'share' => self::pct($row['share']), 'overall' => self::pct($row['overall']),
+                'subject' => InsightsShown::name($row['name']), 'library' => InsightsShown::name($row['library']['name']), 'share' => self::pct($row['share']), 'overall' => self::pct($row['overall']),
             ]);
         }
 
@@ -668,7 +668,7 @@ class InsightsNotes
             }
             $examples[] = __($first['author'] ? 'نخستین ردیف «:title» از :author است: :n اثر بر پایۀ آن نوشته شده است (:parts).'
                 : 'نخستین ردیف «:title» است: :n اثر بر پایۀ آن نوشته شده است (:parts).', [
-                    'title' => $first['title'], 'author' => $first['author'], 'n' => self::n($first['count']), 'parts' => implode(__('،') . ' ', $parts),
+                    'title' => InsightsShown::title($first), 'author' => InsightsShown::name($first['author']), 'n' => self::n($first['count']), 'parts' => implode(__('،') . ' ', $parts),
                 ]);
         }
         if ($dv['made'] > 0) {
@@ -679,7 +679,7 @@ class InsightsNotes
                 ]);
         }
         if ($language = $dv['languages'][0] ?? null) {
-            $examples[] = __('از ترجمه‌ها، :n اثر به زبان :language است.', ['n' => self::n($language['count']), 'language' => $language['name']]);
+            $examples[] = __('از ترجمه‌ها، :n اثر به زبان :language است.', ['n' => self::n($language['count']), 'language' => InsightsShown::name($language['name'])]);
         }
         if ($dv['titled']) {
             $examples[] = __('از :n اثری که عنوانشان با «شرح» آغاز می‌شود، :linked اثر (:share) به متن خود پیوند دارد.', [
@@ -699,7 +699,7 @@ class InsightsNotes
         $examples = [];
         if ($first = $cg['items'][0] ?? null) {
             $examples[] = __('نخستین ردیف :name است: :n نسخه (:share نسخه‌هایی که فهرست‌نگارشان معلوم است)، در :volumes جلد فهرست از :libraries کتابخانه.', [
-                'name' => $first['name'], 'n' => self::n($first['count']), 'share' => self::pct($first['share']), 'volumes' => self::n($first['volumes']), 'libraries' => self::n($first['libraries']),
+                'name' => InsightsShown::name($first['name']), 'n' => self::n($first['count']), 'share' => self::pct($first['share']), 'volumes' => self::n($first['volumes']), 'libraries' => self::n($first['libraries']),
             ]);
         }
         if ($cg['catalogers'] > 5) {
@@ -738,7 +738,7 @@ class InsightsNotes
             $high = $fm['subjects'][0];
             $low = $fm['subjects'][count($fm['subjects']) - 1];
             $examples[] = __('در میان موضوع‌ها، نسخه‌های «:high» بلندترین صفحه را دارند (میانگین :high_height سانتی‌متر) و نسخه‌های «:low» کوتاه‌ترین را (میانگین :low_height سانتی‌متر).', [
-                'high' => $high['name'], 'high_height' => $cm($high['height']), 'low' => $low['name'], 'low_height' => $cm($low['height']),
+                'high' => InsightsShown::name($high['name']), 'high_height' => $cm($high['height']), 'low' => InsightsShown::name($low['name']), 'low_height' => $cm($low['height']),
             ]);
         }
 
@@ -755,7 +755,7 @@ class InsightsNotes
         $examples = [];
         if ($first = $lb['largest'][0] ?? null) {
             $examples[] = __('بزرگ‌ترین گنجینه :name (:city) است، با :n نسخه، یعنی :share نسخه‌های این آمار.', [
-                'name' => $first['name'], 'city' => $first['city'], 'n' => self::n($first['count']), 'share' => self::share($first['count'], $total),
+                'name' => InsightsShown::name($first['name']), 'city' => InsightsShown::name($first['city']), 'n' => self::n($first['count']), 'share' => self::share($first['count'], $total),
             ]);
             $sum = array_sum(array_column(array_slice($lb['largest'], 0, 5), 'count'));
             if (count($lb['largest']) >= 5) {
@@ -764,7 +764,7 @@ class InsightsNotes
         }
         if ($old = $lb['oldest'][0] ?? null) {
             $examples[] = __('در «کهن‌ترین گنجینه‌ها» نخستین ردیف :name (:city) است: میانگین سال کتابت :n نسخۀ تاریخ‌دارش :mean قمری است.', [
-                'name' => $old['name'], 'city' => $old['city'], 'n' => self::n($old['dated']), 'mean' => Num::digits($old['mean']),
+                'name' => InsightsShown::name($old['name']), 'city' => InsightsShown::name($old['city']), 'n' => self::n($old['dated']), 'mean' => Num::digits($old['mean']),
             ]);
         }
 
@@ -781,7 +781,7 @@ class InsightsNotes
         if ($first = $dd['items'][0] ?? null) {
             $examples[] = __($first['asked'] ? 'نخستین نام :name است: :n اثر به نام او یا به درخواست او نوشته شده است، که :asked اثر از آن‌ها به درخواست او بوده است.'
                 : 'نخستین نام :name است: :n اثر به نام او یا به درخواست او نوشته شده است.', [
-                    'name' => $first['name'], 'n' => self::n($first['count']), 'asked' => self::n($first['asked']),
+                    'name' => InsightsShown::name($first['name']), 'n' => self::n($first['count']), 'asked' => self::n($first['asked']),
                 ]);
         }
         $cols = array_filter($dd['centuries'], fn ($c) => $c['works'] >= (int) config('insights.min_sample') * 10);
@@ -791,7 +791,7 @@ class InsightsNotes
             ]);
         }
         if ($court = $dd['courts'][0] ?? null) {
-            $examples[] = __('به تفکیک دربار، بیشترین آثار به نام بزرگان :court است: :n اثر، بیش از همه به نام :first.', ['court' => $court['name'], 'n' => self::n($court['count']), 'first' => $court['first']]);
+            $examples[] = __('به تفکیک دربار، بیشترین آثار به نام بزرگان :court است: :n اثر، بیش از همه به نام :first.', ['court' => InsightsShown::name($court['name']), 'n' => self::n($court['count']), 'first' => $court['first']]);
         }
         $examples[] = __('روی هم :n اثر (:share) چنین آگاهی‌ای دارند، با :names نام.', ['n' => self::n($dd['works']), 'share' => self::pct($dd['coverage']), 'names' => self::n($dd['names'])]);
         $reading = [];
@@ -816,7 +816,7 @@ class InsightsNotes
         $pt = $this->data['patrons'];
         $examples = [];
         if ($first = $pt['items'][0] ?? null) {
-            $examples[] = __('نخستین نام :name است، با :n نسخه که به سفارش او کتابت شده است.', ['name' => $first['name'], 'n' => self::n($first['count'])]);
+            $examples[] = __('نخستین نام :name است، با :n نسخه که به سفارش او کتابت شده است.', ['name' => InsightsShown::name($first['name']), 'n' => self::n($first['count'])]);
         }
         $cols = array_filter($pt['centuries'], fn ($c) => $c['copies'] >= (int) config('insights.min_sample') * 10);
         if ($peak = self::top($cols, 'share')) {
@@ -841,7 +841,7 @@ class InsightsNotes
         }
         if ($first = $fx['libraries'][0] ?? null) {
             $examples[] = __('بیشترین نسخۀ عکسی را :name (:city) دارد: :n نسخه، یعنی :share از :holdings نسخۀ این کتابخانه در فهارس.', [
-                'name' => $first['name'], 'city' => $first['city'], 'n' => self::n($first['count']), 'share' => self::pct($first['share']), 'holdings' => self::n($first['holdings']),
+                'name' => InsightsShown::name($first['name']), 'city' => InsightsShown::name($first['city']), 'n' => self::n($first['count']), 'share' => self::pct($first['share']), 'holdings' => self::n($first['holdings']),
             ]);
         }
 
@@ -901,13 +901,13 @@ class InsightsNotes
         $examples = [];
         if ($first = $items[0] ?? null) {
             $examples[] = __($first['author'] ? 'پرنسخه‌ترین اثر «:title» از :author است، با :n نسخه.'
-                : 'پرنسخه‌ترین اثر «:title» است، با :n نسخه.', ['title' => $first['title'], 'author' => $first['author'], 'n' => self::n($first['count'])]);
+                : 'پرنسخه‌ترین اثر «:title» است، با :n نسخه.', ['title' => InsightsShown::title($first), 'author' => InsightsShown::name($first['author']), 'n' => self::n($first['count'])]);
         }
         if (count($items) > 1) {
             $last = end($items);
             $sum = array_sum(array_column($items, 'count'));
             $examples[] = __('واپسین ردیف جدول «:title» با :n نسخه است. :works اثر این جدول روی هم :copies نسخه دارند، یعنی :share همۀ نسخه‌ها.', [
-                'title' => $last['title'], 'n' => self::n($last['count']), 'works' => self::n(count($items)), 'copies' => self::n($sum), 'share' => self::share($sum, $total),
+                'title' => InsightsShown::title($last), 'n' => self::n($last['count']), 'works' => self::n(count($items)), 'copies' => self::n($sum), 'share' => self::share($sum, $total),
             ]);
         }
 
@@ -952,7 +952,7 @@ class InsightsNotes
             $late = self::top($cols);
             $first = $late['items'][0];
             $examples[] = __('در :century، نخستین اثر «:title» است، با :n نسخه از :total نسخۀ آن سده (:share).', [
-                'century' => self::century($late['century']), 'title' => $first['title'], 'n' => self::n($first['count']), 'total' => self::n($late['count']), 'share' => self::share($first['count'], $late['count']),
+                'century' => self::century($late['century']), 'title' => InsightsShown::title($first), 'n' => self::n($first['count']), 'total' => self::n($late['count']), 'share' => self::share($first['count'], $late['count']),
             ]);
             // A work listed under the most centuries
             $seen = [];
@@ -987,12 +987,12 @@ class InsightsNotes
         if ($first = $up['items'][0] ?? null) {
             $examples[] = __($first['author'] ? 'نخستین ردیف «:title» از :author است: :n نسخه از آن در فهارس هست و در رکوردش نشانی از چاپ نیامده است.'
                 : 'نخستین ردیف «:title» است: :n نسخه از آن در فهارس هست و در رکوردش نشانی از چاپ نیامده است.', [
-                    'title' => $first['title'], 'author' => $first['author'], 'n' => self::n($first['count']),
+                    'title' => InsightsShown::title($first), 'author' => InsightsShown::name($first['author']), 'n' => self::n($first['count']),
                 ]);
         }
         if (count($up['items']) > 1) {
             $last = end($up['items']);
-            $examples[] = __('واپسین ردیف جدول، «:title»، هنوز :n نسخه دارد؛ پس همۀ آثار این جدول متن‌هایی‌اند که بارها استنساخ شده‌اند.', ['title' => $last['title'], 'n' => self::n($last['count'])]);
+            $examples[] = __('واپسین ردیف جدول، «:title»، هنوز :n نسخه دارد؛ پس همۀ آثار این جدول متن‌هایی‌اند که بارها استنساخ شده‌اند.', ['title' => InsightsShown::title($last), 'n' => self::n($last['count'])]);
         }
         $examples[] = __('فهارس تنها برای :n اثر (:share) آگاهی چاپ دارد؛ نبودِ این آگاهی برای یک اثر، دلیل چاپ‌نشدنش نیست.', ['n' => self::n($up['printed']), 'share' => self::pct($up['coverage'])]);
 
@@ -1033,7 +1033,7 @@ class InsightsNotes
             $second = $s['items'][1] ?? null;
             $examples[] = __($second ? 'رایج‌ترین خط :name است، با :n نسخه، یعنی :share نسخه‌های خط‌دار؛ پس از آن :second با :second_n نسخه (:second_share). این دو روی هم :both نسخه‌ها را دارند.'
                 : 'رایج‌ترین خط :name است، با :n نسخه، یعنی :share نسخه‌های خط‌دار.', [
-                    'name' => $first['name'], 'n' => self::n($first['count']), 'share' => self::share($first['count'], $s['counted']),
+                    'name' => InsightsShown::name($first['name']), 'n' => self::n($first['count']), 'share' => self::share($first['count'], $s['counted']),
                     'second' => $second['name'] ?? '', 'second_n' => self::n($second['count'] ?? 0), 'second_share' => self::share($second['count'] ?? 0, $s['counted']),
                     'both' => self::share($first['count'] + ($second['count'] ?? 0), $s['counted']),
                 ]);
@@ -1056,15 +1056,15 @@ class InsightsNotes
         $copies = array_sum(array_column($l['items'], 'manuscripts')) + $l['other']['manuscripts'];
         if ($first = $l['items'][0] ?? null) {
             $examples[] = __('زبان نخست :name است: :works اثر (:works_share آثار) و :n نسخه (:share نسخه‌ها).', [
-                'name' => $first['name'], 'works' => self::n($first['works']), 'works_share' => self::share($first['works'], $works),
+                'name' => InsightsShown::name($first['name']), 'works' => self::n($first['works']), 'works_share' => self::share($first['works'], $works),
                 'n' => self::n($first['manuscripts']), 'share' => self::share($first['manuscripts'], $copies),
             ]);
         }
         if ($second = $l['items'][1] ?? null) {
             $perWork = fn ($row) => $row['works'] > 0 ? round($row['manuscripts'] / $row['works'], 1) : 0;
             $examples[] = __(':second :works_share آثار و :share نسخه‌ها را دارد. هر اثر :first به‌طور میانگین :first_mean نسخه دارد و هر اثر :second :second_mean نسخه؛ دکمۀ «نسخه‌ها» همین تفاوت را نشان می‌دهد.', [
-                'second' => $second['name'], 'works_share' => self::share($second['works'], $works), 'share' => self::share($second['manuscripts'], $copies),
-                'first' => $first['name'], 'first_mean' => self::dec($perWork($first)), 'second_mean' => self::dec($perWork($second)),
+                'second' => InsightsShown::name($second['name']), 'works_share' => self::share($second['works'], $works), 'share' => self::share($second['manuscripts'], $copies),
+                'first' => InsightsShown::name($first['name']), 'first_mean' => self::dec($perWork($first)), 'second_mean' => self::dec($perWork($second)),
             ]);
         }
         if ($l['multilingual'] > 0) {
@@ -1085,7 +1085,7 @@ class InsightsNotes
         if ($first = $src['items'][0] ?? null) {
             $examples[] = __($first['volume'] && ! str_contains($first['title'], 'جلد') ? 'بیشترین نسخه از «:title» جلد :volume آمده است: :n نسخه، یعنی :share نسخه‌های این آمار.'
                 : 'بیشترین نسخه از «:title» آمده است: :n نسخه، یعنی :share نسخه‌های این آمار.', [
-                    'title' => $first['title'], 'volume' => Num::digits($first['volume']), 'n' => self::n($first['count']), 'share' => self::share($first['count'], $total),
+                    'title' => InsightsShown::title($first), 'volume' => Num::digits($first['volume']), 'n' => self::n($first['count']), 'share' => self::share($first['count'], $total),
                 ]);
         }
         if ($src['volumes'] > 0) {

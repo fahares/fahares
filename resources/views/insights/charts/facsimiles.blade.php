@@ -21,8 +21,8 @@
             <ol class="mt-3 text-sm">
                 @foreach($fx['libraries'] as $row)
                     <li class="py-1.5 border-b border-line last:border-0 flex items-baseline gap-2">
-                        <a href="{{ route('libraries.show', $row['key']) }}" class="text-ink hover:text-cinnabar">{{ $row['name'] }}</a>
-                        <span class="text-xs text-muted">{{ $row['city'] }}</span>
+                        <a href="{{ route('libraries.show', $row['key']) }}" class="text-ink hover:text-cinnabar">{{ \App\Support\InsightsShown::name($row['name']) }}</a>
+                        <span class="text-xs text-muted">{{ \App\Support\InsightsShown::name($row['city']) }}</span>
                         <span class="leader" aria-hidden="true"></span>
                         <span class="text-[11px] text-muted tabular-nums" data-tip="{{ __('سهم عکسی‌ها در نسخه‌های این کتابخانه') }}">{{ $pct($row['share']) }}</span>
                         <a href="{{ $search('manuscripts', ['facsimile' => '1', 'library_id' => $row['id']]) }}" class="text-xs text-muted tabular-nums hover:text-cinnabar">{{ Num::num($row['count']) }}</a>

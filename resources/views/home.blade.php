@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('فهارس | پایگاه جامع کتاب‌شناسی و نسخه‌شناسی مکتوب'))
+@section('title', \App\Support\SiteIdentity::title())
 
 @php
     use App\Models\SiteSetting;

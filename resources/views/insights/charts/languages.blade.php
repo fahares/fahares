@@ -26,7 +26,7 @@
                 <li>
                     <a href="{{ $search('works', ['language_id' => $row['id']]) }}" class="group block">
                         <span class="flex items-baseline gap-2">
-                            <span class="text-ink group-hover:text-cinnabar transition">{{ $row['name'] }}</span>
+                            <span class="text-ink group-hover:text-cinnabar transition">{{ \App\Support\InsightsShown::name($row['name']) }}</span>
                             <span class="leader" aria-hidden="true"></span>
                             <span class="text-xs text-muted tabular-nums" x-text="`${rows[{{ $i }}][by].toLocaleString('{{ \App\Support\JsStrings::locale() }}')} · ${share(rows[{{ $i }}][by])}`">{{ Num::num($row['works']) }} · {{ $pct(round($row['works'] * 100 / max(1, $langSum), 1)) }}</span>
                         </span>

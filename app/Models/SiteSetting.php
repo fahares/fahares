@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\SiteIdentity;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 
@@ -12,14 +13,14 @@ use Illuminate\Support\Facades\Cache;
 class SiteSetting extends Model
 {
     public const DEFAULTS = [
-        'home.eyebrow' => 'پایگاه جامع نسخه‌های خطی',
+        'home.eyebrow' => SiteIdentity::TAGLINE,
         'home.headline' => 'جست‌وجو در آثار و نسخه‌های خطی',
         'home.lede' => 'مجموعه اطلاعات الذریعة، إیضاح المکنون، فهارس کتابخانه‌ها …',
         'home.treasures_title' => 'از گنجینه‌ها',
         'home.catalogers_title' => 'فهرست‌نگاران',
         'home.slide_interval' => '7',
-        'mail.subtitle' => 'پایگاه جامع نسخه‌های خطی',
-        'mail.salutation' => 'فهارس، فهرستگان نسخ خطی جهان اسلام',
+        'mail.subtitle' => SiteIdentity::TAGLINE,
+        'mail.salutation' => SiteIdentity::NAME,
         'mail.footer' => 'این ایمیل را سامانۀ فهارس فرستاده است.',
         'mail.show_logo' => '1',
         'telegram.channel' => '@fahares_net',

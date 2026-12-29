@@ -15,8 +15,8 @@
             @foreach($coverage['libraries'] as $row)
                 <li data-firsthand-library="{{ $row['id'] }}">
                     <span class="flex items-baseline gap-2">
-                        <a href="{{ route('libraries.show', $row['key']) }}" class="text-ink hover:text-cinnabar truncate min-w-0">{{ $row['name'] }}</a>
-                        <span class="text-xs text-muted">{{ $row['city'] }}</span>
+                        <a href="{{ route('libraries.show', $row['key']) }}" class="text-ink hover:text-cinnabar truncate min-w-0">{{ \App\Support\InsightsShown::name($row['name']) }}</a>
+                        <span class="text-xs text-muted">{{ \App\Support\InsightsShown::name($row['city']) }}</span>
                         <span class="leader" aria-hidden="true"></span>
                         <span class="text-xs text-muted tabular-nums whitespace-nowrap" data-tip="{{ __(':n نسخه از :m؛ :r نسخه سنجیده شده', ['n' => Num::num($row['complete']), 'm' => Num::num($row['copies']), 'r' => Num::num($row['read'])]) }}">{{ $pct($row['share']) }}</span>
                     </span>

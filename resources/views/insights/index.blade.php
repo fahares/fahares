@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
 @php $scopeLabels = array_column($scope->labels(), 1); @endphp
+{{-- The names and titles the lists print, in the page's language (step 14.872) --}}
+@php \App\Support\InsightsShown::prime($data); @endphp
 @php
     $page = $topic ? $topics[$topic] : null;
     $pageName = $page ? __('آمار :name: :title', ['name' => $page['name'], 'title' => $page['title']]) : __('آمار: نسخه‌های خطی در گذر سده‌ها');

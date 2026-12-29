@@ -1,6 +1,6 @@
 # Fahares (فهارس)
 
-> A free union catalogue of the manuscripts of the Islamic world: about 380,000 manuscripts, 95,000 works and 67,000 people in some 540 libraries, gathered from printed and online catalogues, each statement with its source. The site is in Persian. The catalogue data can be downloaded whole, so there is no need to crawl it.
+> A free database of the manuscripts of the Islamic world: about 380,000 manuscripts, 95,000 works and 67,000 people in some 540 libraries, gathered from printed and online catalogues, each statement with its source. The site is in Persian. The catalogue data can be downloaded whole, so there is no need to crawl it.
 
 Fahares describes manuscripts; it is not a library and holds none of them. A record says what a catalogue reported about a copy: its work, author, scribe, date, script, size, beginning and end, and the library and shelfmark where it is kept.
 

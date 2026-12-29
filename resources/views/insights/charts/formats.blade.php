@@ -80,9 +80,9 @@
                 <p class="text-xs text-muted mt-8 mb-3">{{ __('میانگین بلندی صفحه در نسخه‌های هر موضوع، از بلندترین.') }}</p>
                 <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-2.5 text-sm" data-format-subjects>
                     @foreach($fm['subjects'] as $row)
-                        <li data-tip="{{ $row['name'] }}: {{ __('میانگین :w در :h سانتی‌متر از :n نسخه', ['w' => $cm($row['width']), 'h' => $cm($row['height']), 'n' => Num::num($row['count'])]) }}">
+                        <li data-tip="{{ \App\Support\InsightsShown::name($row['name']) }}: {{ __('میانگین :w در :h سانتی‌متر از :n نسخه', ['w' => $cm($row['width']), 'h' => $cm($row['height']), 'n' => Num::num($row['count'])]) }}">
                             <span class="flex items-baseline gap-2">
-                                <a href="{{ $search('manuscripts', ['subject_id' => $row['id']]) }}" class="text-ink hover:text-cinnabar">{{ $row['name'] }}</a>
+                                <a href="{{ $search('manuscripts', ['subject_id' => $row['id']]) }}" class="text-ink hover:text-cinnabar">{{ \App\Support\InsightsShown::name($row['name']) }}</a>
                                 <span class="leader" aria-hidden="true"></span>
                                 <span class="text-xs text-muted tabular-nums">{{ __(':n سانتی‌متر', ['n' => $cm($row['height'])]) }}</span>
                             </span>

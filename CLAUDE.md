@@ -38,6 +38,8 @@ until it is whole.
   forms whole. Where one word of a sentence varies, choose between two whole keys
   (`__($many ? 'جلدهای :numbers' : 'جلد :numbers', …)`), not a key with the word as a placeholder. `scripts/dev/i18n-left <template>` lists the lines of a template that still hold
   bare Persian text.
+- The site's name, title and one-sentence introduction are in `App\Support\SiteIdentity` (step 14.874): print
+  `SiteIdentity::name()`, `tagline()`, `title()` or `introduction()`, never the wording itself (`SiteIdentityTest`).
 - One sentence is one key, even with a link, a tag or a live value in the middle: pass that piece as a placeholder and
   print the sentence raw, with every value escaped by hand:
   `{!! __('نام شما پس از :link منتشر می‌شود.', ['link' => '<a href="' . e($url) . '">' . e($text) . '</a>']) !!}`;

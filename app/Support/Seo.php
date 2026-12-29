@@ -16,8 +16,7 @@ use Illuminate\Support\Str;
  */
 class Seo
 {
-    // @i18n
-    public const SITE = 'فهارس';
+    public const SITE = SiteIdentity::NAME;
 
     /** Google shows about this many characters of a description. */
     public const DESCRIPTION_LENGTH = 300;
@@ -243,7 +242,7 @@ class Seo
                 '@type' => 'WebSite',
                 '@id' => $home.'#website',
                 'name' => self::SITE,
-                'alternateName' => __('پایگاه جامع کتاب‌شناسی و نسخه‌شناسی مکتوب'),
+                'alternateName' => SiteIdentity::tagline(),
                 'url' => $home,
                 'inLanguage' => 'fa',
                 'publisher' => ['@id' => $home.'#organization'],

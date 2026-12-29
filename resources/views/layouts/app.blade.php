@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', __('فهارس | پایگاه جامع کتاب‌شناسی و نسخه‌شناسی مکتوب'))</title>
-    <meta name="description" content="@yield('meta_description', __('سامانه و موتور جست‌وجوی جامع نسخه‌های خطی و کتاب‌شناسی مکتوب بر پایۀ فهرست‌های چاپی کتابخانه‌ها و مراجع معتبر'))">
+    <title>@yield('title', \App\Support\SiteIdentity::title())</title>
+    <meta name="description" content="@yield('meta_description', \App\Support\SiteIdentity::introduction())">
     @php
         // A page its language does not ask search engines to index says so, unless the page said more itself (step 14.641)
         $robots = $__env->yieldContent('robots');
@@ -24,9 +24,9 @@
     @endif
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:site_name" content="{{ __('فهارس | پایگاه جامع نسخه‌های خطی') }}">
-    <meta property="og:title" content="@yield('title', __('فهارس | پایگاه جامع کتاب‌شناسی و نسخه‌شناسی مکتوب'))">
-    <meta property="og:description" content="@yield('meta_description', __('سامانه و موتور جست‌وجوی جامع نسخه‌های خطی و کتاب‌شناسی مکتوب بر پایۀ فهرست‌های چاپی کتابخانه‌ها و مراجع معتبر'))">
+    <meta property="og:site_name" content="{{ \App\Support\SiteIdentity::name() }}">
+    <meta property="og:title" content="@yield('title', \App\Support\SiteIdentity::title())">
+    <meta property="og:description" content="@yield('meta_description', \App\Support\SiteIdentity::introduction())">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:type" content="@yield('og_type', 'website')">
     <meta property="og:image" content="@yield('og_image', \App\Support\VersionedAsset::url('images/brand/og-image.jpg'))">
@@ -38,8 +38,8 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="{{ $__env->hasSection('og_image') ? 'summary' : 'summary_large_image' }}">
-    <meta name="twitter:title" content="@yield('title', __('فهارس | پایگاه جامع کتاب‌شناسی و نسخه‌شناسی مکتوب'))">
-    <meta name="twitter:description" content="@yield('meta_description', __('سامانه و موتور جست‌وجوی جامع نسخه‌های خطی و کتاب‌شناسی مکتوب'))">
+    <meta name="twitter:title" content="@yield('title', \App\Support\SiteIdentity::title())">
+    <meta name="twitter:description" content="@yield('meta_description', \App\Support\SiteIdentity::introduction())">
     <meta name="twitter:image" content="@yield('og_image', \App\Support\VersionedAsset::url('images/brand/og-image.jpg'))">
 
     @stack('structured_data')
@@ -94,13 +94,14 @@
                 <!-- Logo & Brand -->
                 <div class="flex items-center gap-4">
                     {{-- The way home on wide screens, where the nav has no «صفحه نخست» link --}}
-                    <a href="{{ route('home') }}" class="flex items-center gap-3 group shrink-0" title="{{ __('صفحه نخست') }}" aria-label="{{ __('فهارس، صفحه نخست') }}">
-                        <img src="{{ \App\Support\VersionedAsset::url('images/brand/shamseh-180.png') }}" alt="" width="48" height="48" class="h-12 w-12">
+                    <a href="{{ route('home') }}" class="flex items-center gap-2 sm:gap-3 group shrink-0" title="{{ __('صفحه نخست') }}" aria-label="{{ __('فهارس، صفحه نخست') }}">
+                        <img src="{{ \App\Support\VersionedAsset::url('images/brand/shamseh-180.png') }}" alt="" width="48" height="48" class="h-10 w-10 sm:h-12 sm:w-12">
                         <div class="flex flex-col">
                             <div class="flex items-center gap-2">
                                 <span class="font-naskh text-[28px] font-bold text-ink leading-none group-hover:text-cinnabar transition-colors">{{ __('فهارس') }}</span>
                             </div>
-                            <span class="text-[11px] text-muted font-medium mt-1 lg:hidden roomy:inline">{{ __('پایگاه جامع نسخه‌های خطی') }}</span>
+                            {{-- Under 34rem the buttons leave no room for the line (step 14.872): it was cut short, and in Arabic the name with it --}}
+                            <span class="text-[11px] text-muted font-medium mt-1 max-[34rem]:hidden lg:hidden roomy:inline">{{ \App\Support\SiteIdentity::tagline() }}</span>
                         </div>
                     </a>
                 </div>
@@ -281,7 +282,9 @@
                             </div>
                         </div>
                     @else
-                        <a href="{{ route('register') }}" class="sm:hidden inline-flex items-center px-3.5 py-1.5 rounded-full bg-cinnabar hover:opacity-90 text-white text-xs font-bold whitespace-nowrap shadow-sm transition">{{ __('عضویت') }}</a>
+                        {{-- A narrow phone has no room for this button beside the name (step 14.872): the menu has the same link. The
+                             Arabic label is the longer one, so it goes sooner --}}
+                        <a href="{{ route('register') }}" class="sm:hidden {{ app()->getLocale() === 'ar' ? 'max-[26rem]:hidden' : 'max-[22rem]:hidden' }} inline-flex items-center px-2.5 min-[26rem]:px-3.5 py-1.5 rounded-full bg-cinnabar hover:opacity-90 text-white text-xs font-bold whitespace-nowrap shadow-sm transition">{{ __('عضویت') }}</a>
                         <a href="{{ route('login') }}" title="{{ __('ورود / عضویت') }}" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 whitespace-nowrap rounded-full border border-line-strong bg-paper text-xs font-bold text-ink hover:border-gold hover:text-cinnabar transition shadow-sm">
                             <svg class="w-3.5 h-3.5 text-stone-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
@@ -460,7 +463,7 @@
                         <span class="font-naskh text-3xl font-bold text-amber-100">{{ __('فهارس') }}</span>
                     </div>
                     <p class="text-stone-400 text-sm leading-relaxed text-justify">
-                        {{ __('سامانۀ جامع کاوش در میراث مکتوب، بر پایۀ فهرست‌های معتبر نسخه‌های خطی. داده‌های آثار، نسخه‌ها، پدیدآوران، کاتبان و کتابخانه‌ها از این فهرست‌ها گرد آمده و هر داده به مأخذ خود ارجاع دارد. منابع تازه به‌تدریج افزوده می‌شوند.') }}
+                        {{ \App\Support\SiteIdentity::introduction() }} {{ __('منابع تازه به‌تدریج افزوده می‌شوند.') }}
                     </p>
                     <div class="flex flex-wrap items-center gap-3 pt-2 text-xs text-amber-200/80">
                         <a href="mailto:info@fahares.net" class="hover:text-amber-300 flex items-center gap-1.5 text-amber-300 font-sans font-medium">
@@ -537,7 +540,7 @@
 
             <!-- Bottom Copyright -->
             <div class="border-t border-stone-700/60 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-400 gap-3">
-                <p>© @jdate(now(), 'year') {{ __('فهارس (fahares.net) • سامانه جامع کتاب‌شناسی و مراجع نسخه‌شناسی') }}</p>
+                <p>© @jdate(now(), 'year') {{ \App\Support\SiteIdentity::name() }} (fahares.net) • {{ \App\Support\SiteIdentity::tagline() }}</p>
                 <x-ui.language-switch class="font-bold text-stone-300 hover:text-amber-100 transition" />
                 <p class="text-stone-400">Laravel 13 & Meilisearch</p>
             </div>
