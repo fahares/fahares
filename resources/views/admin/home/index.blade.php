@@ -122,7 +122,7 @@
         @if($homeCatalogers->isEmpty())
             <p class="text-muted">هیچ فهرست‌نگاری انتخاب نشده و این بخش در صفحۀ خانه پنهان است.</p>
         @else
-            <ol class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <ol class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach($homeCatalogers as $c)
                     <li class="flex items-center gap-2 p-3 bg-paper border border-line">
                         <span class="text-muted tabular-nums w-5">{{ \App\Support\Fa::digits($loop->iteration) }}</span>
@@ -130,7 +130,7 @@
                             @if($c->avatar_url)<img src="{{ $c->avatar_url }}" alt="" class="w-full h-full object-cover sepia">@endif
                         </div>
                         <div class="min-w-0 flex-1">
-                            <p class="font-bold text-ink truncate">{{ $c->name }}</p>
+                            <p class="font-bold text-ink [overflow-wrap:anywhere]">{{ $c->name }}</p>
                             @unless($c->avatar_url)<p class="text-xs text-amber-800 dark:text-amber-300">بدون عکس</p>@endunless
                         </div>
                         <form action="{{ route('admin.home.catalogers.move', $c) }}" method="POST">@csrf<input type="hidden" name="direction" value="up"><button class="{{ $btn }}" title="جابه‌جایی به جلو" {{ $loop->first ? 'disabled' : '' }}>↑</button></form>
