@@ -107,6 +107,26 @@ class DescriptiveLeftoversTest extends TestCase
         $this->artisan('fahares:fix-script-scribe-leftovers', ['--file' => $file])->expectsOutputToContain('already             5')->assertSuccessful();
     }
 
+    public function test_a_correction_file_of_one_library_names_its_copies_without_a_work()
+    {
+        config(['scout.driver' => 'collection']);
+        $work = $this->work();
+        $dated = $this->copy($work, 'Garrett no. 1', ['copy_date_raw' => '1524م', 'explicit_text' => 'End as extant: متن پایان']);
+        $edited = $this->copy($work, 'Garrett no. 2', ['copy_date_raw' => '930ق']);
+        $key = fn (Manuscript $m) => ['city' => 'قم', 'library' => 'مرعشی', 'shelfmark' => $m->shelfmark, 'page' => 'test'];
+        $file = $this->file(['step' => '99.1',
+            'dates' => [$key($dated) + ['from' => '1524م', 'copy_date_raw' => 'ربیع الثانی 930ق'], $key($edited) + ['from' => '1524م', 'copy_date_raw' => 'رجب 931ق']],
+            'texts' => [$key($dated) + ['field' => 'explicit_text', 'from' => 'End as extant: متن پایان', 'to' => 'متن پایان']]]);
+
+        $this->artisan('fahares:fix-copy-side-findings', ['--file' => $file])->expectsOutputToContain('Dry run')->assertSuccessful();
+        $this->assertSame('1524م', $dated->fresh()->copy_date_raw);
+        $this->artisan('fahares:fix-copy-side-findings', ['--file' => $file, '--apply' => true])->assertSuccessful();
+        $this->assertSame(['ربیع الثانی 930ق', 930, 'متن پایان'], [$dated->fresh()->copy_date_raw, $dated->fresh()->copy_date_from, $dated->fresh()->explicit_text]);
+        $this->assertSame('930ق', $edited->fresh()->copy_date_raw, 'a value changed since the import is left alone');
+        $this->assertSame(2, DB::table('audit_logs')->where('auditable_id', $dated->id)->where('new_values', 'like', '%step 99.1%')->count());
+        $this->artisan('fahares:fix-copy-side-findings', ['--file' => $file])->expectsOutputToContain('already           3')->assertSuccessful();
+    }
+
     public function test_the_script_line_stops_before_a_description()
     {
         $line = function (string $text): ?string {

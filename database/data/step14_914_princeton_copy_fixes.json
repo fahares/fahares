@@ -1,0 +1,123 @@
+{
+ "step": "14.914",
+ "note": "Copies of Princeton's Persian stage (step 14.891) whose record gives the day, month and Hijri year of copying where the import took the Gregorian year, and three explicits.",
+ "dates": [
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 84G",
+   "from": "1524م",
+   "copy_date_raw": "ربیع الثانی 930ق",
+   "page": "catalog.princeton.edu/catalog/9969438383506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 124W",
+   "from": "1842م",
+   "copy_date_raw": "محرم 1258ق",
+   "page": "catalog.princeton.edu/catalog/9976280053506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 1415Y",
+   "from": "1622م",
+   "copy_date_raw": "1 ذیحجه 1031ق",
+   "page": "catalog.princeton.edu/catalog/9930605193506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 1427Y",
+   "from": "1568م",
+   "copy_date_raw": "رجب 975ق",
+   "page": "catalog.princeton.edu/catalog/9930605593506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 1469Y/2",
+   "from": "1518م",
+   "copy_date_raw": "1 ذیحجه 924ق",
+   "page": "catalog.princeton.edu/catalog/9955635693506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 1590Y",
+   "from": "1840م",
+   "copy_date_raw": "ذیقعده 1255ق",
+   "page": "catalog.princeton.edu/catalog/9930604693506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "New Series no. 50/1",
+   "from": "1817م",
+   "copy_date_raw": "شعبان 1232ق",
+   "page": "catalog.princeton.edu/catalog/9930604103506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "New Series no. 50/2",
+   "from": "1817م",
+   "copy_date_raw": "شعبان 1232ق",
+   "page": "catalog.princeton.edu/catalog/9930604113506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "New Series no. 1220q",
+   "from": "1828م",
+   "copy_date_raw": "رجب 1243ق",
+   "page": "catalog.princeton.edu/catalog/9971092143506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "New Series no. 1727q",
+   "from": "1897م",
+   "copy_date_raw": "28 شعبان 1314ق",
+   "page": "catalog.princeton.edu/catalog/9972376983506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "New Series no. 2067",
+   "from": "1829م",
+   "copy_date_raw": "16 ذیحجه 1244ق",
+   "page": "catalog.princeton.edu/catalog/9973804893506421"
+  }
+ ],
+ "texts": [
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 119B",
+   "field": "explicit_text",
+   "from": "End as extant: منه دست تهی از سیم اززر بجز دروست پیری پرور چو دروستش",
+   "to": "منه دست تهی از سیم اززر بجز دروست پیری پرور چو دروستش",
+   "page": "catalog.princeton.edu/catalog/9955125673506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 427B",
+   "field": "explicit_text",
+   "from": null,
+   "to": "جاد جمع نجد نجار اصل مردم",
+   "page": "catalog.princeton.edu/catalog/9955147853506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "New Series no. 202q",
+   "field": "explicit_text",
+   "from": "End as extant : میخواند یغز وغزا میکند یتمو",
+   "to": "میخواند یغز وغزا میکند یتمو",
+   "page": "catalog.princeton.edu/catalog/9955757803506421"
+  }
+ ]
+}

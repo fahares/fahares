@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\DB;
  *  - «dates»: copy dates the printed page gives otherwise (three copies typed in 1313 and 1314 Shamsi, not «1314ق»;
  *    Marashi 14269/1 copied in 1263, not 1363);
  *  - «scribe_names»: a scribe name that is no name («حروچینی», the catalogue's «حروفچینی» in the script's place);
+ *  - «texts»: an incipit or explicit that holds the catalogue's label, or was missed (step 14.914);
  *  - «photo_citations»: Fankha citations «[عکسی …: ف: N-P]» of a library's copies that point to its main catalogue.
  *    They go to the same volume of its catalogue of photographic copies, with the cataloguer that volume's other
  *    entries have.
@@ -32,7 +33,10 @@ class FixCopySideFindingsCommand extends Command
 
     private const FIX = 'fix-copy-side-findings (step 14.444)';
 
-    private array $counts = ['dates' => 0, 'scribe_names' => 0, 'citations' => 0, 'already' => 0, 'missing' => 0];
+    /** The step the audit log names: the file's own, or the first file's. */
+    private string $fix = self::FIX;
+
+    private array $counts = ['dates' => 0, 'scribe_names' => 0, 'texts' => 0, 'citations' => 0, 'already' => 0, 'missing' => 0];
 
     public function handle(): int
     {
@@ -40,9 +44,10 @@ class FixCopySideFindingsCommand extends Command
         $this->counts = array_map(fn () => 0, $this->counts);
         $apply = (bool) $this->option('apply');
         $data = json_decode((string) file_get_contents(base_path($this->option('file'))), true, flags: JSON_THROW_ON_ERROR);
+        $this->fix = isset($data['step']) ? "fix-copy-side-findings (step {$data['step']})" : self::FIX;
         $touched = [];
 
-        foreach ($data['dates'] as $row) {
+        foreach ($data['dates'] ?? [] as $row) {
             if (! ($m = $this->copy($row)) || $this->already($m->copy_date_raw, $row)) {
                 continue;
             }
@@ -57,7 +62,7 @@ class FixCopySideFindingsCommand extends Command
             }
         }
 
-        foreach ($data['scribe_names'] as $row) {
+        foreach ($data['scribe_names'] ?? [] as $row) {
             if (! ($m = $this->copy($row)) || $this->already($m->scribe_name, $row)) {
                 continue;
             }
@@ -70,7 +75,19 @@ class FixCopySideFindingsCommand extends Command
             }
         }
 
-        foreach ($data['photo_citations'] as $rule) {
+        foreach ($data['texts'] ?? [] as $row) {
+            if (! in_array($row['field'], ['incipit_text', 'explicit_text'], true) || ! ($m = $this->copy($row)) || $this->already($m->{$row['field']}, $row)) {
+                continue;
+            }
+            $this->counts['texts']++;
+            $this->line("  #{$m->id} {$row['field']} «{$m->{$row['field']}}» → «{$row['to']}»");
+            if ($apply) {
+                $this->write($m, [$row['field'] => $row['to']], $row['page']);
+                $touched[] = $m->id;
+            }
+        }
+
+        foreach ($data['photo_citations'] ?? [] as $rule) {
             $this->photoCitations($rule, $apply, $touched);
         }
 
@@ -89,10 +106,11 @@ class FixCopySideFindingsCommand extends Command
     private function copy(array $row): ?Manuscript
     {
         $m = Manuscript::where('city', $row['city'])->where('library', $row['library'])->where('shelfmark', $row['shelfmark'])
-            ->whereHas('work', fn ($q) => $q->where('slug', $row['work']))->first();
+            // a copy of a library whose shelfmarks are its own is named without its work, whose slug may differ here
+            ->when(isset($row['work']), fn ($q) => $q->whereHas('work', fn ($w) => $w->where('slug', $row['work'])))->first();
         if (! $m) {
             $this->counts['missing']++;
-            $this->warn("  not found: {$row['city']} / {$row['library']} / {$row['shelfmark']} ({$row['work']})");
+            $this->warn("  not found: {$row['city']} / {$row['library']} / {$row['shelfmark']} (" . ($row['work'] ?? '—') . ')');
         }
 
         return $m;
@@ -113,7 +131,7 @@ class FixCopySideFindingsCommand extends Command
         DB::transaction(function () use ($m, $new, $page) {
             DB::table('manuscripts')->where('id', $m->id)->update($new + ['updated_at' => now()]);
             AuditLog::create(['user_id' => null, 'auditable_type' => Manuscript::class, 'auditable_id' => $m->id, 'action' => 'corpus_update',
-                'old_values' => array_intersect_key($m->getAttributes(), $new), 'new_values' => $new + ['page' => $page, 'corpus_fix' => self::FIX]]);
+                'old_values' => array_intersect_key($m->getAttributes(), $new), 'new_values' => $new + ['page' => $page, 'corpus_fix' => $this->fix]]);
         });
     }
 
@@ -149,7 +167,7 @@ class FixCopySideFindingsCommand extends Command
                     DB::table('source_entries')->where('id', $e->id)->update($new + ['updated_at' => now()]);
                     AuditLog::create(['user_id' => null, 'auditable_type' => SourceEntry::class, 'auditable_id' => $e->id, 'action' => 'corpus_update',
                         'old_values' => ['source_id' => $from, 'source_volume_id' => $e->source_volume_id, 'cataloger_id' => $e->cataloger_id],
-                        'new_values' => $new + ['corpus_fix' => self::FIX]]);
+                        'new_values' => $new + ['corpus_fix' => $this->fix]]);
                 });
                 $touched[] = $e->citable_id;
             }
