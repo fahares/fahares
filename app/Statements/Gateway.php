@@ -181,6 +181,9 @@ final class Gateway
         $entity = Entity::query()->where('type', Entity::typeOf($record))->where('record_id', $record->getKey())->first();
         if ($entity) {
             $this->unmerge($entity);
+            // its columns were written back by the code that restored it, not laid out by the model: they are read
+            // before the model writes them again (step 14.890)
+            $entity->forceFill(['laid_hash' => null])->save();
             // a record that was removed and is back speaks again
             $this->changed($entity);
             $this->referrersChanged([$entity->id]);

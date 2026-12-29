@@ -30,6 +30,13 @@ final class Refresh
             (new Readers\RecordFill())->scribes([$entity->record_id]);
         }
         $version = $this->rebuild->of($entity);
+        // the model never empties what it has not read: where nothing at all is said of the record, its columns are
+        // read first, whoever wrote them
+        if ($held !== null && $held === $entity->laid_hash && $entity->type === Entity::MANUSCRIPT
+            && ! \App\Models\Statement::query()->where('subject_entity_id', $entity->id)->exists()
+            && (new Readers\RecordFill())->scribes([$entity->record_id], force: true)['added'] > 0) {
+            $version = $this->rebuild->of($entity->fresh());
+        }
         // a property at the stage «live» is laid out in today's columns here, in the same request (step 14.866)
         $projector->write($entity);
         Entity::query()->whereKey($entity->id)->where('projected_version', '<', $version)->update(['projected_version' => $version]);
