@@ -20213,3 +20213,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **داده:** `ne_50m_admin_0_countries.geojson` از Natural Earth 5.1.2 (مالکیت عمومی، ۳ مگابایت، sha256 ‏`3e458fc0…`). `scripts/dev/world-map` آن را به `resources/data/world-map.json` (۱۴۳ کیلوبایت، فشرده ۵۴) بدل می‌کند: مسیر SVG هر کشور با کد ISO، تصویر Equal Earth، ساده‌سازی Douglas–Peucker، بی جنوبگان. سرزمین‌های بی کد (سومالی‌لند، قبرس شمالی) رنگ خنثا دارند.
 - **نمایش:** `<x-admin.visits.map>` یک SVG بی جاوااسکریپت می‌سازد؛ پله‌ها در `WorldMap::STEPS`.
 - **نامعلوم‌ها:** `page_view_daily` پیش از ۱۹ دسامبر ۲۰۲۶ ردیف کامل `_country` ندارد. `breakdown('_country')` تفاوت با کل را به `''` می‌افزاید.
+
+### گام ۱۴.۸۸۳: `CopyTerms`
+
+- `CopyTerms::shown($value, $field)`، `reads()`، `place()`، `folio()`؛ فیلدها: `binding`, `paper`, `script_style`, `copy_date`, `dimensions`, `extent`, `lines`. هر فیلد فهرست واژۀ خودش را دارد («ق» در تاریخ «هـ» است و در جلد هیچ). مدخل دو یا سه‌واژه‌ای («دهه اول»، «نیمه دوم قرن»، «سه شنبه») پیش از واژه‌های تکی خوانده می‌شود و «قهوه ای» همان «قهوه‌ای» است.
+- واژه‌نامه را شش زیرعامل از فهرست بسامدی واژه‌های هر فیلد در `fahares_prod` نوشتند (واژه، شمار، یک نمونه)؛ واژه‌ای که به‌تنهایی برگردان امنی نداشت (نام، تکۀ جمله) «؟» گرفت و در فایل نیامد.
+- `$manuscript->shown_copy_date` در صفحه‌های نسخه، اثر، شخص، کتابخانه، جست‌وجو و مقایسه؛ `extentLabel()`، `rangeLabel()` و `FormerLocation::extent()` بازه را با `CopyTerms::folio` می‌دهند.
+- آزمون: `CopyTermsTest`.
+

@@ -342,7 +342,7 @@
                                         <span>{{ __('کاتب:') }} <span class="text-emerald-700 dark:text-emerald-300">{{ __('مؤلف') }}{{ $ms->autograph_hedge ? " ({$ms->autograph_hedge})" : "" }}</span></span>
                                     @endif
                                     @if($ms->copy_date_raw)
-                                        <span>{{ __('کتابت') }} {{ Num::digits($ms->copy_date_raw) }}</span>
+                                        <span>{{ __('کتابت') }} {{ Num::digits($ms->shown_copy_date) }}</span>
                                     @endif
                                     @if($ms->commissioned_by)<span>{{ __('به سفارش') }} {{ $ms->commissioned_by }}</span>@endif
                                     @if($ms->catalog_citation)<span class="text-muted" title="{{ __('شماره و ارجاع در فهرست اصلی کتابخانه') }}">{{ $ms->catalog_citation }}</span>@endif

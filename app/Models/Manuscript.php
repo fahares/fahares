@@ -124,7 +124,7 @@ class Manuscript extends Model
             return null;
         }
         $range = $withRange && $this->range_from
-            ? ' (' . \App\Support\Num::digits($this->range_from === $this->range_to ? $this->range_from : $this->range_from . '–' . $this->range_to) . ')'
+            ? ' (' . \App\Support\Num::digits(\App\Support\CopyTerms::folio($this->range_from === $this->range_to ? $this->range_from : $this->range_from . '–' . $this->range_to)) . ')'
             : '';
 
         return implode(__('،') . ' ', $parts) . $range;
@@ -138,10 +138,10 @@ class Manuscript extends Model
         }
         $pages = ! $this->folios && $this->pages;
         if ($this->range_from === $this->range_to) {
-            return __($pages ? 'صفحۀ :n' : 'برگ :n', ['n' => \App\Support\Num::digits($this->range_from)]);
+            return __($pages ? 'صفحۀ :n' : 'برگ :n', ['n' => \App\Support\Num::digits(\App\Support\CopyTerms::folio($this->range_from))]);
         }
 
-        return __($pages ? 'صفحه‌های :from تا :to' : 'برگ‌های :from تا :to', ['from' => \App\Support\Num::digits($this->range_from), 'to' => \App\Support\Num::digits($this->range_to)]);
+        return __($pages ? 'صفحه‌های :from تا :to' : 'برگ‌های :from تا :to', ['from' => \App\Support\Num::digits(\App\Support\CopyTerms::folio($this->range_from)), 'to' => \App\Support\Num::digits(\App\Support\CopyTerms::folio($this->range_to))]);
     }
 
     /**
@@ -682,6 +682,12 @@ class Manuscript extends Model
     {
         $seals = $this->metadata['ownership_and_seals'] ?? [];
         return is_array($seals) ? array_values(array_filter($seals)) : [];
+    }
+
+    /** The date of copying as the cataloguer wrote it, in the page's language where its words are known (step 14.883) */
+    public function getShownCopyDateAttribute(): ?string
+    {
+        return \App\Support\CopyTerms::shown($this->copy_date_raw, 'copy_date');
     }
 
     public function getEditorialNotesListAttribute(): array

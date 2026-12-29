@@ -38,7 +38,7 @@
 
         @foreach ($phones as $phone)
             <div class="p-5 rounded-2xl border border-line bg-surface space-y-3" data-contact="phone">
-                <h2 class="font-bold text-ink text-sm">{{ __('تلفن :label', ['label' => $phone['label']]) }}</h2>
+                <h2 class="font-bold text-ink text-sm">{{ __('تلفن :label', ['label' => \App\Support\Vocab::term($phone['label'])]) }}</h2>
                 <a href="tel:{{ $phone['number'] }}" dir="ltr" class="inline-block text-ink font-bold tracking-wide hover:text-cinnabar">{{ $phone['number'] }}</a>
                 <div class="flex flex-wrap gap-2">
                     @if ($phone['whatsapp_url'])

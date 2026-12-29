@@ -9,7 +9,7 @@
         @foreach($links as $link)
             <a href="{{ $link['url'] }}" target="_blank" rel="noopener noreferrer external" title="{{ $link['host'] }}" data-external-link="{{ $link['kind'] }}"
                 class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-xs leading-5 transition hover:border-cinnabar hover:text-cinnabar {{ $link['kind'] === 'portal' ? 'border-cinnabar/40 text-cinnabar bg-cinnabar/5' : 'border-line bg-surface text-ink' }}">
-                {{ $link['label'] }}
+                {{ \App\Support\Vocab::term($link['label']) }}
                 <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
             </a>
         @endforeach

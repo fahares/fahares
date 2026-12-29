@@ -183,7 +183,7 @@
                         <span class="block font-bold text-ink group-hover:text-cinnabar transition" title="{{ $earliest->libraryRecord?->display_name }}">
                             {{ $earliest->libraryRecord?->short_name ?? \App\Support\Vocab::term($earliest->library) ?? __('کتابخانۀ نامشخص') }}@if($earliest->shelfmark)، <span dir="ltr">{{ $earliest->shownShelfmark() }}</span>@endif
                         </span>
-                        <span class="block text-muted">{{ Num::digits($earliest->copy_date_raw ?: $earliest->copy_date_hijri_year . ' ' . __('ق')) }}</span>
+                        <span class="block text-muted">{{ Num::digits($earliest->shown_copy_date ?: $earliest->copy_date_hijri_year . ' ' . __('ق')) }}</span>
                     </a>
                 @endif
                 <x-ui.btn href="#manuscripts" variant="primary" class="w-full mt-4">{{ __('فهرست نسخه‌ها') }}</x-ui.btn>
@@ -592,7 +592,7 @@
                                 </td>
                                 <td class="py-2.5 px-3">
                                     @if($ms->copy_date_raw)
-                                        {{ Num::digits($ms->copy_date_raw) }}
+                                        {{ Num::digits($ms->shown_copy_date) }}
                                     @else
                                         <span class="text-muted">{{ __('نامشخص') }}</span>
                                     @endif
