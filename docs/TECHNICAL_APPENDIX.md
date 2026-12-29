@@ -20214,15 +20214,16 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **نمایش:** `<x-admin.visits.map>` یک SVG بی جاوااسکریپت می‌سازد؛ پله‌ها در `WorldMap::STEPS`.
 - **نامعلوم‌ها:** `page_view_daily` پیش از ۱۹ دسامبر ۲۰۲۶ ردیف کامل `_country` ندارد. `breakdown('_country')` تفاوت با کل را به `''` می‌افزاید.
 
-### گام ۱۴.۸۸۱: `page_overflows`
-- **مرورگر (`resources/js/overflow-watch.js`):** یک ثانیه پس از `load` و پس از هر تغییر اندازۀ `body`، اگر `scrollWidth` ریشه بیش از ۲ پیکسل از `clientWidth` بزرگ‌تر و پهنا زیر ۱۰۲۴ باشد، `findOverflows()` درونی‌ترین عنصری را که در جهت اسکرول بیرون زده می‌یابد. عنصر `fixed` و آنچه درون کادری با `overflow-x` جز `visible` است کنار می‌ماند. `innerWidth` به کار نمی‌رود، چون کروم موبایل آن را با سرریز بزرگ می‌کند. هر بار باز شدن صفحه، حداکثر سه گزارش.
-- **سرور:** `POST /visits/overflow` بی نشست، با سقف nginx مشترک با `/visits/beacon`. `PageOverflows::line()` نشانی را با مسیرهای سایت می‌سنجد و ربات و نشانی ناشناس را کنار می‌گذارد؛ خط `o` در فایل‌های `SiteMetrics` می‌نشیند و `fahares:flush-site-metrics` آن را هر دقیقه در جدول تا می‌کند. کلید هر مورد: `sha1(route|element)`.
-- **حریم:** متن عنصر تنها از صفحۀ مهمان فرستاده می‌شود (`data-text`). مسیر دارای `auth` یا پارامتر `token` نشانی و متن ندارد و مسیر پنل متن ندارد.
-- **سقف‌ها:** ۲٬۰۰۰ ردیف؛ موردی که ۱۸۰ روز دیده نشود پاک می‌شود.
-- **آزمون:** `PageOverflowsTest`.
 ### گام ۱۴.۸۷۶: `DeskUsage`
 - **جدول:** `desk_events_daily` (`user_id`، `day` به وقت تهران، `event`، `n`)؛ با حذف حساب پاک می‌شود و پس از ۳۶۵ روز با `fahares:flush-site-metrics --prune`.
 - **ثبت در سرور:** `RecordDeskUse` پس از پاسخ، از نام مسیر `desk.*` رویداد را می‌سازد (`DeskUsage::eventsOf`). پاسخ ۴۰۰ به بالا، جز ۴۰۱ و ۴۰۴، `fail.<امکان>` است. مسیر تازۀ میز کار باید در `DeskUsage::ROUTES` بیاید تا شمرده شود. `projects.choices` شمرده نمی‌شود، چون منوی نشان خودش آن را می‌خواند.
 - **ثبت از صفحه:** `$dispatch('desk-event', '…')` که `x-quick-note` به `desk.event` می‌فرستد؛ تنها `CLIENT_EVENTS` پذیرفته می‌شود.
 - **گزارش:** `admin/desk-stats` با دسترسی `visits.stats`. «مانده در میز کار» و جدول هفتگی از خود جدول‌های میز کارند و حذف‌شده‌ها را ندارند. متن پاسخ‌ها را تنها دارندۀ `suggestions.review` می‌بیند.
 - **آزمون:** `DeskUsageTest`.
+
+### گام ۱۴.۸۸۱: `page_overflows`
+- **مرورگر (`resources/js/overflow-watch.js`):** یک ثانیه پس از `load` و پس از هر تغییر اندازۀ `body`، اگر `scrollWidth` ریشه بیش از ۲ پیکسل از `clientWidth` بزرگ‌تر و پهنا زیر ۱۰۲۴ باشد، `findOverflows()` درونی‌ترین عنصری را که در جهت اسکرول بیرون زده می‌یابد. عنصر `fixed` و آنچه درون کادری با `overflow-x` جز `visible` است کنار می‌ماند. `innerWidth` به کار نمی‌رود، چون کروم موبایل آن را با سرریز بزرگ می‌کند. هر بار باز شدن صفحه، حداکثر سه گزارش.
+- **سرور:** `POST /visits/overflow` بی نشست، با سقف nginx مشترک با `/visits/beacon`. `PageOverflows::line()` نشانی را با مسیرهای سایت می‌سنجد و ربات و نشانی ناشناس را کنار می‌گذارد؛ خط `o` در فایل‌های `SiteMetrics` می‌نشیند و `fahares:flush-site-metrics` آن را هر دقیقه در جدول تا می‌کند. کلید هر مورد: `sha1(route|element)`.
+- **حریم:** متن عنصر تنها از صفحۀ مهمان فرستاده می‌شود (`data-text`). مسیر دارای `auth` یا پارامتر `token` نشانی و متن ندارد و مسیر پنل متن ندارد.
+- **سقف‌ها:** ۲٬۰۰۰ ردیف؛ موردی که ۱۸۰ روز دیده نشود پاک می‌شود.
+- **آزمون:** `PageOverflowsTest`.
