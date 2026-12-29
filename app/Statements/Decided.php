@@ -79,6 +79,15 @@ final class Decided
         }
     }
 
+    /** A suggestion about a copy's scribe was decided, or its standing changed (AppServiceProvider): the copy is read now. */
+    public static function suggestion(\App\Models\FieldSuggestion $suggestion): void
+    {
+        if ($suggestion->suggestable_type === Manuscript::class && $suggestion->field_name === 'scribe_name' && $suggestion->suggestable_id
+            && ($suggestion->wasChanged('standing') || $suggestion->wasChanged('status'))) {
+            self::copy((int) $suggestion->suggestable_id);
+        }
+    }
+
     /** The copy's decisions about its scribe are read into the statements now, and the copy is refreshed. */
     public static function copy(int $id): void
     {
@@ -93,6 +102,8 @@ final class Decided
                 return;
             }
             $tally = (new ReviewedFill())->decisions(ids: [$id]);
+            // and the suggestions kept as «قول دیگر» beside the record's value (step 14.906)
+            $tally['refused'] += (new ReviewedFill())->readings(ids: [$id])['refused'];
             if ($live && $tally['refused'] !== []) {
                 throw new Refused(implode('; ', $tally['refused']));
             }

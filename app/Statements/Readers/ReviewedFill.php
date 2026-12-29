@@ -35,6 +35,9 @@ final class ReviewedFill
 
     public const MERGED = 'merged_record';
 
+    /** A researcher's suggestion that a reviewer kept as another opinion beside the record's value (step 14.906). */
+    public const SUGGESTED = 'suggestion';
+
     public function __construct(private readonly Gateway $gateway = new Gateway(), private readonly ScribeRecord $reader = new ScribeRecord(),
         private readonly Rebuild $rebuild = new Rebuild())
     {
@@ -245,6 +248,89 @@ final class ReviewedFill
                     $this->rebuild->of($entity);
                     $statement = Statement::query()->find($attestation->fresh()->statement_id);
                     // the same scribe as the record's own is no other opinion: nothing to decide
+                    if ($statement && Attestation::query()->standing()->where('statement_id', $statement->id)->where('id', '!=', $attestation->id)->exists()) {
+                        $tally['same_as_record']++;
+                    } elseif ($statement && $statement->status !== Statement::STATUS_ALTERNATIVE) {
+                        $this->gateway->judge($statement, Judgement::ALTERNATIVE, $suggestion->reviewed_by, ['suggestion_id' => $suggestion->id,
+                            'decided_at' => $suggestion->reviewed_at ?? $suggestion->created_at]);
+                        $tally['judged']++;
+                        $this->rebuild->of($entity->fresh());
+                    }
+                });
+            } catch (Refused $e) {
+                $tally['refused'][$suggestion->id] = $e->getMessage();
+            }
+        }
+
+        return $tally;
+    }
+
+    /**
+     * The suggestions about a copy's scribe that a reviewer kept as «قول دیگر» without changing the record (step
+     * 14.906): the suggestion is its submitter's saying, and the reviewer's verdict on it is «alternative». One that is
+     * no longer so (adopted since, or its approval rolled back) is withdrawn with its verdict. The scribes kept from
+     * merged records are `alternatives()`.
+     *
+     * @param  list<int>|null  $ids  only these copies; null for every copy
+     * @return array{suggestions: int, attested: int, judged: int, same_as_record: int, withdrawn: int, refused: array<int, string>}
+     */
+    public function readings(bool $dry = false, ?array $ids = null): array
+    {
+        $tally = ['suggestions' => 0, 'attested' => 0, 'judged' => 0, 'same_as_record' => 0, 'withdrawn' => 0, 'refused' => []];
+        $property = Property::byKey('scribe')->id;
+        $suggestions = DB::table('field_suggestions')->where('suggestable_type', Manuscript::class)->where('field_name', 'scribe_name')
+            ->where('status', 'approved')->where('standing', 'alternative')
+            ->where(fn ($q) => $q->whereNull('resolution')->orWhere('resolution', 'not like', '%"origin":"%merge"%'))
+            ->whereNotNull('suggested_value')->where('suggested_value', '!=', '')
+            ->when($ids !== null, fn ($q) => $q->whereIn('suggestable_id', $ids ?: [0]))->orderBy('id')
+            ->get(['id', 'suggestable_id', 'suggested_value', 'payload', 'user_id', 'reviewed_by', 'reviewed_at', 'created_at'])
+            ->reject(fn ($suggestion) => ScribeRecord::saysNothing((string) $suggestion->suggested_value))->keyBy('id');
+
+        // what was read from a suggestion that is no «قول دیگر» any more
+        $standing = Attestation::query()->standing()->where('property_id', $property)->where('method', self::SUGGESTED)
+            ->when($ids !== null, fn ($q) => $q->whereIn('subject_entity_id',
+                Entity::query()->where('type', Entity::MANUSCRIPT)->whereIn('record_id', $ids ?: [0])->select('id')))->get();
+        foreach ($standing->reject(fn (Attestation $a) => $suggestions->has($a->suggestion_id)) as $attestation) {
+            $tally['withdrawn']++;
+            if ($dry) {
+                continue;
+            }
+            DB::transaction(function () use ($attestation) {
+                $entity = $this->gateway->subjectOf($attestation);
+                foreach (Judgement::query()->where('suggestion_id', $attestation->suggestion_id)->where('verdict', Judgement::ALTERNATIVE)
+                    ->whereNotIn('id', Judgement::query()->whereNotNull('undoes_id')->select('undoes_id'))->get() as $judgement) {
+                    $this->gateway->takeBack($judgement, $entity, auth()->id(), 'پیشنهاد دیگر «قول دیگر» نیست');
+                }
+                $this->gateway->retract($attestation);
+                $this->rebuild->of($entity->fresh());
+            });
+        }
+
+        foreach ($suggestions as $suggestion) {
+            $copy = Manuscript::query()->find($suggestion->suggestable_id);
+            if (! $copy) {
+                continue;
+            }
+            $tally['suggestions']++;
+            $attestation = $standing->firstWhere('suggestion_id', $suggestion->id);
+            if ($dry) {
+                $tally['attested'] += $attestation ? 0 : 1;
+
+                continue;
+            }
+            try {
+                DB::transaction(function () use ($suggestion, $copy, &$attestation, &$tally) {
+                    $entity = Entity::for($copy);
+                    if (! $attestation) {
+                        $person = \App\Models\Person::query()->find((int) data_get(json_decode((string) $suggestion->payload, true), 'person_id'));
+                        $attestation = $this->gateway->attest('scribe', Attestation::KIND_USER, self::SUGGESTED,
+                            Value::name((string) $suggestion->suggested_value, $person ? Entity::for($person)->id : null), subject: $entity,
+                            more: ['suggestion_id' => $suggestion->id, 'raw_text' => $suggestion->suggested_value]);
+                        $tally['attested']++;
+                    }
+                    $this->rebuild->of($entity);
+                    $statement = Statement::query()->find($attestation->fresh()->statement_id);
+                    // the same scribe as a source names is no other opinion: nothing to decide
                     if ($statement && Attestation::query()->standing()->where('statement_id', $statement->id)->where('id', '!=', $attestation->id)->exists()) {
                         $tally['same_as_record']++;
                     } elseif ($statement && $statement->status !== Statement::STATUS_ALTERNATIVE) {

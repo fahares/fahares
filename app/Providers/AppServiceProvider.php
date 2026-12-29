@@ -49,6 +49,8 @@ class AppServiceProvider extends ServiceProvider
 
         // a reviewer's decision about a copy's scribe reaches the statement model in the same request (step 14.873)
         \App\Models\AuditLog::created(fn (\App\Models\AuditLog $log) => \App\Statements\Decided::logged($log));
+        // and a suggestion about a scribe kept as «قول دیگر», which changes no column (step 14.906)
+        \App\Models\FieldSuggestion::saved(fn (\App\Models\FieldSuggestion $suggestion) => \App\Statements\Decided::suggestion($suggestion));
 
         // an error page of an address no route matched speaks the language of its prefix (step 14.747)
         View::creator(['errors::*', 'errors.*'], fn () => \App\Support\Locales::ofUnmatchedAddress(request()));
