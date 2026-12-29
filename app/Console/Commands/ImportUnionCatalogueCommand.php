@@ -632,7 +632,8 @@ class ImportUnionCatalogueCommand extends Command
 
                 continue;
             }
-            DB::transaction(function () use ($rows, $worked, $code, $remover, &$done, &$kept) {
+            $gone = [];
+            DB::transaction(function () use ($rows, $worked, $code, $remover, &$done, &$kept, &$gone) {
                 foreach ($rows as $m) {
                     if (($m->metadata['union']['source'] ?? null) !== $code) {
                         continue;
@@ -648,10 +649,12 @@ class ImportUnionCatalogueCommand extends Command
                     } else {
                         SourceEntry::where('citable_type', Manuscript::class)->where('citable_id', $m->id)->delete();
                         $remover->remove($m, false);
+                        $gone[] = $m;
                         $done['copies']++;
                     }
                 }
             });
+            $this->leaveIndex($gone);
         }
         foreach (array_chunk($workIds, 300) as $chunk) {
             $mine = AuditLog::where('auditable_type', Work::class)->whereIn('auditable_id', $chunk)->where('action', 'create')->get()
@@ -661,12 +664,14 @@ class ImportUnionCatalogueCommand extends Command
 
                 continue;
             }
-            DB::transaction(function () use ($chunk, $mine, $volumes, $remover, &$done) {
+            $gone = [];
+            DB::transaction(function () use ($chunk, $mine, $volumes, $remover, &$done, &$gone) {
                 foreach (Work::whereIn('id', $chunk)->get() as $work) {
                     $left = DB::table('manuscripts')->where('work_id', $work->id)->count();
                     if (isset($mine[$work->id]) && $left === 0) {
                         SourceEntry::where('citable_type', Work::class)->where('citable_id', $work->id)->delete();
                         $remover->remove($work);
+                        $gone[] = $work;
                         $done['works']++;
 
                         continue;
@@ -681,6 +686,7 @@ class ImportUnionCatalogueCommand extends Command
                     $this->touched['works'][$work->id] = true;
                 }
             });
+            $this->leaveIndex($gone);
         }
         $this->info(sprintf('undo: %d copies and %d works taken back, %d older copies let go of the entry, %d copies and %d works kept%s%s', $done['copies'], $done['works'],
             $done['added'], $done['kept'], $done['works_kept'], $kept ? ' (' . implode(', ', array_slice($kept, 0, 20)) . ')' : '', $dry ? ' (dry run)' : ''));
@@ -697,6 +703,14 @@ class ImportUnionCatalogueCommand extends Command
         }
 
         return self::SUCCESS;
+    }
+
+    /** The command runs with the sync to the search index off: what it removes must be taken out of the index by name. */
+    private function leaveIndex(array $records): void
+    {
+        if ($records && ! $this->option('no-index')) {
+            \Illuminate\Database\Eloquent\Collection::make($records)->unsearchable();
+        }
     }
 
     private function undoLibraries(string $code): void
