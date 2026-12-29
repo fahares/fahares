@@ -20480,3 +20480,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **امضای خطا:** `updated_at` جلدهای تراثنا پس از ۱۲ آذر برابر `catalog_volumes.updated_at` بود (`2026-11-24 19:08:46`)، و این را تنها `sources:backfill` کپی می‌کند. رونوشت‌های محلی `fahares_prod_*` با تمرین نشست‌ها عوض شده‌اند، پس پشتیبان‌های میزبان سنجیده شد.
 - **بازگردانی در تولید (پس از انتشار، با اجازۀ کاربر):** پشتیبان `sources` و `source_volumes`، سپس `fahares:fill-source-imprints` (انتظار: ۱۸ منبع، ۳۶ جلد، ۸۳ فیلد)، سپس همان با `--apply`؛ اجرای سوم باید صفر تغییر بدهد.
 - **آزمون:** `FillSourceImprintsTest` (دو آزمون تازه).
+
+### گام ۱۴.۹۰۹: دفترهای ۵۳ تا ۹۶ تراثنا
+- **داده:** `catalog_facsimiles_turathuna.json` و `turathuna_pages_step14_909/turathona-NN.jsonl.gz` (۴٫۷ مگابایت)، ساختۀ `../fahares-sources/turathuna/make_volumes.py` از `text/turathona-NN.jsonl`. شمارۀ جلد، نخستین شمارۀ دفتر است.
+- **سال:** چهار شماره در سال؛ سال مجله = سال هجری − ۱۴۰۵. در متن سایت سال دفترهای ۵۷، ۵۸، ۷۱–۷۲ و ۸۹–۹۰ با شماره‌های کناری نمی‌خواند و از ترتیب گرفته شد.
+- **`metadata.articles`:** از فهرست چاپی صفحه‌های ۲ تا ۴؛ در `catalog_volumes` نوشته می‌شود تا `SourceEntrySync::syncVolume` آن را نگه دارد. این تابع همۀ `metadata` و ناشر و سال جلد را از `catalog_volumes` بازنویسی می‌کند. اجرای آزمایشی `fahares:fill-source-imprints` روی `fahares_prod` ۳۶ جلد و ۱۸ منبع را متفاوت با پروندۀ ۱۴.۳۹۴ نشان می‌دهد (شاید بخشی از آن‌ها تغییر بعدی و درست باشد).
+- **`catalogs:set-facsimiles`:** `facsimile_code` تهی پذیرفته می‌شود. جلد بی‌کتابخانه و بی‌تصویر با عنوان دقیق و شماره پیدا می‌شود و با اجرای بعدی کد تصویر می‌گیرد.
+- **`sources:import-pages`:** برای جلد بی‌تصویر، کد منبع به‌جای `facsimile_code` می‌آید.
+- **تصویر:** `extract_edition_pages.py --offset 2 --width 900 --mupdf`؛ ۶۸: ۲۷۱ صفحه، ۷۱: ۴۳۸ صفحه. صفحه‌های دوستونی «من أنباء التراث» در `config/catalogs.php`: ۶۸ از ۲۵۱ و ۷۱ از ۴۱۹.
+- **ترتیب در پروداکشن:** تصویرهای `turathuna/v68` و `v71`؛ `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_turathuna.json`؛ `sources:import-pages catalogue-cddd31891851 <پرونده> --volume=N` برای ۲۲ دفتر و `sources:import-pages turathuna …` برای ۶۸ و ۷۱؛ `fahares:fill-source-imprints --file=database/data/source_imprints_turathuna.json --apply` (سال منبع).
+- **آزمون:** `SetCatalogFacsimilesTest::test_a_volume_without_images_is_made_takes_its_page_texts_and_later_its_images`.

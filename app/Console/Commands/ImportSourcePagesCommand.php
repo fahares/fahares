@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\DB;
 class ImportSourcePagesCommand extends Command
 {
     protected $signature = 'sources:import-pages
-        {volume : facsimile_code of the volume (source_volumes row)}
+        {volume : facsimile_code of the volume (source_volumes row), or its source\'s code when it has no page images}
         {pages : Directory of page JSON files, or a .jsonl / .jsonl.gz file, with "page" and "text"}
         {--volume= : Volume number, when the code has several}
         {--extractor= : The printed format of the source, to set it (one of Extractors::FORMATS)}
@@ -31,6 +31,11 @@ class ImportSourcePagesCommand extends Command
     {
         $volumes = SourceVolume::with('source')->where('facsimile_code', $this->argument('volume'))
             ->when($this->option('volume'), fn ($q, $v) => $q->where('volume_number', $v))->get();
+        if ($volumes->isEmpty()) {
+            // a volume the site has as text only, in a source whose other volumes have images (step 14.909)
+            $volumes = SourceVolume::with('source')->whereNull('facsimile_code')->whereHas('source', fn ($q) => $q->where('code', $this->argument('volume')))
+                ->when($this->option('volume'), fn ($q, $v) => $q->where('volume_number', $v))->get();
+        }
         if ($volumes->count() !== 1) {
             $this->error("Expected one volume {$this->argument('volume')}, found {$volumes->count()} (use --volume)");
 
@@ -50,7 +55,7 @@ class ImportSourcePagesCommand extends Command
             return self::FAILURE;
         }
 
-        $this->line(sprintf('%s v%d (%s): %d pages, %d–%d, %s characters', $volume->facsimile_code, $volume->volume_number,
+        $this->line(sprintf('%s v%d (%s): %d pages, %d–%d, %s characters', $volume->facsimile_code ?? $volume->source->code, $volume->volume_number,
             $volume->source->title, count($pages), array_key_first($pages), array_key_last($pages), number_format(array_sum(array_map('mb_strlen', $pages)))));
         if ($this->option('dry-run')) {
             $this->warn('Dry run: nothing is saved.');
