@@ -303,7 +303,7 @@
                         @endforeach
                     </x-ui.meta>
                     <x-ui.meta label="{{ __('اهدا / به درخواست') }}" field="dedication" :empty="empty($work->dedication)">{{ $work->dedication }}</x-ui.meta>
-                    <x-ui.meta label="{{ __('محل تألیف') }}" field="composition_place" :empty="empty($work->composition_place)">{{ $work->composition_place }}</x-ui.meta>
+                    <x-ui.meta label="{{ __('محل تألیف') }}" field="composition_place" :empty="empty($work->composition_place)">{{ \App\Support\CopyTerms::place($work->composition_place) }}</x-ui.meta>
                 </x-ui.meta-list>
             </x-ui.section>
 
