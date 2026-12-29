@@ -115,6 +115,7 @@ class RecordSplitter
         Manuscript::whereIn('id', $manuscripts)->searchable();
         $person->searchable();
         $created->searchable();
+        \App\Statements\Decided::written($manuscripts, $person->id, $created->id);
 
         return [
             'created_id' => $created->id,
@@ -164,6 +165,7 @@ class RecordSplitter
         Work::whereIn('id', $old['work_ids'])->searchable();
         Manuscript::whereIn('id', $old['manuscript_ids'])->searchable();
         $source->searchable();
+        \App\Statements\Decided::written($old['manuscript_ids'], (int) $createdId, (int) $sourceId);
     }
 
     private function recountWorks(array $ids): void

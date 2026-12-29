@@ -5,10 +5,8 @@ namespace App\Statements\Readers;
 use App\Models\Attestation;
 use App\Models\Entity;
 use App\Models\Property;
-use App\Models\Statement;
 use App\Statements\Gateway;
 use App\Statements\Projector;
-use App\Statements\Refresh;
 use App\Statements\Refused;
 use App\Statements\Registry;
 use App\Statements\Value;
@@ -58,10 +56,10 @@ final class RecordFill
             }
             $tally['retracted'] += count($left);
             $tally['added'] += count($new);
-            // with the property live the columns are written from the statements: a change found in columns that hold
-            // just what the statements give is the model's own writing (a verdict on another source's saying, a new
-            // reading), not something the record's entry said, and is not read back (step 14.886). Columns that differ
-            // from the statements were written by other code, and are read as before.
+            // with the property live the columns are written from the statements: a change found in columns that are as
+            // the model left them is the model's own writing (a verdict on another source's saying, a new reading), not
+            // something the record's entry said, and is not read back (step 14.886). Columns that are not were written
+            // by other code, and are read as before.
             if (($left !== [] || $new !== []) && $this->echoed($id)) {
                 $tally['kept'] += count($left);
                 $tally['retracted'] -= count($left);
@@ -92,22 +90,15 @@ final class RecordFill
         return $tally;
     }
 
-    /** Whether the copy's columns are, with the property live, exactly what its statements give. */
+    /** Whether the copy's columns are, with the property live, as the model itself left them (`entities.laid_hash`, step 14.890). */
     private function echoed(int $id): bool
     {
         if (! Registry::live('scribe')) {
             return false;
         }
         $entity = Entity::query()->where('type', Entity::MANUSCRIPT)->where('record_id', $id)->whereNull('merged_into_id')->first();
-        if (! $entity || ! Statement::query()->where('subject_entity_id', $entity->id)->exists()) {
-            return false;
-        }
-        if ($entity->projected_version < $entity->statements_version) {
-            (new Refresh())->entity($entity);
-            $entity->refresh();
-        }
 
-        return (new Projector())->differences($entity) === [];
+        return $entity !== null && $entity->laid_hash !== null && $entity->laid_hash === (new Projector())->held($entity);
     }
 
     /**

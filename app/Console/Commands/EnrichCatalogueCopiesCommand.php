@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\DB;
  * The catalogue's prose stays in its language: each note says it (`lang`), and the copy's page marks it so. A note
  * written here is typed «catalogue»; a column is filled only while it is empty, and the columns filled are kept in
  * metadata.enriched, so that --undo takes back exactly this command's work. A copy is found by its library and
- * shelfmark, and only when it holds that very record of the catalogue (metadata.vhmml / metadata.fihrist). An editor's
+ * shelfmark, and only when it holds that very record of the catalogue (metadata.vhmml, metadata.fihrist, metadata.princeton). An editor's
  * note is never touched. Running again rewrites the command's own notes of a copy only where the file's differ.
  *
  * The rows are written without the models' hooks; the collections of the copies changed have their readings made again,
@@ -43,7 +43,7 @@ class EnrichCatalogueCopiesCommand extends Command
     public const FIELDS = ['copy_place' => null, 'paper' => null, 'binding' => null, 'has_catchwords' => false, 'has_marginal_notes' => false,
         'is_illuminated' => false, 'is_illustrated' => false];
 
-    public const CATALOGUES = ['vhmml', 'fihrist'];
+    public const CATALOGUES = ['vhmml', 'fihrist', 'princeton'];
 
     private const LANGS = ['fa', 'ar', 'en'];
 
