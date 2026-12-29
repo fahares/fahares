@@ -16,6 +16,8 @@ use Symfony\Component\HttpFoundation\Response;
  * - the pages a reader got 404 on and where the link was (not_found_daily);
  * - how long each route took (route_timings_daily).
  *
+ * The reports of the overflow watch (App\Support\PageOverflows, step 14.881) go through the same files.
+ *
  * The 404s and the timings are noted to a file per minute, as the page views are, and folded in by
  * fahares:flush-site-metrics, so a request never waits on a write.
  */
@@ -101,6 +103,12 @@ class SiteMetrics
             $referrer = PageViews::referrerOf((string) $request->headers->get('referer', ''), $request->getHost()) ?? '';
             $lines[] = ['n', $day, mb_substr(rawurldecode($path), 0, 200), mb_substr($referrer, 0, 100)];
         }
+        self::write($lines);
+    }
+
+    /** Appends lines of four values to the minute's file */
+    public static function write(array $lines): void
+    {
         if (! $lines) {
             return;
         }
@@ -134,7 +142,7 @@ class SiteMetrics
             }
         }
 
-        $timings = $missing = $minutes = [];
+        $timings = $missing = $minutes = $overflows = [];
         $count = 0;
         foreach ($files as $file) {
             $minute = preg_match('/metrics-(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)\./', basename($file), $m) ? "$m[1]-$m[2]-$m[3] $m[4]:$m[5]:00" : null;
@@ -165,11 +173,14 @@ class SiteMetrics
                     $n ??= ['day' => $day, 'path' => $path, 'referrer' => $referrer, 'hits' => 0];
                     $n['hits']++;
                     unset($n);
+                } elseif ($row[0] === 'o') {
+                    $overflows[] = $row;
                 }
             }
         }
 
-        DB::transaction(function () use ($timings, $missing, $minutes) {
+        DB::transaction(function () use ($timings, $missing, $minutes, $overflows) {
+            PageOverflows::fold($overflows);
             // The requests of each minute, for the surge watch (step 14.815)
             if ($minutes) {
                 DB::table('traffic_minutes')->upsert(array_values($minutes), ['minute'],

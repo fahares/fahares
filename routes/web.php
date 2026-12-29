@@ -82,6 +82,15 @@ Route::post('/visits/beacon', VisitBeaconController::class)->name('visits.beacon
         \Illuminate\View\Middleware\ShareErrorsFromSession::class,
         \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class,
     ]);
+// A page that scrolls sideways on a phone (step 14.881); limited per client in docker/nginx.conf, as the beacon is
+Route::post('/visits/overflow', \App\Http\Controllers\OverflowBeaconController::class)->name('visits.overflow')
+    ->withoutMiddleware([
+        \Illuminate\Cookie\Middleware\EncryptCookies::class,
+        \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+        \Illuminate\Session\Middleware\StartSession::class,
+        \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+        \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class,
+    ]);
 
 // Statistical insights: figures built nightly by fahares:build-insights
 Route::get('/insights', [InsightsController::class, 'index'])->name('insights');
@@ -675,6 +684,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/visit-stats/export', [\App\Http\Controllers\Admin\VisitStatsController::class, 'export'])->middleware(['can:visits.stats', 'throttle:10,1'])->name('visit-stats.export');
     // Members and the site's health (step 14.535): counts only, under the visit stats' permission
     Route::get('/member-stats', [\App\Http\Controllers\Admin\MemberStatsController::class, 'index'])->middleware('can:visits.stats')->name('member-stats.index');
+    // The elements that made a page scroll sideways on a phone (step 14.881)
+    Route::get('/page-overflows', [\App\Http\Controllers\Admin\PageOverflowController::class, 'index'])->middleware('can:visits.stats')->name('page-overflows.index');
+    Route::post('/page-overflows/{overflow}/mend', [\App\Http\Controllers\Admin\PageOverflowController::class, 'mend'])->whereNumber('overflow')->middleware('can:visits.stats')->name('page-overflows.mend');
     Route::get('/desk-stats', [\App\Http\Controllers\Admin\DeskStatsController::class, 'index'])->middleware('can:visits.stats')->name('desk-stats.index');
 
     // System Operations & Cache Management
