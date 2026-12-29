@@ -57,4 +57,9 @@ return [
         ],
     ],
 
+    // The reviewer in whose name `suggestions:review` decides when no --as is given (step 14.887)
+    'review_desk' => [
+        'user' => env('REVIEW_DESK_USER'),
+    ],
+
 ];

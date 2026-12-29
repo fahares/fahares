@@ -12,16 +12,19 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Passport\Contracts\OAuthenticatable;
+use Laravel\Passport\HasApiTokens;
 use NotificationChannels\WebPush\HasPushSubscriptions;
 
 #[ObservedBy(UserNotices::class)]
 #[Fillable(['name', 'email', 'google_id', 'password', 'role', 'affiliation', 'phone', 'is_verified_scholar', 'locale'])]
 // The phone is never shown publicly; the panel shows it only with the users.contact permission (backlog item 74)
 #[Hidden(['password', 'remember_token', 'google_id', 'phone', 'telegram_chat_id'])]
-class User extends Authenticatable implements HasLocalePreference, MustVerifyEmail
+class User extends Authenticatable implements HasLocalePreference, MustVerifyEmail, OAuthenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, HasPushSubscriptions, Notifiable;
+    // HasApiTokens: a reviewer's assistant signs in to the review connector with the site's own account (step 14.892)
+    use HasApiTokens, HasFactory, HasPushSubscriptions, Notifiable;
 
     /** Searches are kept with the account until the user turns it off (backlog item 83) */
     protected $attributes = ['search_history' => true];

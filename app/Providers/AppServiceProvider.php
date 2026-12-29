@@ -37,6 +37,16 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // The review connector's sign-in (step 14.892): only a reviewer is asked to let an assistant in, a token lasts
+        // a working day and is renewed for a month
+        \Laravel\Passport\Passport::authorizationView(function (array $parameters) {
+            abort_unless((bool) $parameters['user']?->can('suggestions.review'), 403, 'این اتصال فقط برای بازبینان پیشنهادهاست.');
+
+            return view('admin.mcp.authorize', $parameters);
+        });
+        \Laravel\Passport\Passport::tokensExpireIn(\Carbon\CarbonInterval::hours(12));
+        \Laravel\Passport\Passport::refreshTokensExpireIn(\Carbon\CarbonInterval::days(30));
+
         // a reviewer's decision about a copy's scribe reaches the statement model in the same request (step 14.873)
         \App\Models\AuditLog::created(fn (\App\Models\AuditLog $log) => \App\Statements\Decided::logged($log));
 
