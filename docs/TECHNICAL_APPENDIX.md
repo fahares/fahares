@@ -20283,3 +20283,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **کل مجموعه، بی بازبینی:** ۵٬۱۷۹ از ۱۲٬۵۸۲ (۴۱٫۲٪).
 - **اشخاص:** برای ۱۳۱ متن از ۲۴۰ متنِ دارای مؤلف، شخصی با سال وفات نزدیک (±۳) پیدا شد؛ از ۱۰۵ مؤلف جدا ۱۰۱ تا درست بود. چهار نادرست همه عثمانی بودند. پیوند بی سال وفات (۳۳ نام) پر از خطاست و نباید خودکار پذیرفته شود.
 - **تکرار:** سایت ۶ نسخه از پرینستون دارد (Garrett 14 G (a) تا (e) و 746H، از islamicworks). ذکر Princeton در ۱٬۸۱۱ نسخۀ دیگر از پروژۀ Zaydi Manuscript Tradition است و به این کتابخانه ربط ندارد.
+
+### گام ۱۴.۸۹۱: متن‌های فارسی پرینستون
+- **پرونده‌ها:** `database/data/catalogue_copies/princeton-persian.json` (۱٬۱۰۷ نسخه، شکل `libraries`، تا `--undo` به ۶ نسخۀ پیشین کتابخانه از islamicworks دست نزند) و `database/data/catalogue_enrichment/princeton-persian.jsonl.gz` (۶٬۰۴۵ یادداشت انگلیسی و ستون‌های بسته).
+- **اجرا:** `catalogs:import-copies database/data/catalogue_copies/princeton-persian.json` و سپس `catalogs:enrich-copies database/data/catalogue_enrichment/princeton-persian.jsonl.gz`. هر دو `--dry-run` و `--undo` دارند.
+- **ساختن (`../fahares-sources/princeton/`):** `tools/shelfmarks.py entries.json > shelfmarks.tsv`، `tools/build_import.py persian 14.891`، `tools/enrich.py persian <json> <gz>`. تصمیم‌های خوانده‌شده در `persian/decisions.txt`، اصلاح تاریخ و کاتب در `persian/corrections.tsv`، نام‌ها و پیوند مؤلفان در `names.tsv` و `author_links.tsv`، و کنارگذاشته‌ها با دلیل در `persian/skipped.tsv`.
+- **شمارۀ متن‌های مجموعه:** «Garrett no. 115W/2»، به ترتیب فهرست خود مجموعه (774) و میان متن‌های همۀ زبان‌ها، تا مرحله‌های بعدی شماره‌ای را جابه‌جا نکند.
+- **تطبیق:** ۷۳۲ نسخه زیر ۴۳۳ اثر موجود. ۴۵۹ تا خودکار ماند و ۲۷۳ تا با خواندن تعیین شد. همۀ نامک‌های اثر و شخص در تولید هست (پرس‌وجوی فقط‌خواندنی). از ۳۷۵ نسخۀ زیر اثر تازه، ۳۷ تا به شخص سایت پیوند دارد.
+- **خطای تطبیق عنوان و مؤلف:** قاعدۀ `title_author` با یک واژۀ مشترک نام هم می‌پذیرد («ظفرنامه»ی شرف‌الدین علی یزدی زیر اثر مظفر یزدی، «سرور المؤمنین» نائینی زیر نائینی دیگر). در مرحلۀ عربی، هر تطبیقی که سال وفات تأییدش نکند باید خوانده شود.
+- **تاریخ:** سایت بازۀ میلادی بیش از ۵۰ سال را فقط با سال پایانش می‌خواند و از «۱۴۷۸ یا ۱۴۷۹م» سال هجری ۱۴۷۸ می‌سازد (`HijriYear::otherCalendar`، `CopyDateRange`). پرونده این‌ها را «سدۀ ۱۸ و ۱۹م» و «۱۴۷۸-۱۴۷۹م» می‌نویسد. «سدۀ ۱۸م» به بازۀ هجری خوانده نمی‌شود، مثل حدود ۲۶ هزار نسخۀ vHMML و Fihrist که همین شکل را دارند.
+- **پوشش ۱٬۱۰۷ نسخه:** تاریخ ۱٬۰۱۳، برگ ۹۳۳، خط ۸۱۰، اندازه ۷۹۹، کاغذ ۷۶۰، سطر ۶۹۴، آغاز ۶۲۶، کاتب ۱۹۴، انجام ۷۴، پیوند تصویر ۲۳.
+- **کد:** `princeton` در `CATALOGUES` هر دو فرمان، `Manuscript::ONLINE_CATALOGUES` و `Tables`؛ منبع برخط حالا `language` و `links` را از پرونده می‌گیرد.
