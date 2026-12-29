@@ -21,6 +21,12 @@ use Illuminate\Support\Facades\DB;
  *
  * The part «fankha» went in step 14.407: a record's Fankha entry and bibliography have no column to be copied from.
  *
+ * What the registry holds of a source or volume already there is its own (step 14.912): a volume copied before keeps its
+ * columns and metadata, and only its source and the printing it is of are set again; a reference work's compiler,
+ * publisher and edition label are filled where empty, never replaced (IMPRINT), and a catalogue takes them from its
+ * first volume only when it is made. The run of 3 December 2026 wrote the old values over the imprints and the journal
+ * articles of step 14.394.
+ *
  * Every row keeps the row it came from (legacy_type, legacy_id, legacy_index), so running it again updates what
  * changed and removes what is gone. The parts «addenda» (source_citations), «evidence» (field_evidence) and the
  * catalogue matches of «references» (manuscript_catalog_references) went with those tables in step 14.382
@@ -47,6 +53,9 @@ class BackfillSourcesCommand extends Command
         'kahhala' => Source::KIND_BIOGRAPHICAL,
         'zirikli' => Source::KIND_BIOGRAPHICAL,
     ];
+
+    /** The printed-book fields of a source: read from its title page and set in the panel, so a run only fills them. */
+    private const IMPRINT = ['compiler', 'publisher', 'edition_label'];
 
     private const CHUNK = 1000;
 
@@ -195,11 +204,10 @@ class BackfillSourcesCommand extends Command
                 'rank' => Source::KIND_RANKS[Source::KIND_LIBRARY_CATALOGUE],
                 'title' => Sync::stem($first->title),
                 'library_id' => $first->library_id,
-                'edition_label' => $first->edition_label,
-                'publisher' => $first->publisher,
                 'volumes_count' => count($members),
-                'metadata' => json_encode(['group' => $key], JSON_UNESCAPED_UNICODE),
-            ]);
+                'metadata' => json_encode(['group' => $key] + ($found ? json_decode((string) DB::table('sources')->where('id', $found)->value('metadata'), true) ?: [] : []), JSON_UNESCAPED_UNICODE),
+                // the first volume's own: «چاپ دوم» of two volumes is not the label of all eighteen (Gazi Husrev)
+            ], ['edition_label' => $first->edition_label, 'publisher' => $first->publisher]);
             $stats['catalogue sources']++;
         }
         foreach ($folded as $id => $count) {
@@ -221,7 +229,8 @@ class BackfillSourcesCommand extends Command
         }
         // edition_of_id points at rows of the same table, so it goes in once every volume is there
         foreach (array_chunk($rows, self::CHUNK) as $chunk) {
-            $this->dry || DB::table('source_volumes')->upsert($chunk, ['id'], array_diff(array_keys($chunk[0]), ['id', 'created_at']));
+            // a volume already there keeps what the registry holds of it
+            $this->dry || DB::table('source_volumes')->upsert($chunk, ['id'], ['source_id']);
         }
         foreach ($volumes as $v) {
             $this->dry || DB::table('source_volumes')->where('id', $v->id)->update(['edition_of_id' => $v->edition_of_id]);
@@ -288,14 +297,20 @@ class BackfillSourcesCommand extends Command
      */
     private function upsertSource(array $key, array $values, array $once = []): int
     {
-        $existing = DB::table('sources')->where($key)->value('id');
+        $held = DB::table('sources')->where($key)->first(['id', 'publication_place', 'publication_year', ...self::IMPRINT]);
         if ($this->dry) {
-            return $existing ?? ($key['id'] ?? 0);
+            return $held->id ?? ($key['id'] ?? 0);
         }
-        if ($existing) {
-            DB::table('sources')->where('id', $existing)->update($values + ['updated_at' => now()]);
+        if ($held) {
+            foreach (self::IMPRINT as $field) {
+                // an edition label emptied where the place or year stands in its own column was moved there on purpose
+                if (filled($held->{$field}) || ($field === 'edition_label' && (filled($held->publication_place) || filled($held->publication_year)))) {
+                    unset($values[$field]);
+                }
+            }
+            DB::table('sources')->where('id', $held->id)->update($values + ['updated_at' => now()]);
 
-            return $existing;
+            return $held->id;
         }
 
         return DB::table('sources')->insertGetId($key + $values + $once + \App\Models\Source::defaultVisibility($values['kind'] ?? null)

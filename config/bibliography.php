@@ -21,7 +21,8 @@ return [
      *   placed by its page. Its citations are not links; the work page shows the entry matched to them. bare false:
      *   a column cited without its volume is not taken, since Fankha took those from another printing. openings true:
      *   a book of lives headed by their subjects' nisbas, whose names come at their openings (ItemMatcher::matchLife).
-     * - kind, compiler, publisher, edition_label (optional): the source's registry row (sources:backfill --only=registry).
+     * - kind, compiler, publisher, edition_label (optional): the source's registry row (sources:backfill --only=registry);
+     *   the last three only fill what is empty there, a change here does not replace what the registry holds.
      * - language, description (optional): written when the source is made, and left to the panel after that.
      */
     'sources' => [

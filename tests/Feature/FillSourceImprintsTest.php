@@ -86,6 +86,72 @@ class FillSourceImprintsTest extends TestCase
         $this->assertNull($p1->fresh()->publication_year);
     }
 
+    public function test_a_recount_a_save_and_a_registry_backfill_leave_what_was_filled()
+    {
+        $library = \App\Models\Library::create(['name' => 'کتابخانۀ شناسنامه', 'city' => 'قم', 'slug' => 'imprint-' . uniqid()]);
+        $catalogued = \App\Models\CatalogVolume::create(['title' => 'مجلۀ شناسنامه - شمارۀ ۷', 'volume_number' => 7, 'library_id' => $library->id,
+            'publisher' => 'ناشر، قم', 'edition_label' => 'قم، ۱۴۰۷ق', 'publication_year' => Source::UNPUBLISHED,
+            'metadata' => ['facsimile' => ['step' => '1'], 'cataloger_note' => 'x']]);
+        $volume = SourceVolume::findOrFail($catalogued->id);
+        $source = $volume->source;
+        $articles = [['page' => 5, 'title' => 'مقاله', 'author' => 'کسی']];
+        $file = $this->file([$source->code => [
+            'set' => ['edition_label' => null, 'publication_place' => 'قم', 'publisher' => 'ناشر', 'metadata' => ['periodical' => true]],
+            'volumes' => [['volume' => 7, 'set' => ['publisher' => null, 'publication_year' => null, 'edition_label' => 'اول', 'metadata' => ['articles' => $articles]]]],
+        ]]);
+        $this->artisan('fahares:fill-source-imprints', ['--file' => $file, '--apply' => true])->assertSuccessful();
+
+        $held = function () use ($volume, $source, $articles) {
+            $volume->refresh();
+            $source->refresh();
+            $this->assertSame([null, null, 'اول'], [$volume->publisher, $volume->publication_year, $volume->edition_label]);
+            $this->assertSame($articles, $volume->metadata['articles'] ?? null);
+            $this->assertSame([null, 'قم', 'ناشر'], [$source->edition_label, $source->publication_place, $source->publisher]);
+            $this->assertTrue($source->isPeriodical());
+        };
+        $held();
+
+        // the recount at the end of catalogs:merge-duplicates and catalogs:link-volumes saves every volume
+        $catalogued->update(['manuscripts_count' => 99]);
+        \App\Console\Commands\LinkCatalogVolumesCommand::recountVolumesAndCatalogers();
+        $this->assertSame(0, (int) $catalogued->fresh()->manuscripts_count);
+        $held();
+
+        // a real change of the catalogue's row comes over, its other columns and metadata keys do not
+        $catalogued = $catalogued->fresh();
+        $catalogued->update(['pages_count' => 320, 'metadata' => ['facsimile' => ['step' => '2']]]);
+        $held();
+        $this->assertSame(320, $volume->pages_count);
+        $this->assertSame('2', $volume->metadata['facsimile']['step']);
+        $this->assertArrayNotHasKey('cataloger_note', $volume->metadata);
+        $catalogued->update(['title' => 'مجلۀ شناسنامه - شمارۀ هفتم']);
+        $held();
+        $this->assertSame('مجلۀ شناسنامه - شمارۀ هفتم', $volume->title);
+
+        $this->artisan('sources:backfill', ['--only' => ['registry']])->assertSuccessful();
+        $held();
+        $this->assertSame($source->id, $volume->source_id);
+
+        // a catalogue's empty label is not filled from its first volume either
+        $source->update(['publication_place' => null, 'publisher' => null]);
+        $this->artisan('sources:backfill', ['--only' => ['registry']])->assertSuccessful();
+        $this->assertSame([null, null], [$source->fresh()->edition_label, $source->fresh()->publisher]);
+    }
+
+    public function test_a_registry_backfill_fills_an_empty_imprint_and_replaces_none()
+    {
+        $spec = ['label' => 'کتاب آزمون', 'pattern' => 'کتاب آزمون', 'volumes' => 1, 'compiler' => 'مؤلف', 'publisher' => 'ناشر پیکربندی', 'edition_label' => 'تهران، ۱۳۵۰ش'];
+        config(['bibliography.sources.imprint-a' => $spec, 'bibliography.sources.imprint-b' => $spec]);
+        $make = fn (string $code, array $more) => Source::create(['code' => $code, 'kind' => Source::KIND_OTHER, 'rank' => 50, 'title' => 'کتاب آزمون'] + $more);
+        $empty = $make('imprint-a', []);
+        $filled = $make('imprint-b', ['publisher' => 'مؤلف', 'publication_place' => 'تهران', 'publication_year' => '۱۳۵۰']);
+
+        $this->artisan('sources:backfill', ['--only' => ['registry'], '--code' => ['imprint-a', 'imprint-b']])->assertSuccessful();
+
+        $this->assertSame(['مؤلف', 'ناشر پیکربندی', 'تهران، ۱۳۵۰ش'], array_values($empty->fresh()->only(['compiler', 'publisher', 'edition_label'])));
+        $this->assertSame(['مؤلف', 'مؤلف', null], array_values($filled->fresh()->only(['compiler', 'publisher', 'edition_label'])), 'the label went to place and year');
+    }
+
     public function test_the_shipped_decision_file_is_well_formed()
     {
         $data = json_decode(file_get_contents(base_path('database/data/source_imprints_step14_394.json')), true);
