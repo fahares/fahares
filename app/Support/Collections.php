@@ -17,6 +17,30 @@ use Illuminate\Support\Facades\DB;
  */
 class Collections
 {
+    /** @var list<int>|null the copies whose collections later() will bring in step */
+    private static ?array $held = null;
+
+    /**
+     * Runs $do with the syncs of single copies held back, and brings the collections of all of them in step at its end:
+     * for a command that makes many copies in one transaction (step 14.895).
+     */
+    public static function later(callable $do): mixed
+    {
+        if (self::$held !== null) {
+            return $do();
+        }
+        self::$held = [];
+        try {
+            $result = $do();
+            $ids = self::$held;
+        } finally {
+            self::$held = null;
+        }
+        self::sync($ids);
+
+        return $result;
+    }
+
     /**
      * Brings the collections of these copies in step, or of every copy when none is named.
      *
@@ -26,6 +50,11 @@ class Collections
     public static function sync(?array $manuscriptIds = null): array
     {
         $counts = ['made' => 0, 'linked' => 0, 'unlinked' => 0, 'removed' => 0, 'kept_empty' => 0, 'values' => 0];
+        if ($manuscriptIds !== null && self::$held !== null) {
+            array_push(self::$held, ...$manuscriptIds);
+
+            return $counts;
+        }
         if ($manuscriptIds !== null) {
             $manuscriptIds = array_values(array_unique(array_filter(array_map('intval', $manuscriptIds))));
             if (! $manuscriptIds) {

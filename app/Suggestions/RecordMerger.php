@@ -498,15 +498,7 @@ class RecordMerger
 
     private function recountSubjects(array $ids): void
     {
-        $ids = array_unique($ids);
-        foreach ($ids as $id) {
-            DB::table('subjects')->where('id', $id)->update(['works_count' => DB::table('subject_work')->where('subject_id', $id)->count()]);
-        }
-        // Parent subjects carry the distinct count of their own and their children's works
-        foreach (DB::table('subjects')->whereIn('id', $ids)->whereNotNull('parent_id')->pluck('parent_id')->unique() as $parentId) {
-            $family = DB::table('subjects')->where('parent_id', $parentId)->pluck('id')->push($parentId)->all();
-            DB::table('subjects')->where('id', $parentId)->update(['works_count' => DB::table('subject_work')->whereIn('subject_id', $family)->distinct()->count('work_id')]);
-        }
+        RecordCreator::recountTerms('subjects', 'subject_work', 'subject_id', $ids);
     }
 
     private function recountLanguages(array $ids): void

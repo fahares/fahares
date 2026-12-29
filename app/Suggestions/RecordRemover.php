@@ -56,7 +56,8 @@ class RecordRemover
         return array_filter($counts);
     }
 
-    public function remove(Model $record): array
+    /** @param bool $counts false for a command that removes many copies and counts libraries and scripts itself at its end (step 14.895) */
+    public function remove(Model $record, bool $counts = true): array
     {
         if ($blockers = $this->blockers($record)) {
             $list = implode('، ', array_map(fn ($label, $n) => "{$n} {$label}", array_keys($blockers), $blockers));
@@ -85,7 +86,7 @@ class RecordRemover
         if (in_array($record::class, \App\Models\Entity::MODELS, true)) {
             app(\App\Statements\Gateway::class)->recordRemoved($record);
         }
-        $this->recount($record::class, $cited + $record->getAttributes(), $pivots);
+        $this->recount($record::class, $cited + $record->getAttributes(), $pivots, $counts);
         // the parts of a removed work no longer read its author, subject and language (step 14.308)
         if ($record instanceof Work) {
             RecordRelations::partsChanged(array_values(array_diff(array_column($relations['rows'] ?? [], 'work_id'), [$record->id])));
@@ -192,30 +193,23 @@ class RecordRemover
         return $record instanceof Manuscript ? ['catalog_volume_id' => $entry?->source_volume_id, 'cataloger_id' => $entry?->cataloger_id] : [];
     }
 
-    private function recount(string $class, array $attributes, array $pivots): void
+    private function recount(string $class, array $attributes, array $pivots, bool $counts = true): void
     {
         if ($class === Manuscript::class) {
             Work::find($attributes['work_id'])?->update(['manuscripts_count' => Manuscript::where('work_id', $attributes['work_id'])->count()]);
             Work::whereKey($attributes['work_id'])->searchable();
             foreach (['library_id' => 'libraries', 'catalog_volume_id' => 'catalog_volumes', 'cataloger_id' => 'catalogers'] as $column => $table) {
-                if ($id = $attributes[$column] ?? null) {
+                if (($counts || $column !== 'library_id') && $id = $attributes[$column] ?? null) {
                     DB::table($table)->where('id', $id)->update(['manuscripts_count' => $column === 'library_id' ? Manuscript::where($column, $id)->count() : \App\Support\EntryColumns::copiesOf($column, $id)]);
                 }
             }
-            foreach (array_column($pivots['manuscript_script'] ?? [], 'script_id') as $id) {
+            foreach ($counts ? array_column($pivots['manuscript_script'] ?? [], 'script_id') : [] as $id) {
                 DB::table('scripts')->where('id', $id)->update(['manuscripts_count' => DB::table('manuscript_script')->where('script_id', $id)->count()]);
             }
             $people = self::contributors($pivots, 'manuscript_people', 'manuscript_scribe', ManuscriptPerson::SCRIBE);
         } elseif ($class === Work::class) {
             $subjects = array_column($pivots['subject_work'] ?? [], 'subject_id');
-            foreach ($subjects as $id) {
-                DB::table('subjects')->where('id', $id)->update(['works_count' => DB::table('subject_work')->where('subject_id', $id)->count()]);
-            }
-            // Parent subjects carry the distinct count of their own and their children's works
-            foreach (DB::table('subjects')->whereIn('id', $subjects)->whereNotNull('parent_id')->pluck('parent_id')->unique() as $parentId) {
-                $family = DB::table('subjects')->where('parent_id', $parentId)->pluck('id')->push($parentId)->all();
-                DB::table('subjects')->where('id', $parentId)->update(['works_count' => DB::table('subject_work')->whereIn('subject_id', $family)->distinct()->count('work_id')]);
-            }
+            RecordCreator::recountTerms('subjects', 'subject_work', 'subject_id', $subjects);
             foreach (array_column($pivots['language_work'] ?? [], 'language_id') as $id) {
                 DB::table('languages')->where('id', $id)->update(['works_count' => DB::table('language_work')->where('language_id', $id)->count()]);
             }
