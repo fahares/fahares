@@ -31,6 +31,9 @@ class Extractors
         'majlis_sena' => SenateCatalogueExtractor::class,
         'mashhad_ilahiyat' => MashhadIlahiyatCatalogueExtractor::class,
         'feyziye' => FeyziyeCatalogueExtractor::class,
+        'dairat' => DairatCatalogueExtractor::class,
+        'tehran_adabiyat' => TehranAdabiyatCatalogueExtractor::class,
+        'rasht_hamedan' => RashtHamedanCatalogueExtractor::class,
     ];
 
     /** @var array<int, array<int, string>> source_volumes.id => its pages, read once a request */
