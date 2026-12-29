@@ -35,7 +35,7 @@ class Judgement extends Model
 
     public const WHY_NEW_SUPPORT = 'new support';
 
-    /** Every saying the verdict rested on was withdrawn since (a source's wording was corrected): nothing stands behind it. */
+    /** The reading the verdict rested on was replaced by a corrected one (`attestations.replaces_id`): nothing stands behind it. */
     public const WHY_WITHDRAWN = 'support withdrawn';
 
     protected $guarded = ['id'];

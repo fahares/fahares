@@ -373,10 +373,12 @@ final class Rebuild
             $homes = $saw->get($judgement->id, collect())->map(fn ($row) => isset($here[$row->attestation_id])
                 ? $here[$row->attestation_id]->statement_id : $row->statement_id)->unique();
             $one = $homes->count() === 1 && $homes->first() !== null;
-            // a verdict for a saying that every source it rested on has withdrawn (the wording was corrected, step 14.897)
-            // is not in force: it waits for a reviewer, beside the saying that replaced it
+            // a verdict for a reading that was replaced by a corrected one (the fix of a misread word, step 14.897) is
+            // not in force: it waits for a reviewer. A saying that was only withdrawn, or read again as it was, is not this.
             $rested = $saw->get($judgement->id, collect());
-            $withdrawn = $one && $judgement->verdict !== Judgement::REJECT && $rested->isNotEmpty() && $rested->every(fn ($row) => $row->retracted_at !== null);
+            $withdrawn = $one && $judgement->verdict !== Judgement::REJECT && $rested->isNotEmpty() && $rested->every(fn ($row) => $row->retracted_at !== null)
+                && ! $attestations->contains(fn (Attestation $a) => $a->statement_id === $homes->first() && $a->retracted_at === null)
+                && Attestation::query()->standing()->whereIn('replaces_id', $rested->pluck('attestation_id'))->exists();
             $this->mark($judgement, $one ? $homes->first() : null, $one ? ($withdrawn ? Judgement::WHY_WITHDRAWN : null) : Judgement::WHY_SPLIT);
         }
 
