@@ -702,14 +702,25 @@ class SourceEntrySync
      * Brings one catalog_volumes row into source_volumes under its id (step 13.4): a volume already there keeps its
      * source, so a regrouping made in the registry stays; a new one joins the source of its library and title, or of
      * its printing, made when there is none.
+     *
+     * A volume already there takes only the columns this save changed, and of `metadata` only the changed keys (step
+     * 14.912): the registry holds values catalog_volumes has not (fahares:fill-source-imprints: a journal issue's
+     * articles, the imprint read from the title page), and a recount of the copies saves every volume.
      */
     public static function syncVolume(\App\Models\CatalogVolume $volume): void
     {
         // the row as stored: a model just made holds only the columns it was given
         $row = DB::table('catalog_volumes')->find($volume->id);
         $values = self::volumeValues($row) + ['updated_at' => now()];
-        if (DB::table('source_volumes')->where('id', $volume->id)->exists()) {
-            DB::table('source_volumes')->where('id', $volume->id)->update($values);
+        if ($held = DB::table('source_volumes')->where('id', $volume->id)->first(['metadata'])) {
+            // the «saved» event comes before syncOriginal(), so the model still knows what it changed
+            $changed = array_intersect_key($values, $volume->getDirty());
+            if (array_key_exists('metadata', $changed)) {
+                $changed['metadata'] = self::changedMetadata($held->metadata, (array) $volume->getOriginal('metadata'), (array) $volume->metadata);
+            }
+            if (array_diff_key($changed, ['updated_at' => 1])) {
+                DB::table('source_volumes')->where('id', $volume->id)->update($changed + ['updated_at' => now()]);
+            }
         } else {
             $key = self::groupKey($row);
             // a source given a code of its own keeps its group in metadata.group (step 14.806)
@@ -738,6 +749,21 @@ class SourceEntrySync
             DB::table('sources')->where('id', $source)->whereNull('edition_of_id')
                 ->update(['edition_of_id' => DB::table('source_volumes')->where('id', $of->id)->value('source_id')]);
         }
+    }
+
+    /** The registry's metadata with the keys that differ between $before and $after set, or removed, as in $after. */
+    private static function changedMetadata(?string $held, array $before, array $after): ?string
+    {
+        $metadata = json_decode((string) $held, true) ?: [];
+        foreach ($before + $after as $key => $_) {
+            if (! array_key_exists($key, $after)) {
+                unset($metadata[$key]);
+            } elseif (! array_key_exists($key, $before) || $before[$key] != $after[$key]) {
+                $metadata[$key] = $after[$key];
+            }
+        }
+
+        return $metadata ? json_encode($metadata, JSON_UNESCAPED_UNICODE) : null;
     }
 
     private static function inRanges(array $ranges, ?int $volume, ?int $page): bool
