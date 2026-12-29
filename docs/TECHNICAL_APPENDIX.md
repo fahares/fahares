@@ -20527,3 +20527,16 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`works:link-decisions`:** همۀ سطرها و رابطه‌های `model` را از نو می‌سنجد، پس فایل بی دورهای پیشین آن‌ها را برمی‌داشت. اکنون می‌ایستد، مگر با `--take-back`.
 - **بی خطر، با خواندن کد:** `catalogs:import-copies --undo` فقط شماره‌های خود فایل را می‌بیند (`ids` از `shelfmarks`). `fahares:import-copy-notes`، `ImportFrontPages`، `RebuildCopies`، `SetCatalogueVolumes`، `ImportVolumeParts` و فرمان‌های `Fix…` فقط رکوردهای نام‌برده در فایل یا پشتیبان خود را عوض می‌کنند. `TieItemsByTitle`، `TieLivesToPeople`، `SyncOtherCitations` و `ProposeLifePeriods` از خود پایگاه داده حساب می‌شوند، نه از فایل.
 - **آزمون:** `EnrichCatalogueCopiesTest::test_a_run_with_one_of_a_catalogue_s_files_stops_before_taking_back_the_others` و `LinkDecidedWorksTest`.
+
+### گام ۱۴.۹۱۴: `princeton-arabic2` و `step14_914_princeton_copy_fixes.json`
+- **پرونده‌ها:** `database/data/catalogue_copies/princeton-arabic2.json` (۶٬۰۱۷ نسخه) و `database/data/catalogue_enrichment/princeton-arabic2.jsonl.gz` (۲۱٬۵۶۶ یادداشت انگلیسی و ستون‌های بسته).
+- **اجرا، به همین ترتیب:** `catalogs:import-copies database/data/catalogue_copies/princeton-arabic2.json`؛ سپس `catalogs:enrich-copies` با **هر سه** فایل `princeton-persian`، `princeton-arabic1` و `princeton-arabic2`؛ و جدا از آن `fahares:fix-copy-side-findings --file=database/data/step14_914_princeton_copy_fixes.json --apply`. برگرداندن: نخست `catalogs:enrich-copies database/data/catalogue_enrichment/princeton-arabic2.jsonl.gz --undo`، سپس `catalogs:import-copies … --undo`.
+- **ساختن (`../fahares-sources/princeton/`):** `decide.py` ← `authors.py` ← `plan.py` ← `build_import.py arabic2 14.914` ← `enrich.py`. تصمیم‌ها در `arabic2/verdicts/` و `arabic2/changes.txt` (برنده) و اصلاح مقدارها در `arabic2/corrections.tsv`.
+- **مؤلف اثرهای تازه:** از ۱٬۶۸۳ نام مؤلف، ۳۹۹ تا به شخص سایت پیوند خورد (۸۰ با سال وفات، ۲۶۶ با آثارش، ۵۳ با خواندن). بقیه فقط نام‌اند و شخص تازه‌ای ساخته نمی‌شود. نام‌های LC باید پیش از سنجش NFC شوند؛ بی آن بیشتر پیوندها کار نمی‌کرد.
+- **سنجۀ سوم عنوان (`tools/recheck.py <پوشه>`):** عنوان بی فاصله، بی «ال» و حرف ربط، در برابر عنوان و نام‌های دیگر هر اثر. دو سنجۀ پیشین موردهای آشکاری چون «مختار الاغانی» ابن منظور و «المنتخب» اخسیکثی را ندیده بودند. موردهای مشکوک با آغاز متن سنجیده شد: «الرسالة العضدیة» ایجی همان «آداب البحث» است، نه «الرسالة الوضعیة» که نام دیگرش یکی است.
+- **متن بی مؤلف (`tools/anonymous.py`):** سازنده هرگز فقط با عنوان، دو رکورد را یک اثر نمی‌کند. رکوردهای بی مؤلفی که آغازشان هم یکی است اکنون یک کلید دارند (۲۵ متن). بی آن، هشت نسخۀ «شرح الحسینیة» هشت اثر می‌شد.
+- **مبهم و جدا مانده:** «شرح تلخیص المفتاح» تفتازانی (مطول یا مختصر)، «فهرست مصنفات فیض» (سه فهرست در سایت) و «تذکرة الاریب» ابن جوزی (در سایت نام دیگر «عمدة العلم الراسخ» است، که کتاب دیگری است).
+- **پوشش ۶٬۰۱۷ نسخه:** تاریخ ۵٬۷۹۳ (بیشتر فقط سده)، آغاز ۴٬۹۹۶، اندازه ۱٬۰۳۱، برگ ۹۵۷، کاغذ ۹۲۱، سطر ۸۷۳، انجام ۶۱۶، خط ۵۱۴، کاتب ۴۹۱.
+- **`fahares:fix-copy-side-findings`:** اکنون آغاز و انجام را هم با شرط برابری با مقدار پیشین درست می‌کند.
+- **تکراری در تولید، از مرحلۀ فارسی (گام ۱۴.۸۹۱)، ادغام با تصمیم کاربر:** «سرور المؤمنین» محمدهادی نائینی با `W35813`، «منافع المسلمین» محمد صلاح جرزوانی با `W64272`، و با تردید «زیارت عاشورا»ی مجلسی با `W34858`.
+@@A@@- **آزمون:** `DescriptiveLeftoversTest`.
