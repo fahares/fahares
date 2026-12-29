@@ -20518,6 +20518,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **امضای خطا:** `updated_at` جلدهای تراثنا پس از ۱۲ آذر برابر `catalog_volumes.updated_at` بود (`2026-11-24 19:08:46`)، و این را تنها `sources:backfill` کپی می‌کند. رونوشت‌های محلی `fahares_prod_*` با تمرین نشست‌ها عوض شده‌اند، پس پشتیبان‌های میزبان سنجیده شد.
 - **بازگردانی در تولید (پس از انتشار، با اجازۀ کاربر):** پشتیبان `sources` و `source_volumes`، سپس `fahares:fill-source-imprints` (انتظار: ۱۸ منبع، ۳۶ جلد، ۸۳ فیلد)، سپس همان با `--apply`؛ اجرای سوم باید صفر تغییر بدهد.
 - **آزمون:** `FillSourceImprintsTest` (دو آزمون تازه).
+
 ### گام ۱۴.۹۱۳: `--take-back` در `catalogs:enrich-copies` و `works:link-decisions`
 - **`catalogs:enrich-copies`:** پیش از نخستین نوشتن، نسخه‌هایی که `metadata.enriched.catalogue` آن‌ها از فهرست‌های فایل‌هاست ولی هیچ سطری نامشان را نمی‌برد شمرده می‌شود (`unnamed()`، `loss()`). خروجی: «would be taken back: N copies the files do not name, with N notes and N fields (…)». بی `--take-back` فرمان با کد ۱ تمام می‌شود و چیزی نمی‌نویسد؛ `--dry-run` هم همان خروجی و کد را دارد.
 - **`--undo`:** پیش از این نسخه‌های بی‌سطر را هم پس می‌گرفت؛ اکنون آن‌ها را «left alone» می‌شمارد و فقط با `--take-back` پس می‌گیرد.
