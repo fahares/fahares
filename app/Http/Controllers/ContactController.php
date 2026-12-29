@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\FieldSuggestion;
 use App\Notifications\SuggestionNotifier;
 use App\Support\FormGuard;
+use App\Support\SiteIdentity;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
@@ -23,7 +24,7 @@ class ContactController extends Controller
 
     public function show(Request $request)
     {
-        $phones = collect(config('contact.phones', []))->map(function (array $phone) {
+        $phones = collect(SiteIdentity::phones())->map(function (array $phone) {
             $digits = ltrim($phone['number'], '+');
 
             return $phone + [
@@ -35,7 +36,7 @@ class ContactController extends Controller
         });
 
         return view('pages.contact', [
-            'email' => config('contact.email'),
+            'email' => SiteIdentity::email(),
             'phones' => $phones,
         ]);
     }

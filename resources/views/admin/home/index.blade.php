@@ -17,7 +17,7 @@
 @section('content')
 <div class="space-y-6 text-[13px]">
 
-    <p class="text-muted max-w-3xl leading-7">متن‌ها، اسلایدهای بنر، تصویرهای برگزیده و فهرست‌نگارانی که در صفحۀ خانه نمایش داده می‌شوند. تغییرها بی‌درنگ روی سایت دیده می‌شوند.</p>
+    <p class="text-muted max-w-3xl leading-7">متن‌ها، اسلایدهای بنر، تصویرهای برگزیده و فهرست‌نگارانی که در صفحۀ خانه نمایش داده می‌شوند. تغییرها بی‌درنگ روی سایت دیده می‌شوند. عنوان زیر نام فهارس و لوگو در <a href="{{ route('admin.identity.index') }}" class="text-cinnabar hover:underline">هویت سایت</a> تعیین می‌شود.</p>
 
     {{-- Jumps to the page's sections --}}
     <nav class="flex flex-wrap gap-1.5 text-xs" aria-label="بخش‌های این صفحه">

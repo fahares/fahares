@@ -4,7 +4,7 @@
     {{-- Header --}}
     <x-slot:header>
         <x-mail::header :url="config('app.url')">
-            فهارس — {{ $site::text('mail.subtitle') }}
+            فهارس — {{ \App\Support\SiteIdentity::tagline() }}
         </x-mail::header>
     </x-slot:header>
 

@@ -46,7 +46,7 @@ export default (config) => ({
             } else if (res.status === 429) {
                 this.errors = { form: t('تعداد گزارش‌های ارسالی زیاد است. لطفاً کمی بعد دوباره تلاش کنید.') };
             } else {
-                this.errors = { form: t('ارسال با خطا روبه‌رو شد. لطفاً به info@fahares.net بنویسید.') };
+                this.errors = { form: t('ارسال با خطا روبه‌رو شد. لطفاً به :email بنویسید.', { email: document.querySelector('meta[name="contact-email"]')?.content ?? '' }) };
             }
         } catch (e) {
             this.errors = { form: t('ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.') };

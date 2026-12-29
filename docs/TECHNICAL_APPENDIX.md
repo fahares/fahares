@@ -20234,3 +20234,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **حریم:** متن عنصر تنها از صفحۀ مهمان فرستاده می‌شود (`data-text`). مسیر دارای `auth` یا پارامتر `token` نشانی و متن ندارد و مسیر پنل متن ندارد.
 - **سقف‌ها:** ۲٬۰۰۰ ردیف؛ موردی که ۱۸۰ روز دیده نشود پاک می‌شود.
 - **آزمون:** `PageOverflowsTest`.
+### گام ۱۴.۸۷۹: تنظیمات `site.*`
+- **کلیدها در `site_settings`:** `site.tagline`، `site.introduction` (زبان دیگر: `site.tagline@ar`)، `site.email`، `site.phones` (JSON)، `site.logo` (پوشه) و `site.share_image` (مسیر). `App\Support\SiteIdentity` آن‌ها را می‌خواند و پیش‌فرض‌ها را دارد: ثابت‌های خودش، `lang/ar.json`، `config/contact.php` و `public/images/brand`. مقدار خالی یا برابر پیش‌فرض ردیفی نمی‌گذارد.
+- **جملۀ معرفی پیش‌فرض** عنوان کنونی را در خود می‌گیرد؛ عنوان فارسی پنل در صفحۀ عربی به کار نمی‌رود.
+- **تصویرها (`App\Support\IdentityImages`، GD):** `identity/logo-<hash>/{32,64,180,192,256,512}.png` و `identity/share-<hash>.jpg` روی دیسک `public`. نام از محتواست، پس کش کهنه نمی‌ماند؛ پرونده‌های پیشین پاک نمی‌شوند، چون ایمیل‌های فرستاده‌شده به آن‌ها پیوند دارند.
+- **manifest:** با لوگوی پنل، صفحه‌ها به `/site.webmanifest` (مسیر `manifest`) پیوند می‌دهند، وگرنه به `/manifest.json`.
+- **ایمیل در اسکریپت‌ها:** از `<meta name="contact-email">`؛ نشانی صندوق ورودی (`notifications.inbox.address`) جداست.
+- **`SiteSetting`:** با `Cache::memo()` در هر درخواست یک بار خوانده می‌شود. کلیدهای `home.eyebrow` و `mail.subtitle` دیگر خوانده نمی‌شوند؛ ردیف‌های `@ar` آن‌ها در پروداکشن بی‌اثر مانده‌اند.
+- **آزمون:** `SiteIdentityPanelTest`.
