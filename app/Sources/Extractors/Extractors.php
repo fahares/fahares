@@ -24,6 +24,7 @@ class Extractors
         'razavi' => RazaviCatalogueExtractor::class,
         'sepahsalar' => SepahsalarCatalogueExtractor::class,
         'nashriyye' => NashriyyeCatalogueExtractor::class,
+        'marashi' => MarashiCatalogueExtractor::class,
     ];
 
     /** @var array<int, array<int, string>> source_volumes.id => its pages, read once a request */
