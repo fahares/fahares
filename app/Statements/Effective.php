@@ -61,7 +61,7 @@ final class Effective
         } else {
             $candidates = $statements->where('status', Statement::STATUS_CANDIDATE)->keyBy('id');
             $said = $attestations->filter(fn (Attestation $a) => $a->kind === Attestation::KIND_SOURCE && $candidates->has($a->statement_id));
-            $first = $said->first();
+            $first = self::linkKept($said, $candidates) ?? $said->first();
             // every attestation of the first source: of its entry, or that one attestation where it has no entry
             $chosen = $said->filter(fn (Attestation $a) => $first->source_entry_id ? $a->source_entry_id === $first->source_entry_id : $a->id === $first->id)
                 ->unique('statement_id')
@@ -77,6 +77,32 @@ final class Effective
             $row['attestation']?->id ?? PHP_INT_MAX,
             $row['statement']->id,
         ])->values()->all();
+    }
+
+    /**
+     * The first source names one man with no person of the table, and a later source names a person in a wording a few
+     * letters from it (NameForm::near): the two are not folded, since a reviewer says which is right, and until then
+     * the later source's saying stays in effect, so the person is not lost to a misread letter (the user's decision of
+     * 8 Dey 1405, step 14.911).
+     *
+     * @param  Collection<int, Attestation>  $said  the sources' attestations of the candidates, first source first
+     * @param  Collection<int, Statement>  $candidates  by id
+     */
+    private static function linkKept(Collection $said, Collection $candidates): ?Attestation
+    {
+        $first = $said->first();
+        if (! $first || $first->source_entry_id === null) {
+            return null;
+        }
+        $own = $said->where('source_entry_id', $first->source_entry_id)->unique('statement_id');
+        $bare = $candidates[$first->statement_id];
+        if ($own->count() !== 1 || $bare->value_entity_id !== null || ! str_starts_with((string) $bare->value_key, 'n:')) {
+            return null;
+        }
+
+        return $said->first(fn (Attestation $a) => $a->source_entry_id !== $first->source_entry_id
+            && $candidates[$a->statement_id]->value_entity_id !== null
+            && NameForm::near((string) $first->value_text, (string) $a->value_text));
     }
 
     /**
