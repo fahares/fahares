@@ -686,8 +686,7 @@ class VisitStatsTest extends TestCase
         $this->beacon($page, ['z' => 'Asia/Tehran']);
         $this->beacon($page, ['z' => '<b>x</b>']);
         $this->beacon($page, []);
-        $this->travel(5)->minutes();
-        PageViews::flush();
+        $this->assertSame(3, PageViews::flush(true));
         $this->assertEqualsCanonicalizing(['Asia/Tehran', null, null], DB::table('page_views')->pluck('zone')->all());
         DB::table('page_views')->delete();
 
