@@ -20213,3 +20213,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **داده:** `ne_50m_admin_0_countries.geojson` از Natural Earth 5.1.2 (مالکیت عمومی، ۳ مگابایت، sha256 ‏`3e458fc0…`). `scripts/dev/world-map` آن را به `resources/data/world-map.json` (۱۴۳ کیلوبایت، فشرده ۵۴) بدل می‌کند: مسیر SVG هر کشور با کد ISO، تصویر Equal Earth، ساده‌سازی Douglas–Peucker، بی جنوبگان. سرزمین‌های بی کد (سومالی‌لند، قبرس شمالی) رنگ خنثا دارند.
 - **نمایش:** `<x-admin.visits.map>` یک SVG بی جاوااسکریپت می‌سازد؛ پله‌ها در `WorldMap::STEPS`.
 - **نامعلوم‌ها:** `page_view_daily` پیش از ۱۹ دسامبر ۲۰۲۶ ردیف کامل `_country` ندارد. `breakdown('_country')` تفاوت با کل را به `''` می‌افزاید.
+
+### گام ۱۴.۸۸۱: `page_overflows`
+- **مرورگر (`resources/js/overflow-watch.js`):** یک ثانیه پس از `load` و پس از هر تغییر اندازۀ `body`، اگر `scrollWidth` ریشه بیش از ۲ پیکسل از `clientWidth` بزرگ‌تر و پهنا زیر ۱۰۲۴ باشد، `findOverflows()` درونی‌ترین عنصری را که در جهت اسکرول بیرون زده می‌یابد. عنصر `fixed` و آنچه درون کادری با `overflow-x` جز `visible` است کنار می‌ماند. `innerWidth` به کار نمی‌رود، چون کروم موبایل آن را با سرریز بزرگ می‌کند. هر بار باز شدن صفحه، حداکثر سه گزارش.
+- **سرور:** `POST /visits/overflow` بی نشست، با سقف nginx مشترک با `/visits/beacon`. `PageOverflows::line()` نشانی را با مسیرهای سایت می‌سنجد و ربات و نشانی ناشناس را کنار می‌گذارد؛ خط `o` در فایل‌های `SiteMetrics` می‌نشیند و `fahares:flush-site-metrics` آن را هر دقیقه در جدول تا می‌کند. کلید هر مورد: `sha1(route|element)`.
+- **حریم:** متن عنصر تنها از صفحۀ مهمان فرستاده می‌شود (`data-text`). مسیر دارای `auth` یا پارامتر `token` نشانی و متن ندارد و مسیر پنل متن ندارد.
+- **سقف‌ها:** ۲٬۰۰۰ ردیف؛ موردی که ۱۸۰ روز دیده نشود پاک می‌شود.
+- **آزمون:** `PageOverflowsTest`.

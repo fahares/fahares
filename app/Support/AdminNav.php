@@ -63,6 +63,7 @@ class AdminNav
                 ['label' => 'آمار جست‌وجو', 'route' => 'admin.search-stats.index', 'active' => 'admin.search-stats.*', 'can' => 'search.stats'],
                 ['label' => 'آمار بازدید', 'route' => 'admin.visit-stats.index', 'active' => 'admin.visit-stats.*', 'can' => 'visits.stats'],
                 ['label' => 'اعضا و سلامت سایت', 'route' => 'admin.member-stats.index', 'active' => 'admin.member-stats.*', 'can' => 'visits.stats'],
+                ['label' => 'اسکرول افقی', 'route' => 'admin.page-overflows.index', 'active' => 'admin.page-overflows.*', 'can' => 'visits.stats'],
                 ['label' => 'کش و نمایه‌سازی', 'route' => 'admin.system.index', 'active' => 'admin.system.*', 'can' => 'system.manage'],
             ]],
         ];
