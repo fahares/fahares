@@ -1,0 +1,245 @@
+{
+ "volumes": [
+  {
+   "library_slug": null,
+   "volume_number": 1,
+   "title": "فهرس مخطوطات مکتبة الأوقاف العامة فی الموصل - جلد 1",
+   "facsimile_code": "mosul-awqaf",
+   "page_first": 1,
+   "page_last": 410,
+   "publication_year": "۱۹۸۲",
+   "publisher": "وزارة الأوقاف والشؤون الدینیة، بغداد",
+   "edition_label": "چاپ دوم",
+   "catalogers": [
+    {
+     "slug": "سالم-عبدالرزاق-احمد",
+     "name": "سالم عبدالرزاق احمد",
+     "name_ar": "سالم عبد الرزاق أحمد",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "mosul-awqaf/v01.pdf"
+     ],
+     "leaf_maps": [
+      "mosul-awqaf/v01.map.json"
+     ],
+     "other_printing_for": [
+      "bibliography"
+     ],
+     "step": "14.905",
+     "note": "ص ۲۸۲، ۲۸۳ و ۴۰۹ در اسکن نیست؛ چهار ارجاع فنخا (ص ۳۸۴ تا ۴۰۵) به چاپ دیگری است"
+    }
+   }
+  },
+  {
+   "library_slug": null,
+   "volume_number": 6,
+   "title": "فهرس مخطوطات مکتبة الأوقاف العامة فی الموصل - جلد 6",
+   "facsimile_code": "mosul-awqaf",
+   "page_first": 1,
+   "page_last": 546,
+   "publication_year": "۱۹۸۳",
+   "publisher": "وزارة الأوقاف والشؤون الدینیة، بغداد",
+   "edition_label": "چاپ دوم",
+   "catalogers": [
+    {
+     "slug": "سالم-عبدالرزاق-احمد",
+     "name": "سالم عبدالرزاق احمد",
+     "name_ar": "سالم عبد الرزاق أحمد",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "mosul-awqaf/v06.pdf"
+     ],
+     "step": "14.905",
+     "note": "برگ = صفحه"
+    }
+   }
+  },
+  {
+   "library_slug": null,
+   "volume_number": 7,
+   "title": "فهرس مخطوطات مکتبة الأوقاف العامة فی الموصل - جلد 7",
+   "facsimile_code": "mosul-awqaf",
+   "page_first": 1,
+   "page_last": 346,
+   "publication_year": "۱۹۷۸",
+   "publisher": "وزارة الأوقاف، بغداد",
+   "edition_label": "چاپ اول",
+   "catalogers": [
+    {
+     "slug": "سالم-عبدالرزاق-احمد",
+     "name": "سالم عبدالرزاق احمد",
+     "name_ar": "سالم عبد الرزاق أحمد",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "mosul-awqaf/v07.pdf"
+     ],
+     "leaf_maps": [
+      "mosul-awqaf/v07.map.json"
+     ],
+     "other_printing_for": [
+      "bibliography",
+      "catalogue",
+      "match"
+     ],
+     "step": "14.905",
+     "note": "چاپ اول؛ ص ۱۲۹ تا ۱۴۴ در اسکن نیست و به جای آن ص ۱۱۳ تا ۱۲۸ دوباره آمده؛ ارجاع‌های فنخا و فنخای عراق به چاپ دوم (۱۹۸۳) است"
+    }
+   }
+  },
+  {
+   "library_slug": null,
+   "volume_number": 8,
+   "facsimile_code": "mosul-awqaf",
+   "page_first": 1,
+   "page_last": 419,
+   "publisher": "وزارة الأوقاف، بغداد",
+   "edition_label": "چاپ اول",
+   "create": {
+    "title": "فهرس مخطوطات مکتبة الأوقاف العامة فی الموصل - جلد 8"
+   },
+   "source": {
+    "code": "mosul-awqaf"
+   },
+   "catalogers": [
+    {
+     "slug": "سالم-عبدالرزاق-احمد",
+     "name": "سالم عبدالرزاق احمد",
+     "name_ar": "سالم عبد الرزاق أحمد",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "mosul-awqaf/v08.pdf"
+     ],
+     "leaf_maps": [
+      "mosul-awqaf/v08.map.json"
+     ],
+     "other_printing_for": [
+      "bibliography",
+      "catalogue",
+      "match"
+     ],
+     "step": "14.905",
+     "note": "چاپ اول؛ ص ۱۹۳ تا ۲۰۸، ۲۴۰ و ۲۴۱ در اسکن نیست؛ ارجاع‌های فنخای عراق به چاپ دوم (۱۹۸۳) است"
+    }
+   },
+   "publication_year": "۱۹۷۸"
+  },
+  {
+   "library_slug": null,
+   "volume_number": 9,
+   "facsimile_code": "mosul-awqaf",
+   "page_first": 1,
+   "page_last": 687,
+   "publication_year": "۱۹۸۰",
+   "publisher": "وزارة الأوقاف والشؤون الدینیة، بغداد",
+   "create": {
+    "title": "فهرس مخطوطات مکتبة الأوقاف العامة فی الموصل - جلد 9"
+   },
+   "source": {
+    "code": "mosul-awqaf"
+   },
+   "catalogers": [
+    {
+     "slug": "سالم-عبدالرزاق-احمد",
+     "name": "سالم عبدالرزاق احمد",
+     "name_ar": "سالم عبد الرزاق أحمد",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "mosul-awqaf/v09.pdf"
+     ],
+     "leaf_maps": [
+      "mosul-awqaf/v09.map.json"
+     ],
+     "step": "14.905",
+     "note": "جلد نمایه‌ها (الإحالات)؛ برگ ص ۴۱۳ و ۴۱۴ پس از ص ۵۲۰ صحافی شده"
+    }
+   }
+  },
+  {
+   "library_slug": null,
+   "volume_number": 3,
+   "title": "فهرس المخطوطات العربیة فی مکتبة الأوقاف العامة فی بغداد - جلد 3",
+   "facsimile_code": "baghdad-awqaf",
+   "page_first": 1,
+   "page_last": 500,
+   "publication_year": "۱۹۷۴",
+   "publisher": "مطبعة العانی، بغداد",
+   "catalogers": [
+    {
+     "slug": "عبدالله-الجبوری",
+     "name": "عبدالله الجبوری",
+     "name_ar": "عبد الله الجبوري",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "baghdad-awqaf/v03.pdf"
+     ],
+     "other_printing_for": [
+      "bibliography"
+     ],
+     "step": "14.905",
+     "note": "برگ = صفحه؛ سه ارجاع فنخا (ص ۱۱۳، ۱۳۰ و ۱۳۱) روی این صفحه‌ها نیست"
+    }
+   }
+  },
+  {
+   "library_slug": null,
+   "volume_number": 1,
+   "facsimile_code": "makhtutat-mosul",
+   "page_first": 1,
+   "page_last": 380,
+   "publication_year": "۱۹۲۷",
+   "publisher": "مطبعة الفرات، بغداد",
+   "create": {
+    "title": "مخطوطات الموصل"
+   },
+   "source": {
+    "code": "makhtutat-mosul",
+    "short_name": "مخطوطات الموصل (چلبی)",
+    "language": "ar",
+    "publisher": "مطبعة الفرات",
+    "publication_place": "بغداد",
+    "description": "فهرست نسخه‌های خطی مدرسه‌ها، مسجدها و خانه‌های موصل و مدرسه‌های پیرامون آن، با بحثی دربارۀ مدرسه‌های دینی شهر."
+   },
+   "catalogers": [
+    {
+     "slug": "داود-الجلبی",
+     "name": "داود الجلبی",
+     "name_ar": "داود الجلبي",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "docibox/کتاب مخطوطات الموصل (و فیه بحث عن مدارسها الدینیه و مدارس ملحقاتها) - 1927 [1324028].pdf"
+     ],
+     "step": "14.905",
+     "note": "برگ = صفحه؛ بالای ص ۳۱۲ به خطا ۳۰۲ چاپ شده"
+    }
+   }
+  }
+ ]
+}

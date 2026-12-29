@@ -621,6 +621,11 @@ class SourceEntry extends Model
         if ($this->volume_number !== null && $volume->volume_number !== null && (int) $this->volume_number !== (int) $volume->volume_number) {
             return null;
         }
+        // The scan is of another printing than the one these citations count by (step 14.905): Fankha's pages of the
+        // Mosul Awqaf vols. 1 and 7 and the Baghdad Awqaf vol. 3 hold other works in the scanned printing.
+        if (in_array($this->origin, (array) ($volume->metadata['facsimile']['other_printing_for'] ?? []), true)) {
+            return null;
+        }
         // a cited page that is not the image's (Sezgin's German pages, step 14.527): the source's page map places it
         $config = config('bibliography.sources.' . ($this->source?->metadata['config'] ?? $this->source?->code) . '.viewer');
         if (isset($config['map'])) {
