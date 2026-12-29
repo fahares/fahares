@@ -1,0 +1,51 @@
+<?php
+
+namespace App\Mcp\Servers;
+
+use App\Mcp\Tools\CommitReviewAction;
+use App\Mcp\Tools\FindRecords;
+use App\Mcp\Tools\ListOpenSuggestions;
+use App\Mcp\Tools\RehearseReviewAction;
+use App\Mcp\Tools\ShowRecord;
+use App\Mcp\Tools\ShowSuggestion;
+use Laravel\Mcp\Server;
+use Laravel\Mcp\Server\Attributes\Instructions;
+use Laravel\Mcp\Server\Attributes\Name;
+use Laravel\Mcp\Server\Attributes\Version;
+
+/**
+ * The reviewers' desk for an assistant (step 14.892): what `suggestions:review` does on the command line, over MCP.
+ * Reading is free; a change is rehearsed first and written only with the code the rehearsal gave.
+ */
+#[Name('Fahares review desk')]
+#[Version('1.0.0')]
+#[Instructions(<<<'TEXT'
+Fahares (fahares.net) is a union catalogue of Islamic manuscripts. Researchers send correction suggestions; this server lets a reviewer read and decide them. Everything is in Persian: write notes to submitters in Persian, and after a word ending in silent heh write the ezafe as «ۀ».
+
+Workflow: list-open-suggestions, then show-suggestion (and show-record / find-records to check the data). To change anything call rehearse-review-action: it runs the panel's own action inside a transaction that is rolled back and returns what would change plus a code. Show that result to the reviewer, and only after the reviewer agrees call commit-review-action with the code. Never commit without the reviewer's explicit yes for that rehearsal.
+
+Actions and their input fields (the panel form's names). Pass `revision` from show-suggestion with every action on a suggestion, so an edit by the submitter in the meantime is noticed. `public_note` is read by the submitter (address them: «با سپاس از شما»); `admin_notes` only by reviewers.
+- approve (field suggestion): applied_value (required, the value to store, may differ from the suggested one), pair_value (transliteration of a title), person_action (link|create|clear|text|unlink) with person_id, public_note, admin_notes.
+- approve (relation suggestion): for a duplicate merge `keep` (target|source) and `fields` {"target": {"<field key>": "<option>"}} with the keys and options listed in show-suggestion's merge_fields; for a person's role `role`, `role_link` (target|manual|name), `role_person_id`, `role_name`; for a relation between two works `role` (e.g. part, translation, commentary; a leading ~ reverses the direction, so check `changes` in the rehearsal: work_id is the derived work, related_work_id the work it is made on); `alias` for another name of a person.
+- reject: public_note, admin_notes.
+- ask (a question to a signed-in submitter; the suggestion stays open): body.
+- note (approve a research note such as a printed edition): note {the note's fields, as in payload}, public_note.
+- resolve (close site feedback or a contact message as handled; public_note is sent to the sender): public_note, admin_notes.
+- convert (make another suggestion out of this one, e.g. a relation out of free text): kind, target_type, target_ref, field_name, suggested_value, relation_target, role, close_original.
+- close-converted, discard-derived, reopen, reviewer-note.
+- direct-edit (no suggestion; corrects one field of a record): type (work|manuscript|person…), id, field_name, suggested_value, pair_value, person_id.
+- merge-people (no suggestion): source_id (removed), target_id (kept), compared "<source>-<target>", fields {"name": "alias", …}.
+
+A change is undone from the panel's audit log, not from here.
+TEXT)]
+class ReviewServer extends Server
+{
+    protected array $tools = [
+        ListOpenSuggestions::class,
+        ShowSuggestion::class,
+        ShowRecord::class,
+        FindRecords::class,
+        RehearseReviewAction::class,
+        CommitReviewAction::class,
+    ];
+}

@@ -283,6 +283,8 @@ class ReviewDesk
         $request->setUserResolver(fn () => $reviewer);
         $session = app('session')->driver('array');
         $session->start();
+        // the array store is one object for the whole process: what an earlier run flashed is not this run's
+        $session->flush();
         $request->setLaravelSession($session);
         app()->instance('request', $request);
         Auth::setUser($reviewer);

@@ -20243,3 +20243,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **فرمان:** `php artisan suggestions:review list|show <id>|<action> [<id>] [--as=<user>] [--input='{…}'|-] [--commit]`. بازبین پیش‌فرض از `REVIEW_DESK_USER` (`services.review_desk.user`). کد خروج: ۰ موفق، ۱ ردشده، ۲ ورودی نادرست.
 - **نمونه:** `suggestions:review approve 3386 --input='{"applied_value":"…","revision":1,"public_note":"…"}'` و سپس همان با `--commit`. نام فیلدهای `--input` همان نام‌های فرم پنل است (`applied_value`، `pair_value`، `person_action`، `keep`، `fields[target][…]`، `role`، `role_link`، `role_name`، `note[…]`، `body`).
 - **آزمون:** `ReviewDeskActionsTest`.
+
+### گام ۱۴.۸۹۲: اتصال‌دهندۀ داوری (`/mcp/review`)
+- **مسیرها (`routes/ai.php`):** `Mcp::oauthRoutes()` با سقف ۲۰ درخواست در دقیقه (کشف در `/.well-known/oauth-*` و ثبت کلاینت در `POST /oauth/register`)، و `Mcp::web('/mcp/review', ReviewServer::class)` با `auth:api`، `can:suggestions.review` و سقف ۱۲۰ در دقیقه. `oauth/*`، `mcp/*` و `.well-known/*` پیشوند زبان نمی‌گیرند (`locales.unlocalized`).
+- **ورود:** گارد `api` با درایور `passport`؛ `User` اکنون `HasApiTokens` دارد. صفحۀ اجازه `admin/mcp/authorize` است و به کاربر بی مجوز داوری ۴۰۳ می‌دهد. توکن ۱۲ ساعت و توکن تازه‌سازی ۳۰ روز اعتبار دارد (`AppServiceProvider`). تنها دامنۀ دسترسی `mcp:use` است.
+- **ثبت کلاینت:** `config/mcp.php`، `redirect_domains` از `MCP_REDIRECT_DOMAINS` (پیش‌فرض `https://claude.ai,https://claude.com`)؛ نشانی بازگشت دیگر ۴۰۰ می‌گیرد. طرح‌وارۀ اختصاصی (`cursor://` و مانند آن) پذیرفته نمی‌شود.
+- **ابزارها (`app/Mcp/Tools`):** `list-open-suggestions`، `show-suggestion`، `show-record`، `find-records` (فقط‌خواندنی)؛ `rehearse-review-action` (`ReviewDesk::run` بی ثبت، و در صورت موفقیت `commit_code` در کش با کلید `review-desk:code:<کد>`)؛ `commit-review-action` (کد را با `Cache::pull` برمی‌دارد، پس با هر نتیجه‌ای مصرف می‌شود، و با کاربر تمرین‌کننده می‌سنجد). راهنمای ورودی هر عمل در `Instructions` سرور است.
+- **`ReviewDesk`:** نشست آرایه‌ای در آغاز هر اجرا خالی می‌شود؛ پیش از این پیام خطای یک اجرای ردشده در همان فرایند به اجرای بعد می‌رسید.
+- **استقرار:** `php artisan passport:keys` دو فایل در `storage/` می‌سازد که با استقرار بعدی پاک می‌شوند؛ در سرور اصلی محتوای آن‌ها در `PASSPORT_PRIVATE_KEY` و `PASSPORT_PUBLIC_KEY` گذاشته می‌شود. بی این کلیدها `/oauth/authorize` خطا می‌دهد و بقیۀ سایت کار می‌کند.
+- **آزمون:** `ReviewConnectorTest` (درخواست‌های JSON-RPC به خود مسیر، با `Passport::actingAs`).
