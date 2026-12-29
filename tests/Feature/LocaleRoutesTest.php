@@ -51,7 +51,7 @@ class LocaleRoutesTest extends TestCase
             $this->assertSame(trim('ar/' . trim($routes->getByName($name)->uri(), '/'), '/'), $copy->uri());
         }
         foreach (['admin.dashboard', 'sitemap.index', 'works.permalink', 'notifications.unsubscribe', 'verification.verify',
-            'search.export.file', 'auth.google.callback', 'visits.beacon', 'page-images.show'] as $name) {
+            'search.export.file', 'auth.google.callback', 'visits.beacon', 'visits.overflow', 'page-images.show'] as $name) {
             $this->assertNotNull($routes->getByName($name), $name);
             $this->assertNull($routes->getByName('ar.' . $name), $name);
         }

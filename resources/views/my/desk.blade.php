@@ -55,5 +55,7 @@
     </nav>
 
     @include('my.desk-' . $tab)
+
+    @include('my.desk-question')
 </div>
 @endsection

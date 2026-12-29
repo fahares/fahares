@@ -82,6 +82,15 @@ Route::post('/visits/beacon', VisitBeaconController::class)->name('visits.beacon
         \Illuminate\View\Middleware\ShareErrorsFromSession::class,
         \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class,
     ]);
+// A page that scrolls sideways on a phone (step 14.881); limited per client in docker/nginx.conf, as the beacon is
+Route::post('/visits/overflow', \App\Http\Controllers\OverflowBeaconController::class)->name('visits.overflow')
+    ->withoutMiddleware([
+        \Illuminate\Cookie\Middleware\EncryptCookies::class,
+        \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
+        \Illuminate\Session\Middleware\StartSession::class,
+        \Illuminate\View\Middleware\ShareErrorsFromSession::class,
+        \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class,
+    ]);
 
 // Statistical insights: figures built nightly by fahares:build-insights
 Route::get('/insights', [InsightsController::class, 'index'])->name('insights');
@@ -233,6 +242,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/my/desk', [\App\Http\Controllers\DeskController::class, 'index'])->name('desk');
     Route::get('/my/desk/export.csv', [\App\Http\Controllers\DeskController::class, 'export'])->middleware('throttle:10,1')->name('desk.export');
     Route::get('/my/desk/add', [\App\Http\Controllers\DeskController::class, 'add'])->name('desk.add');
+    Route::post('/my/desk/event', [\App\Http\Controllers\DeskController::class, 'event'])->middleware('throttle:60,1')->name('desk.event');
     Route::post('/my/desk/bookmarks', [\App\Http\Controllers\DeskController::class, 'store'])->middleware('throttle:120,1')->name('desk.bookmarks.store');
     Route::get('/my/desk/bookmarks/volume/{volume}', [\App\Http\Controllers\DeskController::class, 'volumePages'])->whereNumber('volume')->name('desk.bookmarks.volume');
     Route::patch('/my/desk/bookmarks/{bookmark}', [\App\Http\Controllers\DeskController::class, 'update'])->middleware('throttle:120,1')->name('desk.bookmarks.update');
@@ -582,6 +592,13 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         Route::get('/mail-template', [AdminMailTemplateController::class, 'index'])->name('mail.index');
         Route::put('/mail-template', [AdminMailTemplateController::class, 'update'])->name('mail.update');
         Route::get('/mail-template/preview', [AdminMailTemplateController::class, 'preview'])->name('mail.preview');
+        Route::get('/mail-template/emails', [AdminMailTemplateController::class, 'emails'])->name('mail.emails.index');
+        Route::prefix('/mail-template/emails/{email}')->where(['email' => '[a-z_.]+'])->name('mail.emails.')->group(function () {
+            Route::get('/', [AdminMailTemplateController::class, 'email'])->name('show');
+            Route::put('/', [AdminMailTemplateController::class, 'updateEmail'])->name('update');
+            Route::match(['get', 'put'], '/preview', [AdminMailTemplateController::class, 'previewEmail'])->name('preview');
+            Route::post('/test', [AdminMailTemplateController::class, 'testEmail'])->middleware('throttle:10,10')->name('test');
+        });
         Route::get('/home-page', [AdminHomePageController::class, 'index'])->name('home.index');
         Route::put('/home-page/settings', [AdminHomePageController::class, 'updateSettings'])->name('home.settings');
         Route::post('/home-page/items', [AdminHomePageController::class, 'storeItem'])->name('home.items.store');
@@ -667,6 +684,10 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/visit-stats/export', [\App\Http\Controllers\Admin\VisitStatsController::class, 'export'])->middleware(['can:visits.stats', 'throttle:10,1'])->name('visit-stats.export');
     // Members and the site's health (step 14.535): counts only, under the visit stats' permission
     Route::get('/member-stats', [\App\Http\Controllers\Admin\MemberStatsController::class, 'index'])->middleware('can:visits.stats')->name('member-stats.index');
+    // The elements that made a page scroll sideways on a phone (step 14.881)
+    Route::get('/page-overflows', [\App\Http\Controllers\Admin\PageOverflowController::class, 'index'])->middleware('can:visits.stats')->name('page-overflows.index');
+    Route::post('/page-overflows/{overflow}/mend', [\App\Http\Controllers\Admin\PageOverflowController::class, 'mend'])->whereNumber('overflow')->middleware('can:visits.stats')->name('page-overflows.mend');
+    Route::get('/desk-stats', [\App\Http\Controllers\Admin\DeskStatsController::class, 'index'])->middleware('can:visits.stats')->name('desk-stats.index');
 
     // System Operations & Cache Management
     Route::middleware('can:system.manage')->group(function () {

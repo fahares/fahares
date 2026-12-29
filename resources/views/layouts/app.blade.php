@@ -78,6 +78,8 @@
         {{-- the scripts' text and digits in the page's language (resources/js/i18n.js) --}}
         <script>window.faharesI18n = @json($jsStrings, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG);</script>
     @endif
+    {{-- The overflow watch (step 14.881): a page that scrolls sideways on a phone reports itself; with its text for a guest only --}}
+    <meta name="fahares-overflow" content="{{ route('visits.overflow', [], false) }}"@guest data-text @endguest>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>

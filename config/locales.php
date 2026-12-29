@@ -84,7 +84,7 @@ return [
      */
     'unlocalized' => [
         'admin', 'admin/*', 'up', 'telegram/*', 'messages/inbound', 'auth/google', 'auth/google/*',
-        'sitemap*', 'visits/beacon', 'storage/*', 'notes/*', 'messages/attachments/*', 'api/page-images/*',
+        'sitemap*', 'visits/beacon', 'visits/overflow', 'storage/*', 'notes/*', 'messages/attachments/*', 'api/page-images/*',
         'w/*', 'm/*', 'p/*', 'l/*', 's/*',
     ],
 ];

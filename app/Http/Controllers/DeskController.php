@@ -13,6 +13,7 @@ use App\Models\ReadingItem;
 use App\Models\RecentView;
 use App\Models\SavedSearch;
 use App\Models\SourceVolume;
+use App\Support\DeskUsage;
 use App\Support\TextSearch;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -63,14 +64,32 @@ class DeskController extends Controller
             ],
         ];
 
-        return view('my.desk', $view + match ($tab) {
+        $shown = match ($tab) {
             'notes' => $this->notesTab($request),
             'bookmarks' => $this->bookmarksTab($request),
             'projects' => $this->projectsTab($request),
             'reading' => $this->readingTab($request),
             'follows' => $this->followsTab($request),
             'recent' => $this->recentTab($request),
-        });
+        };
+        // for the desk's use stats: which tab it was, and whether it had nothing to show (step 14.876)
+        $lists = ['notes' => ['notes'], 'bookmarks' => ['bookmarks'], 'projects' => ['projectList'], 'reading' => ['unread', 'read'],
+            'follows' => ['searches', 'follows'], 'recent' => ['views']][$tab];
+        $request->attributes->set('desk.tab', $tab);
+        $request->attributes->set(DeskUsage::EMPTY, collect($lists)->every(fn ($list) => $shown[$list]->isEmpty()));
+
+        return view('my.desk', $view + $shown);
+    }
+
+    /** What the page did without asking the server: a drawer or a menu opened, a note left unsaved (step 14.876). */
+    public function event(Request $request)
+    {
+        $data = $request->validate(['event' => ['required', 'string', \Illuminate\Validation\Rule::in(DeskUsage::CLIENT_EVENTS)]]);
+        if (\App\Support\Visitors::isPerson($request)) {
+            DeskUsage::count($request->user(), [$data['event']]);
+        }
+
+        return response()->noContent();
     }
 
     private function notesTab(Request $request): array
