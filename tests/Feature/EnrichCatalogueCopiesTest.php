@@ -123,7 +123,7 @@ class EnrichCatalogueCopiesTest extends TestCase
 
         // a copy no line names now loses the command's notes
         $this->file([$this->line('MS 6', '43', [['type' => 'defect', 'text' => 'Worming', 'lang' => 'en']])]);
-        $this->enrich()->expectsOutputToContain('taken back: no line now: 1')->assertExitCode(0);
+        $this->enrich(['--take-back' => true])->expectsOutputToContain('taken back: 1 copies the files do not name, with 1 notes and 0 fields')->assertExitCode(0);
         $this->assertSame(['مهر بیضی'], Manuscript::find($id)->notes->pluck('text')->all());
     }
 
@@ -209,5 +209,57 @@ class EnrichCatalogueCopiesTest extends TestCase
         ]);
         $this->enrich()->assertExitCode(1);
         $this->assertSame(0, DB::table('manuscript_notes')->where('manuscript_id', $id)->count());
+    }
+
+    public function test_a_run_with_one_of_a_catalogue_s_files_stops_before_taking_back_the_others()
+    {
+        // step 14.913: Princeton's Arabic file alone took back the notes of its Persian texts
+        $first = $this->copy('MS 31', '201');
+        $second = $this->copy('MS 32', '202');
+        $one = $this->line('MS 31', '201', [['type' => 'seal', 'text' => 'Oval seal', 'lang' => 'en']], ['binding' => 'چرم قرمز', 'images' => 'https://example.org/201']);
+        $two = $this->line('MS 32', '202', [['type' => 'defect', 'text' => 'Worming', 'lang' => 'en']], ['has_catchwords' => true]);
+        $state = fn () => [DB::table('manuscripts')->whereIn('id', [$first, $second])->orderBy('id')->get()->toArray(),
+            DB::table('manuscript_notes')->whereIn('manuscript_id', [$first, $second])->orderBy('id')->get()->toArray()];
+        $this->file([$one]);
+        $this->enrich()->assertExitCode(0);
+        $before = $state();
+
+        // the other file alone: refused, and not even its own copy is written
+        $other = tempnam(sys_get_temp_dir(), 'enrich') . '.gz';
+        file_put_contents($other, gzencode(json_encode($two, JSON_UNESCAPED_UNICODE) . "\n"));
+        try {
+            $says = '1 copies the files do not name, with 1 notes and 2 fields (binding 1, images 1)';
+            foreach ([[], ['--dry-run' => true]] as $options) {
+                $this->artisan('catalogs:enrich-copies', ['file' => [$other]] + $options)
+                    ->expectsOutputToContain('would be taken back: ' . $says)->assertExitCode(1);
+                $this->assertEquals($before, $state());
+            }
+
+            // both files together: as ever
+            $both = ['file' => [$this->file, $other]];
+            $this->artisan('catalogs:enrich-copies', $both)->doesntExpectOutputToContain('taken back')->assertExitCode(0);
+            $this->assertSame('چرم قرمز', Manuscript::find($first)->binding);
+            $this->assertTrue((bool) Manuscript::find($second)->has_catchwords);
+            $this->artisan('catalogs:enrich-copies', $both)->expectsOutputToContain('unchanged: 2')->assertExitCode(0);
+
+            // undo of one file leaves the copies of the other
+            $this->artisan('catalogs:enrich-copies', ['file' => [$other], '--undo' => true])->expectsOutputToContain('left alone: ' . $says)->assertExitCode(0);
+            $this->assertSame(0, Manuscript::find($second)->notes->count());
+            $this->assertSame(['Oval seal'], Manuscript::find($first)->notes->pluck('text')->all());
+
+            // the option says it is meant; its dry run writes nothing
+            $before = $state();
+            $this->artisan('catalogs:enrich-copies', ['file' => [$other], '--take-back' => true, '--dry-run' => true])
+                ->expectsOutputToContain('taken back: ' . $says)->assertExitCode(0);
+            $this->assertEquals($before, $state());
+            $this->artisan('catalogs:enrich-copies', ['file' => [$other], '--take-back' => true])->assertExitCode(0);
+            $copy = Manuscript::find($first);
+            $this->assertSame(0, $copy->notes->count());
+            $this->assertNull($copy->binding);
+            $this->assertArrayNotHasKey('images', $copy->metadata['vhmml']);
+            $this->assertTrue((bool) Manuscript::find($second)->has_catchwords);
+        } finally {
+            @unlink($other);
+        }
     }
 }
