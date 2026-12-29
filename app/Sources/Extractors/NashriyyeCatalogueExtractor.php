@@ -213,6 +213,10 @@ class NashriyyeCatalogueExtractor extends LinedCatalogueExtractor
         if ($part !== null && $mark['part'] === null && $fit < 0.3 && preg_match(self::COLLECTED, $lines[$head]['digits'])) {
             $fit = 0.3;
         }
+        // «(مجلس ش ۴۹۶)» is another library's copy; «… (ش ۱۱۳).» is the copy's own
+        if ($mark['kind'] === 'inline' && preg_match('/\((?!\s*ش)[^()]*ش\s*' . $mark['number'] . '(?!\d)[^()]*\)/u', $lines[$i]['digits'])) {
+            $weight -= 2;
+        }
         // a number of a list, or one said in passing («مجلس ش ۱۲»), needs the title of the work
         if ($fit < 0.3 && ! in_array($mark['kind'], ['star', 'close'], true)) {
             $said = preg_replace('/\([^()]*(?:\)|$)/u', ' ', $lines[$i]['digits']);
@@ -263,7 +267,7 @@ class NashriyyeCatalogueExtractor extends LinedCatalogueExtractor
         if ($mark['kind'] === 'star' || preg_match('/^[*☆٭]\s*' . self::DASH . '|^(?:[*☆٭]\s*)?' . self::DASH . '*\s*ش(?:ماره)?\s*\d/u', $lines[$i]['digits'])
             // «در مکنون: برکوی افندی ، ش ۳۲۶» is a title of its own
             || (preg_match(self::LABEL, $lines[$i]['digits']) && ! preg_match('/^(?![اآ]غاز|انجام)[^:،]{3,40}:[^:]{0,60}ش\s*\d/u', $lines[$i]['digits']))) {
-            [$head, $first] = self::above($lines, $i, $hints);
+            [$head, $first] = self::above($lines, $i, $hints, $mark['kind'] === 'star' && $part !== null);
         }
         $collected = $mark['part'] === null && preg_match(self::COLLECTED, $lines[$head]['digits']) || ($part !== null && $mark['part'] === null && preg_match('/^1\s*' . self::DASH . '/u', $lines[$i + 1]['digits'] ?? ''));
         if ($head === $i && preg_match(self::LEAD, $lines[$i]['digits'])) {
@@ -287,7 +291,7 @@ class NashriyyeCatalogueExtractor extends LinedCatalogueExtractor
     }
 
     /** The line that names the work of the copy at $i, and the work's first copy. */
-    private static function above(array $lines, int $i, array $hints): array
+    private static function above(array $lines, int $i, array $hints, bool $treatise): array
     {
         $first = $i;
         $is = fn ($k) => preg_match(self::STAR, $lines[$k]['digits']) || preg_match(self::BARE, $lines[$k]['digits'])
@@ -300,7 +304,7 @@ class NashriyyeCatalogueExtractor extends LinedCatalogueExtractor
 
                     continue;
                 }
-                $head = self::heading($lines, $k + 1, $i, $hints);
+                $head = self::heading($lines, $k + 1, $i, $hints, $treatise);
                 if ($head !== null) {
                     return [$head, $first];
                 }
@@ -308,11 +312,11 @@ class NashriyyeCatalogueExtractor extends LinedCatalogueExtractor
             }
         }
 
-        return [self::heading($lines, max(0, $k + 1), $i, $hints) ?? $i, $first];
+        return [self::heading($lines, max(0, $k + 1), $i, $hints, $treatise) ?? $i, $first];
     }
 
     /** Among the lines between two copies, the last that names a work. */
-    private static function heading(array $lines, int $from, int $to, array $hints): ?int
+    private static function heading(array $lines, int $from, int $to, array $hints, bool $treatise): ?int
     {
         $best = null;
         $list = false;
@@ -323,9 +327,16 @@ class NashriyyeCatalogueExtractor extends LinedCatalogueExtractor
             }
             $fit = self::fit($hints, mb_substr($text, 0, 110));
             // a line after a full stop may be a title without a colon, «منشآت فارسی به نظم و نثر»; the first of such lines
+            $within = $list;
             $list = $list || preg_match(self::COLLECTED, $text);
             if (preg_match(self::LEAD, $text, $m) && ($m[1] !== '' || ! $list && preg_match('/\d\D{3,}:/u', $text))) {
                 $best = [$k, 1]; // the item of a numbered list the copy stands in
+
+                continue;
+            }
+            if ($list && $treatise && preg_match(self::LEAD, $text)) {
+                // «۱۹– جنگ :» opens the volume sought, «۱- …» is one of its treatises
+                $best = $within ? $best : [$k, 1];
 
                 continue;
             }
