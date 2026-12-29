@@ -119,4 +119,44 @@ class StatementDecidedTest extends TestCase
         $this->assertStringContainsString($third->name, $shown);
         $this->assertStringNotContainsString($new->name, $shown);
     }
+
+    private function rollBack(Manuscript $copy): void
+    {
+        $log = AuditLog::where('auditable_type', Manuscript::class)->where('auditable_id', $copy->id)->where('action', 'verify')->latest('id')->firstOrFail();
+        $this->actingAs($this->admin)->post("/admin/audit-logs/{$log->id}/rollback")->assertSessionHas('success');
+    }
+
+    public function test_a_rolled_back_decision_leaves_the_statements_in_the_same_request(): void
+    {
+        $old = $this->person('کاتب پیشین');
+        $new = $this->person('محمد کاتب');
+        $copy = $this->copy(['scribe_id' => $old->id, 'scribe_name' => $old->name]);
+        $this->approveScribe($copy, $new->name, $new);
+
+        $this->rollBack($copy);
+
+        $this->assertSame($old->id, $copy->fresh()->scribe_id);
+        // nothing is accepted any more: the source's saying is in effect as before the decision
+        $this->assertSame([], $this->inEffect($copy));
+        $this->assertSame(0, Attestation::query()->standing()->where('method', ReviewedFill::MANUAL)->where('subject_entity_id', Entity::for($copy)->id)->count());
+        $this->assertSame([], (new Projector())->differences(Entity::for($copy)));
+    }
+
+    public function test_with_the_scribe_live_a_rollback_shows_on_the_page_at_once(): void
+    {
+        config(['statements.live' => ['scribe']]);
+        $old = $this->person('کاتب پیشین');
+        $new = $this->person('محمد کاتب');
+        $copy = $this->copy(['scribe_id' => $old->id, 'scribe_name' => $old->name]);
+        $this->approveScribe($copy, $new->name, $new);
+        $this->assertStringContainsString($new->name, $this->scribeOnPage($copy->fresh()));
+
+        $this->rollBack($copy);
+
+        $this->assertSame($old->id, $copy->fresh()->scribe_id);
+        $this->assertSame([], (new Projector())->differences(Entity::for($copy)));
+        $shown = $this->scribeOnPage($copy->fresh());
+        $this->assertStringContainsString($old->name, $shown);
+        $this->assertStringNotContainsString($new->name, $shown);
+    }
 }

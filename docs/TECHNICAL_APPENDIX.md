@@ -20224,3 +20224,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سنجش:** اجرای دوم `take-texts` و `retext --changed` هر دو ۰؛ `fahares:reviewed-drift` پاک؛ حدود ۱۵۰ متن تصادفی و ناهم‌خوان با چشم دیده شد. در ۵٪ متن‌ها هیچ واژه‌ای از عنوان فنخا نیست: بیشتر عنوان‌های کلی‌اند، یا نامی دیگر برای همان اثر («الاربعون حدیثاً» و «شرح الاربعین»).
 - **فایل‌ها و دستورهای پروداکشن:** `ocr-claude/load/tehran-univ-nashriyye_vNN.jsonl.gz` (۸ فایل، ۵٬۲۱۶ صفحه) با md5. `sources:import-pages tehran-univ-nashriyye <فایل> --volume=N --extractor=nashriyye`، سپس `sources:take-texts catalogue-37ef5a7d7428` (۱۳٬۲۹۰).
 - **آزمون:** `NashriyyeCatalogueTest`.
+### گام ۱۴.۸۷۶: `DeskUsage`
+- **جدول:** `desk_events_daily` (`user_id`، `day` به وقت تهران، `event`، `n`)؛ با حذف حساب پاک می‌شود و پس از ۳۶۵ روز با `fahares:flush-site-metrics --prune`.
+- **ثبت در سرور:** `RecordDeskUse` پس از پاسخ، از نام مسیر `desk.*` رویداد را می‌سازد (`DeskUsage::eventsOf`). پاسخ ۴۰۰ به بالا، جز ۴۰۱ و ۴۰۴، `fail.<امکان>` است. مسیر تازۀ میز کار باید در `DeskUsage::ROUTES` بیاید تا شمرده شود. `projects.choices` شمرده نمی‌شود، چون منوی نشان خودش آن را می‌خواند.
+- **ثبت از صفحه:** `$dispatch('desk-event', '…')` که `x-quick-note` به `desk.event` می‌فرستد؛ تنها `CLIENT_EVENTS` پذیرفته می‌شود.
+- **گزارش:** `admin/desk-stats` با دسترسی `visits.stats`. «مانده در میز کار» و جدول هفتگی از خود جدول‌های میز کارند و حذف‌شده‌ها را ندارند. متن پاسخ‌ها را تنها دارندۀ `suggestions.review` می‌بیند.
+- **آزمون:** `DeskUsageTest`.
