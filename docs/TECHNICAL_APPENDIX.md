@@ -20364,6 +20364,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **بی متن می‌ماند (۱۸۶):** وزیری ۵۲ (در اسکن ج ۴ صفحه‌های شمارۀ ۲۱۲۵ تا ۲۱۳۴ نیست و شمارۀ صفحۀ ۱۱۷۱ تا ۱۱۷۴ در چاپ دو بار آمده؛ بقیه بیشتر صفحۀ نادرست فنخاست)؛ مختصر مجلس ۶۷ («بدون شماره»، شمارۀ نادرست، و شماره‌ای که در چاپ از اثر دیگری است)؛ الهیات ۶۷ (صفحه یا حرف نادرست).
 - **فایل‌ها و دستورهای پروداکشن:** `ocr-claude/load/{vaziri_v01…v05,majlis-mokhtasar_v01,tehran-ilahiyat_v01}.jsonl.gz` (۴٬۴۴۲ صفحه) با md5. `sources:import-pages <کد> <فایل> --volume=N --extractor=<خواننده>`، سپس `sources:take-texts <منبع> --by-title` برای هر سه منبع.
 - **آزمون:** `VaziriMajlisIlahiyatCatalogueTest`.
+- **اجرا در پروداکشن (۸ دی ۱۴۰۵):** پشتیبان `step14.896-readers-before-20261229-2213.jsonl.gz` (۳ منبع، ۷ جلد، ۱۱٬۱۷۲ مدخل؛ پیش از آن متن صفحه و نسخه‌ای نبود). ۴٬۴۴۲ صفحه و ۵٬۶۹۹ + ۲٬۵۱۶ + ۲٬۷۷۱ متن؛ اجرای دوم ۰. هر ۱۰٬۹۸۶ متن با نسخۀ محلی یکی است؛ `fahares:reviewed-drift` پاک.
 
 ### گام ۱۴.۸۹۹: `majlis_sena`، `mashhad_ilahiyat` و `feyziye`
 - **سنا ([SenateCatalogueExtractor](../app/Sources/Extractors/SenateCatalogueExtractor.php)، `catalogue-a524cf28e464`، منبع ۱۰۰۱۹۵):** ترتیب شمارۀ نسخه؛ در ج ۱ شماره تنها در یک سطر است و در ج ۲ آغاز سطر شرح نسخه («۹۱۵، نسخ …»). شرح نسخه با شمارۀ ثبت در کمان بسته می‌شود و اثر پس از آن می‌آید. «۱۵۰و۱۴۹» یک نسخه با دو شماره است؛ «4/352/6» فنخا رسالۀ ۶ شمارۀ ۳۵۲ خوانده می‌شود.
@@ -20374,6 +20375,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **بی متن می‌ماند (۹۱):** شماره‌ای که در چاپ نیست یا نادرست است، «نامعلوم» و «بی شماره» (۷، فیضیه)، و شمارۀ ۱۹۲۵ و ۲۰۳۸ و ۲۰۳۹ فیضیه.
 - **فایل‌ها و دستورهای پروداکشن:** `ocr-claude/load/{majlis-sena_v01…v02,mashhad-ilahiyat_v01…v03,feyziye_v01…v03}.jsonl.gz` (۳٬۵۹۷ صفحه) با md5؛ `sources:import-pages <کد> <فایل> --volume=N --extractor=<خواننده>`، سپس `sources:take-texts <منبع> --by-title`.
 - **آزمون:** `SenateMashhadFeyziyeCatalogueTest`.
+- **اجرا در پروداکشن (۸ دی ۱۴۰۵):** پشتیبان `step14.899-readers-before-20261229-2213.jsonl.gz` (۳ منبع، ۸ جلد، ۹٬۸۶۹ مدخل؛ پیش از آن متن صفحه و نسخه‌ای نبود). ۳٬۵۹۷ صفحه و ۳٬۲۶۵ + ۳٬۶۷۹ + ۲٬۸۳۴ متن؛ اجرای دوم ۰. هر ۹٬۷۷۸ متن با نسخۀ محلی یکی است؛ `fahares:reviewed-drift` پاک.
 
 ### گام ۱۴.۹۰۰: `princeton-arabic1`
 - **پرونده‌ها:** `database/data/catalogue_copies/princeton-arabic1.json` (۴٬۱۸۱ نسخه) و `database/data/catalogue_enrichment/princeton-arabic1.jsonl.gz` (۱۶٬۹۹۲ یادداشت انگلیسی و ستون‌های بسته). کد تغییری نکرد.
@@ -20385,6 +20387,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **وارسی تولید (فقط خواندنی):** هر ۱٬۶۹۴ نامک اثر هست و تنها شمارۀ تکراری همان 746H است.
 - **تمرین روی کپی محلی:** ورود ۲۳ دقیقه و یادداشت‌ها ۱٫۵ دقیقه (بی موتور جست‌وجو). اجرای دوم هر دو چیزی را تغییر نداد (۴٬۱۸۱ `unchanged`). یک اجرای نیمه‌کاره (۶۷۸ نسخه) هم با `--undo` کامل پس گرفته شد.
 
+### گام ۱۴.۹۰۱: `dairat`، `tehran_adabiyat` و `rasht_hamedan`
+- **دائرةالمعارف ([DairatCatalogueExtractor](../app/Sources/Extractors/DairatCatalogueExtractor.php)؛ خطی `catalogue-33a15e7808c5` منبع ۱۰۰۰۹۰، عکسی `catalogue-e1a7c9ee7712` منبع ۱۰۰۰۹۱):** زیر عنوان هر اثر سطر آوانویسی لاتین است و زیر آن نسخه‌ها با شمارۀ خود: «(۲)۲۷۴، …» رسالۀ ۲ شمارۀ ۲۷۴ است، «۷۰۴(۱۰)» هم همان ترتیب را وارونه دارد. شمارۀ «عکسی» در فهرست خطی یافته نمی‌شود، تا نسخۀ فهرست دیگر متن نادرست نگیرد.
+- **ادبیات تهران ([TehranAdabiyatCatalogueExtractor](../app/Sources/Extractors/TehranAdabiyatCatalogueExtractor.php)، `catalogue-cd2ea8948ede`، منبع ۱۰۰۰۵۵):** در ج ۱ شماره در کروشه («[۱۰۲ - ب]») وصف اثر را می‌بندد و وصف نسخه پس از آن می‌آید. ج ۲ و ۳ ساختار «نشریه» را دارند و به `NashriyyeCatalogueExtractor` سپرده می‌شوند.
+- **رشت و همدان ([RashtHamedanCatalogueExtractor](../app/Sources/Extractors/RashtHamedanCatalogueExtractor.php)، `catalogue-280c7b8c9ca4`، منبع ۱۰۰۰۹۸):** مجموعه‌ها («۴۵۵۴- نسخ ، دارای دو کتاب :»)، بخش‌هایی با شماره در کروشه («مفاتیح الشرایع [۷۶]»)، و باقی با خوانندۀ «نشریه». شمارۀ حرف‌دار («62الف») از کتابخانۀ رشت است، پیش از صفحه‌های موجود، و خوانده نمی‌شود؛ در تمرین نخست به کتابخانه‌های همدان می‌رسید.
+- **نتیجۀ تمرین (`fahares_prod`):** دائرةالمعارف خطی ۳٬۲۳۳ از ۳٬۳۷۲، عکسی ۲٬۷۱۵ از ۲٬۷۳۲، ادبیات تهران ۲٬۲۷۱ از ۲٬۳۴۶، رشت و همدان ۲٬۱۹۳ از ۲٬۹۶۲. اجرای دوم هیچ؛ `fahares:reviewed-drift` پاک.
+- **بی متن می‌ماند:** رشت و همدان، حدود ۷۴۰ نسخه با صفحۀ پیش از ۱۲۴۲ (بی اسکن) یا بی صفحه؛ و حدود ۷۰ نسخه با شمارۀ «عکسی» که به ج ۱ و ۲ فهرست خطی دائرةالمعارف ارجاع دارند و گویا باید به فهرست عکسی بروند (بررسی نشده).
+- **شمارۀ نادرست در فنخا:** رسالۀ ۱۰، ۲۰ و مانند آن در چند شماره «۱۰۰»، «۲۰۰» نوشته شده است (۱۰۷۰/۱۰۰، ۲۱۰۰/۲۰۰، ۱۹۲۴/۱۰۰، ۱۷۴۰/۱۰۰، ۱۷۸۶/۱۰۰، ۲۱۲۷/۱۰۰، ۴۳۰/۱۰۰، ۱۲۶۷/۱۰۰، ۴۷۰۷/۱۰۰، ۷۷۰۲/۱۰۰). خواننده رسالۀ درست را می‌یابد؛ شمارۀ رکورد دست نخورد.
+- **فایل‌ها و دستورهای پروداکشن:** `ocr-claude/load/{dairat_v01…v03,dairat-akasi_v01…v02,tehran-adabiyat_v01…v03,rasht-hamedan_v01}.jsonl.gz` (۴٬۲۲۷ صفحه) با md5؛ `sources:import-pages <کد> <فایل> --volume=N --extractor=<خواننده>` (هر دو فهرست دائرةالمعارف با `dairat`)، سپس `sources:take-texts <منبع> --by-title`.
+- **آزمون:** `DairatAdabiyatRashtCatalogueTest`.
 ### گام ۱۴.۹۰۲: منابع دست‌اول معجم المخطوطات العراقية
 - **داده و ابزار:** `../fahares-sources/iraq/first-hand/`؛ `units.py` (ارجاع به واحد فهرست و جلد)، `build_catalogues.py` (جدول فهرست‌ها)، `cover.py` (پوشش و ترتیب)، `ghbook_check.py` (سنجش با متن قائمیه).
 - **متن قائمیه:** هر صفحۀ چاپ با «ص: N» پایان می‌گیرد یا آغاز می‌شود (در فهرست‌های المتحف بیشتر متن پیش از نشان است)، پس سنجش هر دو سو را دید. نشانی: `download.ghbook.ir/downloads.php?id=<کتاب>&file=<پرونده>.htm`؛ شناسۀ جلد `10<کتاب پنج‌رقمی><جلد سه‌رقمی>`.
