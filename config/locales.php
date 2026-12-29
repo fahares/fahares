@@ -86,5 +86,7 @@ return [
         'admin', 'admin/*', 'up', 'telegram/*', 'messages/inbound', 'auth/google', 'auth/google/*',
         'sitemap*', 'visits/beacon', 'visits/overflow', 'storage/*', 'notes/*', 'messages/attachments/*', 'api/page-images/*',
         'w/*', 'm/*', 'p/*', 'l/*', 's/*',
+        // the review connector and its sign-in (step 14.892)
+        'oauth/*', 'mcp/*', '.well-known/*',
     ],
 ];

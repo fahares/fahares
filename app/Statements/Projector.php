@@ -54,6 +54,22 @@ final class Projector
         return $changed;
     }
 
+    /**
+     * A fingerprint of what the tables hold for the entity's properties at the stage «live» (step 14.890); null where it
+     * has none. `entities.laid_hash` keeps it as the model last left the tables.
+     */
+    public function held(Entity $entity): ?string
+    {
+        $held = [];
+        foreach (self::PROJECTIONS as $key => $class) {
+            if (in_array($entity->type, Registry::get($key)->subjectTypes, true) && Registry::live($key) && ! $entity->merged_into_id && $entity->record() !== null) {
+                $held[$key] = (new $class())->current($entity);
+            }
+        }
+
+        return $held === [] ? null : sha1(json_encode($held, JSON_UNESCAPED_UNICODE));
+    }
+
     /** @return array<string, array{0: Projection, 1: array, 2: array}> the projection, what it computes and what the tables hold, by property */
     private function laidOut(Entity $entity, bool $liveOnly = false): array
     {
