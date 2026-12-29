@@ -27,7 +27,6 @@ class ReviewedColumnsGuardTest extends TestCase
         'FillDeathRanges' => 'people.death_from/to/certainty/hedge from life dates; life_dates_raw only where empty (13.101)',
         'FillScribedGaps' => 'people.scribed_gap, derived (14.430)',
         'FillSourceImprints' => 'sources and source_volumes only (14.394, run)',
-        'FixCopySideFindings' => 'copy date and scribe, only while the value is still the file\'s «from» (14.444)',
         'FixDescriptivePeople' => 'names, authors and scribes only while they still hold the descriptive value (14.435)',
         'FixScriptScribeLeftovers' => 'scripts and scribe, only while the value is still the file\'s «from» (14.434)',
         'LabelEntryStatuses' => 'works.entry_status where empty (14.467, run)',

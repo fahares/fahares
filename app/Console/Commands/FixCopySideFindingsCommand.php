@@ -5,7 +5,10 @@ namespace App\Console\Commands;
 use App\Models\AuditLog;
 use App\Models\Manuscript;
 use App\Models\SourceEntry;
+use App\Statements\Decided;
+use App\Suggestions\ProtectedColumns;
 use App\Support\CopyDateRange;
+use App\Support\CopyExtent;
 use App\Support\HijriYear;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -17,6 +20,8 @@ use Illuminate\Support\Facades\DB;
  *    Marashi 14269/1 copied in 1263, not 1363);
  *  - «scribe_names»: a scribe name that is no name («حروچینی», the catalogue's «حروفچینی» in the script's place);
  *  - «texts»: an incipit or explicit that holds the catalogue's label, or was missed (step 14.914);
+ *  - «fills»: what a copy's record says and the import missed («set»: folios, range, lines, dimensions, scribe_name, copy_date_raw,
+ *    copy_place), each only while its field is empty and no reviewer decided it (step 14.914);
  *  - «photo_citations»: Fankha citations «[عکسی …: ف: N-P]» of a library's copies that point to its main catalogue.
  *    They go to the same volume of its catalogue of photographic copies, with the cataloguer that volume's other
  *    entries have.
@@ -36,7 +41,7 @@ class FixCopySideFindingsCommand extends Command
     /** The step the audit log names: the file's own, or the first file's. */
     private string $fix = self::FIX;
 
-    private array $counts = ['dates' => 0, 'scribe_names' => 0, 'texts' => 0, 'citations' => 0, 'already' => 0, 'missing' => 0];
+    private array $counts = ['dates' => 0, 'scribe_names' => 0, 'texts' => 0, 'fills' => 0, 'citations' => 0, 'already' => 0, 'missing' => 0];
 
     public function handle(): int
     {
@@ -87,12 +92,16 @@ class FixCopySideFindingsCommand extends Command
             }
         }
 
+        $this->fills($data['fills'] ?? [], $apply, $touched);
+
         foreach ($data['photo_citations'] ?? [] as $rule) {
             $this->photoCitations($rule, $apply, $touched);
         }
 
         if ($touched) {
-            Manuscript::whereIn('id', array_unique($touched))->get()->searchable();
+            foreach (array_chunk(array_values(array_unique($touched)), 500) as $ids) {
+                Manuscript::whereIn('id', $ids)->get()->searchable();
+            }
         }
 
         $this->info($apply ? 'Written.' : 'Dry run: nothing written.');
@@ -101,6 +110,50 @@ class FixCopySideFindingsCommand extends Command
         }
 
         return self::SUCCESS;
+    }
+
+    /** The empty fields of a copy take what its record says; the model reads the hedges and the city from them. */
+    private function fills(array $rows, bool $apply, array &$touched): void
+    {
+        $guard = $rows ? ProtectedColumns::for(Manuscript::class, reviewedOnly: true) : null;
+        $scribes = [];
+        foreach ($rows as $row) {
+            if (! ($m = $this->copy($row))) {
+                continue;
+            }
+            $new = array_intersect_key($row['set'], array_flip(['folios', 'lines', 'dimensions', 'scribe_name', 'copy_place', 'copy_date_raw']));
+            if (isset($row['set']['range']) && $m->folios === null && $m->pages === null) {
+                [$new['range_from'], $new['range_to'], $new['range_from_number'], $new['range_to_number']] = CopyExtent::parseRange($row['set']['range']);
+            }
+            if ($m->pages !== null || $m->range_from !== null) {
+                unset($new['folios']);
+            }
+            $new = $guard->strip($m->id, array_filter($new, fn ($v, $k) => blank($m->{$k}), ARRAY_FILTER_USE_BOTH));
+            if (! $new) {
+                $this->counts['already']++;
+                continue;
+            }
+            $this->counts['fills']++;
+            if ($this->counts['fills'] <= 5) {
+                $this->line("  #{$m->id} + " . json_encode($new, JSON_UNESCAPED_UNICODE));
+            }
+            if ($apply) {
+                DB::transaction(function () use ($m, $new, $row) {
+                    $old = array_intersect_key($m->getAttributes(), $new);
+                    Manuscript::withoutSyncingToSearch(fn () => $m->forceFill($new)->save());
+                    AuditLog::create(['user_id' => null, 'auditable_type' => Manuscript::class, 'auditable_id' => $m->id, 'action' => 'corpus_update',
+                        'old_values' => $old, 'new_values' => $new + ['page' => $row['page'], 'corpus_fix' => $this->fix]]);
+                });
+                $touched[] = $m->id;
+                if (isset($new['scribe_name'])) {
+                    $scribes[] = $m->id;
+                }
+            }
+        }
+        if ($scribes) {
+            // the statement model reads the scribe a copy's columns name (step 14.897)
+            Decided::written($scribes);
+        }
     }
 
     private function copy(array $row): ?Manuscript
