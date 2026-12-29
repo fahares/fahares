@@ -281,4 +281,46 @@ class ImportUnionCatalogueTest extends TestCase
         $this->get(route('manuscripts.show', $copy))->assertOk()->assertSee('معجم')->assertSee('المدرسة الرضوانیة');
         $this->get(route('works.show', $copy->work))->assertOk()->assertSee('ترتیل القرآن');
     }
+
+    /** A library's own large catalogue (step 14.915): the source is there before and after, and the copies alone take entries. */
+    public function test_a_library_catalogue_already_on_the_site(): void
+    {
+        $spec = json_decode(File::get("$this->dir/source.json"), true) + ['existing' => true];
+        File::put("$this->dir/source.json", json_encode($spec));
+        $this->assertSame(1, Artisan::call('catalogs:import-union', ['dir' => $this->dir]), 'the source must be there');
+        $source = Source::create(['code' => $this->code, 'title' => 'فهرس آزمون', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'library_id' => $this->old->id, 'volumes_count' => 2]);
+        foreach ([1, 2] as $n) {
+            DB::table('source_volumes')->insert(['source_id' => $source->id, 'volume_number' => $n, 'title' => "ج $n", 'created_at' => now(), 'updated_at' => now()]);
+        }
+        $copy = fn (int $n, string $mark, array $more = []) => ['key' => (string) $n, 'lib' => $this->old->slug, 'mark' => $mark, 'page' => 9, 'n' => $n, 'entry' => "$n ـ عنوان", 'text' => 'أوله: الحمد لله'] + $more;
+        $new = ['key' => '30', 'page' => 9, 'decision' => 'new', 'title' => 'اثر تازه', 'author' => 'مؤلف'];
+        $this->volume(1, [
+            ['key' => '10', 'page' => 9, 'decision' => 'link', 'slug' => $this->known->slug, 'copies' => [$copy(10, '900', ['twin' => '7']), $copy(11, '901/2', ['other_marks' => [[$this->old->slug, '12 منطق']]])]],
+            ['key' => '20', 'page' => 9, 'decision' => 'guess', 'slug' => $this->guessed->slug, 'copies' => [$copy(20, '902')]],
+            $new + ['copies' => [$copy(30, '903')]],
+        ]);
+        $this->volume(2, [$new + ['copies' => [$copy(40, '904')]]]);
+        $before = $this->totals();
+
+        $this->assertStringContainsString('volume 2: 0 works made, 1 matched', $this->run_(['--dry-run' => true]));
+        $this->run_();
+        $this->assertSame($this->twin->id, $this->copy('10')->id, 'the copy held under another number');
+        $this->assertSame('7', $this->twin->fresh()->shelfmark);
+        $this->assertSame('12 منطق', $this->copy('11')->metadata['other_shelfmarks'][0]['shelfmark']);
+        $this->assertSame($this->copy('30')->work_id, $this->copy('40')->work_id, 'one new work for the two volumes');
+        $this->assertSame(2, $this->copy('30')->work->manuscripts_count);
+        $this->assertSame(0, SourceEntry::where('source_id', $source->id)->where('citable_type', Work::class)->count());
+        $entry = SourceEntry::where('source_id', $source->id)->where('citable_id', $this->copy('20')->id)->first();
+        $this->assertSame([SourceEntry::STATUS_UNVERIFIED, '20 ـ عنوان', 'أوله: الحمد لله'], [$entry->status, $entry->entry_text, $entry->copy_text]);
+
+        $done = $this->totals();
+        $this->assertStringContainsString('0 copies made', $this->run_());
+        $this->assertSame($done, $this->totals());
+        $this->assertStringContainsString('counted', $this->run_(['--reindex' => true]));
+
+        $this->run_(['--undo' => true]);
+        $this->assertSame($before, $this->totals());
+        $this->assertNotNull(Source::where('code', $this->code)->first());
+        $this->assertSame(['vhmml' => ['record' => 1]], $this->twin->fresh()->metadata);
+    }
 }
