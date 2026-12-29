@@ -1,0 +1,354 @@
+{
+ "from": "Fankha's number, which is another manuscript's or none of the library's",
+ "to": "the number that closes the entry in the printed Marashi catalogue, on the page Fankha cites; the title, and the leaves, measures or date, are the copy's own, and no other record had the number",
+ "records": [
+  {
+   "table": "manuscripts",
+   "id": 329583,
+   "shelfmark": "12890/6",
+   "v2": "12891 (Marashi catalogue, vol. 32, p. 693)",
+   "changes": {
+    "shelfmark": {
+     "from": "12890/6",
+     "to": "12891"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 86935,
+   "shelfmark": "12890/5",
+   "v2": "12890/6 (Marashi catalogue, vol. 32, p. 692)",
+   "changes": {
+    "shelfmark": {
+     "from": "12890/5",
+     "to": "12890/6"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 282085,
+   "shelfmark": "12890/4",
+   "v2": "12890/5 (Marashi catalogue, vol. 32, p. 691)",
+   "changes": {
+    "shelfmark": {
+     "from": "12890/4",
+     "to": "12890/5"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 82483,
+   "shelfmark": "11340/1",
+   "v2": "11340/29 (Marashi catalogue, vol. 28, p. 577)",
+   "changes": {
+    "shelfmark": {
+     "from": "11340/1",
+     "to": "11340/29"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 128054,
+   "shelfmark": "12425/3",
+   "v2": "12525/3 (Marashi catalogue, vol. 31, p. 391)",
+   "changes": {
+    "shelfmark": {
+     "from": "12425/3",
+     "to": "12525/3"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 71239,
+   "shelfmark": "12472/8",
+   "v2": "12477/8 (Marashi catalogue, vol. 31, p. 498)",
+   "changes": {
+    "shelfmark": {
+     "from": "12472/8",
+     "to": "12477/8"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 18944,
+   "shelfmark": "12672/18",
+   "v2": "12677/18 (Marashi catalogue, vol. 32, p. 207)",
+   "changes": {
+    "shelfmark": {
+     "from": "12672/18",
+     "to": "12677/18"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 307576,
+   "shelfmark": "126700",
+   "v2": "12700 (Marashi catalogue, vol. 32, p. 288)",
+   "changes": {
+    "shelfmark": {
+     "from": "126700",
+     "to": "12700"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 167131,
+   "shelfmark": "12846/6",
+   "v2": "12824/6 (Marashi catalogue, vol. 32, p. 565)",
+   "changes": {
+    "shelfmark": {
+     "from": "12846/6",
+     "to": "12824/6"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 263182,
+   "shelfmark": "12837/2",
+   "v2": "12837/3 (Marashi catalogue, vol. 32, p. 590)",
+   "changes": {
+    "shelfmark": {
+     "from": "12837/2",
+     "to": "12837/3"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 325193,
+   "shelfmark": "13732/1",
+   "v2": "13732/15 (Marashi catalogue, vol. 34, p. 702)",
+   "changes": {
+    "shelfmark": {
+     "from": "13732/1",
+     "to": "13732/15"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 194447,
+   "shelfmark": "142330",
+   "v2": "14230 (Marashi catalogue, vol. 36, p. 38)",
+   "changes": {
+    "shelfmark": {
+     "from": "142330",
+     "to": "14230"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 122225,
+   "shelfmark": "14724/8",
+   "v2": "14244/8 (Marashi catalogue, vol. 36, p. 56)",
+   "changes": {
+    "shelfmark": {
+     "from": "14724/8",
+     "to": "14244/8"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 125094,
+   "shelfmark": "1415/2",
+   "v2": "14315/2 (Marashi catalogue, vol. 36, p. 167)",
+   "changes": {
+    "shelfmark": {
+     "from": "1415/2",
+     "to": "14315/2"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 89109,
+   "shelfmark": "14310/4",
+   "v2": "14340/4 (Marashi catalogue, vol. 36, p. 229)",
+   "changes": {
+    "shelfmark": {
+     "from": "14310/4",
+     "to": "14340/4"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 296035,
+   "shelfmark": "14310/3",
+   "v2": "14340/3 (Marashi catalogue, vol. 36, p. 229)",
+   "changes": {
+    "shelfmark": {
+     "from": "14310/3",
+     "to": "14340/3"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 51217,
+   "shelfmark": "231/36",
+   "v2": "14342 (Marashi catalogue, vol. 36, p. 231)",
+   "changes": {
+    "shelfmark": {
+     "from": "231/36",
+     "to": "14342"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 328798,
+   "shelfmark": "14736/2",
+   "v2": "14362/2 (Marashi catalogue, vol. 36, p. 262)",
+   "changes": {
+    "shelfmark": {
+     "from": "14736/2",
+     "to": "14362/2"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 271361,
+   "shelfmark": "14437/14",
+   "v2": "14437/1 (Marashi catalogue, vol. 36, p. 405)",
+   "changes": {
+    "shelfmark": {
+     "from": "14437/14",
+     "to": "14437/1"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 10424,
+   "shelfmark": "15524",
+   "v2": "14524 (Marashi catalogue, vol. 36, p. 525)",
+   "changes": {
+    "shelfmark": {
+     "from": "15524",
+     "to": "14524"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 295648,
+   "shelfmark": "148527",
+   "v2": "14527 (Marashi catalogue, vol. 36, p. 529)",
+   "changes": {
+    "shelfmark": {
+     "from": "148527",
+     "to": "14527"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 143806,
+   "shelfmark": "145890",
+   "v2": "14590 (Marashi catalogue, vol. 36, p. 657)",
+   "changes": {
+    "shelfmark": {
+     "from": "145890",
+     "to": "14590"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 249895,
+   "shelfmark": "14535/1",
+   "v2": "14595/1 (Marashi catalogue, vol. 36, p. 665)",
+   "changes": {
+    "shelfmark": {
+     "from": "14535/1",
+     "to": "14595/1"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 120516,
+   "shelfmark": "14597/3",
+   "v2": "14598/3 (Marashi catalogue, vol. 36, p. 674)",
+   "changes": {
+    "shelfmark": {
+     "from": "14597/3",
+     "to": "14598/3"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 107632,
+   "shelfmark": "۱۲۶۶۰/۱",
+   "v2": "14660/1 (Marashi catalogue, vol. 37, p. 133)",
+   "changes": {
+    "shelfmark": {
+     "from": "۱۲۶۶۰/۱",
+     "to": "14660/1"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 229897,
+   "shelfmark": "37",
+   "v2": "14995/3 (Marashi catalogue, vol. 37, p. 691)",
+   "changes": {
+    "shelfmark": {
+     "from": "37",
+     "to": "14995/3"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 63027,
+   "shelfmark": "15078/14",
+   "v2": "15078/12 (Marashi catalogue, vol. 38, p. 201)",
+   "changes": {
+    "shelfmark": {
+     "from": "15078/14",
+     "to": "15078/12"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 42153,
+   "shelfmark": "295113/1",
+   "v2": "15113/29 (Marashi catalogue, vol. 38, p. 314)",
+   "changes": {
+    "shelfmark": {
+     "from": "295113/1",
+     "to": "15113/29"
+    }
+   }
+  },
+  {
+   "table": "manuscripts",
+   "id": 28334,
+   "shelfmark": "15126/3",
+   "v2": "15176/3 (Marashi catalogue, vol. 38, p. 531)",
+   "changes": {
+    "shelfmark": {
+     "from": "15126/3",
+     "to": "15176/3"
+    }
+   }
+  }
+ ]
+}

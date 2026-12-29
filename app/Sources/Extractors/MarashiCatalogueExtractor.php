@@ -9,7 +9,7 @@ namespace App\Sources\Extractors;
  */
 class MarashiCatalogueExtractor extends LinedCatalogueExtractor
 {
-    private const MARK = '/(?:^|[.*]\s*)(?:[«"]?\s*شمار[هۀة]\s*:?\s*[«"]?|^«)\s*(\d{4,6})(?:\s*\/\s*(\d{1,3}))?\s*(?:مجموعه)?\s*[»"]*\s*(?:مجموعه)?\s*[».]*$/u';
+    private const MARK = '/(?:^|[.*]\s*)(?:[«"]?\s*شمار[هۀة]\s*(?:نسخه)?\s*:?\s*[«"]?|^«(?:\s*نسخ[هۀة])?)\s*(\d{4,6})(?:\s*\/\s*(\d{1,3}))?\s*(?:مجموعه)?\s*[»"]*\s*(?:مجموعه)?\s*[».]*$/u';
 
     /** «۱۳۰ رساله تهلیلیّه», «۱۹۳. الکلمات الرائقة». */
     private const TITLE = '/^[(«]?\s*(\d{1,4})\s*[).»]?\s*' . self::DASH . '?\s*[«(]?\s*\p{L}/u';
@@ -99,13 +99,18 @@ class MarashiCatalogueExtractor extends LinedCatalogueExtractor
                 $copies[(int) $m[1]][] = [
                     'part' => isset($m[2]) && $m[2] !== '' ? (int) $m[2] : null,
                     'from' => $start, 'to' => $i, 'first' => $lines[$start]['page'], 'last' => $line['page'],
-                    'entry' => preg_match('/^\D{0,2}(\d{1,4})/u', $lines[$start]['digits'], $n) ? (int) $n[1] : null,
+                    'entry' => self::entry($lines[$start]['digits']),
                 ];
             }
             $from = $i + 1;
         }
 
         return $copies;
+    }
+
+    private static function entry(string $line): ?int
+    {
+        return preg_match('/^\D{0,2}(\d{1,4})/u', $line, $m) ? (int) $m[1] : null;
     }
 
     private static function plain(string $text): string
