@@ -5,8 +5,12 @@ namespace App\Mcp\Servers;
 use App\Mcp\Tools\CommitReviewAction;
 use App\Mcp\Tools\FindRecords;
 use App\Mcp\Tools\ListOpenSuggestions;
+use App\Mcp\Tools\ListSources;
+use App\Mcp\Tools\ReadSourcePages;
 use App\Mcp\Tools\RehearseReviewAction;
+use App\Mcp\Tools\SearchSourceText;
 use App\Mcp\Tools\ShowRecord;
+use App\Mcp\Tools\ShowSourcePageImage;
 use App\Mcp\Tools\ShowSuggestion;
 use Laravel\Mcp\Server;
 use Laravel\Mcp\Server\Attributes\Instructions;
@@ -36,6 +40,8 @@ Actions and their input fields (the panel form's names). Pass `revision` from sh
 - direct-edit (no suggestion; corrects one field of a record): type (work|manuscript|person…), id, field_name, suggested_value, pair_value, person_id.
 - merge-people (no suggestion): source_id (removed), target_id (kept), compared "<source>-<target>", fields {"name": "alias", …}.
 
+Sources: any printed page of any source the site holds can be read, cited or not: list-sources gives each source's code and, with a code, its volumes and which pages have text and images; read-source-pages gives the transcribed text, show-source-page-image the scan, search-source-text the pages of a source holding a phrase. A record's `citations` (show-record, show-suggestion) name the source, volume and pages where it is described; a work whose address ends in -v5-204 is Fankha volume 5 page 204. The transcriptions are mostly OCR: before accepting or rejecting a reading that turns on a letter or a number, look at the scan.
+
 A change is undone from the panel's audit log, not from here.
 TEXT)]
 class ReviewServer extends Server
@@ -45,6 +51,10 @@ class ReviewServer extends Server
         ShowSuggestion::class,
         ShowRecord::class,
         FindRecords::class,
+        ListSources::class,
+        ReadSourcePages::class,
+        ShowSourcePageImage::class,
+        SearchSourceText::class,
         RehearseReviewAction::class,
         CommitReviewAction::class,
     ];
