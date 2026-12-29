@@ -20458,40 +20458,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **مجله‌ها (برگ − صفحه):** المورد ۳ و ۴: ۲۲؛ ۵: ۱۱؛ ۹: ۴۱؛ ۲۱: −۲؛ ۳۱: −۹؛ ۳۴ و ۷۸: ۲؛ ۴۴ تا ۴۶، ۶۲، ۶۳، ۶۵ تا ۶۷ و ۷۷: ۱؛ بقیه ۰. معهد المخطوطات ۱: ۳، بقیه ۰. المجمع ۱۵: ۶؛ ۳: −۲۲۴. الذخائر ۶ و ۷: ۱۷۲۷؛ ۴: ۱۰۵۶.
 - **تمرین:** روی `fahares_firsthand` (ساختار `fahares_prod` با منابع، جلدها و کتابخانه‌ها، و ۹ کتابخانۀ `iq-*` ساختگی). پروندۀ نخست: ۳ ساخته، ۴ به‌روز؛ منبع‌ها ۳۰۷ به ۳۰۸؛ اجرای دوم ۷ بی‌تغییر. پروندۀ دوم: بی کتابخانه‌ها می‌ایستد؛ با آن‌ها ۱۰ ساخته و سپس ۱۰ بی‌تغییر. ۹ ارجاع فنخا تصویری باز نمی‌کنند و ۲۷۸ ارجاع جلدهای دیگر مانند پیش باز می‌کنند.
 - **آزمون:** `SetCatalogFacsimilesTest`.
-### گام ۱۴.۹۱۰: `raise` و `keep_place` در داوری
-- **`SuggestionController::compose(Request, ?FieldSuggestion)`:** بدنۀ `convert` به این تابع رفت؛ `convert` پس از وارسی وضعیت و `revision` آن را با پیشنهاد مبدأ صدا می‌زند و `raise` بی آن. بی مبدأ: `payload.opened_by` (شناسۀ داور) به‌جای `derived_from`، `user_id` و نام مهمان تهی، `credit_name` از ورودی یا «فهارس»، `notify_submitter` نادرست، تاریخ ساخت همان لحظه؛ `target_ref` باید رکورد را بگوید.
-- **`discardDerived`:** پیشنهاد دارای `opened_by` را هم پس می‌گیرد (ثبت `discard` در `audit_logs`، بازگشت به فهرست).
-- **`approveRelation`:** ورودی `keep_place` (بولی) و `place_note` (تا ۵۰۰ نویسه)؛ اگر `keep_place` داده شود بر `payload.keep_place` مقدم است، و `place_note` تهی به یادداشت payload برمی‌گردد. شرط‌های پیشین می‌ماند: رکورد حذف‌شونده رکورد خود پیشنهاد باشد و دو کتابخانه یکی نباشند.
-- **`ReviewDesk::ACTIONS`:** `raise` بی شناسۀ پیشنهاد، با مجوز `suggestions.review`. مسیر پنل ندارد؛ فقط از `ReviewDesk` (فرمان و MCP) صدا زده می‌شود.
 
-
-### گام ۱۴.۹۰۸: تطبیق آثار و مؤلفان الازهر
-- **جا:** `../fahares-sources/azhar/tools/` (ابزار)، `match/` (نتیجه)، `judge/` (دسته‌های داوری). تصمیم نهایی در `match/final.tsv` است: هر عنوان با `decision` برابر `link`، `guess` یا `new`، و `how` که راه آن را می‌گوید.
-- **مؤلف (`authors.py`):** ۶٬۷۹۴ صورت نام. `ref` (ارجاع فهرست به صفحۀ الأعلام یا کحاله که در سایت به شخص پیوند دارد) ۲۶٬۸۲۱ مدخل، `name_death` (نام و سال وفات) ۲٬۴۲۴؛ این دو استوارند و به ۹۵۸ شخص می‌رسند. `name` (۵۹۹) نزدیک ۸۰٪ درست است و استوار شمرده نمی‌شود، `doubt` ۲٬۸۵۰ و `new` ۱۲٬۵۲۴ است. ترتیب نسب سنجیده می‌شود تا پدر و پسر یکی نشوند.
-- **اثر (`works.py`)، عنوان / نسخه:** قرآن ۷۹۷ / ۷۹۷، `title_author` ۲٬۰۱۶ / ۸٬۸۴۴، `incipit` ۸۴۶ / ۴٬۱۷۸، `title_near` ۴۴۵ / ۱٬۹۸۷، `ref` ۲۴۸ / ۱٬۵۷۰، هم‌گروه ۱۲۸ / ۱۸۲، داوری استوار ۲٬۷۶۲ / ۹٬۵۵۸، دستی ۶۵ / ۹۴۸.
-- **جست‌وجوی دوم (`recall.py`):** برای عنوان‌هایی که «تازه» ماندند: یک نام خانوادگی مشترک بس است، مؤلف لاتین با اسکلت صامت‌ها سنجیده می‌شود، و عنوان متمایز یکسان بی‌توجه به مؤلف نامزد می‌شود. ۱٬۱۴۷ عنوان تازه به داوری رفت.
-- **داوری (`judge_make.py`، `judge_score.py`):** ۲۱ دسته با Sonnet، با کنترل پنهان. کنترل‌ها: ۲۳۶ پاسخ درست استوار، و ۴۵ پاسخ «اثر دیگر» استوار که در بازبینی دسته‌های ۱ تا ۱۸ تقریباً همه رکورد دوم همان اثر در سایت بود.
-- **تصمیم (`decide.py`):** `high` پیوند است، `mid` حدس، `low` و `new` اثر تازه. جدول `HAND` عنوان‌های بزرگی را دارد که با دست خوانده شد (۱۰ استوار، ۷ حدس، برای همۀ مدخل‌های هم‌گروه).
-- **نمونه‌های خوانده‌شده:** `title_author` ۵۰ از ۵۰، `title_near` ۴۸ از ۵۰، `ref` ۴۹ از ۵۰، `incipit` ۴۷ از ۵۰ (خطاها بی‌عنوان بودند و به داوری رفتند)، داوری استوار ۵۸ از ۶۰ و در سه دستۀ آخر ۴۰ مورد بی خطای آشکار، حدس نزدیک ۴۰ از ۵۰.
-- **اثر تازه:** ۱۳٬۲۶۳ عنوان؛ ۱۰٬۱۰۰ تای آن مؤلف دارد و در ۹٬۱۶۱ گروه عنوان و مؤلف می‌نشیند، و ۳٬۱۶۳ تا بی‌مؤلف است.
-- **خواننده:** `stray()` در `azhar_pages.py` حرف‌های بی‌پهنایی را که پس از «لا» روی فاصله نوشته شده‌اند کنار می‌گذارد.
-### گام ۱۴.۹۱۲: `SourceEntrySync::syncVolume` و `sources:backfill`
-- **`syncVolume`:** برای جلدی که در `source_volumes` هست تنها ستون‌های `getDirty()` نوشته می‌شود. رویداد `saved` پیش از `syncOriginal()` می‌آید، پس مدل هنوز تغییرهای همان ذخیره را می‌داند. `metadata` کلید به کلید می‌رود (`changedMetadata`). ذخیره‌ای که ستونی از رجیستری را عوض نکند (مثل `manuscripts_count` در `recountVolumesAndCatalogers`) چیزی نمی‌نویسد.
-- **`sources:backfill`:** برای جلد موجود تنها `source_id` و `edition_of_id` نوشته می‌شود. در منبع‌های پیکربندی و فهرست‌های مشترک، `compiler`، `publisher` و `edition_label` تنها جای خالی را پر می‌کنند؛ `edition_label` خالی وقتی محل یا سال ثبت است خالی می‌ماند. فهرست کتابخانه ناشر و برچسب جلد اول را تنها هنگام ساخته شدن می‌گیرد، و `metadata` آن کلیدهای دیگرش را نگه می‌دارد. عنوان، نام کوتاه، نوع و رتبه مانند پیش بازنویسی می‌شوند.
-- **`fahares:fill-source-imprints`:** تنها رجیستری را می‌نویسد. `catalog_volumes` دست نمی‌خورد، چون `catalogs:set-facsimiles` مقدار آن را با فایل خود می‌سنجد و تغییرش را دوباره به رجیستری می‌برد.
-- **امضای خطا:** `updated_at` جلدهای تراثنا پس از ۱۲ آذر برابر `catalog_volumes.updated_at` بود (`2026-11-24 19:08:46`)، و این را تنها `sources:backfill` کپی می‌کند. رونوشت‌های محلی `fahares_prod_*` با تمرین نشست‌ها عوض شده‌اند، پس پشتیبان‌های میزبان سنجیده شد.
-- **بازگردانی در تولید (پس از انتشار، با اجازۀ کاربر):** پشتیبان `sources` و `source_volumes`، سپس `fahares:fill-source-imprints` (انتظار: ۱۸ منبع، ۳۶ جلد، ۸۳ فیلد)، سپس همان با `--apply`؛ اجرای سوم باید صفر تغییر بدهد.
-- **آزمون:** `FillSourceImprintsTest` (دو آزمون تازه).
-
-### گام ۱۴.۹۰۹: دفترهای ۵۳ تا ۹۶ تراثنا
-- **داده:** `catalog_facsimiles_turathuna.json` و `turathuna_pages_step14_909/turathona-NN.jsonl.gz` (۴٫۷ مگابایت)، ساختۀ `../fahares-sources/turathuna/make_volumes.py` از `text/turathona-NN.jsonl`. شمارۀ جلد، نخستین شمارۀ دفتر است.
-- **سال:** چهار شماره در سال؛ سال مجله = سال هجری − ۱۴۰۵. در متن سایت سال دفترهای ۵۷، ۵۸، ۷۱–۷۲ و ۸۹–۹۰ با شماره‌های کناری نمی‌خواند و از ترتیب گرفته شد.
-- **`metadata.articles`:** از فهرست چاپی صفحه‌های ۲ تا ۴؛ در `catalog_volumes` نوشته می‌شود تا `SourceEntrySync::syncVolume` آن را نگه دارد. این تابع همۀ `metadata` و ناشر و سال جلد را از `catalog_volumes` بازنویسی می‌کند. اجرای آزمایشی `fahares:fill-source-imprints` روی `fahares_prod` ۳۶ جلد و ۱۸ منبع را متفاوت با پروندۀ ۱۴.۳۹۴ نشان می‌دهد (شاید بخشی از آن‌ها تغییر بعدی و درست باشد).
-- **`catalogs:set-facsimiles`:** `facsimile_code` تهی پذیرفته می‌شود. جلد بی‌کتابخانه و بی‌تصویر با عنوان دقیق و شماره پیدا می‌شود و با اجرای بعدی کد تصویر می‌گیرد.
-- **`sources:import-pages`:** برای جلد بی‌تصویر، کد منبع به‌جای `facsimile_code` می‌آید.
-- **تصویر:** `extract_edition_pages.py --offset 2 --width 900 --mupdf`؛ ۶۸: ۲۷۱ صفحه، ۷۱: ۴۳۸ صفحه. صفحه‌های دوستونی «من أنباء التراث» در `config/catalogs.php`: ۶۸ از ۲۵۱ و ۷۱ از ۴۱۹.
-- **ترتیب در پروداکشن:** تصویرهای `turathuna/v68` و `v71`؛ `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_turathuna.json`؛ `sources:import-pages catalogue-cddd31891851 <پرونده> --volume=N` برای ۲۲ دفتر و `sources:import-pages turathuna …` برای ۶۸ و ۷۱؛ `fahares:fill-source-imprints --file=database/data/source_imprints_turathuna.json --apply` (سال منبع).
-- **آزمون:** `SetCatalogFacsimilesTest::test_a_volume_without_images_is_made_takes_its_page_texts_and_later_its_images`.
 ### گام ۱۴.۹۰۷: `closed_shelfmarks`، `headed_copies` و `ashnayi`
 - **شماره در پایان وصف ([ClosedShelfmarkCatalogueExtractor](../app/Sources/Extractors/ClosedShelfmarkCatalogueExtractor.php)):** امام صادق چالوس («[شمارۀ ۴۰۷]»، «[شماره‌های ۲۰۴ تا ۲۱۱ و ۱۶۷]»)، امام صادق قزوین ج ۲ («[شماره ۱۱۱۴/۱]») و آستانۀ قم («(۴ : ۱۳۵-۵۸۴۲)»، که عدد آخر شمارۀ نسخه است). قرآن‌های موزۀ قم تنها «(۱۳۸)» یا «(۲۰۶تا۲۱۰)» دارند و وقف‌نامه زیر آن می‌آید.
 - **شماره بر سر وصف ([HeadedCopyCatalogueExtractor](../app/Sources/Extractors/HeadedCopyCatalogueExtractor.php)):** گوهرشاد ج ۳ و ۵، نواب، نمازی خوی (جلدهای یک اثر: «ش ۲۷۹: از اول کتاب …» با عنوان مشترک) و ملی ج ۶ و ۱۰ («۲۵۵۰/ف (دینی)»، که رساله‌ها گاه تنها با تکرار همان سرشماره می‌آیند).
@@ -20514,3 +20481,38 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **متن مشترک:** رساله‌های 1900-ع ملی (ص ۵۵۲) در یک بند پیوسته آمده‌اند، پس ۲۹ نسخه وصف کامل مجموعه را دارند.
 - **اجرای دوم هیچ؛ `fahares:reviewed-drift` پاک.** آزمون: `ClosedHeadedAshnayiCatalogueTest`.
 - **فایل‌ها:** `ocr-claude/load/{chalus-imam-sadiq_v01,qazvin-imam-sadiq_v02,masumiye_v01,goharshad_v03,goharshad_v05,navab_v01,namazi-khoy_v01,melli_v06,melli_v10,ashnayi-qom_v01,tehran-hoquq_v01}.jsonl.gz` با md5؛ `sources:import-pages`، سپس `sources:take-texts <منبع> --by-title`.
+
+### گام ۱۴.۹۰۸: تطبیق آثار و مؤلفان الازهر
+- **جا:** `../fahares-sources/azhar/tools/` (ابزار)، `match/` (نتیجه)، `judge/` (دسته‌های داوری). تصمیم نهایی در `match/final.tsv` است: هر عنوان با `decision` برابر `link`، `guess` یا `new`، و `how` که راه آن را می‌گوید.
+- **مؤلف (`authors.py`):** ۶٬۷۹۴ صورت نام. `ref` (ارجاع فهرست به صفحۀ الأعلام یا کحاله که در سایت به شخص پیوند دارد) ۲۶٬۸۲۱ مدخل، `name_death` (نام و سال وفات) ۲٬۴۲۴؛ این دو استوارند و به ۹۵۸ شخص می‌رسند. `name` (۵۹۹) نزدیک ۸۰٪ درست است و استوار شمرده نمی‌شود، `doubt` ۲٬۸۵۰ و `new` ۱۲٬۵۲۴ است. ترتیب نسب سنجیده می‌شود تا پدر و پسر یکی نشوند.
+- **اثر (`works.py`)، عنوان / نسخه:** قرآن ۷۹۷ / ۷۹۷، `title_author` ۲٬۰۱۶ / ۸٬۸۴۴، `incipit` ۸۴۶ / ۴٬۱۷۸، `title_near` ۴۴۵ / ۱٬۹۸۷، `ref` ۲۴۸ / ۱٬۵۷۰، هم‌گروه ۱۲۸ / ۱۸۲، داوری استوار ۲٬۷۶۲ / ۹٬۵۵۸، دستی ۶۵ / ۹۴۸.
+- **جست‌وجوی دوم (`recall.py`):** برای عنوان‌هایی که «تازه» ماندند: یک نام خانوادگی مشترک بس است، مؤلف لاتین با اسکلت صامت‌ها سنجیده می‌شود، و عنوان متمایز یکسان بی‌توجه به مؤلف نامزد می‌شود. ۱٬۱۴۷ عنوان تازه به داوری رفت.
+- **داوری (`judge_make.py`، `judge_score.py`):** ۲۱ دسته با Sonnet، با کنترل پنهان. کنترل‌ها: ۲۳۶ پاسخ درست استوار، و ۴۵ پاسخ «اثر دیگر» استوار که در بازبینی دسته‌های ۱ تا ۱۸ تقریباً همه رکورد دوم همان اثر در سایت بود.
+- **تصمیم (`decide.py`):** `high` پیوند است، `mid` حدس، `low` و `new` اثر تازه. جدول `HAND` عنوان‌های بزرگی را دارد که با دست خوانده شد (۱۰ استوار، ۷ حدس، برای همۀ مدخل‌های هم‌گروه).
+- **نمونه‌های خوانده‌شده:** `title_author` ۵۰ از ۵۰، `title_near` ۴۸ از ۵۰، `ref` ۴۹ از ۵۰، `incipit` ۴۷ از ۵۰ (خطاها بی‌عنوان بودند و به داوری رفتند)، داوری استوار ۵۸ از ۶۰ و در سه دستۀ آخر ۴۰ مورد بی خطای آشکار، حدس نزدیک ۴۰ از ۵۰.
+- **اثر تازه:** ۱۳٬۲۶۳ عنوان؛ ۱۰٬۱۰۰ تای آن مؤلف دارد و در ۹٬۱۶۱ گروه عنوان و مؤلف می‌نشیند، و ۳٬۱۶۳ تا بی‌مؤلف است.
+- **خواننده:** `stray()` در `azhar_pages.py` حرف‌های بی‌پهنایی را که پس از «لا» روی فاصله نوشته شده‌اند کنار می‌گذارد.
+
+### گام ۱۴.۹۰۹: دفترهای ۵۳ تا ۹۶ تراثنا
+- **داده:** `catalog_facsimiles_turathuna.json` و `turathuna_pages_step14_909/turathona-NN.jsonl.gz` (۴٫۷ مگابایت)، ساختۀ `../fahares-sources/turathuna/make_volumes.py` از `text/turathona-NN.jsonl`. شمارۀ جلد، نخستین شمارۀ دفتر است.
+- **سال:** چهار شماره در سال؛ سال مجله = سال هجری − ۱۴۰۵. در متن سایت سال دفترهای ۵۷، ۵۸، ۷۱–۷۲ و ۸۹–۹۰ با شماره‌های کناری نمی‌خواند و از ترتیب گرفته شد.
+- **`metadata.articles`:** از فهرست چاپی صفحه‌های ۲ تا ۴؛ در `catalog_volumes` نوشته می‌شود تا `SourceEntrySync::syncVolume` آن را نگه دارد. این تابع همۀ `metadata` و ناشر و سال جلد را از `catalog_volumes` بازنویسی می‌کند. اجرای آزمایشی `fahares:fill-source-imprints` روی `fahares_prod` ۳۶ جلد و ۱۸ منبع را متفاوت با پروندۀ ۱۴.۳۹۴ نشان می‌دهد (شاید بخشی از آن‌ها تغییر بعدی و درست باشد).
+- **`catalogs:set-facsimiles`:** `facsimile_code` تهی پذیرفته می‌شود. جلد بی‌کتابخانه و بی‌تصویر با عنوان دقیق و شماره پیدا می‌شود و با اجرای بعدی کد تصویر می‌گیرد.
+- **`sources:import-pages`:** برای جلد بی‌تصویر، کد منبع به‌جای `facsimile_code` می‌آید.
+- **تصویر:** `extract_edition_pages.py --offset 2 --width 900 --mupdf`؛ ۶۸: ۲۷۱ صفحه، ۷۱: ۴۳۸ صفحه. صفحه‌های دوستونی «من أنباء التراث» در `config/catalogs.php`: ۶۸ از ۲۵۱ و ۷۱ از ۴۱۹.
+- **ترتیب در پروداکشن:** تصویرهای `turathuna/v68` و `v71`؛ `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_turathuna.json`؛ `sources:import-pages catalogue-cddd31891851 <پرونده> --volume=N` برای ۲۲ دفتر و `sources:import-pages turathuna …` برای ۶۸ و ۷۱؛ `fahares:fill-source-imprints --file=database/data/source_imprints_turathuna.json --apply` (سال منبع).
+- **آزمون:** `SetCatalogFacsimilesTest::test_a_volume_without_images_is_made_takes_its_page_texts_and_later_its_images`.
+
+### گام ۱۴.۹۱۰: `raise` و `keep_place` در داوری
+- **`SuggestionController::compose(Request, ?FieldSuggestion)`:** بدنۀ `convert` به این تابع رفت؛ `convert` پس از وارسی وضعیت و `revision` آن را با پیشنهاد مبدأ صدا می‌زند و `raise` بی آن. بی مبدأ: `payload.opened_by` (شناسۀ داور) به‌جای `derived_from`، `user_id` و نام مهمان تهی، `credit_name` از ورودی یا «فهارس»، `notify_submitter` نادرست، تاریخ ساخت همان لحظه؛ `target_ref` باید رکورد را بگوید.
+- **`discardDerived`:** پیشنهاد دارای `opened_by` را هم پس می‌گیرد (ثبت `discard` در `audit_logs`، بازگشت به فهرست).
+- **`approveRelation`:** ورودی `keep_place` (بولی) و `place_note` (تا ۵۰۰ نویسه)؛ اگر `keep_place` داده شود بر `payload.keep_place` مقدم است، و `place_note` تهی به یادداشت payload برمی‌گردد. شرط‌های پیشین می‌ماند: رکورد حذف‌شونده رکورد خود پیشنهاد باشد و دو کتابخانه یکی نباشند.
+- **`ReviewDesk::ACTIONS`:** `raise` بی شناسۀ پیشنهاد، با مجوز `suggestions.review`. مسیر پنل ندارد؛ فقط از `ReviewDesk` (فرمان و MCP) صدا زده می‌شود.
+
+### گام ۱۴.۹۱۲: `SourceEntrySync::syncVolume` و `sources:backfill`
+- **`syncVolume`:** برای جلدی که در `source_volumes` هست تنها ستون‌های `getDirty()` نوشته می‌شود. رویداد `saved` پیش از `syncOriginal()` می‌آید، پس مدل هنوز تغییرهای همان ذخیره را می‌داند. `metadata` کلید به کلید می‌رود (`changedMetadata`). ذخیره‌ای که ستونی از رجیستری را عوض نکند (مثل `manuscripts_count` در `recountVolumesAndCatalogers`) چیزی نمی‌نویسد.
+- **`sources:backfill`:** برای جلد موجود تنها `source_id` و `edition_of_id` نوشته می‌شود. در منبع‌های پیکربندی و فهرست‌های مشترک، `compiler`، `publisher` و `edition_label` تنها جای خالی را پر می‌کنند؛ `edition_label` خالی وقتی محل یا سال ثبت است خالی می‌ماند. فهرست کتابخانه ناشر و برچسب جلد اول را تنها هنگام ساخته شدن می‌گیرد، و `metadata` آن کلیدهای دیگرش را نگه می‌دارد. عنوان، نام کوتاه، نوع و رتبه مانند پیش بازنویسی می‌شوند.
+- **`fahares:fill-source-imprints`:** تنها رجیستری را می‌نویسد. `catalog_volumes` دست نمی‌خورد، چون `catalogs:set-facsimiles` مقدار آن را با فایل خود می‌سنجد و تغییرش را دوباره به رجیستری می‌برد.
+- **امضای خطا:** `updated_at` جلدهای تراثنا پس از ۱۲ آذر برابر `catalog_volumes.updated_at` بود (`2026-11-24 19:08:46`)، و این را تنها `sources:backfill` کپی می‌کند. رونوشت‌های محلی `fahares_prod_*` با تمرین نشست‌ها عوض شده‌اند، پس پشتیبان‌های میزبان سنجیده شد.
+- **بازگردانی در تولید (پس از انتشار، با اجازۀ کاربر):** پشتیبان `sources` و `source_volumes`، سپس `fahares:fill-source-imprints` (انتظار: ۱۸ منبع، ۳۶ جلد، ۸۳ فیلد)، سپس همان با `--apply`؛ اجرای سوم باید صفر تغییر بدهد.
+- **آزمون:** `FillSourceImprintsTest` (دو آزمون تازه).
