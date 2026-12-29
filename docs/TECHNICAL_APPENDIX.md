@@ -20366,6 +20366,20 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:** `VaziriMajlisIlahiyatCatalogueTest`.
 - **اجرا در پروداکشن (۸ دی ۱۴۰۵):** پشتیبان `step14.896-readers-before-20261229-2213.jsonl.gz` (۳ منبع، ۷ جلد، ۱۱٬۱۷۲ مدخل؛ پیش از آن متن صفحه و نسخه‌ای نبود). ۴٬۴۴۲ صفحه و ۵٬۶۹۹ + ۲٬۵۱۶ + ۲٬۷۷۱ متن؛ اجرای دوم ۰. هر ۱۰٬۹۸۶ متن با نسخۀ محلی یکی است؛ `fahares:reviewed-drift` پاک.
 
+### گام ۱۴.۸۹۸: منبع `azhar`
+- **پرونده‌ها:** `../fahares-sources/azhar/`: `pdf/` با `MD5SUMS`، `lines/` (سطرها با جای حروف پررنگ)، `pages/` (متن صفحه‌ها)، `entries/` (خروجی پارسر)، `qcf/words.tsv` (جدول واژه‌های قلم مصحف)، `v26-map.json`.
+- **ثبت:** [catalog_facsimiles_azhar.json](../database/data/catalog_facsimiles_azhar.json) با `catalogs:set-facsimiles`. عربی نام و ناشر در `lang/ar/sources.php` و `lang/ar/source-terms.php`. ستون‌های نمایه (ج ۲۵ تا ۲۸) در `columns` از `config/catalogs.php`.
+- **خوانندۀ متن** (`fahares-corpus/scripts/azhar_pages.py`): سطرها از خط کرسی نگاره‌ها، راست به چپ، و رقم‌ها چپ به راست.
+  - نگارۀ مرکب (لا، لله) در فایل چند حرف است که همه جز یکی پهنای صفر دارند و پیش از نگاره می‌آیند، گاه در span پیشین. اگر نگاره‌ای به نام الف یا فاصله از ۰٫۴۵ em پهن‌تر باشد «لا»ست.
+  - رقمی باریک‌تر از ۰٫۲۵ em فاصله است. «#» همان «هـ» است. کشیده‌ای که پیش از «لا» فاصله رمز شده در `tidy` برداشته می‌شود.
+  - قلم `QCF_Pnnn` در هر صفحۀ مصحف کد خود را دارد و با `words.tsv` به واژه برمی‌گردد. `QCF_BSML` تزیین است. PyMuPDF دو کد `FB8A` و `FB92` را به «ژ» و «گ» ساده می‌کند.
+- **صفحه‌ها:** برگ ۶۴۱ PDF ج ۲۶ تکرار ص ۶۲۶ است (`cmp` متن دو برگ یکی) و کنار رفت؛ از آنجا برگ = صفحه + ۱.
+- **تصویرها:** `extract_edition_pages.py --mupdf` هر بار PDF را از نو باز می‌کرد و بارگذاری قلم‌ها ۷ ثانیه در هر صفحه می‌برد. حالا PDF در هر کارگر باز می‌ماند (۰٫۰۴ ثانیه).
+- **پیوند متن (`sources:link-coverage azhar`):** ۶۵٬۸۸۲ ارجاع خوانده شد. نمونۀ ۴۰تایی هر کتاب، با مؤلف یا عنوان در صفحۀ ارجاع یا صفحۀ پس از آن: `zirikli` ۳۸، `kashf` ۳۹، `kahhala` ۳۹، `idah` ۳۷. سه تای نایافته به جلد یا صفحه‌ای می‌رود که نیست (غلط چاپی). «فهرس الأزهر» (۱۰٬۵۷۴) چاپ پیشین است و در سایت نیست.
+- **فاصلۀ پهن:** فاصلۀ پیش از ارجاع‌های مدخل گاه از ۰٫۴۵ em پهن‌تر است. تنها فاصله‌ای «لا»ست که الف‌های نگاره پس از آن بیایند، یا پس از حرف در پایان سطر باشد. نخست حدود ۳۰۰ «لاالأعلام» ساخته بود و همین گزارش پیوند نشانش داد.
+- **بی استخراج‌گر:** هنوز نسخه‌ای در سایت به این فهرست ارجاع ندارد. متن هر مدخل هنگام ورود از خروجی پارسر می‌آید.
+- **دستورهای پروداکشن:** پس از بردن تصویرها به `storage/app/public/catalogs/azhar/`: `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_azhar.json` (۲۸ ساخته)، سپس برای هر جلد `sources:import-pages azhar pages/vNN.jsonl.gz --volume=N` (جمع ۱۵٬۰۲۱).
+
 ### گام ۱۴.۸۹۹: `majlis_sena`، `mashhad_ilahiyat` و `feyziye`
 - **سنا ([SenateCatalogueExtractor](../app/Sources/Extractors/SenateCatalogueExtractor.php)، `catalogue-a524cf28e464`، منبع ۱۰۰۱۹۵):** ترتیب شمارۀ نسخه؛ در ج ۱ شماره تنها در یک سطر است و در ج ۲ آغاز سطر شرح نسخه («۹۱۵، نسخ …»). شرح نسخه با شمارۀ ثبت در کمان بسته می‌شود و اثر پس از آن می‌آید. «۱۵۰و۱۴۹» یک نسخه با دو شماره است؛ «4/352/6» فنخا رسالۀ ۶ شمارۀ ۳۵۲ خوانده می‌شود.
 - **الهیات مشهد ([MashhadIlahiyatCatalogueExtractor](../app/Sources/Extractors/MashhadIlahiyatCatalogueExtractor.php)، `catalogue-253dd9a6aff3`، منبع ۱۰۰۰۲۱):** مدخل با شمارۀ خود آغاز و با شمارۀ نسخه در کروشه بسته می‌شود («[شماره ۳۱۷]»، «[۲۲۶۷۷]»). نسخه‌های عکسی پایان ج ۳ جز شمارۀ مدخل شماره‌ای ندارند («68 عکسی»). مدخل بی شمارۀ نسخه با شمارۀ مدخل شناخته می‌شود (686 ج ۱).
@@ -20396,23 +20410,17 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **شمارۀ نادرست در فنخا:** رسالۀ ۱۰، ۲۰ و مانند آن در چند شماره «۱۰۰»، «۲۰۰» نوشته شده است (۱۰۷۰/۱۰۰، ۲۱۰۰/۲۰۰، ۱۹۲۴/۱۰۰، ۱۷۴۰/۱۰۰، ۱۷۸۶/۱۰۰، ۲۱۲۷/۱۰۰، ۴۳۰/۱۰۰، ۱۲۶۷/۱۰۰، ۴۷۰۷/۱۰۰، ۷۷۰۲/۱۰۰). خواننده رسالۀ درست را می‌یابد؛ شمارۀ رکورد دست نخورد.
 - **فایل‌ها و دستورهای پروداکشن:** `ocr-claude/load/{dairat_v01…v03,dairat-akasi_v01…v02,tehran-adabiyat_v01…v03,rasht-hamedan_v01}.jsonl.gz` (۴٬۲۲۷ صفحه) با md5؛ `sources:import-pages <کد> <فایل> --volume=N --extractor=<خواننده>` (هر دو فهرست دائرةالمعارف با `dairat`)، سپس `sources:take-texts <منبع> --by-title`.
 - **آزمون:** `DairatAdabiyatRashtCatalogueTest`.
+
 ### گام ۱۴.۹۰۲: منابع دست‌اول معجم المخطوطات العراقية
 - **داده و ابزار:** `../fahares-sources/iraq/first-hand/`؛ `units.py` (ارجاع به واحد فهرست و جلد)، `build_catalogues.py` (جدول فهرست‌ها)، `cover.py` (پوشش و ترتیب)، `ghbook_check.py` (سنجش با متن قائمیه).
 - **متن قائمیه:** هر صفحۀ چاپ با «ص: N» پایان می‌گیرد یا آغاز می‌شود (در فهرست‌های المتحف بیشتر متن پیش از نشان است)، پس سنجش هر دو سو را دید. نشانی: `download.ghbook.ir/downloads.php?id=<کتاب>&file=<پرونده>.htm`؛ شناسۀ جلد `10<کتاب پنج‌رقمی><جلد سه‌رقمی>`.
 - **برگ در برابر صفحه (برگ = صفحه + n):** موصل ج ۱: ۱؛ بغداد: ۰ (ج ۴ پس از ص ۳۶۸: ۱)؛ كاشف الغطاء [1286539]: ۱؛ كربلاء ج ۴ [1232084]: ۱؛ الطباطبائي [1231173]: ۳؛ الفلك [1122640]: ۲؛ الرجب ق ۳ [1135467]: −۱؛ الجلبي [1324028]: ۰؛ دار العلم [1203622]: ۳؛ الخوئي ج ۱ [1324811]: ۰.
-### گام ۱۴.۸۹۸: منبع `azhar`
-- **پرونده‌ها:** `../fahares-sources/azhar/`: `pdf/` با `MD5SUMS`، `lines/` (سطرها با جای حروف پررنگ)، `pages/` (متن صفحه‌ها)، `entries/` (خروجی پارسر)، `qcf/words.tsv` (جدول واژه‌های قلم مصحف)، `v26-map.json`.
-- **ثبت:** [catalog_facsimiles_azhar.json](../database/data/catalog_facsimiles_azhar.json) با `catalogs:set-facsimiles`. عربی نام و ناشر در `lang/ar/sources.php` و `lang/ar/source-terms.php`. ستون‌های نمایه (ج ۲۵ تا ۲۸) در `columns` از `config/catalogs.php`.
-- **خوانندۀ متن** (`fahares-corpus/scripts/azhar_pages.py`): سطرها از خط کرسی نگاره‌ها، راست به چپ، و رقم‌ها چپ به راست.
-  - نگارۀ مرکب (لا، لله) در فایل چند حرف است که همه جز یکی پهنای صفر دارند و پیش از نگاره می‌آیند، گاه در span پیشین. اگر نگاره‌ای به نام الف یا فاصله از ۰٫۴۵ em پهن‌تر باشد «لا»ست.
-  - رقمی باریک‌تر از ۰٫۲۵ em فاصله است. «#» همان «هـ» است. کشیده‌ای که پیش از «لا» فاصله رمز شده در `tidy` برداشته می‌شود.
-  - قلم `QCF_Pnnn` در هر صفحۀ مصحف کد خود را دارد و با `words.tsv` به واژه برمی‌گردد. `QCF_BSML` تزیین است. PyMuPDF دو کد `FB8A` و `FB92` را به «ژ» و «گ» ساده می‌کند.
-- **صفحه‌ها:** برگ ۶۴۱ PDF ج ۲۶ تکرار ص ۶۲۶ است (`cmp` متن دو برگ یکی) و کنار رفت؛ از آنجا برگ = صفحه + ۱.
-- **تصویرها:** `extract_edition_pages.py --mupdf` هر بار PDF را از نو باز می‌کرد و بارگذاری قلم‌ها ۷ ثانیه در هر صفحه می‌برد. حالا PDF در هر کارگر باز می‌ماند (۰٫۰۴ ثانیه).
-- **پیوند متن (`sources:link-coverage azhar`):** ۶۵٬۸۸۲ ارجاع خوانده شد. نمونۀ ۴۰تایی هر کتاب، با مؤلف یا عنوان در صفحۀ ارجاع یا صفحۀ پس از آن: `zirikli` ۳۸، `kashf` ۳۹، `kahhala` ۳۹، `idah` ۳۷. سه تای نایافته به جلد یا صفحه‌ای می‌رود که نیست (غلط چاپی). «فهرس الأزهر» (۱۰٬۵۷۴) چاپ پیشین است و در سایت نیست.
-- **فاصلۀ پهن:** فاصلۀ پیش از ارجاع‌های مدخل گاه از ۰٫۴۵ em پهن‌تر است. تنها فاصله‌ای «لا»ست که الف‌های نگاره پس از آن بیایند، یا پس از حرف در پایان سطر باشد. نخست حدود ۳۰۰ «لاالأعلام» ساخته بود و همین گزارش پیوند نشانش داد.
-- **بی استخراج‌گر:** هنوز نسخه‌ای در سایت به این فهرست ارجاع ندارد. متن هر مدخل هنگام ورود از خروجی پارسر می‌آید.
-- **دستورهای پروداکشن:** پس از بردن تصویرها به `storage/app/public/catalogs/azhar/`: `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_azhar.json` (۲۸ ساخته)، سپس برای هر جلد `sources:import-pages azhar pages/vNN.jsonl.gz --volume=N` (جمع ۱۵٬۰۲۱).
+
+### گام ۱۴.۹۰۳: `download_clicks`
+- **ثبت:** پیوندها `data-download` دارند؛ `page-view.js` با کلیک (دکمۀ چپ و میانی) برچسب بازدید صفحه و `f=<مورد>` را به `/visits/beacon` می‌فرستد. `PageViews::recordBeacon` آن را به `DownloadClicks::record` می‌دهد. مهلت مانند `leave` است (`LEAVE_LIFETIME`) و فقط برچسب صفحۀ `open-data` پذیرفته می‌شود.
+- **جدول:** `day`، `item`، `release`، `nonce` (همان `page_views.nonce`)، `visitor`، `reader`، `country`؛ یکتا روی `nonce` و `item`. مستقیم در پایگاه نوشته می‌شود، چون کم‌شمار است.
+- **شمار افراد:** `COUNT(DISTINCT COALESCE(reader, visitor))`، تنها برای پرونده‌ها.
+- **آزمون:** `VisitStatsTest::test_a_click_on_a_download_of_the_open_data_is_counted_once_an_opening`.
 
 ### گام ۱۴.۹۰۴: `azhar_parser.py`
 - **مدخل:** سطری که با شماره (نازک) و «ـ» و عنوان (پررنگ) آغاز شود و شماره‌اش همان باشد که نوبتش است. تنها در صفحه‌هایی که سرصفحه با شمارۀ صفحه دارند، پس فهرست‌های مقدمه مدخل نمی‌شوند.
@@ -20420,9 +20428,3 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **شمارۀ حفظ:** «(ویژه موضوع) عام مجموعه، رسالة رقم: N». `work` شمارۀ مدخلی است که عنوان دارد.
 - **گزارش:** `entries/report.json`؛ هر چه خوانده نشد آنجاست (۱۰ برچسب ناشناخته در متن مدخل‌ها، هیچ شمارۀ جاافتاده).
 - **آزمون:** `tests/test_azhar_cases.py` در `fahares-corpus`.
-
-### گام ۱۴.۹۰۳: `download_clicks`
-- **ثبت:** پیوندها `data-download` دارند؛ `page-view.js` با کلیک (دکمۀ چپ و میانی) برچسب بازدید صفحه و `f=<مورد>` را به `/visits/beacon` می‌فرستد. `PageViews::recordBeacon` آن را به `DownloadClicks::record` می‌دهد. مهلت مانند `leave` است (`LEAVE_LIFETIME`) و فقط برچسب صفحۀ `open-data` پذیرفته می‌شود.
-- **جدول:** `day`، `item`، `release`، `nonce` (همان `page_views.nonce`)، `visitor`، `reader`، `country`؛ یکتا روی `nonce` و `item`. مستقیم در پایگاه نوشته می‌شود، چون کم‌شمار است.
-- **شمار افراد:** `COUNT(DISTINCT COALESCE(reader, visitor))`، تنها برای پرونده‌ها.
-- **آزمون:** `VisitStatsTest::test_a_click_on_a_download_of_the_open_data_is_counted_once_an_opening`.
