@@ -224,6 +224,38 @@ class ImportUnionCatalogueTest extends TestCase
         $this->assertSame($before, $this->totals());
     }
 
+    public function test_undo_takes_what_it_removes_out_of_the_search_index(): void
+    {
+        $engine = new class extends \Laravel\Scout\Engines\NullEngine
+        {
+            public array $held = [];
+
+            public function update($models)
+            {
+                foreach ($models as $model) {
+                    $this->held[$model::class . $model->getKey()] = true;
+                }
+            }
+
+            public function delete($models)
+            {
+                foreach ($models as $model) {
+                    unset($this->held[$model::class . $model->getKey()]);
+                }
+            }
+        };
+        app(\Laravel\Scout\EngineManager::class)->extend('iuc-spy', fn () => $engine);
+        config(['scout.driver' => 'iuc-spy']);
+        $this->run_();
+        $ids = array_map(fn ($c) => $c . DB::table((new $c)->getTable())->max('id'), [Work::class, Manuscript::class]);
+        $this->assertSame([], array_diff($ids, array_keys($engine->held)));
+        $this->run_(['--undo' => true]);
+        foreach (array_keys($engine->held) as $key) {
+            [$class, $id] = preg_split('/(?<=\D)(?=\d+$)/', $key);
+            $this->assertTrue($class::whereKey($id)->exists(), "$key is gone and still in the index");
+        }
+    }
+
     public function test_undo_keeps_a_copy_someone_has_worked_on(): void
     {
         $this->run_();
