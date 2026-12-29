@@ -8,7 +8,6 @@ use App\Suggestions\SuggestionReadings;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Auth\Notifications\VerifyEmail;
-use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\View;
@@ -86,23 +85,10 @@ class AppServiceProvider extends ServiceProvider
         Blade::directive('datalang', fn ($expression) => "<?php echo \App\Support\DataLang::attr({$expression}); ?>");
         Blade::directive('jago', fn ($expression) => "<?php echo e(\App\Support\LocalDate::ago({$expression})); ?>");
 
-        // The verification email in Persian, in the site's RTL mail layout
-        VerifyEmail::toMailUsing(fn ($notifiable, string $url) => (new MailMessage)
-            ->subject(__('تأیید ایمیل') . ' | ' . __('فهارس'))
-            ->greeting(__('تأیید نشانی ایمیل'))
-            ->line(__(':name گرامی، برای تأیید این نشانی ایمیل در فهارس روی دکمۀ زیر بزنید.', ['name' => \App\Support\AccountName::forMail($notifiable->name)]))
-            ->line(__('پس از تأیید، پیشنهادهایی که پیش‌تر بدون ورود و با همین ایمیل فرستاده‌اید به حساب شما وصل می‌شوند.'))
-            ->action(__('تأیید ایمیل'), $url)
-            ->line(__('این پیوند تا ۶۰ دقیقه معتبر است. اگر در فهارس حساب نساخته‌اید، این ایمیل را نادیده بگیرید.'))
-            ->salutation(\App\Models\SiteSetting::text('mail.salutation')));
-
-        ResetPassword::toMailUsing(fn ($notifiable, string $token) => (new MailMessage)
-            ->subject(__('بازیابی گذرواژه') . ' | ' . __('فهارس'))
-            ->greeting(__('بازیابی گذرواژه'))
-            ->line(__(':name گرامی، درخواست بازیابی گذرواژۀ حساب شما در فهارس ثبت شد.', ['name' => \App\Support\AccountName::forMail($notifiable->name)]))
-            ->action(__('تعیین گذرواژۀ تازه'), route('password.reset', ['token' => $token, 'email' => $notifiable->getEmailForPasswordReset()]))
-            ->line(__('این پیوند تا ۶۰ دقیقه معتبر است. اگر شما این درخواست را نداده‌اید، این ایمیل را نادیده بگیرید؛ گذرواژۀ شما تغییر نمی‌کند.'))
-            ->salutation(\App\Models\SiteSetting::text('mail.salutation')));
+        // The two emails of signing up and of a lost password, with the texts of the panel (App\Notifications\EmailTexts)
+        VerifyEmail::toMailUsing(fn ($notifiable, string $url) => \App\Notifications\EmailTexts::verify($notifiable, $url));
+        ResetPassword::toMailUsing(fn ($notifiable, string $token) => \App\Notifications\EmailTexts::reset($notifiable,
+            route('password.reset', ['token' => $token, 'email' => $notifiable->getEmailForPasswordReset()])));
 
         // Record pages share the readings of their fields so the per-field badges and the readings list can show them
         $records = ['manuscripts.show' => 'manuscript', 'works.show' => 'work', 'people.show' => 'person', 'libraries.show' => 'library', 'sources.show' => 'source',

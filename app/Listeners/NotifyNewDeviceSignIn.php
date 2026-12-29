@@ -3,7 +3,7 @@
 namespace App\Listeners;
 
 use App\Models\User;
-use App\Notifications\Notice;
+use App\Notifications\EmailTexts;
 use App\Support\Jalali;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Support\Facades\Cookie;
@@ -53,12 +53,7 @@ class NotifyNewDeviceSignIn
             Cookie::queue(self::COOKIE, $token, 60 * 24 * 365 * 5);
 
             if (! $first && ! $sameBrowser) {
-                $user->notify(new Notice('account.new_device', 'ورود به حساب شما از دستگاه تازه', [
-                    'زمان: ' . Jalali::format(now(), 'datetime'),
-                    'نشانی IP: ' . $request->ip(),
-                    'مرورگر: ' . Str::limit((string) $request->userAgent(), 160),
-                    'اگر این ورود از شما نبوده است، بی‌درنگ گذرواژه را عوض کنید.',
-                ], route('password.request'), 'تغییر گذرواژه'));
+                $user->notify(EmailTexts::newDevice(Jalali::format(now(), 'datetime'), $request->ip(), Str::limit((string) $request->userAgent(), 160)));
             }
         } catch (\Throwable $e) {
             Log::warning('New device notice failed: ' . $e->getMessage());

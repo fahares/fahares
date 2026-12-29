@@ -5,6 +5,7 @@ namespace App\Observers;
 use App\Auth\Permissions;
 use App\Models\Role;
 use App\Models\User;
+use App\Notifications\EmailTexts;
 use App\Notifications\Notice;
 use App\Notifications\NotificationPreferences;
 use Illuminate\Support\Facades\Log;
@@ -22,7 +23,9 @@ class UserNotices
             if ($user->wasChanged('role')) {
                 $this->roleChanged($user, (string) $user->getOriginal('role'));
             } elseif ($user->wasChanged('is_verified_scholar') && $user->is_verified_scholar) {
-                $this->notifyUser($user, 'account.role', fn () => [__('حساب شما تأیید شد'), [__('حساب شما در فهارس به‌عنوان «پژوهشگر تأییدشده» تأیید شد.')], route('my.suggestions')]);
+                if ($user->id !== auth()->id()) {
+                    $user->notify($user->inLanguage(fn () => EmailTexts::scholarVerified()));
+                }
             }
             if ($user->wasChanged('email') || $user->wasChanged('password')) {
                 $this->securityChanged($user);
@@ -75,11 +78,7 @@ class UserNotices
 
     private function securityChanged(User $user): void
     {
-        $email = $user->wasChanged('email');
-        $notice = $user->inLanguage(fn () => new Notice('account.security', __($email ? 'تغییر ایمیل حساب' : 'تغییر گذرواژۀ حساب'), [
-            __($email ? 'ایمیل حساب شما در فهارس در :date تغییر کرد.' : 'گذرواژۀ حساب شما در فهارس در :date تغییر کرد.', ['date' => \App\Support\LocalDate::format(now())]),
-            __('اگر این کار را شما نکرده‌اید، بی‌درنگ گذرواژه را بازیابی کنید و به ما خبر دهید.'),
-        ], route('password.request'), __('بازیابی گذرواژه')));
+        $notice = $user->inLanguage(fn () => EmailTexts::securityChanged($user->wasChanged('email')));
         $user->notify($notice);
         // The old address hears of an email change too: it is the one an intruder would have replaced
         $old = $user->getOriginal('email');
