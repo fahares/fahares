@@ -20308,6 +20308,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تمرین روی کپی محلی:** ورود ۶٫۵ دقیقه و یادداشت‌ها کمتر از یک دقیقه (بی موتور جست‌وجو). اجرای دوم هر دو چیزی را تغییر نداد (۱٬۱۰۷ `unchanged`).
 - **کد:** `princeton` در `CATALOGUES` هر دو فرمان، `Manuscript::ONLINE_CATALOGUES` و `Tables`؛ منبع برخط حالا `language` و `links` را از پرونده می‌گیرد.
 
+### گام ۱۴.۸۹۲: اتصال‌دهندۀ داوری (`/mcp/review`)
+- **مسیرها (`routes/ai.php`):** `Mcp::oauthRoutes()` با سقف ۲۰ درخواست در دقیقه (کشف در `/.well-known/oauth-*` و ثبت کلاینت در `POST /oauth/register`)، و `Mcp::web('/mcp/review', ReviewServer::class)` با `auth:api`، `can:suggestions.review` و سقف ۱۲۰ در دقیقه. `oauth/*`، `mcp/*` و `.well-known/*` پیشوند زبان نمی‌گیرند (`locales.unlocalized`).
+- **ورود:** گارد `api` با درایور `passport`؛ `User` اکنون `HasApiTokens` دارد. صفحۀ اجازه `admin/mcp/authorize` است و به کاربر بی مجوز داوری ۴۰۳ می‌دهد. توکن ۱۲ ساعت و توکن تازه‌سازی ۳۰ روز اعتبار دارد (`AppServiceProvider`). تنها دامنۀ دسترسی `mcp:use` است.
+- **ثبت کلاینت:** `config/mcp.php`، `redirect_domains` از `MCP_REDIRECT_DOMAINS` (پیش‌فرض `https://claude.ai,https://claude.com`)؛ نشانی بازگشت دیگر ۴۰۰ می‌گیرد. طرح‌وارۀ اختصاصی (`cursor://` و مانند آن) پذیرفته نمی‌شود.
+- **ابزارها (`app/Mcp/Tools`):** `list-open-suggestions`، `show-suggestion`، `show-record`، `find-records` (فقط‌خواندنی)؛ `rehearse-review-action` (`ReviewDesk::run` بی ثبت، و در صورت موفقیت `commit_code` در کش با کلید `review-desk:code:<کد>`)؛ `commit-review-action` (کد را با `Cache::pull` برمی‌دارد، پس با هر نتیجه‌ای مصرف می‌شود، و با کاربر تمرین‌کننده می‌سنجد). راهنمای ورودی هر عمل در `Instructions` سرور است.
+- **`ReviewDesk`:** نشست آرایه‌ای در آغاز هر اجرا خالی می‌شود؛ پیش از این پیام خطای یک اجرای ردشده در همان فرایند به اجرای بعد می‌رسید.
+- **استقرار:** `php artisan passport:keys` دو فایل در `storage/` می‌سازد که با استقرار بعدی پاک می‌شوند؛ در سرور اصلی محتوای آن‌ها در `PASSPORT_PRIVATE_KEY` و `PASSPORT_PUBLIC_KEY` گذاشته می‌شود. بی این کلیدها `/oauth/authorize` خطا می‌دهد و بقیۀ سایت کار می‌کند.
+- **آزمون:** `ReviewConnectorTest` (درخواست‌های JSON-RPC به خود مسیر، با `Passport::actingAs`).
+
 ### گام ۱۴.۸۹۳: `marashi`
 - **خواننده ([MarashiCatalogueExtractor](../app/Sources/Extractors/MarashiCatalogueExtractor.php)، `catalogue-4c7c0fc2e037`، منبع ۱۰۰۰۱۱):** بر پایۀ `LinedCatalogueExtractor`. سطر شماره مدخل بالای خود را می‌بندد: «شمارۀ ۱۱۰۷۰/۴ مجموعه» (ج ۲۸ تا ۳۴)، شمارۀ: «۱۴۳۷۳/۲» (ج ۳۶)، و در ج ۳۷ گاه در پایان سطر ارجاع‌ها («⇦ الذّریعة: ۲۷۵/۳. «شمارۀ ۱۴۷۱۳»»). `entry_text` از عنوان شماره‌دار تا «گزارش نسخه» است و `copy_text` از آن تا سطر شماره.
 - **آغاز مدخل:** عنوان شماره‌داری که در سه سطر پس از آن «از:»، «مؤلف»، «آغاز» و مانند آن بیاید و شماره‌اش دنبالۀ شمارۀ مدخل پیشین باشد؛ «۲۴. فصل، …» در متن مدخل عنوان گرفته نمی‌شود.
@@ -20319,12 +20328,4 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **فایل‌ها و دستورهای پروداکشن:** `ocr-claude/load/marashi_vNN.jsonl.gz` (۷ فایل، ۶٬۵۶۹ صفحه) با md5. `sources:import-pages marashi <فایل> --volume=N --extractor=marashi`، سپس `sources:take-texts catalogue-4c7c0fc2e037` (۵٬۹۹۲).
 - **اجرای پروداکشن (۸ دی ۱۴۰۵):** پشتیبان `backups/step13/step14.893-marashi-before-20261229-1858.jsonl.gz` (۲۶٬۱۹۹ مدخل؛ منبع پیش‌تر صفحه و متن نداشت). ۵٬۹۹۲ متن، md5 همه یکی با `fahares_prod`؛ اجرای دوم ۰؛ `fahares:reviewed-drift` پاک.
 - **آزمون:** `MarashiCatalogueTest`.
-### گام ۱۴.۸۹۲: اتصال‌دهندۀ داوری (`/mcp/review`)
-- **مسیرها (`routes/ai.php`):** `Mcp::oauthRoutes()` با سقف ۲۰ درخواست در دقیقه (کشف در `/.well-known/oauth-*` و ثبت کلاینت در `POST /oauth/register`)، و `Mcp::web('/mcp/review', ReviewServer::class)` با `auth:api`، `can:suggestions.review` و سقف ۱۲۰ در دقیقه. `oauth/*`، `mcp/*` و `.well-known/*` پیشوند زبان نمی‌گیرند (`locales.unlocalized`).
-- **ورود:** گارد `api` با درایور `passport`؛ `User` اکنون `HasApiTokens` دارد. صفحۀ اجازه `admin/mcp/authorize` است و به کاربر بی مجوز داوری ۴۰۳ می‌دهد. توکن ۱۲ ساعت و توکن تازه‌سازی ۳۰ روز اعتبار دارد (`AppServiceProvider`). تنها دامنۀ دسترسی `mcp:use` است.
-- **ثبت کلاینت:** `config/mcp.php`، `redirect_domains` از `MCP_REDIRECT_DOMAINS` (پیش‌فرض `https://claude.ai,https://claude.com`)؛ نشانی بازگشت دیگر ۴۰۰ می‌گیرد. طرح‌وارۀ اختصاصی (`cursor://` و مانند آن) پذیرفته نمی‌شود.
-- **ابزارها (`app/Mcp/Tools`):** `list-open-suggestions`، `show-suggestion`، `show-record`، `find-records` (فقط‌خواندنی)؛ `rehearse-review-action` (`ReviewDesk::run` بی ثبت، و در صورت موفقیت `commit_code` در کش با کلید `review-desk:code:<کد>`)؛ `commit-review-action` (کد را با `Cache::pull` برمی‌دارد، پس با هر نتیجه‌ای مصرف می‌شود، و با کاربر تمرین‌کننده می‌سنجد). راهنمای ورودی هر عمل در `Instructions` سرور است.
-- **`ReviewDesk`:** نشست آرایه‌ای در آغاز هر اجرا خالی می‌شود؛ پیش از این پیام خطای یک اجرای ردشده در همان فرایند به اجرای بعد می‌رسید.
-- **استقرار:** `php artisan passport:keys` دو فایل در `storage/` می‌سازد که با استقرار بعدی پاک می‌شوند؛ در سرور اصلی محتوای آن‌ها در `PASSPORT_PRIVATE_KEY` و `PASSPORT_PUBLIC_KEY` گذاشته می‌شود. بی این کلیدها `/oauth/authorize` خطا می‌دهد و بقیۀ سایت کار می‌کند.
-- **آزمون:** `ReviewConnectorTest` (درخواست‌های JSON-RPC به خود مسیر، با `Passport::actingAs`).
 
