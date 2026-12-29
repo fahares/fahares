@@ -80,7 +80,7 @@ final class PageViews
     public const LANDING = '_landing';
 
     /** The columns the browser's own facts are kept in (step 14.838) */
-    private const FACTS = ['reader', 'session', 'browser', 'os', 'screen', 'campaign'];
+    private const FACTS = ['reader', 'session', 'browser', 'os', 'screen', 'campaign', 'zone'];
 
     /** The referrer of a click inside the site */
     public const SELF = 'self';
@@ -187,7 +187,7 @@ final class PageViews
 
     /**
      * What the browser says of itself and the visit (step 14.838): its reader id, the visit's id, browser, system,
-     * screen width and the campaign of the link. Only well-formed values are kept.
+     * screen width, the campaign of the link and the time zone of the device. Only well-formed values are kept.
      */
     private static function browserFacts(Request $request): array
     {
@@ -202,7 +202,19 @@ final class PageViews
             'os' => UserAgents::os((string) $request->userAgent()),
             'screen' => $width >= 100 && $width <= 20000 ? $width : null,
             'campaign' => mb_substr($campaign, 0, 100),
+            'zone' => self::zoneCountry((string) $request->input('z')) !== null ? (string) $request->input('z') : null,
         ], fn ($value) => $value !== null && $value !== '');
+    }
+
+    /** The country of a time zone by its name, old names too; '' for one of no country (UTC), null for no zone at all */
+    public static function zoneCountry(string $zone): ?string
+    {
+        if (! preg_match('~^[A-Za-z0-9_+/-]{2,40}$~', $zone)) {
+            return null;
+        }
+        $region = \IntlTimeZone::getRegion($zone);
+
+        return $region === false ? null : (preg_match('/^[A-Z]{2}$/', $region) ? $region : '');
     }
 
     /**

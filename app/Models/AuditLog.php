@@ -38,6 +38,7 @@ class AuditLog extends Model
         'permissions' => 'تغییر دسترسی',
         'profile_correction' => 'اصلاح شناسنامه',
         'corpus_update' => 'به‌روزرسانی از پیکره',
+        'site_identity' => 'هویت سایت',
         'home_texts' => 'متن‌های صفحۀ خانه',
         'home_item_delete' => 'حذف از صفحۀ خانه',
         'home_cataloger_add' => 'افزودن فهرست‌نگار به خانه',

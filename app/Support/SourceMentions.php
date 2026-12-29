@@ -40,7 +40,7 @@ class SourceMentions
             ->join('sources as s', 's.id', '=', 'v.source_id')
             ->whereIn('l.id', $ids)
             ->orderBy('s.rank')->orderBy('v.volume_number')->orderBy('p.page')->orderBy('l.ordinal')->orderBy('l.id')
-            ->get(['l.ordinal', ...(self::hasSpans() ? ['l.offset', 'l.span'] : []), 'p.page', 'p.text', 'v.id as volume_id', 'v.volume_number', 's.id as source_id', 's.code', 's.title', 's.short_name', 's.unit']);
+            ->get(['l.ordinal', ...(self::hasSpans() ? ['l.offset', 'l.span'] : []), 'p.page', 'p.text', 'v.id as volume_id', 'v.volume_number', 's.id as source_id', 's.code', 's.title', 's.short_name', 's.unit', 's.language']);
 
         // the entries the pages are part of, their texts without the marks
         $entries = SourceItem::with('source')->whereIn('source_volume_id', $rows->pluck('volume_id')->unique())
@@ -72,6 +72,7 @@ class SourceMentions
             return [
                 'source' => $row->short_name ?: $row->title,
                 'code' => $row->code,
+                'language' => $row->language ?: config('locales.default'),
                 'place' => Num::digits(__('ج') . ' ' . $row->volume_number . '، ' . ($row->unit === 'ستون' ? __('ستون') : __('ص')) . ' ' . $row->page),
                 'url' => route('source-pages.show', [$row->code, $row->volume_number, $row->page]) . ($row->ordinal !== null ? '#m' . $row->ordinal : '#r' . $row->offset),
                 'entry' => $holding->count() === 1 ? $holding->first() : null,

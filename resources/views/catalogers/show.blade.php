@@ -91,9 +91,9 @@
                 <div class="mt-4 pt-3 border-t border-line" data-edit-block @unless($hasPlaces) x-show="$store.edit.on || $store.suggest.on" x-cloak @endunless data-cataloger-places>
                     @if($placesEditor)<div class="flex justify-end mb-1"><x-edit.pencil :editor="$placesEditor" /></div>@endif
                     <x-ui.meta-list class="!grid-cols-[max-content_minmax(0,1fr)] !gap-y-2">
-                        <x-ui.meta label="{{ __('زادگاه') }}" field="birth_place" :empty="empty($cataloger->metadata['birth_place'])">{{ $cataloger->metadata['birth_place'] ?? '' }}</x-ui.meta>
-                        <x-ui.meta label="{{ __('درگذشت در') }}" field="death_place" :empty="empty($cataloger->metadata['death_place'])">{{ $cataloger->metadata['death_place'] ?? '' }}</x-ui.meta>
-                        <x-ui.meta label="{{ __('آرامگاه') }}" field="resting_place" :empty="empty($cataloger->metadata['resting_place'])">{{ $cataloger->metadata['resting_place'] ?? '' }}</x-ui.meta>
+                        <x-ui.meta label="{{ __('زادگاه') }}" field="birth_place" :empty="empty($cataloger->metadata['birth_place'])">{{ \App\Support\CopyTerms::place($cataloger->metadata['birth_place'] ?? '') }}</x-ui.meta>
+                        <x-ui.meta label="{{ __('درگذشت در') }}" field="death_place" :empty="empty($cataloger->metadata['death_place'])">{{ \App\Support\CopyTerms::place($cataloger->metadata['death_place'] ?? '') }}</x-ui.meta>
+                        <x-ui.meta label="{{ __('آرامگاه') }}" field="resting_place" :empty="empty($cataloger->metadata['resting_place'])">{{ \App\Support\CopyTerms::place($cataloger->metadata['resting_place'] ?? '') }}</x-ui.meta>
                         <div class="contents" x-show="$store.suggest.on" x-cloak data-cataloger-year-rows>
                             <x-ui.meta label="{{ __('سال تولد (شمسی)') }}" field="birth_year_solar" :empty="! $cataloger->birth_year_solar">{{ Num::digits((string) $cataloger->birth_year_solar) }}</x-ui.meta>
                             <x-ui.meta label="{{ __('سال وفات (شمسی)') }}" field="death_year_solar" :empty="! $cataloger->death_year_solar">{{ Num::digits((string) $cataloger->death_year_solar) }}</x-ui.meta>
@@ -110,8 +110,23 @@
                 $bioEditor = \App\Support\EditMode::editor('cataloger', $cataloger, ['bio']);
             @endphp
             @if($cataloger->bio)
-                <x-ui.section title="{{ __('زندگی‌نامه و کارنامه') }}" field="bio">
-                    <p class="text-sm sm:text-[15px] text-ink leading-loose whitespace-pre-line text-justify max-w-[72ch]">{{ $cataloger->bio }} <x-edit.pencil :editor="$bioEditor" class="ms-1" /></p>
+                @php
+                    // the biography in the page's language, where it has a translation of its present wording (step 14.883)
+                    $bioTranslation = \App\Support\MachineTranslations::of($cataloger, 'bio');
+                @endphp
+                <x-ui.section title="{{ __('زندگی‌نامه و کارنامه') }}" field="bio"
+                    :note="$bioTranslation ? ($bioTranslation->isReviewed() ? __('ترجمه از فارسی') : __('ترجمۀ ماشینی')) : null"
+                    :note-title="$bioTranslation && ! $bioTranslation->isReviewed() ? __('این متن را ماشین از فارسی ترجمه کرده و کسی آن را بازبینی نکرده است؛ مرجع، متن اصلی است.') : null"
+                    :lang="$bioTranslation ? null : config('locales.default')">
+                    @if($bioTranslation)
+                        <p class="text-sm sm:text-[15px] text-ink leading-loose whitespace-pre-line text-justify max-w-[72ch]" data-translation="{{ $bioTranslation->origin }}">{{ $bioTranslation->value }}</p>
+                        <details class="mt-3 max-w-[72ch]" data-translation-source>
+                            <summary class="cursor-pointer text-xs text-muted hover:text-ink">{{ __('متن اصلی به فارسی') }}</summary>
+                            <p class="mt-2 text-sm text-ink leading-loose whitespace-pre-line text-justify"@datalang(config('locales.default'))>{{ $cataloger->bio }} <x-edit.pencil :editor="$bioEditor" class="ms-1" /></p>
+                        </details>
+                    @else
+                        <p class="text-sm sm:text-[15px] text-ink leading-loose whitespace-pre-line text-justify max-w-[72ch]"@datalang(config('locales.default'))>{{ $cataloger->bio }} <x-edit.pencil :editor="$bioEditor" class="ms-1" /></p>
+                    @endif
                     {{-- the sources of the biography, with their ✎ (step 14.689); with none the line shows in the suggestion mode --}}
                     <p class="suggest-row mt-3 text-xs text-muted leading-loose" @if(empty($cataloger->metadata['sources'])) x-show="$store.suggest.on" x-cloak @endif data-cataloger-sources>{{ __('منابع:') }}
                         @forelse($cataloger->metadata['sources'] ?? [] as $source)
@@ -142,7 +157,7 @@
                     <x-ui.section title="{{ __('نهادهای محل خدمت') }}" field="institutions">
                         <ul class="space-y-1 text-sm">
                             @forelse($institutions as $inst)
-                                <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true"></span><span class="text-ink">{{ $inst }}</span></li>
+                                <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true"></span><span class="text-ink">{{ \App\Support\Vocab::term($inst) }}</span></li>
                             @empty
                                 <li class="text-muted">{{ __('ثبت نشده') }}</li>
                             @endforelse
@@ -153,7 +168,7 @@
                     <x-ui.section title="{{ __('فهرست‌های شاخص') }}" field="major_catalogs">
                         <ul class="space-y-1 text-sm">
                             @forelse($majorCatalogs as $catName)
-                                <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true"></span><span class="text-ink">{{ $catName }}</span></li>
+                                <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 shrink-0 rotate-45 bg-gold" aria-hidden="true"></span><span class="text-ink">{{ \App\Support\Vocab::term($catName) }}</span></li>
                             @empty
                                 <li class="text-muted">{{ __('ثبت نشده') }}</li>
                             @endforelse

@@ -210,7 +210,7 @@ class MemberLanguageTest extends TestCase
     {
         $this->open();
         SiteSetting::put(SiteSetting::localizedKey('mail.footer', 'ar'), 'تذييل عربي');
-        SiteSetting::put(SiteSetting::localizedKey('mail.subtitle', 'ar'), 'عنوان عربي');
+        SiteSetting::put(SiteSetting::localizedKey('site.tagline', 'ar'), 'عنوان عربي');
         $arabic = $this->member('ar');
         $notice = new AnnouncementNotice(Announcement::create(['title' => 'عنوان', 'body' => 'متن', 'style' => 'card', 'audience' => 'all', 'days' => 5]));
         $notice->id = 'test';

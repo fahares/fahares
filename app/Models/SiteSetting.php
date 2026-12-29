@@ -8,18 +8,18 @@ use Illuminate\Support\Facades\Cache;
 
 /**
  * Short texts the admin edits without a deploy, such as the home page headline.
- * DEFAULTS is the full list of keys; a key with no row falls back to its default.
+ * DEFAULTS is the full list of keys; a key with no row falls back to its default. The keys «site.*» (the title, logo
+ * and contacts, step 14.879) are not among them: App\Support\SiteIdentity holds their defaults.
+ * All rows are read once a request (Cache::memo), since every page asks for several of them.
  */
 class SiteSetting extends Model
 {
     public const DEFAULTS = [
-        'home.eyebrow' => SiteIdentity::TAGLINE,
         'home.headline' => 'جست‌وجو در آثار و نسخه‌های خطی',
         'home.lede' => 'مجموعه اطلاعات الذریعة، إیضاح المکنون، فهارس کتابخانه‌ها …',
         'home.treasures_title' => 'از گنجینه‌ها',
         'home.catalogers_title' => 'فهرست‌نگاران',
         'home.slide_interval' => '7',
-        'mail.subtitle' => SiteIdentity::TAGLINE,
         'mail.salutation' => SiteIdentity::NAME,
         'mail.footer' => 'این ایمیل را سامانۀ فهارس فرستاده است.',
         'mail.show_logo' => '1',
@@ -28,13 +28,11 @@ class SiteSetting extends Model
     ];
 
     public const LABELS = [
-        'home.eyebrow' => 'عنوان فرعی زیر نام فهارس',
         'home.headline' => 'عنوان بالای کادر جست‌وجو',
         'home.lede' => 'توضیح زیر عنوان فرعی',
         'home.treasures_title' => 'عنوان بخش تصویرهای برگزیده',
         'home.catalogers_title' => 'عنوان بخش فهرست‌نگاران',
         'home.slide_interval' => 'فاصلۀ چرخش اسلایدها (ثانیه)',
-        'mail.subtitle' => 'عنوان زیر نام فهارس در سربرگ ایمیل',
         'mail.salutation' => 'امضای پایان ایمیل',
         'mail.footer' => 'متن پانویس ایمیل (پیوند سایت خودکار افزوده می‌شود)',
         'mail.show_logo' => 'نمایش شمسه در سربرگ',
@@ -43,7 +41,7 @@ class SiteSetting extends Model
     ];
 
     /** The settings printed on a public page: each may also be written for another language, under «key@language». */
-    public const PUBLIC_TEXTS = ['home.eyebrow', 'home.headline', 'home.lede', 'home.treasures_title', 'home.catalogers_title'];
+    public const PUBLIC_TEXTS = ['home.headline', 'home.lede', 'home.treasures_title', 'home.catalogers_title'];
 
     private const CACHE_KEY = 'site_settings';
 
@@ -54,7 +52,7 @@ class SiteSetting extends Model
 
     public static function get(string $key): ?string
     {
-        $all = Cache::rememberForever(self::CACHE_KEY, fn () => static::query()->pluck('value', 'key')->all());
+        $all = Cache::memo()->rememberForever(self::CACHE_KEY, fn () => static::query()->pluck('value', 'key')->all());
 
         return $all[$key] ?? (self::DEFAULTS[$key] ?? null);
     }
@@ -101,12 +99,12 @@ class SiteSetting extends Model
     public static function remove(string $key): void
     {
         static::query()->whereKey($key)->delete();
-        Cache::forget(self::CACHE_KEY);
+        Cache::memo()->forget(self::CACHE_KEY);
     }
 
     public static function put(string $key, ?string $value): void
     {
         static::query()->updateOrCreate(['key' => $key], ['value' => $value]);
-        Cache::forget(self::CACHE_KEY);
+        Cache::memo()->forget(self::CACHE_KEY);
     }
 }

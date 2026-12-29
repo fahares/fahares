@@ -32,10 +32,10 @@
                         @if($item->url)
                             <a href="{{ $item->url }}" class="font-bold text-ink hover:text-cinnabar" @if(str_starts_with($item->url, 'http')) rel="noopener" target="_blank" @endif>{{ $item->name }}</a>
                         @else
-                            <span class="font-bold text-ink">{{ $item->name }}</span>
+                            <span class="font-bold text-ink"@datalang(config('locales.default'))>{{ $item->name }}</span>
                         @endif
                         @if($item->title)
-                            <span class="text-sm text-muted">{{ $item->title }}</span>
+                            <span class="text-sm text-muted"@datalang(config('locales.default'))>{{ $item->title }}</span>
                         @endif
                         @if($item->helped_on)
                             <span class="ms-auto text-xs text-muted whitespace-nowrap">@jdate($item->helped_on, 'MMMM y')</span>
@@ -49,7 +49,7 @@
                         </p>
                     @endif
                     @if($item->description)
-                        <p class="text-sm leading-7 text-ink/90">{{ $item->description }}</p>
+                        <p class="text-sm leading-7 text-ink/90"@datalang(config('locales.default'))>{{ $item->description }}</p>
                     @endif
                 </li>
             @endforeach
@@ -57,9 +57,7 @@
     @endif
 
     <p class="pt-2 text-sm text-muted">
-        {{ __('اصلاح‌ها و تعلیقه‌هایی که پژوهشگران بر داده‌های فهارس فرستاده‌اند و پذیرفته شده، در صفحۀ') }}
-        <a href="{{ route('contributions.index') }}" class="text-cinnabar hover:underline">{{ __(config('contributions.title')) }}</a>
-        {{ __('آمده است.') }}
+        {!! __('اصلاح‌ها و تعلیقه‌هایی که پژوهشگران بر داده‌های فهارس فرستاده‌اند و پذیرفته شده، در صفحۀ :link آمده است.', ['link' => '<a href="' . e(route('contributions.index')) . '" class="text-cinnabar hover:underline">' . e(__(config('contributions.title'))) . '</a>']) !!}
     </p>
 
     @if(auth()->user()?->can('pages.manage'))

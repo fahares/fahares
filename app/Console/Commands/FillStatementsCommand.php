@@ -62,7 +62,7 @@ class FillStatementsCommand extends Command
 
             return $refused === [] ? self::SUCCESS : self::FAILURE;
         }
-        $total = ['copies' => 0, 'kept' => 0, 'added' => 0, 'retracted' => 0, 'refused' => []];
+        $total = ['copies' => 0, 'kept' => 0, 'added' => 0, 'retracted' => 0, 'echoed' => 0, 'refused' => []];
         $last = max(0, (int) $this->option('from') - 1);
         $limit = $this->option('limit') === null ? PHP_INT_MAX : (int) $this->option('limit');
         $started = microtime(true);
@@ -75,7 +75,7 @@ class FillStatementsCommand extends Command
                 break;
             }
             $tally = $fill->scribes($ids, $dry);
-            foreach (['copies', 'kept', 'added', 'retracted'] as $key) {
+            foreach (['copies', 'kept', 'added', 'retracted', 'echoed'] as $key) {
                 $total[$key] += $tally[$key];
             }
             $total['refused'] += $tally['refused'];
@@ -89,6 +89,9 @@ class FillStatementsCommand extends Command
         }
         $this->info(sprintf('%s%d copies: %d kept, %d added, %d retracted, %d refused.%s', $dry ? '[dry run] ' : '', $total['copies'], $total['kept'],
             $total['added'], $total['retracted'], count($total['refused']), $total['copies'] ? ' To go on from here: --from=' . ($last + 1) : ''));
+        if ($total['echoed']) {
+            $this->line("{$total['echoed']} copy(ies) whose columns hold what the statements give were not read back as the record's saying.");
+        }
 
         return $total['refused'] === [] ? self::SUCCESS : self::FAILURE;
     }

@@ -40,7 +40,7 @@ class MailTemplateTest extends TestCase
         $html = (string) (new ResetPassword('token'))->toMail($this->admin)->render();
 
         $this->assertStringContainsString('images/brand/shamseh-180.png', $html);
-        $this->assertStringContainsString(SiteSetting::DEFAULTS['mail.subtitle'], $html);
+        $this->assertStringContainsString(\App\Support\SiteIdentity::TAGLINE, $html);
         $this->assertStringContainsString(SiteSetting::DEFAULTS['mail.footer'], $html);
         $this->assertStringNotContainsString('>Fahares<', $html);
         $this->assertStringNotContainsString('All rights reserved', $html);
@@ -51,7 +51,6 @@ class MailTemplateTest extends TestCase
         $this->actingAs($this->admin)->get(route('admin.mail.index'))->assertOk()->assertSee('امضای پایان ایمیل');
 
         $this->actingAs($this->admin)->put(route('admin.mail.update'), [
-            'mail__subtitle' => 'زیرعنوان آزمایشی',
             'mail__salutation' => 'با سپاس، فهارس',
             'mail__footer' => '',
         ])->assertRedirect();
@@ -60,17 +59,16 @@ class MailTemplateTest extends TestCase
         $this->assertSame(SiteSetting::DEFAULTS['mail.footer'], SiteSetting::get('mail.footer'));
 
         $html = $this->actingAs($this->admin)->get(route('admin.mail.preview'))->assertOk()->getContent();
-        $this->assertStringContainsString('زیرعنوان آزمایشی', $html);
         $this->assertStringContainsString('با سپاس، فهارس', $html);
         $this->assertStringNotContainsString('brand/shamseh-180.png', $html);
     }
 
     public function test_home_texts_form_leaves_mail_settings_alone(): void
     {
-        SiteSetting::put('mail.subtitle', 'دست‌نخورده');
+        SiteSetting::put('mail.salutation', 'دست‌نخورده');
         $this->actingAs($this->admin)->put(route('admin.home.settings'), ['home__headline' => 'عنوان'])->assertRedirect();
 
-        $this->assertSame('دست‌نخورده', SiteSetting::get('mail.subtitle'));
+        $this->assertSame('دست‌نخورده', SiteSetting::get('mail.salutation'));
     }
 
     public function test_guests_cannot_reach_the_page(): void

@@ -23,6 +23,8 @@ final class MachineTranslations
      */
     public const TYPES = [
         'work' => ['model' => Work::class, 'fields' => ['description'], 'context' => ['primary_title' => 'title', 'author_name' => 'author']],
+        // a cataloguer's biography (step 14.883): the name goes as the `title`, to show how it is spelled
+        'cataloger' => ['model' => \App\Models\Cataloger::class, 'fields' => ['bio'], 'context' => ['name' => 'title']],
     ];
 
     /**

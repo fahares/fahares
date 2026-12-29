@@ -409,7 +409,7 @@ class InsightsNotes
             // The earlier century first, as the reader follows the columns
             [$firstAt, $first, $lastAt, $last] = $lowAt < $highAt ? [$lowAt, $low, $highAt, $high] : [$highAt, $high, $lowAt, $low];
             $up = $highAt > $lowAt;
-            $args = ['name' => $name, 'first_at' => self::century($firstAt), 'first' => self::pct($first), 'last_at' => self::century($lastAt), 'last' => self::pct($last)];
+            $args = ['name' => InsightsShown::name($name), 'first_at' => self::century($firstAt), 'first' => self::pct($first), 'last_at' => self::century($lastAt), 'last' => self::pct($last)];
             $examples[] = match ($unit) {
                 'century' => __($up ? 'بیشترین دگرگونی در «:name» است: سهمش از نسخه‌های همان سده در :first_at برابر :first است و در :last_at برابر :last؛ یعنی در گذر سده‌ها بالا رفته است.'
                     : 'بیشترین دگرگونی در «:name» است: سهمش از نسخه‌های همان سده در :first_at برابر :first است و در :last_at برابر :last؛ یعنی در گذر سده‌ها پایین آمده است.', $args),

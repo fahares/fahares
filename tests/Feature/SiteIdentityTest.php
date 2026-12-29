@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\SiteSetting;
 use App\Support\Seo;
 use App\Support\SiteIdentity;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -27,12 +26,6 @@ class SiteIdentityTest extends TestCase
         $this->assertStringContainsString('name="description" content="'.$introduction.'"', $html);
         $this->assertStringContainsString('name="twitter:description" content="'.$introduction.'"', $html);
         $this->assertSame(SiteIdentity::tagline(), Seo::siteSchema()[0]['alternateName']);
-    }
-
-    public function test_the_panel_defaults_are_the_same_title(): void
-    {
-        $this->assertSame(SiteIdentity::TAGLINE, SiteSetting::DEFAULTS['home.eyebrow']);
-        $this->assertSame(SiteIdentity::TAGLINE, SiteSetting::DEFAULTS['mail.subtitle']);
     }
 
     /** A changed title must reach the introduction, in each language, and the page shown while the site is down. */

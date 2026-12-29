@@ -42,7 +42,8 @@ class InsightsShown
     /** A person's, library's or city's name in the page's language */
     public static function name(?string $name): string
     {
-        return self::$names[$name] ?? (string) $name;
+        // a feature of a copy is a label of the interface (SearchFilters::FLAGS), the rest are names
+        return self::$names[$name] ?? (in_array($name, SearchFilters::FLAGS, true) ? __($name) : (string) $name);
     }
 
     /** The title of a row of a work in the page's letters */

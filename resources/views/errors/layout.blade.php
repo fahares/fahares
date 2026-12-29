@@ -17,7 +17,7 @@
 <section class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 text-center">
 
     <div class="relative inline-flex items-center justify-center mb-6" aria-hidden="true">
-        <img src="{{ \App\Support\VersionedAsset::url('images/brand/shamseh-256.png') }}" alt="" width="160" height="160"
+        <img src="{{ \App\Support\SiteIdentity::logo(256) }}" alt="" width="160" height="160"
              class="w-32 h-32 sm:w-40 sm:h-40 opacity-[0.13] dark:opacity-20 select-none">
         <span class="absolute inset-0 flex items-center justify-center font-naskh font-bold text-cinnabar text-[44px] sm:text-[56px] leading-none tracking-wide">
             {{ \App\Support\Num::digits((string) $status) }}
