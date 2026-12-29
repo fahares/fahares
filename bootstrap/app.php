@@ -37,6 +37,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // took and a reader's 404, noted after the response is sent
         $middleware->web(append: [\App\Http\Middleware\TouchMemberActivity::class]);
         $middleware->append(\App\Http\Middleware\RecordSiteMetrics::class);
+        // What a member did on their desk, by the route's name (step 14.876)
+        $middleware->web(append: [\App\Http\Middleware\RecordDeskUse::class]);
         // Private and form pages say noindex (backlog item 72); global, so a sign-in redirect says it too
         $middleware->append(\App\Http\Middleware\RobotsHeader::class);
         $middleware->alias([
