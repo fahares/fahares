@@ -271,4 +271,27 @@ class StatementProjectionTest extends TestCase
         $tally = $fill->scribes([$copy->id]);
         $this->assertSame([1, 1, 0], [$tally['added'], $tally['retracted'], $tally['echoed']]);
     }
+
+    public function test_a_bare_name_a_few_letters_from_a_linked_wording_does_not_take_its_place(): void
+    {
+        $person = $this->person('ابن قاسم عینانی عاملی');
+        $copy = $this->copy(['scribe_id' => $person->id, 'scribe_name' => 'ابن قاسم عینانی عاملی']);
+        // Fankha, which the record was made from, names the person; the library's own catalogue writes one letter otherwise
+        $this->says($this->entry($copy, primary: true), 'ابن قاسم عینانی عاملی', $person, more: ['raw_text' => 'ابن قاسم عینانی عاملی']);
+        $this->says($this->entry($copy), 'ابن قاسم عیناثی عاملی');
+
+        $effect = $this->effect($copy);
+        // not folded: two statements, for a reviewer to say which is right
+        $this->assertCount(2, $effect);
+        $this->assertSame(['ابن قاسم عینانی عاملی', Effective::SOURCE], [$effect[0][0], $effect[0][1]]);
+        $this->assertNull($effect[1][1]);
+        $this->assertSame([], (new Projector())->differences(Entity::for($copy)));
+
+        // a name that is another man's stands as before: the library's own catalogue is in effect
+        $other = $this->copy(['scribe_id' => $person->id, 'scribe_name' => 'ابن قاسم عینانی عاملی']);
+        $this->says($this->entry($other, primary: true), 'ابن قاسم عینانی عاملی', $person);
+        $this->says($this->entry($other), 'محمد باقر بن اسماعیل خاتون آبادی');
+        $effect = $this->effect($other);
+        $this->assertSame(['محمد باقر بن اسماعیل خاتون آبادی', Effective::SOURCE], [$effect[0][0], $effect[0][1]]);
+    }
 }
