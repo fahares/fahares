@@ -20351,3 +20351,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **بی متن می‌ماند (۸):** 12807/6 (چاپ به غلط «۱۲۸۰۶/۶»)؛ 14789/2 تا /4 (در چاپ جزو مدخل 14789)؛ 15309 و 15668/1 (شمارۀ ج ۳۹ که متن ندارد)؛ 11429 و 2437/3 (شماره در این هفت جلد نیست).
 - **دستورهای پروداکشن:** `fahares:rebuild-copies --file=database/data/marashi_shelfmarks.json --apply` (۲۹)؛ `sources:take-texts catalogue-4c7c0fc2e037 --by-title` (۴۷)؛ `sources:retext --changed --source=catalogue-4c7c0fc2e037` (۱)؛ همان با `--entry=667326 --entry=472222 --entry=714813` (۳).
 - **آزمون:** `MarashiCatalogueTest`.
+### گام ۱۴.۹۱۰: `raise` و `keep_place` در داوری
+- **`SuggestionController::compose(Request, ?FieldSuggestion)`:** بدنۀ `convert` به این تابع رفت؛ `convert` پس از وارسی وضعیت و `revision` آن را با پیشنهاد مبدأ صدا می‌زند و `raise` بی آن. بی مبدأ: `payload.opened_by` (شناسۀ داور) به‌جای `derived_from`، `user_id` و نام مهمان تهی، `credit_name` از ورودی یا «فهارس»، `notify_submitter` نادرست، تاریخ ساخت همان لحظه؛ `target_ref` باید رکورد را بگوید.
+- **`discardDerived`:** پیشنهاد دارای `opened_by` را هم پس می‌گیرد (ثبت `discard` در `audit_logs`، بازگشت به فهرست).
+- **`approveRelation`:** ورودی `keep_place` (بولی) و `place_note` (تا ۵۰۰ نویسه)؛ اگر `keep_place` داده شود بر `payload.keep_place` مقدم است، و `place_note` تهی به یادداشت payload برمی‌گردد. شرط‌های پیشین می‌ماند: رکورد حذف‌شونده رکورد خود پیشنهاد باشد و دو کتابخانه یکی نباشند.
+- **`ReviewDesk::ACTIONS`:** `raise` بی شناسۀ پیشنهاد، با مجوز `suggestions.review`. مسیر پنل ندارد؛ فقط از `ReviewDesk` (فرمان و MCP) صدا زده می‌شود.
+
