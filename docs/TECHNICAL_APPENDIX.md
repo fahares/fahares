@@ -20529,3 +20529,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`works:link-decisions`:** همۀ سطرها و رابطه‌های `model` را از نو می‌سنجد، پس فایل بی دورهای پیشین آن‌ها را برمی‌داشت. اکنون می‌ایستد، مگر با `--take-back`.
 - **بی خطر، با خواندن کد:** `catalogs:import-copies --undo` فقط شماره‌های خود فایل را می‌بیند (`ids` از `shelfmarks`). `fahares:import-copy-notes`، `ImportFrontPages`، `RebuildCopies`، `SetCatalogueVolumes`، `ImportVolumeParts` و فرمان‌های `Fix…` فقط رکوردهای نام‌برده در فایل یا پشتیبان خود را عوض می‌کنند. `TieItemsByTitle`، `TieLivesToPeople`، `SyncOtherCitations` و `ProposeLifePeriods` از خود پایگاه داده حساب می‌شوند، نه از فایل.
 - **آزمون:** `EnrichCatalogueCopiesTest::test_a_run_with_one_of_a_catalogue_s_files_stops_before_taking_back_the_others` و `LinkDecidedWorksTest`.
+
+### گام ۱۴.۹۱۵: ورود الازهر با `catalogs:import-union`
+- **`source.json` با `"existing": true`:** منبع باید در سایت باشد وگرنه فرمان می‌ایستد. اثرها مدخل منبع نمی‌گیرند (مانند همۀ فهرست‌های کتابخانه) و تنها نسخه‌ها دارند؛ `entry_text` سرعنوان و مؤلف و `copy_text` بقیۀ مدخل است. حدس، مدخل نسخه را `unverified` با `match_method = union_work` می‌کند.
+- **`made()`:** اثرهای ساختۀ فرمان از `audit_logs.new_values` (`union`، `key`) خوانده می‌شوند. یک `key` در چند سطر و چند جلد می‌آید و یک اثر می‌سازد؛ در تراکنشی که دوباره اجرا می‌شود این جدول هم به حال پیش برمی‌گردد.
+- **`twin`:** شمارۀ نسخۀ پیشین همان کتابخانه: مدخل ۶۶۲۱ → #396571 و مدخل ۲۵۶۴ → #396572.
+- **`--undo`:** اثرها از `work_id` نسخه‌ها و، بی `--volumes`، از `made()` گرفته می‌شوند. منبع، جلدها و صفحه‌ها می‌مانند. پس از قطع عمدی ورود در ۸٬۴۱۲ نسخه و بازگرداندن آن، در `works`، `manuscripts`، `people` و `libraries` جز `updated_at` تفاوتی با مبدأ نماند.
+- **داده:** `../fahares-sources/azhar/tools/build_import.py` → `import/` (۱۱ مگابایت). تصمیم‌ها: `match/final.tsv`، روی آن `late.tsv` و روی آن `overrides.tsv`. مؤلف اثر تازه تنها با روش `ref` یا `name_death` به شخص پیوند می‌خورد (۲٬۷۶۸ اثر).
+- **نگاشت:** «فارسي» → «نستعلیق» (۱٬۴۰۴)، «رقعة» → «رقعی»، «معتاد» همان می‌ماند. شمار برگ ۳۰۰۰ تا ۹۹۹۹ تنها برای نسخۀ چندجلدی پذیرفته می‌شود. خوانده‌نشده‌ها: اندازه ۳۱، سطر ۱۳، برگ ۹، تاریخ ۱؛ متن چاپی هر کدام می‌ماند.
+- **آثار دیرآمده:** `late.py` عنوان‌های تازه را با آثار با شناسۀ بزرگ‌تر از ۹۵۱۴۷ می‌سنجد، و `late_judge.py` موردهای مبهم را در چهار دستۀ کور به Sonnet می‌دهد (۲۴ کنترل: ۲۱ درست، ۳ رکورد دیگر، هیچ «تازه»). slug این آثار به شناسۀ محلی ختم می‌شود، پس پیش از ورود واقعی `match/slugs.tsv` (`key`، `slug`) از پروداکشن ساخته می‌شود.
+- **پس از `overrides.tsv` (۹ مدخل):** ۱۱٬۷۴۴ اثر تازه. جلد ۱۰ با `--undo --volumes=10` برگشت (۱٬۶۳۳ نسخه، ۳۹۸ اثر، ۳۳ اثر مشترک با جلدهای دیگر ماند) و دوباره وارد شد؛ جلدهای دیگر همه `unchanged`.
+- **ترتیب در پروداکشن:** پس از ورود عراق؛ پشتیبان؛ `slugs.tsv`؛ ساخت فایل؛ `--dry-run`؛ ورود با `--no-index`؛ `--reindex`. با `statements:nightly` (۰۱:۱۰ تهران) هم‌زمان اجرا نشود.
+- **آزمون:** `ImportUnionCatalogueTest::test_a_library_catalogue_already_on_the_site`؛ اجرای کامل ۲٬۲۰۶ آزمون موفق.
