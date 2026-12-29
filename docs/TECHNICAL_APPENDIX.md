@@ -20220,3 +20220,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **حریم:** متن عنصر تنها از صفحۀ مهمان فرستاده می‌شود (`data-text`). مسیر دارای `auth` یا پارامتر `token` نشانی و متن ندارد و مسیر پنل متن ندارد.
 - **سقف‌ها:** ۲٬۰۰۰ ردیف؛ موردی که ۱۸۰ روز دیده نشود پاک می‌شود.
 - **آزمون:** `PageOverflowsTest`.
+### گام ۱۴.۸۷۶: `DeskUsage`
+- **جدول:** `desk_events_daily` (`user_id`، `day` به وقت تهران، `event`، `n`)؛ با حذف حساب پاک می‌شود و پس از ۳۶۵ روز با `fahares:flush-site-metrics --prune`.
+- **ثبت در سرور:** `RecordDeskUse` پس از پاسخ، از نام مسیر `desk.*` رویداد را می‌سازد (`DeskUsage::eventsOf`). پاسخ ۴۰۰ به بالا، جز ۴۰۱ و ۴۰۴، `fail.<امکان>` است. مسیر تازۀ میز کار باید در `DeskUsage::ROUTES` بیاید تا شمرده شود. `projects.choices` شمرده نمی‌شود، چون منوی نشان خودش آن را می‌خواند.
+- **ثبت از صفحه:** `$dispatch('desk-event', '…')` که `x-quick-note` به `desk.event` می‌فرستد؛ تنها `CLIENT_EVENTS` پذیرفته می‌شود.
+- **گزارش:** `admin/desk-stats` با دسترسی `visits.stats`. «مانده در میز کار» و جدول هفتگی از خود جدول‌های میز کارند و حذف‌شده‌ها را ندارند. متن پاسخ‌ها را تنها دارندۀ `suggestions.review` می‌بیند.
+- **آزمون:** `DeskUsageTest`.

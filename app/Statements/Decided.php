@@ -14,7 +14,8 @@ use App\Statements\Readers\ScribeDecisions;
  * docs/plans/statement-model-phase2.md, step 14.873). Today's writers (an approved suggestion, a direct edit, setting
  * or adding a scribe) write the record's columns and a «verify» entry of the audit log; that entry is what the
  * statement model reads a decision from (`ScribeDecisions`). So the moment such an entry is written the copy's decisions
- * are read (`ReviewedFill::decisions`) and the copy is refreshed, instead of waiting for the nightly sweep.
+ * are read (`ReviewedFill::decisions`) and the copy is refreshed, instead of waiting for the nightly sweep. The entry of
+ * a rollback (`rollback_verify`) does the same: the decision it names is no decision any more (step 14.878).
  *
  * While the scribe is at the stage «shadow» this only keeps the statements current: the columns are the writer's, and
  * a failure here is reported and never fails the reviewer's request. At the stage «live» the refresh lays the
@@ -28,14 +29,15 @@ final class Decided
     /** Called for every audit log entry that is written (AppServiceProvider). */
     public static function logged(AuditLog $log): void
     {
-        if ($log->auditable_type !== Manuscript::class || $log->action !== 'verify' || ! $log->auditable_id) {
+        if ($log->auditable_type !== Manuscript::class || ! in_array($log->action, ['verify', 'rollback_verify'], true) || ! $log->auditable_id) {
             return;
         }
         $new = (array) $log->new_values;
         if ($log->user_id === null && empty($new['direct_edit'])) {
             return;
         }
-        if (! array_intersect_key((array) $log->old_values, array_flip(ScribeDecisions::COLUMNS))) {
+        // a decision holds the columns it changed in its old values; its rollback holds them in the new ones
+        if (! array_intersect_key((array) ($log->action === 'verify' ? $log->old_values : $log->new_values), array_flip(ScribeDecisions::COLUMNS))) {
             return;
         }
         self::copy((int) $log->auditable_id);

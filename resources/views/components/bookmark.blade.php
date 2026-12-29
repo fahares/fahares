@@ -110,7 +110,7 @@
             <svg class="w-3.5 h-3.5" :fill="on ? 'currentColor' : 'none'" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $icon }}"/></svg>
             <span x-text="on ? '{{ __('نشان‌شده') }}' : '{{ __('نشان بگذار') }}'">{{ __($mark ? 'نشان‌شده' : 'نشان بگذار') }}</span>
         </button>
-        <button type="button" x-show="on" x-cloak @click="open = ! open" class="px-2 py-1 rounded-full text-[11px] text-muted hover:text-cinnabar transition"
+        <button type="button" x-show="on" x-cloak @click="open = ! open; if (open) $dispatch('desk-event', 'open.bookmark')" class="px-2 py-1 rounded-full text-[11px] text-muted hover:text-cinnabar transition"
                 :class="status && 'text-ink font-bold'" title="{{ __('وضعیت و پروژه‌های این نشان') }}" data-bookmark-details>
             <span x-text="status ? statuses[status] : '{{ __('وضعیت و پروژه') }}'"></span>
         </button>
@@ -125,7 +125,7 @@
                 <button type="button" x-show="queued" x-cloak @click="readNext()" data-reading-next
                         class="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-gold bg-gold/10 text-xs font-bold text-cinnabar hover:bg-gold/20 transition"
                         title="{{ __('این را خوانده‌ام؛ برو به بعدی در صف خواندن') }}">{{ __('خواندم، بعدی ←') }}</button>
-                <button type="button" @click="queueOpen = ! queueOpen; queueNote = ''" data-reading-menu
+                <button type="button" @click="queueOpen = ! queueOpen; queueNote = ''; if (queueOpen) $dispatch('desk-event', 'open.reading')" data-reading-menu
                         class="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-line-strong text-xs text-muted hover:border-gold hover:text-cinnabar transition"
                         :class="queued && 'text-ink'" title="{{ __('صف خواندن صفحه‌ها و مدخل‌های منابع') }}">
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h10M4 18h7m9-3l-3 3-2-2"/></svg>

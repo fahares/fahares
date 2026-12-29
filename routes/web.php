@@ -242,6 +242,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/my/desk', [\App\Http\Controllers\DeskController::class, 'index'])->name('desk');
     Route::get('/my/desk/export.csv', [\App\Http\Controllers\DeskController::class, 'export'])->middleware('throttle:10,1')->name('desk.export');
     Route::get('/my/desk/add', [\App\Http\Controllers\DeskController::class, 'add'])->name('desk.add');
+    Route::post('/my/desk/event', [\App\Http\Controllers\DeskController::class, 'event'])->middleware('throttle:60,1')->name('desk.event');
     Route::post('/my/desk/bookmarks', [\App\Http\Controllers\DeskController::class, 'store'])->middleware('throttle:120,1')->name('desk.bookmarks.store');
     Route::get('/my/desk/bookmarks/volume/{volume}', [\App\Http\Controllers\DeskController::class, 'volumePages'])->whereNumber('volume')->name('desk.bookmarks.volume');
     Route::patch('/my/desk/bookmarks/{bookmark}', [\App\Http\Controllers\DeskController::class, 'update'])->middleware('throttle:120,1')->name('desk.bookmarks.update');
@@ -679,6 +680,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     // The elements that made a page scroll sideways on a phone (step 14.881)
     Route::get('/page-overflows', [\App\Http\Controllers\Admin\PageOverflowController::class, 'index'])->middleware('can:visits.stats')->name('page-overflows.index');
     Route::post('/page-overflows/{overflow}/mend', [\App\Http\Controllers\Admin\PageOverflowController::class, 'mend'])->whereNumber('overflow')->middleware('can:visits.stats')->name('page-overflows.mend');
+    Route::get('/desk-stats', [\App\Http\Controllers\Admin\DeskStatsController::class, 'index'])->middleware('can:visits.stats')->name('desk-stats.index');
 
     // System Operations & Cache Management
     Route::middleware('can:system.manage')->group(function () {
