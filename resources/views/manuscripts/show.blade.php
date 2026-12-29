@@ -129,7 +129,7 @@
             <span class="font-bold text-cinnabar">{{ __('شمارۀ') }} @if($manuscript->shelfmark)<span dir="ltr">{{ $manuscript->shownShelfmark() }}</span><x-series-mark :manuscript="$manuscript" />@else — @endif</span>
         </p>
         <div class="flex flex-wrap justify-center gap-1.5 mt-2">
-            @if($manuscript->copy_date_raw)<x-ui.chip>{{ __('کتابت :date', ['date' => Num::digits($manuscript->copy_date_raw)]) }}</x-ui.chip>@endif
+            @if($manuscript->copy_date_raw)<x-ui.chip>{{ __('کتابت :date', ['date' => Num::digits($manuscript->shown_copy_date)]) }}</x-ui.chip>@endif
             @if($manuscript->script_names)<x-ui.chip>{{ \App\Support\Vocab::terms($manuscript->script_names) }}</x-ui.chip>@endif
             @if($manuscript->is_autograph)<x-ui.chip tone="good">{{ $manuscript->autograph_label }}</x-ui.chip>@endif
             @if($manuscript->is_illuminated)<x-ui.chip tone="accent">{{ __('مذهّب') }}</x-ui.chip>@endif
@@ -407,7 +407,7 @@
                     </x-ui.meta>
                     <x-ui.meta label="{{ __('تاریخ کتابت') }}" field="copy_date_raw">
                         @if($manuscript->copy_date_raw)
-                            {{ Num::digits($manuscript->copy_date_raw) }}
+                            {{ Num::digits($manuscript->shown_copy_date) }}
                             {{-- the text keeps the cataloguer's word; a page of another language adds the level's name (item 18) --}}
                             @if((app()->getLocale() !== config('locales.default') || $manuscript->copy_date_hedge_raw === null) && ! \App\Support\CopyDateRange::rereadYear($manuscript->copy_date_hedge_raw))<x-certainty :level="$manuscript->copy_date_certainty" :hedge="$manuscript->copy_date_hedge_raw" />@endif
                             @if($showParsedYear)<span class="text-muted">({{ Num::digits($manuscript->copy_date_hijri_year) }} {{ __('ق') }})</span>@endif
@@ -429,7 +429,7 @@
                     </x-ui.meta>
                     <x-date-conflict-note type="manuscript" :id="$manuscript->id" field="copy" />
                     <x-ui.meta label="{{ __('محل کتابت') }}" field="copy_place">
-                        @if($manuscript->copy_place){{ $manuscript->copy_place }}@if(app()->getLocale() !== config('locales.default') || $manuscript->copy_place_hedge_raw === null) <x-certainty :level="$manuscript->copy_place_certainty" :hedge="$manuscript->copy_place_hedge_raw" />@endif @elseif($inherited = $fromMother($mother?->copy_place)){!! $inherited !!}@else<span class="text-muted">{{ __('ثبت نشده') }}</span><x-manuscript-siblings-stating :manuscript="$manuscript" field="copy_place" what="{{ __('محل کتابت') }}" />@endif
+                        @if($manuscript->copy_place){{ \App\Support\CopyTerms::place($manuscript->copy_place) }}@if(app()->getLocale() !== config('locales.default') || $manuscript->copy_place_hedge_raw === null) <x-certainty :level="$manuscript->copy_place_certainty" :hedge="$manuscript->copy_place_hedge_raw" />@endif @elseif($inherited = $fromMother($mother?->copy_place)){!! $inherited !!}@else<span class="text-muted">{{ __('ثبت نشده') }}</span><x-manuscript-siblings-stating :manuscript="$manuscript" field="copy_place" what="{{ __('محل کتابت') }}" />@endif
                     </x-ui.meta>
                     {{-- A commissioner listed among the people of the copy (role patron, backlog item 96) is not repeated here --}}
                     @unless($manuscript->commissioned_by && $manuscript->otherPeople()->where('role', 'patron')->whereNull('person_id')->where('name', $manuscript->commissioned_by)->exists())
@@ -446,7 +446,7 @@
                         @if($manuscript->script_names){{ \App\Support\Vocab::terms($manuscript->script_names) }}@elseif($inherited = $fromMother(\App\Support\Vocab::terms($mother?->script_names))){!! $inherited !!}@elseif($manuscript->inheritsFromCollection('script_names')){{ \App\Support\Vocab::terms($volume->script_names) }}@if($volume->script_style) <span class="text-muted">({{ $volume->script_style }})</span>@endif <x-manuscript-inherited :manuscript="$manuscript" field="script_names" /><x-suggest.field name="collection_script_names" title="{{ __('پیشنهاد اصلاح خط همۀ مجموعه') }}" aria-label="{{ __('پیشنهاد اصلاح خط همۀ مجموعه') }}" />@else<span class="text-muted">{{ __('ثبت نشده') }}</span>@endif
                         <x-suggest.field name="script_names" class="ms-1" />
                         @if($manuscript->script_style)
-                            <span class="text-muted ms-1">({{ $manuscript->script_style }})</span>
+                            <span class="text-muted ms-1">({{ \App\Support\CopyTerms::shown($manuscript->script_style, 'script_style') }})</span>
                             <x-suggest.field name="script_style" title="{{ __('پیشنهاد اصلاح کیفیت خط') }}" aria-label="{{ __('پیشنهاد اصلاح کیفیت خط') }}" />
                         @else
                             <span x-show="$store.suggest.on" x-cloak data-script-style-empty><span class="text-muted ms-1">{{ __('کیفیت خط: ثبت نشده') }}</span> <x-suggest.field name="script_style" /></span>
@@ -480,20 +480,20 @@
                         </dd>
                     </div>
                     <x-ui.meta label="{{ __('شمار سطر') }}" :field="$manuscript->lines_raw && ! $manuscript->inheritsFromCollection('lines') ? 'lines_raw' : 'lines'" :empty="! $manuscript->lines_raw && ! $manuscript->lines && ! $manuscript->inheritsFromCollection('lines')">
-                        @if($manuscript->inheritsFromCollection('lines')){{ Num::digits($volume->lines_raw ?: $volume->lines . ' ' . __('سطر')) }} <x-manuscript-inherited :manuscript="$manuscript" field="lines" /><x-suggest.field name="collection_lines" title="{{ __('پیشنهاد اصلاح شمار سطر همۀ مجموعه') }}" aria-label="{{ __('پیشنهاد اصلاح شمار سطر همۀ مجموعه') }}" />@elseif($manuscript->lines_raw){{-- the catalogue's wording keeps every layout: «18 و 21 سطر» (step 13.156) --}}{{ Num::digits($manuscript->lines_raw) }}@elseif($manuscript->lines){{ Num::digits($manuscript->lines) }} {{ __('سطر') }}@else<span class="text-muted">—</span>@endif
+                        @if($manuscript->inheritsFromCollection('lines')){{ Num::digits(\App\Support\CopyTerms::shown($volume->lines_raw, 'lines') ?: $volume->lines . ' ' . __('سطر')) }} <x-manuscript-inherited :manuscript="$manuscript" field="lines" /><x-suggest.field name="collection_lines" title="{{ __('پیشنهاد اصلاح شمار سطر همۀ مجموعه') }}" aria-label="{{ __('پیشنهاد اصلاح شمار سطر همۀ مجموعه') }}" />@elseif($manuscript->lines_raw){{-- the catalogue's wording keeps every layout: «18 و 21 سطر» (step 13.156) --}}{{ Num::digits($manuscript->lines_raw) }}@elseif($manuscript->lines){{ Num::digits($manuscript->lines) }} {{ __('سطر') }}@else<span class="text-muted">—</span>@endif
                     </x-ui.meta>
                     {{-- The size, the paper and the binding of a treatise in a «مجموعه» are the volume's: they stand in its
                          section below (x-manuscript-collection; backlog item 163, step 14.324) --}}
                     @unless($volume)
                     {{-- a catalogue may give the book's format by name («وزیری»، «رحلی کوچک») instead of its measures (step 14.447) --}}
                     <x-ui.meta :label="$manuscript->dimensions && ! preg_match('/[0-9۰-۹]/u', $manuscript->dimensions) ? __('قطع') : __('اندازه (سانتی‌متر)')" field="dimensions" :empty="! $manuscript->dimensions">
-                        @if($manuscript->dimensions){{ Num::digits($manuscript->dimensions) }}@else<span class="text-muted">—</span>@endif
+                        @if($manuscript->dimensions){{ Num::digits(\App\Support\CopyTerms::shown($manuscript->dimensions, 'dimensions')) }}@else<span class="text-muted">—</span>@endif
                     </x-ui.meta>
                     <x-ui.meta label="{{ __('کاغذ') }}" field="paper" :empty="! $manuscript->paper">
-                        @if($manuscript->paper){{ $manuscript->paper }}@else<span class="text-muted">—</span>@endif
+                        @if($manuscript->paper){{ \App\Support\CopyTerms::shown($manuscript->paper, 'paper') }}@else<span class="text-muted">—</span>@endif
                     </x-ui.meta>
                     <x-ui.meta label="{{ __('جلد') }}" field="binding" :empty="! $manuscript->binding">
-                        @if($manuscript->binding){{ $manuscript->binding }}@else<span class="text-muted">—</span>@endif
+                        @if($manuscript->binding){{ \App\Support\CopyTerms::shown($manuscript->binding, 'binding') }}@else<span class="text-muted">—</span>@endif
                     </x-ui.meta>
                     @endunless
                 </x-ui.meta-list>

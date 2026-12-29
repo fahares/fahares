@@ -160,7 +160,7 @@
                                             <span class="text-muted">—</span>
                                         @endif
                                     </td>
-                                    <td class="py-2.5 px-3">{{ $ms->copy_date_raw ? Num::digits($ms->copy_date_raw) : '—' }}</td>
+                                    <td class="py-2.5 px-3">{{ $ms->copy_date_raw ? Num::digits($ms->shown_copy_date) : '—' }}</td>
                                     <td class="py-2.5 px-3">{{ \App\Support\Vocab::terms($ms->script_names) ?? '—' }}</td>
                                 </tr>
                             @empty

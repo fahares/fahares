@@ -114,7 +114,7 @@
                 </div>
                 <ul class="bg-surface rounded-sm border border-line divide-y divide-line max-h-96 overflow-y-auto text-sm">
                     @foreach($others as $m)
-                        @php $line = implode('، ', array_filter([$label($m), \App\Support\Vocab::term($m->city), $m->copy_date_raw ? Num::digits($m->copy_date_raw) : null])); @endphp
+                        @php $line = implode('، ', array_filter([$label($m), \App\Support\Vocab::term($m->city), $m->copy_date_raw ? Num::digits($m->shown_copy_date) : null])); @endphp
                         <li class="flex items-center gap-3 px-4 py-2" x-show="! q || faMatches(@js($line), q)">
                             <a href="{{ route('manuscripts.show', $m) }}" class="flex-1 min-w-0 truncate text-ink hover:text-cinnabar">{{ $line ?: __('نسخۀ :id', ['id' => Num::digits($m->id)]) }}</a>
                             <form method="get" action="{{ route('compare') }}" class="shrink-0"><input type="hidden" name="ms" value="{{ $with($m->id) }}"><button type="submit" class="text-xs font-bold text-cinnabar hover:underline" data-compare-add>{{ __('+ افزودن') }}</button></form>

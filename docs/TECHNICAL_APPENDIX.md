@@ -20246,3 +20246,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **ثبت:** فیلد `z` در beacon از `Intl.DateTimeFormat().resolvedOptions().timeZone`؛ `PageViews::zoneCountry()` با `IntlTimeZone::getRegion` کشور آن را می‌دهد (نام‌های کهنه مثل `Asia/Calcutta` هم)، و نامی که ICU نشناسد ثبت نمی‌شود. `UTC` کشور ندارد.
 - **مهاجرت:** یک ستون `varchar(40)` تهی‌پذیر؛ روی نسخۀ محلی تولید با ۲۵۷ هزار ردیف ۰٫۳ ثانیه.
 - **گزارش:** `VisitReport::clocks()`: کشور ساعت، کشور IP و شمار بازدید.
+### گام ۱۴.۸۸۳: `CopyTerms`
+
+- `CopyTerms::shown($value, $field)`، `reads()`، `place()`، `folio()`؛ فیلدها: `binding`, `paper`, `script_style`, `copy_date`, `dimensions`, `extent`, `lines`. هر فیلد فهرست واژۀ خودش را دارد («ق» در تاریخ «هـ» است و در جلد هیچ). مدخل دو یا سه‌واژه‌ای («دهه اول»، «نیمه دوم قرن»، «سه شنبه») پیش از واژه‌های تکی خوانده می‌شود و «قهوه ای» همان «قهوه‌ای» است.
+- واژه‌نامه را شش زیرعامل از فهرست بسامدی واژه‌های هر فیلد در `fahares_prod` نوشتند (واژه، شمار، یک نمونه)؛ واژه‌ای که به‌تنهایی برگردان امنی نداشت (نام، تکۀ جمله) «؟» گرفت و در فایل نیامد.
+- `$manuscript->shown_copy_date` در صفحه‌های نسخه، اثر، شخص، کتابخانه، جست‌وجو و مقایسه؛ `extentLabel()`، `rangeLabel()` و `FormerLocation::extent()` بازه را با `CopyTerms::folio` می‌دهند.
+- آزمون: `CopyTermsTest`.
+

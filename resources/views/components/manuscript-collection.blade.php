@@ -14,9 +14,9 @@
         $basis = $volume?->basis ?? [];
         $folded = fn ($text) => \App\Support\CollectionValues::folded($text);
         $own = [
-            'dimensions' => [__('اندازه (سانتی‌متر)'), fn ($v) => \App\Support\Num::digits($v)],
-            'paper' => [__('کاغذ'), fn ($v) => $v],
-            'binding' => [__('جلد'), fn ($v) => $v],
+            'dimensions' => [__('اندازه (سانتی‌متر)'), fn ($v) => \App\Support\Num::digits(\App\Support\CopyTerms::shown($v, 'dimensions'))],
+            'paper' => [__('کاغذ'), fn ($v) => \App\Support\CopyTerms::shown($v, 'paper')],
+            'binding' => [__('جلد'), fn ($v) => \App\Support\CopyTerms::shown($v, 'binding')],
         ];
         $volumeNotes = $volume ? $manuscript->collectionNotes() : collect();
     @endphp
@@ -67,10 +67,10 @@
                     {{ trans_choice(':count برگ', (int) $volume->folios, ['count' => \App\Support\Num::num((int) $volume->folios)]) }}
                 </x-ui.meta>
                 @if($volume->copy_date_raw)
-                    <x-ui.meta label="{{ __('تاریخ کتابت مشترک') }}">{{ \App\Support\Num::digits($volume->copy_date_raw) }} <span class="text-[12px] text-muted">{{ __('(در مدخل همۀ رساله‌ها)') }}</span></x-ui.meta>
+                    <x-ui.meta label="{{ __('تاریخ کتابت مشترک') }}">{{ \App\Support\Num::digits($volume->shown_copy_date) }} <span class="text-[12px] text-muted">{{ __('(در مدخل همۀ رساله‌ها)') }}</span></x-ui.meta>
                 @endif
                 @if($volume->copy_place)
-                    <x-ui.meta label="{{ __('محل کتابت مشترک') }}">{{ $volume->copy_place }} <span class="text-[12px] text-muted">{{ __('(در مدخل همۀ رساله‌ها)') }}</span></x-ui.meta>
+                    <x-ui.meta label="{{ __('محل کتابت مشترک') }}">{{ \App\Support\CopyTerms::place($volume->copy_place) }} <span class="text-[12px] text-muted">{{ __('(در مدخل همۀ رساله‌ها)') }}</span></x-ui.meta>
                 @endif
             </x-ui.meta-list>
             @if($volumeNotes->isNotEmpty())
@@ -109,7 +109,7 @@
                         @if($m->inMargin())<span class="text-[10px] text-cinnabar" title="{{ __('به گفتۀ فهرست، در هامش رساله‌ای دیگر نوشته شده است') }}">{{ __('(در حاشیه)') }}</span>@endif
                         @if($m->work?->author_label)<span class="text-[11px] text-muted"> · {{ $m->work->author_label }}</span>@endif
                         {{-- the scribe, the date and the place of copying of each treatise (step 14.324, the user's wish) --}}
-                        @php $copied = array_filter([$m->scribe_label ? __('کاتب:') . ' ' . $m->scribe_label : null, $m->copy_date_raw ? \App\Support\Num::digits($m->copy_date_raw) : null, $m->copy_place]); @endphp
+                        @php $copied = array_filter([$m->scribe_label ? __('کاتب:') . ' ' . $m->scribe_label : null, $m->copy_date_raw ? \App\Support\Num::digits($m->shown_copy_date) : null, \App\Support\CopyTerms::place($m->copy_place)]); @endphp
                         @if($copied)<span class="block text-[11px] text-muted font-normal" data-copied>{{ implode(' · ', $copied) }}</span>@endif
                     </span>
                     @if($m->extentLabel())<span class="shrink-0 text-[11px] text-muted">{{ $m->extentLabel() }}</span>@endif

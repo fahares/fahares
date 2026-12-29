@@ -99,6 +99,11 @@ until it is whole.
   Arabic drafts are in `lang/ar/source-terms.php` by the Persian value; a volume's title is read by rule
   (`App\Support\SourceTerms::volumeTitle`: the book's title, then «المجلد …»), and one the rule cannot read stays whole.
   Citations to copy, exports and the suggestion forms keep the stored value.
+- The short fields of a copy are shown in the page's language by a glossary (step 14.883): `CopyTerms::shown($value,
+  'binding')` (also `paper`, `script_style`, `dimensions`, `extent`, `lines`), `$manuscript->shown_copy_date`,
+  `CopyTerms::place($copyPlace)` and `CopyTerms::folio($leaf)` for a leaf with its side. The Arabic drafts are in
+  `lang/ar/copy-terms.php` by field and Persian word; a phrase with a word that is not there stays as it was written.
+  Stored values, index fields, exports and the suggestion forms keep the cataloguer's words.
 - Other data (titles, a name with no person record, a cataloguer's text, source text) is never wrapped or translated. A cataloguer's text or a source's text
   says its language on a page of another one: `<div class="…"@datalang($sources->language())>` on the element that holds
   it, and `:lang` on its `<x-ui.section>` for the note beside the heading (`App\Support\DataLang`). The language is the
