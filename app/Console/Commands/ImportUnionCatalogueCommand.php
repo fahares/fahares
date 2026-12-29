@@ -99,6 +99,9 @@ class ImportUnionCatalogueCommand extends Command
     /** @var array<string, array<int, true>> subjects and languages to recount */
     private array $terms = ['subjects' => [], 'languages' => []];
 
+    /** @var array<string, int> the works this command made, by their key: one left without copies by an undo that broke off is not made again */
+    private array $mine = [];
+
     public function handle(RecordRemover $remover): int
     {
         $dir = rtrim((string) $this->argument('dir'), '/');
@@ -298,6 +301,10 @@ class ImportUnionCatalogueCommand extends Command
         }
         if ($this->source) {
             $this->volumeIds = DB::table('source_volumes')->where('source_id', $this->source->id)->pluck('id', 'volume_number')->map(fn ($id) => (int) $id)->all();
+            $this->mine = DB::table('works AS w')->join('audit_logs AS a', fn ($j) => $j->on('a.auditable_id', '=', 'w.id')->where('a.auditable_type', Work::class)->where('a.action', 'create'))
+                ->whereIn('w.id', DB::table('source_entries')->where('source_id', $this->source->id)->where('citable_type', Work::class)->select('citable_id'))
+                ->whereRaw("json_value(a.new_values, '$.union') = ?", [$this->spec['code']])
+                ->pluck('w.id', DB::raw("json_value(a.new_values, '$.key') AS k"))->map(fn ($id) => (int) $id)->all();
         }
     }
 
@@ -336,13 +343,13 @@ class ImportUnionCatalogueCommand extends Command
             }
             $there = array_intersect_key($have, array_flip(array_column($w['copies'], 'key')));
             if ($dry) {
-                $this->count(isset($w['slug']) ? 'work_matched' : 'work_made');
+                $this->count(isset($w['slug']) || $there || isset($this->mine[$w['key']]) ? 'work_matched' : 'work_made');
                 $w['decision'] === 'guess' && $this->count('work_guess');
                 $this->count('copy_made', count($new));
 
                 continue;
             }
-            $ready[] = [$w, $new, $there ? (int) reset($there)->work_id : null];
+            $ready[] = [$w, $new, $there ? (int) reset($there)->work_id : (isset($w['slug']) ? null : $this->mine[$w['key']] ?? null)];
         }
         // a few works to a transaction: one for each spends more on the commits than on the writing
         foreach (array_chunk($ready, self::TOGETHER) as $some) {

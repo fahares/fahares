@@ -208,6 +208,22 @@ class ImportUnionCatalogueTest extends TestCase
         $this->assertNull(Library::where('name', 'المدرسة الرضوانیة')->where('slug', 'like', 'iuc-new-%')->first());
     }
 
+    public function test_after_an_undo_that_broke_off_no_work_is_made_twice(): void
+    {
+        $this->run_();
+        $before = $this->totals();
+        // the copies of the works it made are gone, the works still there
+        $made = AuditLog::where('auditable_type', Work::class)->where('action', 'create')->get()->filter(fn ($l) => ($l->new_values['union'] ?? null) === $this->code)->pluck('auditable_id');
+        $copies = Manuscript::whereIn('work_id', $made)->get();
+        $this->assertNotEmpty($copies);
+        foreach ($copies as $copy) {
+            SourceEntry::where('citable_type', Manuscript::class)->where('citable_id', $copy->id)->delete();
+            app(\App\Suggestions\RecordRemover::class)->remove($copy);
+        }
+        $this->assertStringContainsString('0 works made', $this->run_());
+        $this->assertSame($before, $this->totals());
+    }
+
     public function test_undo_keeps_a_copy_someone_has_worked_on(): void
     {
         $this->run_();
