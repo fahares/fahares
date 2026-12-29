@@ -566,8 +566,9 @@ class ImportUnionCatalogueCommand extends Command
     private function settle(): void
     {
         $this->countLibraries(array_filter(array_map(fn ($l) => (int) $l->id, $this->libraries)));
-        foreach (DB::table('manuscript_script')->selectRaw('script_id, COUNT(*) AS n')->groupBy('script_id')->pluck('n', 'script_id') as $id => $n) {
-            DB::table('scripts')->where('id', $id)->update(['manuscripts_count' => $n]);
+        $n = DB::table('manuscript_script')->selectRaw('script_id, COUNT(*) AS n')->groupBy('script_id')->pluck('n', 'script_id');
+        foreach (DB::table('scripts')->pluck('manuscripts_count', 'id') as $id => $held) {
+            (int) $held === (int) ($n[$id] ?? 0) || DB::table('scripts')->where('id', $id)->update(['manuscripts_count' => $n[$id] ?? 0]);
         }
         RecordCreator::recountTerms('subjects', 'subject_work', 'subject_id', array_keys($this->terms['subjects']));
         RecordCreator::recountTerms('languages', 'language_work', 'language_id', array_keys($this->terms['languages']));
@@ -639,7 +640,7 @@ class ImportUnionCatalogueCommand extends Command
                         $done['kept']++;
                     } else {
                         SourceEntry::where('citable_type', Manuscript::class)->where('citable_id', $m->id)->delete();
-                        $remover->remove($m);
+                        $remover->remove($m, false);
                         $done['copies']++;
                     }
                 }
