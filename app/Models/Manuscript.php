@@ -85,6 +85,9 @@ class Manuscript extends Model
         // the open dataset of Early Islamic Works is CC BY 4.0 too (step 14.807)
         'islamicworks' => ['name' => 'Early Islamic Works', 'licence' => ['label' => 'CC BY 4.0', 'url' => 'https://creativecommons.org/licenses/by/4.0/deed.fa',
             'credit' => 'فرادادۀ این نسخه از Early Islamic Works، با مجوز']],
+        // Princeton's open dataset is CC0, and the library asks to be named (step 14.891)
+        'princeton' => ['name' => 'Princeton University Library', 'licence' => ['label' => 'CC0 1.0', 'url' => 'https://creativecommons.org/publicdomain/zero/1.0/deed.fa',
+            'credit' => 'فرادادۀ این نسخه از Princeton University Library، با مجوز']],
     ];
 
     /**
