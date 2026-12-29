@@ -66,8 +66,8 @@ class ImportCatalogueCopiesCommand extends Command
     private const VOLUME_COLUMNS = ['title', 'volume_number', 'facsimile_code', 'page_first', 'page_last', 'pages_count', 'publisher',
         'publication_year', 'manuscripts_range', 'edition_label'];
 
-    /** The catalogues on the web whose records a copy keeps in its metadata, under their code (steps 14.498, 14.545, 14.807). */
-    public const CATALOGUES = ['fihrist', 'vhmml', 'islamicworks'];
+    /** The catalogues on the web whose records a copy keeps in its metadata, under their code (steps 14.498, 14.545, 14.807, 14.891). */
+    public const CATALOGUES = ['fihrist', 'vhmml', 'islamicworks', 'princeton'];
 
     /** The catalogue of the data, the source of the relations it makes between copies. */
     private string $catalogueOf = 'fihrist';
@@ -443,7 +443,7 @@ class ImportCatalogueCopiesCommand extends Command
         $kind = $spec['kind'] ?? Source::KIND_UNION_CATALOGUE;
 
         return Source::firstOrCreate(['code' => $spec['code']], collect($spec)->only(['title', 'short_name', 'visibility', 'publisher',
-            'publication_place', 'description'])->all() + ['kind' => $kind, 'rank' => Source::KIND_RANKS[$kind] ?? Source::KIND_RANKS[Source::KIND_OTHER],
+            'publication_place', 'description', 'language', 'links'])->all() + ['kind' => $kind, 'rank' => Source::KIND_RANKS[$kind] ?? Source::KIND_RANKS[Source::KIND_OTHER],
                 'volumes_count' => 0]);
     }
 

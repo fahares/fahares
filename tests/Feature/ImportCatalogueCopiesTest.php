@@ -501,6 +501,46 @@ class ImportCatalogueCopiesTest extends TestCase
         $had->delete();
     }
 
+    /**
+     * Princeton's catalogue (step 14.891): a source in English with its website, the credit and licence on the copy's
+     * page, one new work for two records of a text, and the notes and image address of its records.
+     */
+    public function test_princetons_records_come_with_their_credit_notes_and_images()
+    {
+        $id = uniqid();
+        $copy = fn (string $n, array $work) => ['shelfmark' => "Garrett no. {$n}-{$id}", 'work' => $work, 'copy_date_raw' => '1478-1479م', 'folios' => 12,
+            'source_kind' => 'online', 'source_url' => "https://catalog.princeton.edu/catalog/{$n}", 'source_text' => 'Princeton University Library Catalog',
+            'princeton' => ['record' => $n, 'title' => 'Riyāḍ al-anwār', 'author' => 'ʻAṭṭār', 'work_key' => "ارشاد {$id}"]];
+        $new = ['title' => "ارشاد آزمون {$id}", 'author_name' => 'ابراهیم بن حسین', 'language' => 'فارسی', 'key' => "princeton:ارشاد {$id}", 'reuse_key' => true];
+        $code = "princeton-{$id}";
+        File::put($this->file, json_encode(['catalogue' => 'princeton', 'source' => ['code' => $code, 'kind' => 'union_catalogue', 'visibility' => 'always',
+            'short_name' => 'پرینستون', 'title' => 'Princeton University Library Catalog', 'language' => 'en', 'links' => [['kind' => 'website', 'label' => null, 'url' => 'https://catalog.princeton.edu']]],
+            'libraries' => [['library' => ['slug' => "icc-princeton-{$id}", 'name' => 'کتابخانۀ آزمون پرینستون', 'city' => 'پرینستون', 'country' => 'آمریکا', 'full_name' => 'کتابخانۀ آزمون پرینستون'],
+                'copies' => [$copy('9911', ['slug' => $this->riaz->slug]), $copy('9912', $new), $copy('9913', $new)]]]], JSON_UNESCAPED_UNICODE));
+
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful()
+            ->expectsOutputToContain('3 copies made (2 under new works, 1 works), 0 unchanged.');
+        $source = \App\Models\Source::where('code', $code)->firstOrFail();
+        $this->assertSame(['en', 'https://catalog.princeton.edu'], [$source->language, $source->links[0]['url']]);
+        $first = Manuscript::where('shelfmark', "Garrett no. 9911-{$id}")->firstOrFail();
+        $this->assertSame([882, 884], [$first->copy_date_from, $first->copy_date_to]);
+        $this->assertSame(1, Manuscript::whereIn('shelfmark', ["Garrett no. 9912-{$id}", "Garrett no. 9913-{$id}"])->distinct()->count('work_id'));
+
+        $gz = $this->file . '.gz';
+        File::put($gz, gzencode(json_encode(['catalogue' => 'princeton', 'library' => "icc-princeton-{$id}", 'shelfmark' => $first->shelfmark, 'record' => '9911',
+            'notes' => [['type' => 'description', 'text' => 'Treatise on test matters.', 'lang' => 'en']], 'fields' => ['copy_place' => 'شیراز', 'images' => 'https://arks.princeton.edu/ark:/88435/x']])));
+        $this->artisan('catalogs:enrich-copies', ['file' => [$gz]])->assertSuccessful();
+        File::delete($gz);
+        $this->assertSame('شیراز', $first->refresh()->copy_place);
+        $this->followingRedirects()->get(route('manuscripts.show', $first->id))->assertOk()->assertSee('Treatise on test matters.')
+            ->assertSee('فرادادۀ این نسخه از Princeton University Library')->assertSee('CC0 1.0')->assertSee('https://arks.princeton.edu/ark:/88435/x');
+
+        $this->artisan('catalogs:import-copies', ['file' => $this->file, '--undo' => true])->assertSuccessful();
+        $this->assertNull(Manuscript::find($first->id));
+        $this->assertSame(0, Work::where('primary_title', $new['title'])->count());
+        $this->assertNull(\App\Models\Source::where('code', $code)->first());
+    }
+
     /** A text with copies in several libraries of one file is one work, in the first run and in a later one (step 14.807). */
     public function test_a_file_of_many_libraries_puts_one_text_under_one_work()
     {
