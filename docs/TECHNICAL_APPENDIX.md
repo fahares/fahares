@@ -20234,3 +20234,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **حریم:** متن عنصر تنها از صفحۀ مهمان فرستاده می‌شود (`data-text`). مسیر دارای `auth` یا پارامتر `token` نشانی و متن ندارد و مسیر پنل متن ندارد.
 - **سقف‌ها:** ۲٬۰۰۰ ردیف؛ موردی که ۱۸۰ روز دیده نشود پاک می‌شود.
 - **آزمون:** `PageOverflowsTest`.
+
+### گام ۱۴.۸۸۷: `suggestions:review`
+- **`App\Suggestions\ReviewDesk`:** `open()`، `show($suggestion)` و `run($reviewer, $action, $id, $input, $commit)`. `run` درخواستی می‌سازد که فرم پنل می‌فرستاد و متد همان کنترلر را صدا می‌زند (`ACTIONS`: `approve`، `reject`، `ask`، `note`، `reviewer-note`، `resolve`، `convert`، `close-converted`، `discard-derived`، `reopen`، `direct-edit`، `merge-people`). مجوز هر عمل همان مجوز مسیر پنل است.
+- **تمرین:** عمل درون تراکنشی اجرا و برگردانده می‌شود؛ `Mail` و `Notification` در تمرین ساختگی می‌شوند تا با هر درایور صف چیزی بیرون نرود. خطای اعتبارسنجی، `abort` و ناهمخوانی `revision` در `errors` می‌آید و با خطا چیزی ثبت نمی‌شود، حتی با `--commit`.
+- **خروجی:** `suggestion.before/after`، `made` (پیشنهادهای ساخته‌شده، مثلاً با `convert`) و `changes` (ردیف‌های تازۀ `audit_logs` با مقدار پیشین و تازه).
+- **قفل:** `Cache::lock('review-desk')`، یک نوشتن در هر لحظه.
+- **فرمان:** `php artisan suggestions:review list|show <id>|<action> [<id>] [--as=<user>] [--input='{…}'|-] [--commit]`. بازبین پیش‌فرض از `REVIEW_DESK_USER` (`services.review_desk.user`). کد خروج: ۰ موفق، ۱ ردشده، ۲ ورودی نادرست.
+- **نمونه:** `suggestions:review approve 3386 --input='{"applied_value":"…","revision":1,"public_note":"…"}'` و سپس همان با `--commit`. نام فیلدهای `--input` همان نام‌های فرم پنل است (`applied_value`، `pair_value`، `person_action`، `keep`، `fields[target][…]`، `role`، `role_link`، `role_name`، `note[…]`، `body`).
+- **آزمون:** `ReviewDeskActionsTest`.
