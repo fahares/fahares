@@ -41,6 +41,9 @@ class TakeSourceTextsCommand extends Command
 
     protected $description = 'Take the printed text of the copies a source cites that have none yet';
 
+    /** The source's volumes that have page texts, for byTitle(). */
+    private ?\Illuminate\Support\Collection $volumes = null;
+
     public function handle(): int
     {
         $source = Source::where('id', $this->argument('source'))->orWhere('code', $this->argument('source'))->first();
@@ -161,7 +164,7 @@ class TakeSourceTextsCommand extends Command
     }
 
     /**
-     * The one place in the entry's own volume that shows its copy's number, if the text there has at least half the
+     * The one place in the entry's own volume (or, for the Marashi library, in any volume) that shows its copy's number, if the text there has at least half the
      * words of the work's title; null when the number stands at two places, or only a misprint of it was read.
      *
      * @return array{0: SourceVolume, 1: array}|null
@@ -172,18 +175,28 @@ class TakeSourceTextsCommand extends Command
         if (! $title || ! preg_match('/\d+/', Format::digits((string) $entry->citable->shelfmark), $number)) {
             return null;
         }
+        $volumes = collect([$entry->sourceVolume]);
+        // the Marashi library's numbers run through its volumes: a number stands in one of them, whichever Fankha says
+        if ($entry->source->extractor === 'marashi') {
+            $volumes = $volumes->concat($this->volumes ??= $entry->source->volumes()->get()->filter(fn ($v) => Extractors::pages($v->id)))->unique('id');
+        }
         $places = [];
-        foreach (array_keys(Extractors::pages($entry->source_volume_id)) as $page) {
-            $found = Extractors::extract($entry, $page, null, true);
-            $head = $found ? Format::digits(strtok((string) $found['copy_text'], "\n") . "\n" . strtok((string) $found['entry_text'], "\n")) : '';
-            if ($found && preg_match('/(?<!\d)' . $number[0] . '(?!\d)/', $head)) {
-                $places[$found['shelfmark_page'] . '|' . $found['entry_number']] ??= $found;
+        foreach ($volumes as $volume) {
+            $probe = (clone $entry)->forceFill(['source_volume_id' => $volume->id])->setRelation('sourceVolume', $volume);
+            foreach (array_keys(Extractors::pages($volume->id)) as $page) {
+                $found = Extractors::extract($probe, $page, null, true);
+                // the number opens the copy's text or the entry's, or closes the copy's
+                $head = $found ? Format::digits(strtok((string) $found['copy_text'], "\n") . "\n" . strtok((string) $found['entry_text'], "\n")
+                    . "\n" . \Illuminate\Support\Str::afterLast((string) $found['copy_text'], "\n")) : '';
+                if ($found && preg_match('/(?<!\d)' . $number[0] . '(?!\d)/', $head)) {
+                    $places[$volume->id . '|' . $found['shelfmark_page'] . '|' . $found['entry_number']] ??= [$volume, $found];
+                }
             }
         }
-        $found = reset($places);
         if (count($places) !== 1) {
             return null;
         }
+        [$volume, $found] = reset($places);
         // the print runs words together, «قواعدالاحکام»: a longer word counts inside another too
         $words = ClaimShelfmarksCommand::words($found['entry_text'] . ' ' . $found['copy_text']);
         $all = implode(' ', $words);
@@ -192,7 +205,7 @@ class TakeSourceTextsCommand extends Command
             return null;
         }
 
-        return [$entry->sourceVolume, $found];
+        return [$volume, $found];
     }
 
     /**
