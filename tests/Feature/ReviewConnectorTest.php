@@ -88,7 +88,8 @@ class ReviewConnectorTest extends TestCase
         $tools = $this->postJson('/mcp/review', ['jsonrpc' => '2.0', 'id' => 1, 'method' => 'tools/list'], ['Accept' => 'application/json, text/event-stream'])
             ->assertOk()->json('result.tools');
         $this->assertEqualsCanonicalizing(
-            ['list-open-suggestions', 'show-suggestion', 'show-record', 'find-records', 'rehearse-review-action', 'commit-review-action'],
+            ['list-open-suggestions', 'show-suggestion', 'show-record', 'find-records', 'list-sources', 'read-source-pages',
+                'show-source-page-image', 'search-source-text', 'rehearse-review-action', 'commit-review-action'],
             array_column($tools, 'name'));
 
         $this->assertContains($this->suggestion->id, array_column($this->tool('list-open-suggestions')['data'], 'id'));
@@ -136,5 +137,60 @@ class ReviewConnectorTest extends TestCase
         Passport::actingAs($other, ['mcp:use'], 'api');
         $this->assertTrue($this->tool('commit-review-action', ['commit_code' => $rehearsal['commit_code']])['error']);
         $this->assertSame('pending', $this->suggestion->fresh()->status);
+    }
+
+    /** Any page of any source, cited by a record or not: its text, its scan, and where a phrase stands */
+    public function test_a_reviewer_reads_any_page_of_any_source(): void
+    {
+        Passport::actingAs($this->admin, ['mcp:use'], 'api');
+        $code = 'rc-src-' . uniqid();
+        $source = \App\Models\Source::create(['code' => $code, 'kind' => \App\Models\Source::KIND_LIBRARY_CATALOGUE, 'title' => 'فهرست اتصال داوری']);
+        $volume = \App\Models\SourceVolume::create(['source_id' => $source->id, 'volume_number' => 3, 'title' => 'جلد سوم', 'facsimile_code' => $code]);
+        \App\Models\SourcePage::create(['source_volume_id' => $volume->id, 'page' => 41, 'text' => 'صفحۀ چهل و یک']);
+        \App\Models\SourcePage::create(['source_volume_id' => $volume->id, 'page' => 42, 'text' => "سطر نخست\nنسخۀ شمارۀ ۱۲۳۴ از کتاب نمونه\nسطر پایان"]);
+        $dir = storage_path("app/public/catalogs/{$code}/v03");
+        mkdir($dir, 0777, true);
+        file_put_contents($dir . '/p0042.webp', 'RIFF-not-a-real-scan');
+
+        try {
+            $this->assertContains($code, array_column($this->tool('list-sources', ['query' => 'اتصال داوری'])['data'], 'code'));
+            $listed = $this->tool('list-sources', ['code' => $code])['data'];
+            $this->assertSame(['first' => 41, 'last' => 42, 'count' => 2], $listed['volumes'][0]['text_pages']);
+            $this->assertSame([[42, 42]], $listed['volumes'][0]['image_pages']);
+
+            $read = $this->tool('read-source-pages', ['code' => $code, 'volume' => 3, 'page' => 41, 'count' => 3])['data'];
+            $this->assertSame(['صفحۀ چهل و یک', "سطر نخست\nنسخۀ شمارۀ ۱۲۳۴ از کتاب نمونه\nسطر پایان", null], array_column($read['pages'], 'text'));
+            $this->assertSame([false, true, false], array_column($read['pages'], 'has_image'));
+
+            $found = $this->tool('search-source-text', ['code' => $code, 'query' => 'شمارۀ ۱۲۳۴'])['data']['found'];
+            $this->assertSame([3, 42], [$found[0]['volume'], $found[0]['page']]);
+            $this->assertStringContainsString('کتاب نمونه', $found[0]['around']);
+
+            $image = $this->postJson('/mcp/review', ['jsonrpc' => '2.0', 'id' => 1, 'method' => 'tools/call',
+                'params' => ['name' => 'show-source-page-image', 'arguments' => ['code' => $code, 'volume' => 3, 'page' => 42]]],
+                ['Accept' => 'application/json, text/event-stream'])->assertOk()->json('result.content');
+            $picture = collect($image)->firstWhere('type', 'image');
+            $this->assertSame('image/webp', $picture['mimeType']);
+            $this->assertSame('RIFF-not-a-real-scan', base64_decode($picture['data']));
+
+            $this->assertTrue($this->tool('show-source-page-image', ['code' => $code, 'volume' => 3, 'page' => 41])['error']);
+            $this->assertTrue($this->tool('read-source-pages', ['code' => 'no-such-source', 'volume' => 1, 'page' => 1])['error']);
+        } finally {
+            \Illuminate\Support\Facades\File::deleteDirectory(storage_path("app/public/catalogs/{$code}"));
+        }
+    }
+
+    public function test_a_record_names_the_pages_that_describe_it(): void
+    {
+        Passport::actingAs($this->admin, ['mcp:use'], 'api');
+        $source = \App\Models\Source::create(['code' => 'rc-cite-' . uniqid(), 'kind' => \App\Models\Source::KIND_UNION_CATALOGUE, 'title' => 'فهرستگان اتصال']);
+        \App\Models\SourceEntry::create(['citable_type' => Work::class, 'citable_id' => $this->work->id, 'source_id' => $source->id,
+            'volume_number' => 5, 'page_start' => 204, 'page_end' => 205, 'role' => 'primary', 'origin' => 'test']);
+
+        $citations = $this->tool('show-record', ['type' => 'work', 'id' => $this->work->id])['data']['citations'];
+
+        // beside the Fankha entry every work is given
+        $own = collect($citations)->firstWhere('source', $source->code);
+        $this->assertSame([5, 204, 205], [$own['volume'], $own['page_start'], $own['page_end']]);
     }
 }
