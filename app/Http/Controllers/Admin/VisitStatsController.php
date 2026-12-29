@@ -283,6 +283,7 @@ class VisitStatsController extends Controller
                 ->union($report->breakdown('_locale')->mapWithKeys(fn ($n, $code) => ['زبان: ' . config("locales.supported.$code.name", $code) => $n])))],
             'مرورگر و سیستم‌عامل' => [['مورد', 'بازدید'], $pairs($report->facts('browser')->union($report->facts('os')))],
             'مسیرها' => [['از', 'به', 'بار'], $steps],
+            'ساعت دستگاه' => [['کشور ساعت دستگاه', 'کشور IP', 'بازدید'], $report->clocks()->map(fn ($row) => [self::country($row->clock), self::country($row->country), $row->views])->all()],
             'ساعت‌ها' => [['روز هفته', ...range(0, 23)], $hours],
         ];
 
@@ -435,7 +436,15 @@ class VisitStatsController extends Controller
         [$mapped, $unmapped] = $countries->partition(fn ($n, $code) => WorldMap::has((string) $code));
         $unknown = (int) ($countries[''] ?? 0);
 
+        // Views from abroad by their address, and those of them whose device keeps Iran's time: most likely a VPN
+        $clocks = $report->clocks();
+        $abroad = $clocks->filter(fn ($row) => $row->country !== '' && $row->country !== 'IR');
+        $iranian = $abroad->where('clock', 'IR');
+
         return [
+            'clocks' => ['known' => $clocks->sum('views'), 'abroad' => $abroad->sum('views'), 'iranian' => $iranian->sum('views'),
+                'byAddress' => $clocks->where('country', 'IR')->sum('views'), 'byClock' => $clocks->where('clock', 'IR')->sum('views')],
+            'vpnBars' => $this->bars($iranian->mapWithKeys(fn ($row) => [self::country($row->country) => $row->views])->all(), $iranian->sum('views'), 8),
             'mapViews' => $mapped->map(fn ($n, $code) => ['label' => self::country((string) $code), 'n' => (int) $n])->all(),
             'mapNote' => implode(' ', array_filter([
                 $unknown ? Fa::num($unknown) . ' بازدید کشور نامعلوم دارند.' : null,

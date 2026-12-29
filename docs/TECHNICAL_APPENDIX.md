@@ -20213,3 +20213,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **داده:** `ne_50m_admin_0_countries.geojson` از Natural Earth 5.1.2 (مالکیت عمومی، ۳ مگابایت، sha256 ‏`3e458fc0…`). `scripts/dev/world-map` آن را به `resources/data/world-map.json` (۱۴۳ کیلوبایت، فشرده ۵۴) بدل می‌کند: مسیر SVG هر کشور با کد ISO، تصویر Equal Earth، ساده‌سازی Douglas–Peucker، بی جنوبگان. سرزمین‌های بی کد (سومالی‌لند، قبرس شمالی) رنگ خنثا دارند.
 - **نمایش:** `<x-admin.visits.map>` یک SVG بی جاوااسکریپت می‌سازد؛ پله‌ها در `WorldMap::STEPS`.
 - **نامعلوم‌ها:** `page_view_daily` پیش از ۱۹ دسامبر ۲۰۲۶ ردیف کامل `_country` ندارد. `breakdown('_country')` تفاوت با کل را به `''` می‌افزاید.
+
+### گام ۱۴.۸۸۰: `page_views.zone`
+- **ثبت:** فیلد `z` در beacon از `Intl.DateTimeFormat().resolvedOptions().timeZone`؛ `PageViews::zoneCountry()` با `IntlTimeZone::getRegion` کشور آن را می‌دهد (نام‌های کهنه مثل `Asia/Calcutta` هم)، و نامی که ICU نشناسد ثبت نمی‌شود. `UTC` کشور ندارد.
+- **مهاجرت:** یک ستون `varchar(40)` تهی‌پذیر؛ روی نسخۀ محلی تولید با ۲۵۷ هزار ردیف ۰٫۳ ثانیه.
+- **گزارش:** `VisitReport::clocks()`: کشور ساعت، کشور IP و شمار بازدید.

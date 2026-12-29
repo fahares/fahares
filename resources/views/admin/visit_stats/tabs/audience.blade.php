@@ -17,6 +17,15 @@
         <x-admin.visits.bars title="دستگاه" :bars="$deviceBars" />
         <x-admin.visits.bars title="عضو و مهمان" :bars="$memberBars" />
         @if($localeBars)<x-admin.visits.bars title="زبان صفحه" :bars="$localeBars" />@endif
+        <x-admin.visits.bars title="ساعت ایران با IP خارجی" :bars="$vpnBars"
+            :empty="$clocks['known'] ? 'در این بازه بازدیدی با IP خارجی و ساعت ایران نیست.' : $later">
+            @if($clocks['abroad'])
+                <p class="text-ink">از {{ Fa::num($clocks['abroad']) }} بازدید با IP خارجی، <b>{{ Fa::digits((int) round(100 * $clocks['iranian'] / $clocks['abroad'])) }}٪</b> از دستگاهی با ساعت ایران بوده است (به احتمال زیاد با VPN).</p>
+            @endif
+            @if($clocks['known'])
+                <p class="text-[11px] text-muted" data-visit-clocks>بازدید ایران از روی IP: {{ Fa::num($clocks['byAddress']) }}، از روی ساعت دستگاه: {{ Fa::num($clocks['byClock']) }}؛ از {{ Fa::num($clocks['known']) }} بازدیدی که ساعت دستگاهشان ثبت شده است. ساعت دستگاه تنظیم کاربر است و گاهی با جای او نمی‌خواند؛ نقشه و فهرست کشورها فقط بر پایۀ IP است.</p>
+            @endif
+        </x-admin.visits.bars>
         <x-ui.card class="space-y-2">
             <h2 class="rubric text-base">خوانندۀ تازه و بازگشتی</h2>
             @if($readers['all'])
