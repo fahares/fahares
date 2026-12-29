@@ -186,6 +186,16 @@ class ImportUnionCatalogueTest extends TestCase
         $this->assertSame($after, $this->totals());
     }
 
+    public function test_the_counts_of_a_run_that_broke_off_are_put_right(): void
+    {
+        $this->run_();
+        $library = $this->copy('2.5')->libraryRecord;
+        $count = $library->manuscripts_count;
+        $library->update(['manuscripts_count' => 0]);
+        $this->assertStringContainsString('counted and indexed: 3 works, 7 copies', $this->run_(['--reindex' => true]));
+        $this->assertSame([6, 6], [$count, $library->fresh()->manuscripts_count]);
+    }
+
     public function test_undo_takes_back_all_it_made_and_nothing_else(): void
     {
         $before = $this->totals();

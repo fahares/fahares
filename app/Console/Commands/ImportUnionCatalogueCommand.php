@@ -59,6 +59,7 @@ class ImportUnionCatalogueCommand extends Command
         {--limit=0 : Only the first works of each volume}
         {--dry-run : Report what would be made, without saving}
         {--no-index : Leave the search index alone}
+        {--reindex : Only the counts and the search index of all it has made, after a run that broke off}
         {--undo : Take back what this command made}';
 
     protected $description = 'Make the works and copies of a union catalogue (معجم المخطوطات العراقیة)';
@@ -120,6 +121,9 @@ class ImportUnionCatalogueCommand extends Command
     private function import(string $dir): int
     {
         $dry = (bool) $this->option('dry-run');
+        if ($this->option('reindex')) {
+            return $this->reindex();
+        }
         $volumes = $this->volumes($dir);
         if (! $volumes) {
             $this->error('No data for these volumes.');
@@ -148,12 +152,38 @@ class ImportUnionCatalogueCommand extends Command
                 }
             }
             $this->batch($number, $batch, $dry);
-            $dry || $this->settle();
+            $dry || $this->again(fn () => $this->settle());
             $c = fn (string $k) => $this->counts[$k] ?? 0;
             $this->info(sprintf('volume %d: %d works made, %d matched (%d guesses), %d unchanged; %d copies made, %d added to older copies, %d unchanged%s',
                 $number, $c('work_made'), $c('work_matched'), $c('work_guess'), $c('work_unchanged'), $c('copy_made'), $c('copy_added'), $c('copy_unchanged'), $dry ? ' (dry run)' : ''));
         }
         $dry || $this->forget();
+
+        return self::SUCCESS;
+    }
+
+    /** A run that broke off left its last volume uncounted and out of the search index, and the next passes over it. */
+    private function reindex(): int
+    {
+        if (! $this->source) {
+            $this->info('Nothing to index: the source is not on the site.');
+
+            return self::SUCCESS;
+        }
+        foreach (['works' => Work::class, 'copies' => Manuscript::class] as $kind => $class) {
+            $this->touched[$kind] = array_fill_keys(DB::table('source_entries')->where('source_id', $this->source->id)->where('citable_type', $class)->distinct()->pluck('citable_id')->all(), true);
+        }
+        foreach (array_chunk(array_keys($this->touched['works']), 1000) as $chunk) {
+            $this->touched['people'] += array_fill_keys(DB::table('work_people')->whereIn('work_id', $chunk)->distinct()->pluck('person_id')->all(), true);
+        }
+        $this->libraries = Library::where('country', $this->spec['country'])->get()->all();
+        foreach (['subjects', 'languages'] as $table) {
+            $this->terms[$table] = array_fill_keys(DB::table($table)->pluck('id')->all(), true);
+        }
+        $n = [count($this->touched['works']), count($this->touched['copies'])];
+        $this->settle();
+        $this->forget();
+        $this->info(sprintf('counted%s: %d works, %d copies', $this->option('no-index') ? '' : ' and indexed', ...$n));
 
         return self::SUCCESS;
     }

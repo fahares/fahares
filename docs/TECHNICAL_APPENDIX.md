@@ -20340,3 +20340,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرای پروداکشن (۸ دی ۱۴۰۵):** پشتیبان `backups/step13/step14.893-marashi-before-20261229-1858.jsonl.gz` (۲۶٬۱۹۹ مدخل؛ منبع پیش‌تر صفحه و متن نداشت). ۵٬۹۹۲ متن، md5 همه یکی با `fahares_prod`؛ اجرای دوم ۰؛ `fahares:reviewed-drift` پاک.
 - **آزمون:** `MarashiCatalogueTest`.
 
+### گام ۱۴.۸۹۵: `catalogs:import-union`، ورود معجم المخطوطات العراقية
+- **داده:** `../fahares-sources/iraq/import/`: `source.json`، `libraries.json` و `NN.jsonl.gz` (هر سطر یک اثر با نسخه‌هایش)، ساختۀ `tools/build_import.py`. حدود ۹ مگابایت است و در گیت نیست؛ برای اجرا به ظرف برنامه فرستاده می‌شود. تطبیق مؤلفان: `tools/authors_all.py` ← `import/authors.tsv`.
+- **اجرا:** `catalogs:import-union <dir> [--volumes=1-8] [--limit=N] [--dry-run] [--no-index] [--undo]`. همۀ slugها پیش از نوشتن سنجیده می‌شود؛ نبود یک اثر اجرا را نگه می‌دارد. هر ۲۰ اثر یک تراکنش است و اجرای نیمه‌کاره را اجرای دوباره ادامه می‌دهد. نمایه پس از هر جلد یک‌جا تازه می‌شود.
+- **کلید نسخه:** `metadata.union = {source, key}`، نه کتابخانه و شماره: در یک کتابخانه یک شماره گاه از چند نسخه است. نسخه‌ای که کتابخانه از فهرستی دیگر با همان شماره و اثر دارد دوباره ساخته نمی‌شود، مدخل می‌گیرد و `union.added` دارد.
+- **مدخل‌ها:** پیوند مطمئن و اثر تازه `origin=catalogue, status=verified`؛ پیوند احتمالی `origin=match, status=unverified, match_method=union_work`. اثر موجود جز مدخل و شمار نسخه تغییری نمی‌کند.
+- **`catalog_id => null`:** رکوردی که بی این کلید ساخته شود از فنخا شمرده می‌شود (`RecordEntries::take`) و یک مدخل فنخا می‌گیرد.
+- **`collection_key`:** مقدار `''` یعنی «در هیچ جلدی نیست» و «18/24» کلید جلدِ شمارۀ سه‌جزئی «18/24/9» است. `Manuscript::resolvedCollectionKey` هر دو را نگه می‌دارد. فهرست ۱۸ کتابخانۀ قفسه‌دار در `import/cased.txt` است (`tools/twopart.py`).
+- **نسخۀ مادر:** `metadata.original_note` در نبود متن فنخا در `original_note` خوانده می‌شود. «مصدر التصویر: النسخة السابقة نفسها» رابطۀ `facsimile_of` با `source = catalogue` می‌سازد.
+- **کد مشترک:** `Collections::later()` هم‌گام‌سازی مجموعه‌های چند نسخه را یک‌جا می‌کند. `RecordEntries::take` برای رکورد تازۀ بی‌ارجاع دیگر `delete` نمی‌زند: قفل بازه‌ای آن هر نویسندۀ دیگر `source_entries` را تا پایان تراکنش نگه می‌داشت. `RecordCreator::recountTerms` تنها جای شمارش موضوع‌هاست و موضوع مادر را هم با زیرشاخه‌ها می‌شمارد.
+- **پس گرفتن:** نسخه‌ها با `RecordRemover`، سپس اثرهای ساخته‌شدۀ بی‌نسخه، کتابخانه‌های تهی و منبع. نسخه‌ای که کاربری در آن ویرایش کرده می‌ماند و نامش در گزارش می‌آید.
+- **سنجش:** @@CHECK@@
+- **آزمون:** `ImportUnionCatalogueTest`.
