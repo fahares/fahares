@@ -582,6 +582,13 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
         Route::get('/mail-template', [AdminMailTemplateController::class, 'index'])->name('mail.index');
         Route::put('/mail-template', [AdminMailTemplateController::class, 'update'])->name('mail.update');
         Route::get('/mail-template/preview', [AdminMailTemplateController::class, 'preview'])->name('mail.preview');
+        Route::get('/mail-template/emails', [AdminMailTemplateController::class, 'emails'])->name('mail.emails.index');
+        Route::prefix('/mail-template/emails/{email}')->where(['email' => '[a-z_.]+'])->name('mail.emails.')->group(function () {
+            Route::get('/', [AdminMailTemplateController::class, 'email'])->name('show');
+            Route::put('/', [AdminMailTemplateController::class, 'updateEmail'])->name('update');
+            Route::match(['get', 'put'], '/preview', [AdminMailTemplateController::class, 'previewEmail'])->name('preview');
+            Route::post('/test', [AdminMailTemplateController::class, 'testEmail'])->middleware('throttle:10,10')->name('test');
+        });
         Route::get('/home-page', [AdminHomePageController::class, 'index'])->name('home.index');
         Route::put('/home-page/settings', [AdminHomePageController::class, 'updateSettings'])->name('home.settings');
         Route::post('/home-page/items', [AdminHomePageController::class, 'storeItem'])->name('home.items.store');
