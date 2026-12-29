@@ -124,6 +124,79 @@ class ReviewDeskActionsTest extends TestCase
         $this->assertContains('شخص تکراری', (array) $kept->fresh()->aliases);
     }
 
+    /**
+     * Scout writes to the index at once, inside the transaction: a rehearsal, and a refused run, must not reach it,
+     * and a committed one reaches it only with what the database now holds.
+     */
+    public function test_the_search_index_hears_only_of_what_was_committed(): void
+    {
+        $spy = new class extends \Laravel\Scout\Engines\NullEngine
+        {
+            public array $updated = [];
+
+            public array $deleted = [];
+
+            public function update($models)
+            {
+                foreach ($models as $model) {
+                    $this->updated[] = class_basename($model) . '#' . $model->getKey();
+                }
+            }
+
+            public function delete($models)
+            {
+                foreach ($models as $model) {
+                    $this->deleted[] = class_basename($model) . '#' . $model->getKey();
+                }
+            }
+        };
+        app(\Laravel\Scout\EngineManager::class)->extend('spy', fn () => $spy);
+        app(\Laravel\Scout\EngineManager::class)->forgetEngines();
+        config(['scout.driver' => 'spy']);
+
+        $suggestion = $this->titleSuggestion();
+        $kept = Person::create(['name' => 'شخص ماندنی', 'normalized_name' => 'شخص ماندنی', 'slug' => 'rd-p-' . uniqid()]);
+        $twin = Person::create(['name' => 'شخص تکراری', 'normalized_name' => 'شخص تکراری', 'slug' => 'rd-p-' . uniqid()]);
+        $merge = ['source_id' => $twin->id, 'target_id' => $kept->id, 'compared' => $twin->id . '-' . $kept->id, 'fields' => ['name' => 'alias']];
+        $spy->updated = $spy->deleted = [];
+        $desk = app(ReviewDesk::class);
+
+        $rehearsal = $desk->run($this->admin, 'approve', $suggestion->id, ['applied_value' => 'اثر میز داوری نو'], false);
+        $this->assertTrue($rehearsal['ok']);
+        $this->assertGreaterThan(0, $rehearsal['index']);
+        $this->assertTrue($desk->run($this->admin, 'merge-people', null, $merge, false)['ok']);
+        // refused: the submitter's edit came in between
+        $this->assertFalse($desk->run($this->admin, 'approve', $suggestion->id, ['applied_value' => 'اثر میز داوری نو', 'revision' => 5], true)['ok']);
+        $this->assertSame([[], []], [$spy->updated, $spy->deleted]);
+        $this->assertSame('spy', config('scout.driver'));
+
+        $this->assertTrue($desk->run($this->admin, 'approve', $suggestion->id, ['applied_value' => 'اثر میز داوری نو'], true)['committed']);
+        $this->assertContains('Work#' . $this->work->id, $spy->updated);
+
+        $this->assertTrue($desk->run($this->admin, 'merge-people', null, $merge, true)['committed']);
+        $this->assertContains('Person#' . $twin->id, $spy->deleted);
+        $this->assertNotContains('Person#' . $twin->id, $spy->updated);
+    }
+
+    public function test_a_rehearsed_rejection_keeps_the_notes_uploaded_file_and_the_letters_go_out_again_after_it(): void
+    {
+        // a real disk of this test's own: the run's stand-in must not be the one the file is on
+        config(['filesystems.disks.public.root' => sys_get_temp_dir() . '/' . uniqid('rd-disk-')]);
+        \Illuminate\Support\Facades\Storage::forgetDisk('public');
+        $path = 'notes/' . uniqid('rd-') . '.txt';
+        \Illuminate\Support\Facades\Storage::disk('public')->put($path, 'x');
+        $root = \Illuminate\Support\Facades\Storage::disk('public')->path('');
+        $note = FieldSuggestion::create(['suggestable_type' => Work::class, 'suggestable_id' => $this->work->id, 'kind' => 'note',
+            'field_name' => 'edition', 'suggested_value' => 'چاپ', 'payload' => ['title' => 'چاپ', 'files' => [$path]],
+            'user_id' => $this->researcher->id, 'guest_name' => 'پژوهشگر', 'status' => 'pending']);
+        $mailer = \Illuminate\Support\Facades\Mail::getFacadeRoot();
+
+        $this->assertTrue(app(ReviewDesk::class)->run($this->admin, 'reject', $note->id, [], false)['ok']);
+
+        $this->assertFileExists($root . $path);
+        $this->assertSame($mailer, \Illuminate\Support\Facades\Mail::getFacadeRoot());
+    }
+
     public function test_a_user_without_the_permission_and_an_unknown_action_are_refused(): void
     {
         $suggestion = $this->titleSuggestion();

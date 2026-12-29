@@ -18,8 +18,10 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
+use Laravel\Scout\EngineManager;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Throwable;
 
@@ -59,7 +61,7 @@ class ReviewDesk
      * Carries out one action as the reviewer, or rehearses it.
      *
      * @param  array<string, mixed>  $input  what the panel's form would post
-     * @return array{ok: bool, committed: bool, action: string, messages: string[], errors: string[], suggestion: ?array, made: array, changes: array}
+     * @return array{ok: bool, committed: bool, action: string, messages: string[], errors: string[], suggestion: ?array, made: array, changes: array, index?: int}
      */
     public function run(User $reviewer, string $action, ?int $suggestionId, array $input, bool $commit): array
     {
@@ -85,10 +87,22 @@ class ReviewDesk
         $result = ['ok' => false, 'committed' => false, 'action' => $action, 'messages' => [], 'errors' => [],
             'suggestion' => null, 'made' => [], 'changes' => []];
 
+        // What an action does outside the database is held back until the transaction's fate is known: the search
+        // index (Scout writes at once, inside the transaction), and in a rehearsal the letters and the uploaded files too
+        $held = new HeldIndexEngine;
+        $scoutDriver = config('scout.driver');
+        // the manager keeps the engine it made: forget it, or a second run of this process would write to the first run's
+        app(EngineManager::class)->forgetEngines();
+        app(EngineManager::class)->extend('review-held', fn () => $held);
+        config(['scout.driver' => 'review-held']);
+        $mailer = Mail::getFacadeRoot();
+        $notifier = Notification::getFacadeRoot();
         if (! $commit) {
             // nothing of a rehearsal leaves the server, whatever the queue's driver is
             Mail::fake();
             Notification::fake();
+            // a rejected note's uploads are deleted by the action: in a rehearsal from a stand-in disk
+            Storage::fake('public');
         }
         $previousUser = Auth::user();
         $previousRequest = app('request');
@@ -124,13 +138,26 @@ class ReviewDesk
             } else {
                 DB::rollBack();
             }
+            $result['index'] = $held->count();
         } catch (Throwable $e) {
             DB::rollBack();
             throw $e;
         } finally {
+            config(['scout.driver' => $scoutDriver]);
+            app(EngineManager::class)->forgetEngines();
+            if (! $commit) {
+                Mail::swap($mailer);
+                Notification::swap($notifier);
+                Storage::forgetDisk('public');
+            }
             $lock->release();
             app()->instance('request', $previousRequest);
             $previousUser ? Auth::setUser($previousUser) : Auth::forgetUser();
+        }
+
+        // only now, with the change in the database, does the index hear of it
+        if ($result['committed']) {
+            $held->release();
         }
 
         return $result;
