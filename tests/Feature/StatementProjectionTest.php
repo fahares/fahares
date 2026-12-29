@@ -237,4 +237,35 @@ class StatementProjectionTest extends TestCase
         $this->assertSame([$zayd->id], DB::table('manuscript_people')->where('manuscript_id', $copy->id)->where('role', 'scribe')->pluck('person_id')->all());
         $this->assertNotNull($first->fresh());
     }
+
+    public function test_with_the_scribe_live_the_record_reader_does_not_read_the_models_own_columns_back(): void
+    {
+        $zayd = $this->person('زید بن علی');
+        $copy = $this->copy(['scribe_name' => 'عمرو']);
+        $this->entry($copy, primary: true);
+        $fill = new \App\Statements\Readers\RecordFill();
+        $this->assertSame(1, $fill->scribes([$copy->id])['added']);
+        // an attestation read from the record follows its entry
+        $record = Attestation::query()->standing()->where('method', 'record')->sole();
+        $second = $this->says($this->entry($copy), 'زید بن علی', $zayd);
+        $entity = Entity::for($copy);
+        (new \App\Statements\Refresh())->entity($entity);
+
+        config(['statements.live' => ['scribe']]);
+        $this->gateway->judge(\App\Models\Statement::query()->findOrFail($second->fresh()->statement_id), \App\Models\Judgement::ACCEPT, null);
+        (new \App\Statements\Refresh())->entity($entity->fresh());
+        $this->assertSame($zayd->id, $copy->fresh()->scribe_id);
+
+        // the nightly reader finds the column changed; the record's entry still said «عمرو»
+        $tally = $fill->scribes([$copy->id]);
+        $this->assertSame([0, 0, 1], [$tally['added'], $tally['retracted'], $tally['echoed']]);
+        $this->assertNull($record->fresh()->retracted_at);
+        $this->assertSame(1, Attestation::query()->standing()->where('method', 'record')->count());
+
+        // columns written by other code differ from the statements, and are read as before
+        DB::table('manuscripts')->where('id', $copy->id)->update(['scribe_id' => null, 'scribe_name' => 'بکر']);
+        DB::table('manuscript_people')->where('manuscript_id', $copy->id)->delete();
+        $tally = $fill->scribes([$copy->id]);
+        $this->assertSame([1, 1, 0], [$tally['added'], $tally['retracted'], $tally['echoed']]);
+    }
 }

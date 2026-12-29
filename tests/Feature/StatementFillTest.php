@@ -56,7 +56,7 @@ class StatementFillTest extends TestCase
 
     private function fill(array $ids, bool $dry = false): array
     {
-        return array_diff_key((new RecordFill())->scribes($ids, $dry), ['refused' => 0]);
+        return array_diff_key((new RecordFill())->scribes($ids, $dry), ['refused' => 0, 'echoed' => 0]);
     }
 
     private function written(): array
