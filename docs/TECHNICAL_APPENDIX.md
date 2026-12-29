@@ -20352,3 +20352,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **بی متن می‌ماند (۸):** 12807/6 (چاپ به غلط «۱۲۸۰۶/۶»)؛ 14789/2 تا /4 (در چاپ جزو مدخل 14789)؛ 15309 و 15668/1 (شمارۀ ج ۳۹ که متن ندارد)؛ 11429 و 2437/3 (شماره در این هفت جلد نیست).
 - **دستورهای پروداکشن:** `fahares:rebuild-copies --file=database/data/marashi_shelfmarks.json --apply` (۲۹)؛ `sources:take-texts catalogue-4c7c0fc2e037 --by-title` (۴۷)؛ `sources:retext --changed --source=catalogue-4c7c0fc2e037` (۱)؛ همان با `--entry=667326 --entry=472222 --entry=714813` (۳).
 - **آزمون:** `MarashiCatalogueTest`.
+
+### گام ۱۴.۹۰۳: `download_clicks`
+- **ثبت:** پیوندها `data-download` دارند؛ `page-view.js` با کلیک (دکمۀ چپ و میانی) برچسب بازدید صفحه و `f=<مورد>` را به `/visits/beacon` می‌فرستد. `PageViews::recordBeacon` آن را به `DownloadClicks::record` می‌دهد. مهلت مانند `leave` است (`LEAVE_LIFETIME`) و فقط برچسب صفحۀ `open-data` پذیرفته می‌شود.
+- **جدول:** `day`، `item`، `release`، `nonce` (همان `page_views.nonce`)، `visitor`، `reader`، `country`؛ یکتا روی `nonce` و `item`. مستقیم در پایگاه نوشته می‌شود، چون کم‌شمار است.
+- **شمار افراد:** `COUNT(DISTINCT COALESCE(reader, visitor))`، تنها برای پرونده‌ها.
+- **آزمون:** `VisitStatsTest::test_a_click_on_a_download_of_the_open_data_is_counted_once_an_opening`.
