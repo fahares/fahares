@@ -192,7 +192,10 @@ class StatementProjectionTest extends TestCase
         $amr = $this->person('عمرو');
         $copy = $this->copy(['scribe_id' => $zayd->id, 'scribe_name' => 'زید بن علی', 'is_bika' => false]);
         DB::table('manuscript_people')->where('manuscript_id', $copy->id)->where('person_id', $zayd->id)->update(['note' => 'نیمۀ نخست']);
-        $entry = $this->entry($copy, primary: true);
+        // the record's own columns are read as its first entry's saying; the library's own catalogue names two
+        $this->entry($copy, primary: true);
+        (new \App\Statements\Readers\RecordFill())->scribes([$copy->id]);
+        $entry = $this->entry($copy);
         $this->says($entry, 'زید بن علی', $zayd, 1, ['raw_text' => 'زید بن علی و عمرو']);
         $this->says($entry, 'عمرو', $amr, 2, ['raw_text' => 'زید بن علی و عمرو']);
         $entity = Entity::for($copy);
