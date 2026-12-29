@@ -244,6 +244,7 @@ class ReviewDesk
                     ->get(['id', 'person_id', 'name', 'role'])->map(fn ($row) => (array) $row)->all(),
                 'relations' => DB::table('work_relations')->where('work_id', $record->id)->orWhere('related_work_id', $record->id)
                     ->get(['id', 'work_id', 'related_work_id', 'type', 'note'])->map(fn ($row) => (array) $row)->all(),
+                'citations' => self::citations($record),
                 'copies_count' => $record->manuscripts()->count(),
                 'copies' => $record->manuscripts()->orderBy('id')->limit($copies)->get()->map(fn (Manuscript $copy) => self::copy($copy))->all(),
             ];
@@ -277,7 +278,23 @@ class ReviewDesk
             'incipit' => $copy->incipit_text,
             'explicit' => $copy->explicit_text,
             'catalogue_text' => $copy->fankhaText(),
+            'citations' => self::citations($copy),
         ];
+    }
+
+    /**
+     * Where the sources describe a work or a copy: the source's code with the volume and pages, as the page tools take them.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private static function citations(Model $record): array
+    {
+        return DB::table('source_entries')->join('sources', 'sources.id', '=', 'source_entries.source_id')
+            ->where('citable_type', $record::class)->where('citable_id', $record->id)
+            ->orderByDesc('is_primary')->orderBy('source_entries.id')->limit(30)
+            ->get(['sources.code as source', 'sources.short_name', 'source_entries.volume_number as volume', 'page_start', 'page_end',
+                'entry_number', 'citation_text', 'text_volume_number', 'text_page'])
+            ->map(fn ($row) => array_filter((array) $row, fn ($value) => $value !== null && $value !== ''))->all();
     }
 
     private static function recordLine(?Model $record): ?string
