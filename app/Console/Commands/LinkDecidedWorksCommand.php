@@ -18,7 +18,8 @@ use Illuminate\Support\Facades\DB;
  * link_source «model», and where the two works have no relation yet, one is made in work_relations with source
  * «model». A pair related the other way round is left. The ties and relations of source «model» are made again on
  * every run and the ones no longer given taken away, as works:link-related does its own; run that command first, so
- * that the pairs it finds are its own.
+ * that the pairs it finds are its own. The file holds the decisions of every round: a run that would take some away
+ * stops before any write unless --take-back says it is meant (step 14.913).
  *
  * With --proposals, the «match» of confidence «medium» go to the panel's «پیوند آثار مرتبط» (step 14.274): the row
  * gets the work as a candidate, link_source «review» and link_status «proposed», and the page does not tie it until a
@@ -34,6 +35,7 @@ class LinkDecidedWorksCommand extends Command
         {file : The decisions file}
         {--dry-run : Read and count without saving}
         {--proposals : Also queue the matches of confidence medium for review in the panel}
+        {--take-back : Also remove the ties and relations of earlier runs the file does not give; without it such a run stops}
         {--no-index : Do not index the changed works again}';
 
     protected $description = 'Write the related works a decisions file ties to their works (work_text_relations, work_relations)';
@@ -137,10 +139,15 @@ class LinkDecidedWorksCommand extends Command
         if ($this->option('proposals')) {
             $this->info(sprintf('%d matches of confidence medium: %d proposals to add', count($medium), count($proposals)));
         }
+        $refused = ($removeTies->isNotEmpty() || $remove->isNotEmpty()) && ! $this->option('take-back');
+        if ($refused) {
+            $this->error("Stopped, nothing written: {$removeTies->count()} entries and {$remove->count()} relations of earlier runs are not in the file. Give the file of every round, or --take-back if they are to go.");
+        }
         if ($this->option('dry-run')) {
             $this->warn('Dry run: nothing is saved.');
-
-            return self::SUCCESS;
+        }
+        if ($refused || $this->option('dry-run')) {
+            return $refused ? self::FAILURE : self::SUCCESS;
         }
 
         $now = now();

@@ -20430,3 +20430,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **شمارۀ حفظ:** «(ویژه موضوع) عام مجموعه، رسالة رقم: N». `work` شمارۀ مدخلی است که عنوان دارد.
 - **گزارش:** `entries/report.json`؛ هر چه خوانده نشد آنجاست (۱۰ برچسب ناشناخته در متن مدخل‌ها، هیچ شمارۀ جاافتاده).
 - **آزمون:** `tests/test_azhar_cases.py` در `fahares-corpus`.
+
+### گام ۱۴.۹۱۳: `--take-back` در `catalogs:enrich-copies` و `works:link-decisions`
+- **`catalogs:enrich-copies`:** پیش از نخستین نوشتن، نسخه‌هایی که `metadata.enriched.catalogue` آن‌ها از فهرست‌های فایل‌هاست ولی هیچ سطری نامشان را نمی‌برد شمرده می‌شود (`unnamed()`، `loss()`). خروجی: «would be taken back: N copies the files do not name, with N notes and N fields (…)». بی `--take-back` فرمان با کد ۱ تمام می‌شود و چیزی نمی‌نویسد؛ `--dry-run` هم همان خروجی و کد را دارد.
+- **`--undo`:** پیش از این نسخه‌های بی‌سطر را هم پس می‌گرفت؛ اکنون آن‌ها را «left alone» می‌شمارد و فقط با `--take-back` پس می‌گیرد.
+- **فهرست‌ها:** vHMML، Fihrist و پرینستون همه از همین مسیر می‌گذرند. vHMML و Fihrist یک فایل کامل دارند و خطرشان تنها فایل ساخته‌شدۀ ناقص است؛ حفاظ آن را هم می‌گیرد.
+- **`works:link-decisions`:** همۀ سطرها و رابطه‌های `model` را از نو می‌سنجد، پس فایل بی دورهای پیشین آن‌ها را برمی‌داشت. اکنون می‌ایستد، مگر با `--take-back`.
+- **بی خطر، با خواندن کد:** `catalogs:import-copies --undo` فقط شماره‌های خود فایل را می‌بیند (`ids` از `shelfmarks`). `fahares:import-copy-notes`، `ImportFrontPages`، `RebuildCopies`، `SetCatalogueVolumes`، `ImportVolumeParts` و فرمان‌های `Fix…` فقط رکوردهای نام‌برده در فایل یا پشتیبان خود را عوض می‌کنند. `TieItemsByTitle`، `TieLivesToPeople`، `SyncOtherCitations` و `ProposeLifePeriods` از خود پایگاه داده حساب می‌شوند، نه از فایل.
+- **آزمون:** `EnrichCatalogueCopiesTest::test_a_run_with_one_of_a_catalogue_s_files_stops_before_taking_back_the_others` و `LinkDecidedWorksTest`.

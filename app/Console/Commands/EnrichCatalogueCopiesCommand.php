@@ -24,6 +24,11 @@ use Illuminate\Support\Facades\DB;
  * shelfmark, and only when it holds that very record of the catalogue (metadata.vhmml, metadata.fihrist, metadata.princeton). An editor's
  * note is never touched. Running again rewrites the command's own notes of a copy only where the file's differ.
  *
+ * A catalogue may come in several files (Princeton's languages), and all of them are given together. A copy enriched
+ * from the catalogue that no line names would lose what the command gave it, so such a run stops before any write and
+ * says how much that is; --take-back lets it go on (step 14.913: the Arabic file alone took back the Persian texts'
+ * 6,045 notes). --undo takes back the copies of the files, and those no line names only with --take-back too.
+ *
  * The rows are written without the models' hooks; the collections of the copies changed have their readings made again,
  * and the copies' search documents are sent as a partial update of the fields that changed (as
  * fahares:index-note-types).
@@ -34,6 +39,7 @@ class EnrichCatalogueCopiesCommand extends Command
         {file* : The gzipped JSON lines files}
         {--dry-run : Count what would change, without writing}
         {--undo : Take back this command\'s notes and columns from the copies of the files}
+        {--take-back : Also take them back from the catalogue\'s copies no line of the files names; without it such a run stops}
         {--chunk=500 : Copies per batch}
         {--sleep=1 : Seconds to rest after each batch sent to the search index}';
 
@@ -53,14 +59,11 @@ class EnrichCatalogueCopiesCommand extends Command
     /** @var list<int> */
     private array $touched = [];
 
-    /** @var array<int, true> the copies a line of the files names */
-    private array $seen = [];
-
     public function handle(): int
     {
         $dry = (bool) $this->option('dry-run');
         // one instance of the command serves every call of a process (the tests')
-        [$this->touched, $this->seen] = [[], []];
+        $this->touched = [];
         $lines = [];
         foreach ($this->argument('file') as $file) {
             $path = is_file($file) ? $file : base_path($file);
@@ -71,8 +74,19 @@ class EnrichCatalogueCopiesCommand extends Command
             $lines = array_merge($lines, $read);
         }
         $this->counts = ['copies' => 0, 'unchanged' => 0, 'notes' => 0, 'skipped: no such library' => 0, 'skipped: no such copy' => 0,
-            'skipped: two copies of the shelfmark' => 0, 'skipped: another record' => 0, 'taken back: no line now' => 0]
+            'skipped: two copies of the shelfmark' => 0, 'skipped: another record' => 0]
             + array_fill_keys(array_keys(self::FIELDS), 0) + ['images' => 0];
+
+        $left = $this->unnamed($lines);
+        if ($left) {
+            $this->line($this->loss($left));
+            if (! $this->option('take-back') && ! $this->option('undo')) {
+                $this->error('Stopped, nothing written: give all the files of the catalogue together, or --take-back if these copies are to lose them.');
+                if (! $dry) {
+                    return self::FAILURE;
+                }
+            }
+        }
 
         foreach (array_chunk($lines, max(1, (int) $this->option('chunk'))) as $batch) {
             $copies = $this->copies($batch);
@@ -84,23 +98,18 @@ class EnrichCatalogueCopiesCommand extends Command
                     continue;
                 }
                 $metadata = json_decode((string) $copy->metadata, true) ?: [];
-                if ((string) ($metadata[$line['catalogue']]['record'] ?? '') !== (string) $line['record']) {
+                if (! $this->holds($metadata, $line)) {
                     $this->counts['skipped: another record']++;
 
                     continue;
                 }
-                $this->seen[(int) $copy->id] = true;
                 $this->option('undo') ? $this->undo($copy, $metadata, $dry) : $this->enrich($copy, $metadata, $line, $dry);
             }
         }
-        // a copy this command enriched from one of the files' catalogues that no line names now (its record lost the
-        // fields, or the copy its shelfmark) is taken back
-        $catalogues = array_values(array_unique(array_column($lines, 'catalogue')));
-        $left = DB::table('manuscripts')->whereIn(DB::raw("JSON_VALUE(metadata, '$.enriched.catalogue')"), $catalogues)
-            ->get(['id', 'metadata', ...array_keys(self::FIELDS)])->reject(fn ($copy) => isset($this->seen[(int) $copy->id]));
-        foreach ($left as $copy) {
-            $this->counts['taken back: no line now']++;
-            $this->undo($copy, json_decode((string) $copy->metadata, true) ?: [], $dry, false);
+        foreach ($this->option('take-back') ? array_chunk($left, 500) : [] as $ids) {
+            foreach ($this->enriched($ids) as $copy) {
+                $this->undo($copy, json_decode((string) $copy->metadata, true) ?: [], $dry, false);
+            }
         }
         if (! $dry) {
             $this->settle();
@@ -112,7 +121,62 @@ class EnrichCatalogueCopiesCommand extends Command
         }
         $this->info(($this->option('undo') ? 'Undo' : 'Enrich') . ($dry ? ' (dry run)' : '') . ': ' . count($lines) . ' lines read.');
 
-        return self::SUCCESS;
+        // a dry run of what would be refused ends as the run itself would
+        return $left && ! $this->option('take-back') && ! $this->option('undo') ? self::FAILURE : self::SUCCESS;
+    }
+
+    private function holds(array $metadata, array $line): bool
+    {
+        return (string) ($metadata[$line['catalogue']]['record'] ?? '') === (string) $line['record'];
+    }
+
+    /**
+     * The copies this command enriched from one of the files' catalogues that no line of the files names: they are of a
+     * file not given, or their record lost its fields, or they their shelfmark.
+     *
+     * @return list<int>
+     */
+    private function unnamed(array $lines): array
+    {
+        $named = [];
+        foreach (array_chunk($lines, max(1, (int) $this->option('chunk'))) as $batch) {
+            $copies = $this->copies($batch);
+            foreach ($batch as $line) {
+                $copy = $copies[$line['library'] . '|' . $line['shelfmark']] ?? null;
+                if (is_object($copy) && $this->holds(json_decode((string) $copy->metadata, true) ?: [], $line)) {
+                    $named[(int) $copy->id] = true;
+                }
+            }
+        }
+
+        return DB::table('manuscripts')->whereIn(DB::raw("JSON_VALUE(metadata, '$.enriched.catalogue')"), array_values(array_unique(array_column($lines, 'catalogue'))))
+            ->orderBy('id')->pluck('id')->map(fn ($id) => (int) $id)->reject(fn ($id) => isset($named[$id]))->values()->all();
+    }
+
+    /** @param list<int> $ids */
+    private function enriched(array $ids): \Illuminate\Support\Collection
+    {
+        return DB::table('manuscripts')->whereIn('id', $ids)->get(['id', 'metadata', ...array_keys(self::FIELDS)]);
+    }
+
+    /** What the copies no line names have of this command: said before anything is written. */
+    private function loss(array $ids): string
+    {
+        $notes = 0;
+        $fields = [];
+        foreach (array_chunk($ids, 500) as $some) {
+            $notes += DB::table('manuscript_notes')->whereIn('manuscript_id', $some)->where('typed_by', 'catalogue')->count();
+            foreach ($this->enriched($some) as $copy) {
+                $metadata = json_decode((string) $copy->metadata, true) ?: [];
+                foreach ([...$metadata['enriched']['fields'] ?? [], ...isset($metadata[$metadata['enriched']['catalogue']]['images']) ? ['images'] : []] as $field) {
+                    $fields[$field] = ($fields[$field] ?? 0) + 1;
+                }
+            }
+        }
+        ksort($fields);
+
+        return sprintf('%s: %d copies the files do not name, with %d notes and %d fields%s', $this->option('take-back') ? 'taken back' : ($this->option('undo') ? 'left alone' : 'would be taken back'),
+            count($ids), $notes, array_sum($fields), $fields ? ' (' . implode(', ', array_map(fn ($f, $n) => "{$f} {$n}", array_keys($fields), $fields)) . ')' : '');
     }
 
     /** @return list<array>|null the file's lines, each checked; null when one is wrong */
