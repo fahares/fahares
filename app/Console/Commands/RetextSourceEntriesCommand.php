@@ -17,7 +17,9 @@ use Illuminate\Console\Command;
  * so it rolls back like any other.
  *
  * With --changed --source, the texts a source's reader took itself and now reads otherwise at the same place (step
- * 14.864): after a reader is corrected, sources:take-texts leaves the texts it took before.
+ * 14.864): after a reader is corrected, sources:take-texts leaves the texts it took before. The entries named with
+ * --entry are read near their page too: a copy whose shelfmark was corrected holds the text of the one whose number it
+ * had (step 14.894).
  */
 class RetextSourceEntriesCommand extends Command
 {
@@ -98,8 +100,11 @@ class RetextSourceEntriesCommand extends Command
                 $stats['texts']++;
                 // only at its own page: a text is never exchanged for one a few pages on
                 $found = Extractors::extract($entry, (int) $entry->page_start);
+                // an entry named by --entry, whose copy's shelfmark was corrected, may stand a page on
+                $found ??= $this->option('entry') ? TextRefresh::find($entry) : null;
                 if (! $found) {
                     $stats['not found']++;
+                    $this->warn("#{$entry->id} v{$entry->volume_number} p{$entry->page_start} {$entry->citable?->shelfmark}: not found at its page");
 
                     continue;
                 }
