@@ -20374,6 +20374,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **بی متن می‌ماند (۹۱):** شماره‌ای که در چاپ نیست یا نادرست است، «نامعلوم» و «بی شماره» (۷، فیضیه)، و شمارۀ ۱۹۲۵ و ۲۰۳۸ و ۲۰۳۹ فیضیه.
 - **فایل‌ها و دستورهای پروداکشن:** `ocr-claude/load/{majlis-sena_v01…v02,mashhad-ilahiyat_v01…v03,feyziye_v01…v03}.jsonl.gz` (۳٬۵۹۷ صفحه) با md5؛ `sources:import-pages <کد> <فایل> --volume=N --extractor=<خواننده>`، سپس `sources:take-texts <منبع> --by-title`.
 - **آزمون:** `SenateMashhadFeyziyeCatalogueTest`.
+
 ### گام ۱۴.۹۰۲: منابع دست‌اول معجم المخطوطات العراقية
 - **داده و ابزار:** `../fahares-sources/iraq/first-hand/`؛ `units.py` (ارجاع به واحد فهرست و جلد)، `build_catalogues.py` (جدول فهرست‌ها)، `cover.py` (پوشش و ترتیب)، `ghbook_check.py` (سنجش با متن قائمیه).
 - **متن قائمیه:** هر صفحۀ چاپ با «ص: N» پایان می‌گیرد یا آغاز می‌شود (در فهرست‌های المتحف بیشتر متن پیش از نشان است)، پس سنجش هر دو سو را دید. نشانی: `download.ghbook.ir/downloads.php?id=<کتاب>&file=<پرونده>.htm`؛ شناسۀ جلد `10<کتاب پنج‌رقمی><جلد سه‌رقمی>`.
