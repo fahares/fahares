@@ -47,6 +47,8 @@ class ReviewDesk
         'reviewer-note' => [SuggestionController::class, 'saveReviewerNote', 'suggestions.review', true],
         'resolve' => [SuggestionController::class, 'resolveFeedback', 'suggestions.review', true],
         'convert' => [SuggestionController::class, 'convert', 'suggestions.review', true],
+        // a suggestion the reviewer writes with no other one behind it (step 14.910)
+        'raise' => [SuggestionController::class, 'raise', 'suggestions.review', false],
         'close-converted' => [SuggestionController::class, 'closeConverted', 'suggestions.review', true],
         'discard-derived' => [SuggestionController::class, 'discardDerived', 'suggestions.review', true],
         'reopen' => [SuggestionController::class, 'reopen', 'suggestions.review', true],
