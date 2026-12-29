@@ -84,6 +84,22 @@ final class NameForm
     }
 
     /**
+     * Whether two wordings that are not one name by sameBearer() are a few letters apart («عینانی» and «عیناثی»,
+     * «ایلدر» and «ایلدار», and also «حسن» and «حسین»): one source misread or miswrote, or they are two men. They are
+     * never folded; this only says the difference is small enough to wait for a reviewer (step 14.911).
+     */
+    public static function near(string $a, string $b): bool
+    {
+        [$a, $b] = [self::key($a), self::key($b)];
+        if (mb_strlen($a) < 8 || mb_strlen($b) < 8 || $a === $b) {
+            return false;
+        }
+        similar_text($a, $b, $percent);
+
+        return $percent >= 90;
+    }
+
+    /**
      * Whether the long wording begins with the short one, whole words of it, however the words are spaced.
      *
      * @param  list<string>  $short
