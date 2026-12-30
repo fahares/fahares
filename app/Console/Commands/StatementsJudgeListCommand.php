@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\DB;
  * A copy is left alone, and named, where it is no longer as it was read: a reviewer has decided on it meanwhile, the
  * person is not among its sayings any more, or its «بی‌کا» is gone. Without --apply nothing is written.
  *
- * The file: manuscript_id, group (same_person, role, collection, autograph, single), person_id, tab-separated with a heading line.
+ * The file: manuscript_id, group (same_person, role, collection, autograph, single, read, leave), person_id, tab-separated with a heading line.
  */
 class StatementsJudgeListCommand extends Command
 {
@@ -38,11 +38,19 @@ class StatementsJudgeListCommand extends Command
         'role' => 'فهرست کتابخانه فقط نقش را گفته و فنخا همان را به شخص رسانده است (فهرست داوری‌های پیش از چرخش، دستۀ ۲)',
         'collection' => 'رسالۀ مجموعه: کاتب پذیرفته، «بی‌کا» قول دیگر (تصمیم ۴ دی ۱۴۰۵)',
         'single' => 'فنخا کاتب را نام برده و فهرست کتابخانه «بی‌کا» نوشته: کاتب پذیرفته، «بی‌کا» قول دیگر (تصمیم ۱۰ دی ۱۴۰۵)',
+        'read' => 'متن و تصویر منابع خوانده شد: شخص پذیرفته، عبارت‌های دیگر قول دیگر (تصمیم ۱۰ دی ۱۴۰۵)',
+        'leave' => 'بی داوری می‌ماند: ترتیب منابع کار می‌کند و عبارت فنخا قول دیگر است (تصمیم ۱۰ دی ۱۴۰۵)',
         'autograph' => 'دست‌خط مؤلف: «کاتب = مؤلف»ِ فنخا پذیرفته، «بی‌کا»ی فهرست کتابخانه قول دیگر (تصمیم ۹ دی ۱۴۰۵)',
     ];
 
     /** the groups where the library's «بی‌کا» stays beside the accepted scribe as another saying */
     private const KEEPS_ABSENT = ['collection', 'autograph', 'single'];
+
+    /** the group where every other saying of the sources stays beside the accepted scribe */
+    private const KEEPS_ALL = 'read';
+
+    /** the group that is not judged: only its item of the review list is closed, as the user decided */
+    private const LEAVE = 'leave';
 
     public function handle(Gateway $gateway, Refresh $refresh, ReviewList $list): int
     {
@@ -61,7 +69,7 @@ class StatementsJudgeListCommand extends Command
             return self::FAILURE;
         }
         $property = Property::byKey('scribe')->id;
-        $tally = ['judged' => 0, 'decided already' => 0, 'person not said' => 0, 'no «بی‌کا»' => 0, 'no such copy' => 0];
+        $tally = ['judged' => 0, 'decided already' => 0, 'person not said' => 0, 'no «بی‌کا»' => 0, 'no such copy' => 0, 'left to the order of sources' => 0];
 
         foreach (array_slice(file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES), 1) as $line) {
             [$copy, $group, $person] = explode("\t", $line);
@@ -82,6 +90,17 @@ class StatementsJudgeListCommand extends Command
             $standing = fn (Statement $s) => $s->attestations()->standing()->exists();
             $accept = $statements->first(fn (Statement $s) => (int) $s->value_entity_id === (int) $named && $standing($s));
             $absent = $statements->first(fn (Statement $s) => $s->value_key === ValueKey::ABSENT && $standing($s));
+            $others = $group === self::KEEPS_ALL
+                ? $statements->filter(fn (Statement $s) => $s->id !== $accept?->id && $standing($s))
+                : collect(in_array($group, self::KEEPS_ABSENT, true) ? [$absent] : [])->filter();
+            if ($group === self::LEAVE) {
+                $tally['left to the order of sources']++;
+                if ($apply) {
+                    $this->closeItems($list, $entity, $user->id, self::REASONS[$group]);
+                }
+
+                continue;
+            }
             $why = match (true) {
                 $statements->contains(fn (Statement $s) => in_array($s->status, [Statement::STATUS_ACCEPTED, Statement::STATUS_ALTERNATIVE, Statement::STATUS_REJECTED], true)) => 'decided already',
                 $accept === null => 'person not said',
@@ -98,22 +117,26 @@ class StatementsJudgeListCommand extends Command
             if (! $apply) {
                 continue;
             }
-            DB::transaction(function () use ($gateway, $refresh, $list, $entity, $accept, $absent, $group, $user) {
+            DB::transaction(function () use ($gateway, $refresh, $list, $entity, $accept, $others, $group, $user) {
                 $more = ['reason' => self::REASONS[$group], 'via' => 'panel'];
                 $gateway->judge($accept, Judgement::ACCEPT, $user->id, $more);
-                if (in_array($group, self::KEEPS_ABSENT, true)) {
-                    $gateway->judge($absent, Judgement::ALTERNATIVE, $user->id, $more);
+                foreach ($others as $other) {
+                    $gateway->judge($other, Judgement::ALTERNATIVE, $user->id, $more);
                 }
                 $refresh->entity($entity->fresh());
-                foreach (DB::table(ReviewList::TABLE)->where('entity_id', $entity->id)->whereNull('closed_at')
-                    ->whereIn('reason', ['bare_name_beside_person', 'absent_and_named'])->pluck('id') as $item) {
-                    $list->close($item, $user->id, 'داوری شد (فهرست تأییدشده)');
-                }
+                $this->closeItems($list, $entity, $user->id, 'داوری شد (فهرست تأییدشده)');
             });
         }
 
         $this->info(($apply ? 'Recorded: ' : 'Nothing written. Would record: ') . collect($tally)->map(fn ($n, $what) => "{$n} {$what}")->implode(', '));
 
         return self::SUCCESS;
+    }
+    private function closeItems(ReviewList $list, Entity $entity, int $userId, string $note): void
+    {
+        foreach (DB::table(ReviewList::TABLE)->where('entity_id', $entity->id)->whereNull('closed_at')
+            ->whereIn('reason', ['bare_name_beside_person', 'absent_and_named'])->pluck('id') as $item) {
+            $list->close($item, $userId, $note);
+        }
     }
 }
