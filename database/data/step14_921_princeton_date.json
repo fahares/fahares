@@ -1,0 +1,46 @@
+{
+ "step": "14.921",
+ "note": "Princeton copies whose century code cannot stand beside the record's own note «Probably from the …th century»: 357B is of a work of 1010 AH, 814H of an author who died in 750 AH, and 347B, 396B and 827H are on glazed European paper.",
+ "dates": [
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 357B",
+   "from": "سدۀ 13م",
+   "copy_date_raw": "احتمالاً سدۀ 18م",
+   "page": "catalog.princeton.edu/catalog/9963580083506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 814H",
+   "from": "سدۀ 12م",
+   "copy_date_raw": "احتمالاً سدۀ 17م",
+   "page": "catalog.princeton.edu/catalog/9963580543506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 347B",
+   "from": "سدۀ 13م",
+   "copy_date_raw": "احتمالاً سدۀ 18م",
+   "page": "catalog.princeton.edu/catalog/9963580573506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 396B",
+   "from": "سدۀ 13م",
+   "copy_date_raw": "احتمالاً سدۀ 18م",
+   "page": "catalog.princeton.edu/catalog/9963580623506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 827H",
+   "from": "سدۀ 13م",
+   "copy_date_raw": "احتمالاً سدۀ 18م",
+   "page": "catalog.princeton.edu/catalog/9963580423506421"
+  }
+ ]
+}

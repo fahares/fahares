@@ -317,4 +317,28 @@ class ReviewDeskActionsTest extends TestCase
         $this->assertSame($text, $entry->fresh()->copy_text);
         $this->get(route('manuscripts.show', $film))->assertOk()->assertSee(\App\Support\Num::digits('پاریس S. P. 1659'))->assertSee('data-suggest-field="original_note"', false);
     }
+
+    /** A run that made and changed nothing is no success: an unknown field is refused, in a raise and in a conversion */
+    public function test_an_unknown_field_is_refused_and_gives_no_empty_success(): void
+    {
+        // as on the site, where the session is not the array store the run uses (step 14.927): the panel's refusal
+        // went to the site's store and the run read its own, so every refusal looked like a success
+        config(['session.driver' => 'file']);
+        app()->forgetInstance('session.store');
+        app()->forgetInstance('redirect');
+        $this->assertNotSame(app('session')->driver('array'), app('session.store'));
+        $input = ['kind' => 'field', 'target_type' => 'work', 'target_ref' => (string) $this->work->id, 'field_name' => 'no_such_field', 'suggested_value' => 'مقدار'];
+
+        $raised = app(ReviewDesk::class)->run($this->admin, 'raise', null, $input, false);
+        $this->assertFalse($raised['ok'], json_encode($raised, JSON_UNESCAPED_UNICODE));
+        $this->assertNotEmpty($raised['errors']);
+
+        $general = FieldSuggestion::create(['suggestable_type' => Work::class, 'suggestable_id' => $this->work->id, 'kind' => 'general',
+            'suggested_value' => 'متن آزاد', 'user_id' => $this->researcher->id, 'status' => 'pending']);
+        $converted = app(ReviewDesk::class)->run($this->admin, 'convert', $general->id, $input, false);
+        $this->assertFalse($converted['ok'], json_encode($converted, JSON_UNESCAPED_UNICODE));
+
+        $edit = app(ReviewDesk::class)->run($this->admin, 'direct-edit', null, ['type' => 'work', 'id' => $this->work->id, 'field' => 'no_such_field', 'value' => 'x'], false);
+        $this->assertFalse($edit['ok'], json_encode($edit, JSON_UNESCAPED_UNICODE));
+    }
 }

@@ -78,7 +78,7 @@ class EnrichCatalogueCopiesTest extends TestCase
         $this->file([
             $this->line('MS 106', '833307', $notes, ['copy_place' => 'لکهنو، هند', 'paper' => 'پوست', 'has_catchwords' => true]),
             // the shelfmark is another record's on the site: left alone
-            $this->line('MS 107', '999999', [['type' => 'seal', 'text' => 'مهر دارد', 'lang' => 'fa']]),
+            $this->line('MS 107', '999999', [['type' => 'seal', 'text' => 'مهر دارد', 'lang' => 'ota']]),
         ]);
 
         $this->enrich(['--dry-run' => true])->expectsOutputToContain('copies: 1')->assertExitCode(0);
