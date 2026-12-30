@@ -386,6 +386,13 @@
         </div>
     @endif
 
+    {{-- words for a reviewer about what an edit left for them to decide (step 14.926, App\Statements\AutographWarning) --}}
+    @if(session('warning'))
+        <div class="max-w-4xl mx-auto mt-4 px-4" data-flash-warning>
+            <div class="bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200 px-4 py-3 rounded-xl shadow-sm text-sm leading-7 whitespace-pre-line">{{ session('warning') }}</div>
+        </div>
+    @endif
+
     {{-- the day's export rows are used up (backlog item 202, App\Support\ExportQuota) --}}
     @if(session('export_quota'))
         <div class="max-w-4xl mx-auto mt-4 px-4" data-export-quota>
