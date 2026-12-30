@@ -604,30 +604,54 @@ class SourceEntry extends Model
         return $page && $this->shelfmark_page > $page && $this->shelfmark_page - $page <= 40 ? $this->shelfmark_page : $page;
     }
 
-    /** The detail of the `open-catalog-viewer` event, or null when the volume has no page images. */
-    public function viewer(): ?array
+    /**
+     * Whether viewer() opens a page, without making its detail: for the many entries of a work of which only a few are
+     * shown (step 14.920).
+     */
+    public function hasViewer(): bool
+    {
+        return $this->hasPageImage() && (! isset($this->viewerConfig()['map']) || $this->viewer() !== null);
+    }
+
+    /** The viewer's settings of the entry's source in config/bibliography.php. */
+    private function viewerConfig(): ?array
+    {
+        return config('bibliography.sources.' . ($this->source?->metadata['config'] ?? $this->source?->code) . '.viewer');
+    }
+
+    /** Whether the site has the image of the page the viewer opens. */
+    private function hasPageImage(): bool
     {
         $volume = $this->sourceVolume;
-        $code = $volume?->facsimile_code;
         $page = $this->viewerPage();
-        if (! $code || ! $page || $this->source?->hasPageImages() === false) {
-            return null;
+        if (! $volume?->facsimile_code || ! $page || $this->source?->hasPageImages() === false) {
+            return false;
         }
         // The images are the volume's: a page outside its scanned pages, or an entry that names another volume than
         // the one it hangs on, has no image here (step 14.325: «rasht-hamedan/v01/p1175», «dairat/v1043»).
         if (($volume->page_first && $this->page_start < $volume->page_first) || ($volume->page_last && $page > $volume->page_last)) {
-            return null;
+            return false;
         }
         if ($this->volume_number !== null && $volume->volume_number !== null && (int) $this->volume_number !== (int) $volume->volume_number) {
-            return null;
+            return false;
         }
         // The scan is of another printing than the one these citations count by (step 14.905): Fankha's pages of the
         // Mosul Awqaf vols. 1 and 7 and the Baghdad Awqaf vol. 3 hold other works in the scanned printing.
-        if (in_array($this->origin, (array) ($volume->metadata['facsimile']['other_printing_for'] ?? []), true)) {
+
+        return ! in_array($this->origin, (array) ($volume->metadata['facsimile']['other_printing_for'] ?? []), true);
+    }
+
+    /** The detail of the `open-catalog-viewer` event, or null when the volume has no page images. */
+    public function viewer(): ?array
+    {
+        if (! $this->hasPageImage()) {
             return null;
         }
+        $volume = $this->sourceVolume;
+        $code = $volume->facsimile_code;
+        $page = $this->viewerPage();
         // a cited page that is not the image's (Sezgin's German pages, step 14.527): the source's page map places it
-        $config = config('bibliography.sources.' . ($this->source?->metadata['config'] ?? $this->source?->code) . '.viewer');
+        $config = $this->viewerConfig();
         if (isset($config['map'])) {
             $at = \App\Support\BibliographyLinks::mappedPage($config, (int) $volume->volume_number, $page);
 

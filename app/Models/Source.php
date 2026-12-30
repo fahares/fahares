@@ -213,11 +213,15 @@ class Source extends Model
     }
 
     /**
-     * The cover of the printed book (step 13.81): public/images/sources/covers/{code}.webp, mostly from mtif.org
-     * (scripts/sources/mtif_covers.py); a printing without its own shows the book's.
+     * The cover of the printed book (step 13.81): the one uploaded in the panel (cover_path, step 14.925), else
+     * public/images/sources/covers/{code}.webp, mostly from mtif.org (scripts/sources/mtif_covers.py); a printing
+     * without its own shows the book's.
      */
     public function coverUrl(): ?string
     {
+        if ($this->cover_path) {
+            return asset("storage/{$this->cover_path}");
+        }
         if (is_file(public_path("images/sources/covers/{$this->code}.webp"))) {
             return asset("images/sources/covers/{$this->code}.webp");
         }

@@ -19,9 +19,11 @@
     // With one address field per catalogue reference of the copy (backlog item 51)
     // ...but for the places in a source the reader does not see on the page, Fankha's (backlog item 147)
     $unseen = array_flip(SuggestionRegistry::unseenSourceFields($record));
-    foreach (array_diff_key(SuggestionRegistry::recordFields($record), $unseen) as $name => $def) {
+    $defs = array_diff_key(SuggestionRegistry::recordFields($record), $unseen);
+    $childRows = SuggestionRegistry::childRows($defs);
+    foreach ($defs as $name => $def) {
         $field = ['name' => $name] + $def;
-        $current = SuggestionRegistry::currentValue($record, $field);
+        $current = SuggestionRegistry::currentValue($record, $field, $childRows);
         // a name with a form of its own in each language: the form shows and edits the one of this page (step 14.657)
         if (\App\Suggestions\LocalForms::applies($record, $field, app()->getLocale())) {
             $current = \App\Suggestions\LocalForms::current($record, $field, app()->getLocale());

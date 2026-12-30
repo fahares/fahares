@@ -49,7 +49,7 @@ class WorkController extends Controller
 
         // Photographs and repeated descriptions of a copy stand under it, not in the list (step 14.16)
         $copyLinks = new \App\Support\CopyLinks($work);
-        $query = $work->manuscripts()->with(['fankhaEntry.source:id,code', 'citedEntry', 'libraryRecord', 'scripts', 'scribe'])->whereNotIn('id', $copyLinks->linkedIds());
+        $query = $work->manuscripts()->with(['fankhaEntry.source:id,code', 'citedEntry', 'libraryRecord', 'scripts', 'scribe'])->whereNotIn('manuscripts.id', $copyLinks->linkedIds());
 
         // Filters of the list, from the address (backlog item 79, step 14.99)
         $copyFilters = \App\Support\WorkCopyFilters::fromRequest($request, $work->id, $copyLinks->linkedIds());

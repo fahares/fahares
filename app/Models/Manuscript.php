@@ -833,6 +833,8 @@ class Manuscript extends Model
             'languages' => $this->work?->languages->pluck('name')->all() ?? [],
             // Every scribe, not only the first: «the manuscripts this person copied» (backlog item 83, phase 6)
             'scribe_ids' => $this->scribes->pluck('id')->map(fn ($id) => (int) $id)->all(),
+            // The people its scribe is by a saying not in effect, «قول دیگر» (step 14.924); none until the scribe is live
+            'other_scribe_ids' => \App\Statements\OtherSayings::scribesOf((int) $this->id),
             // Every author of the work, so the copies of an author's works can be listed (step 14.114)
             'author_ids' => $this->work?->authors->pluck('id')->map(fn ($id) => (int) $id)->all() ?? [],
             // The printed catalogue volumes that describe the copy, so a source page's count of a volume's copies
@@ -915,10 +917,15 @@ class Manuscript extends Model
     /**
      * What the catalogue says of a photograph's mother («نسخه اصل: …»), up to the first «؛»; not «همان نسخه بالا».
      * Fankha also writes «نسخه اصلی:» (252 photographs), «نسخه‌های اصل:», «نسخ اصل:», a bare «اصل:» opening a line or
-     * a part, and an OCR-cut «سخه اصل:» (step 14.483, backlog item 71).
+     * a part, and an OCR-cut «سخه اصل:» (step 14.483, backlog item 71). The column of the same name holds a
+     * reviewer's correction of it, e.g. a shelfmark the catalogue printed wrongly.
      */
-    public function getOriginalNoteAttribute(): ?string
+    public function getOriginalNoteAttribute(?string $stored = null): ?string
     {
+        // what a reviewer wrote stands above the catalogue's text, which keeps the print's wording (step 14.923)
+        if (filled($stored)) {
+            return $stored;
+        }
         $pattern = '/(?<!\p{L})(?:ن?سخ[هۀ]?(?:\x{200C}?(?:ی|های))?[\s\x{200C}]*اصلی?|اصل\s+نسخه|(?<=^|؛)\s*اصل)\s*:\s*([^؛\[\n]+)/mu';
         if (! preg_match($pattern, (string) $this->fankhaText(), $m)) {
             // the words of another catalogue the copy was made from (catalogs:import-union, step 14.895)

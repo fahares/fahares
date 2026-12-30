@@ -565,7 +565,7 @@ class SuggestionRegistry
         'part' => ['title' => ['title', 'عنوان بخش', 2, true], 'pages' => ['pages', 'صفحه‌های بخش', 3, false]],
     ];
 
-    public static function sourceChildField(string $name, ?Model $row = null): ?array
+    public static function sourceChildField(string $name, ?Model $row = null, ?\App\Models\SourceVolume $volume = null): ?array
     {
         if (! preg_match('/^(volume|part)_(\d+)_(title|year|pages)$/', $name, $m) || ! isset(self::SOURCE_CHILDREN[$m[1]][$m[3]])) {
             return null;
@@ -576,7 +576,7 @@ class SuggestionRegistry
         if (! $row) {
             return null;
         }
-        $volume = $m[1] === 'volume' ? $row : \App\Models\SourceVolume::find($row->catalog_volume_id);
+        $volume = $m[1] === 'volume' ? $row : ($volume ?? \App\Models\SourceVolume::find($row->catalog_volume_id));
         if (! $volume) {
             return null;
         }
@@ -708,7 +708,7 @@ class SuggestionRegistry
                 }
                 foreach ($parts ? $volume->parts : [] as $part) {
                     foreach (['title', 'pages'] as $what) {
-                        $fields["part_{$part->id}_{$what}"] = self::sourceChildField("part_{$part->id}_{$what}", $part);
+                        $fields["part_{$part->id}_{$what}"] = self::sourceChildField("part_{$part->id}_{$what}", $part, $volume);
                     }
                 }
             }
@@ -749,6 +749,9 @@ class SuggestionRegistry
             }
             if (! self::metaList($record, 'other_shelfmarks')) {
                 unset($fields['other_shelfmarks']);
+            }
+            if (! $record->is_facsimile && blank($record->original_note)) {
+                unset($fields['original_note']);
             }
             // a note of any type can be added (step 14.269); one of provenance not beside the old list of them
             foreach (ManuscriptNote::GROUPS as $key => $group) {
@@ -1153,8 +1156,27 @@ class SuggestionRegistry
         return \App\Support\Fa::digits("ج {$volume}، {$unit} {$page}" . ($row ? "، {$number} {$row}" : ''));
     }
 
-    /** The field's current value as plain text, for the suggestion form and the reviewer's comparison. */
-    public static function currentValue(Model $record, array $field): ?string
+    /**
+     * The rows that the fields of a source's volumes and parts read, in one query for each table: [class => [id => row]].
+     * For a page that prints them all; the Azhar catalogue's 28 volumes took 56 queries (step 14.920).
+     */
+    public static function childRows(array $fields): array
+    {
+        $ids = [];
+        foreach ($fields as $field) {
+            if (isset($field['child'])) {
+                $ids[$field['child']['class']][$field['child']['id']] = $field['child']['id'];
+            }
+        }
+
+        return array_map(fn (string $class) => $class::whereKey(array_values($ids[$class]))->get()->keyBy('id')->all(), array_combine(array_keys($ids), array_keys($ids)));
+    }
+
+    /**
+     * The field's current value as plain text, for the suggestion form and the reviewer's comparison. $childRows, from
+     * childRows(), spares a query for each volume and part of a source.
+     */
+    public static function currentValue(Model $record, array $field, array $childRows = []): ?string
     {
         $name = $field['name'];
 
@@ -1180,11 +1202,12 @@ class SuggestionRegistry
         if (isset($field['child'])) {
             // a part's pages are two numbers, read as one range (step 14.689)
             if ($field['child']['column'] === 'pages') {
-                $row = $field['child']['class']::find($field['child']['id']);
+                $row = $childRows[$field['child']['class']][$field['child']['id']] ?? $field['child']['class']::find($field['child']['id']);
 
                 return $row?->page_first ? \App\Support\Fa::digits($row->page_last && $row->page_last !== $row->page_first ? "{$row->page_first}–{$row->page_last}" : (string) $row->page_first) : null;
             }
-            $value = $field['child']['class']::whereKey($field['child']['id'])->value($field['child']['column']);
+            $row = $childRows[$field['child']['class']][$field['child']['id']] ?? null;
+            $value = $row ? $row->{$field['child']['column']} : $field['child']['class']::whereKey($field['child']['id'])->value($field['child']['column']);
 
             return $value === null || $value === '' ? null : (string) $value;
         }
@@ -1299,6 +1322,8 @@ class SuggestionRegistry
             'copy_place' => ['label' => 'محل کتابت', 'input' => 'text'],
             'commissioned_by' => ['label' => 'سفارش‌دهندۀ کتابت', 'input' => 'text'],
             'shelfmark' => ['label' => 'شمارۀ نسخه', 'input' => 'text'],
+            // what a photograph or film is a copy of; only on such a copy or one whose text names it (step 14.923)
+            'original_note' => ['label' => 'نسخۀ مادر (اصلِ عکس یا میکروفیلم)', 'input' => 'text'],
             // the numbers the copy has besides its own, one to a line; only on a copy that has one (step 14.689)
             'other_shelfmarks' => ['label' => 'شماره‌های دیگر نسخه', 'input' => 'list', 'meta_key' => 'other_shelfmarks', 'item_key' => 'shelfmark'],
             // chosen from the site's scripts, or a new one proposed (step 14.682, Vocabularies); approval relinks the copy

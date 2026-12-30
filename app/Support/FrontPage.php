@@ -83,12 +83,13 @@ class FrontPage
         return Num::digits(__('ج') . ' ' . $this->volume->volume_number) . '، ' . $this->page->label();
     }
 
-    /** The page's image, when the site has the source's page images: catalogs/{code}/vNN/front/fNN.webp. */
+    /** The page's image, catalogs/{code}/vNN/front/fNN.webp, or null where the site has the page's text alone. */
     public function imageUrl(): ?string
     {
         $code = $this->source->hasPageImages() ? $this->volume->facsimile_code : null;
+        $path = 'catalogs/' . $code . '/v' . str_pad($this->volume->volume_number, 2, '0', STR_PAD_LEFT)
+            . '/front/f' . str_pad($this->page->position, 2, '0', STR_PAD_LEFT) . '.webp';
 
-        return $code ? asset('storage/catalogs/' . $code . '/v' . str_pad($this->volume->volume_number, 2, '0', STR_PAD_LEFT)
-            . '/front/f' . str_pad($this->page->position, 2, '0', STR_PAD_LEFT) . '.webp') : null;
+        return $code && is_file(storage_path('app/public/' . $path)) ? asset('storage/' . $path) : null;
     }
 }
