@@ -52,6 +52,10 @@ class AppServiceProvider extends ServiceProvider
         // and a suggestion about a scribe kept as «قول دیگر», which changes no column (step 14.906)
         \App\Models\FieldSuggestion::saved(fn (\App\Models\FieldSuggestion $suggestion) => \App\Statements\Decided::suggestion($suggestion));
 
+        // the reviewer is told when an author's own copy and the author of its work part ways (step 14.926)
+        \App\Models\Work::updated(fn (\App\Models\Work $work) => \App\Statements\AutographWarning::workSaved($work));
+        \App\Models\Manuscript::updated(fn (\App\Models\Manuscript $copy) => \App\Statements\AutographWarning::copySaved($copy));
+
         // an error page of an address no route matched speaks the language of its prefix (step 14.747)
         View::creator(['errors::*', 'errors.*'], fn () => \App\Support\Locales::ofUnmatchedAddress(request()));
 

@@ -127,7 +127,7 @@
         <div class="px-3 sm:px-6 pt-4 space-y-2">
             @foreach(['success' => 'border-emerald-600/40 text-emerald-800 dark:text-emerald-300', 'error' => 'border-cinnabar/50 text-cinnabar', 'warning' => 'border-amber-600/50 text-amber-800 dark:text-amber-300', 'info' => 'border-line-strong text-ink'] as $key => $tone)
                 @if(session($key))
-                    <div role="status" class="px-4 py-2.5 bg-surface border border-s-4 {{ $tone }} text-[13px]">{{ session($key) }}</div>
+                    <div role="status" class="px-4 py-2.5 bg-surface border border-s-4 {{ $tone }} text-[13px] whitespace-pre-line">{{ session($key) }}</div>
                 @endif
             @endforeach
         </div>
