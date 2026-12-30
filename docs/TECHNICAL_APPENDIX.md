@@ -20579,3 +20579,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **فرمان:** `fahares:fill-copy-date-ranges --christian-centuries [--apply] [--index]`. نوشتن اکنون ردیف‌های هم‌مقدار را در یک `UPDATE` می‌فرستد. `--index` سند نسخه‌ها را دسته‌دسته می‌فرستد و سال‌های کاتبان را تازه می‌کند (`Person::refreshScribesOf`)؛ اگر نیمه‌کاره ماند، همان فرمان بی `--apply` همۀ سندها را دوباره می‌فرستد. `updated_at` عوض نمی‌شود.
 - **پس از انتشار (با اجازۀ کاربر و پشتیبان):** `scripts/dev/prod-run <نشست> -- 'php -d memory_limit=1G artisan fahares:fill-copy-date-ranges --christian-centuries'` برای شمارش، سپس همان با `--apply --index`. برآوردها و نمودارها در اجرای شبانه تازه می‌شوند. نسخه‌ای که پس از انتشار از راه مدل ذخیره شود، بازه‌اش را خودش می‌گیرد؛ پس از ورودهای انبوهِ دیگر، اجرای دوباره بی‌خطر است.
 - **آزمون:** `CopyDateRangeTest` (دو آزمون تازه) و `DerivedDataTest::test_the_copies_dated_by_a_christian_century_are_ranged_on_their_own`؛ اجرای کامل ۲٬۲۱۲ آزمون موفق. فرستادن سند به Meilisearch واقعی (`--index`) محلی آزموده نشده، فقط با موتور `collection` در آزمون.
+
+### گام ۱۴.۹۲۰: صفحۀ اثرهای پرنسخه و منبع‌های چندجلدی
+- **`CopyLinks`:** `STRAIGHT_JOIN` از نسخه‌های اثر به `manuscript_relations`. MariaDB خود همۀ ۸٬۲۰۸ رابطه را می‌خواند و برای هر کدام دو نسخه را می‌جست: ۱٫۱ ثانیه → ۰٫۰۴ (برای قرآن).
+- **`orderByFankhaColumn`:** به جای شش زیرپرس‌وجو برای هر نسخه، یک `LEFT JOIN` با نام `fankha_order` که میان ستون‌ها مشترک است (`legacy_index` همۀ ردیف‌ها ۰ است، پس ردیفی تکرار نمی‌شود). ستون‌های `id`، `created_at` و `updated_at` در پرس‌وجویی که آن را به کار می‌برد باید با نام جدول بیایند.
+- **`WorkCatalogues`:** تنها هشت ستون از هر مدخل خوانده می‌شود (۱٬۴۲۵ مدخل برای قرآن) و `SourceEntry::hasViewer()` بی ساختن جزئیات می‌گوید تصویر هست یا نه. `others` تنها ۱۲ صفحۀ نخست را دارد و `more` شمار بقیه است. ۱٫۴ ثانیه → ۰٫۲ تا ۰٫۴.
+- **`WorkCopyFilters`:** شمار خط‌ها نخست از `manuscript_script` گرفته و سپس نام‌گذاری می‌شود. ترتیب کتابخانه‌های هم‌نام و هم‌شمار با شناسه ثابت شد.
+- **`SuggestionRegistry::childRows`:** ردیف جلدها و بخش‌ها برای `suggest/desk` یک‌جا خوانده می‌شود. بی آن، `currentValue` مانند پیش از پایگاه می‌خواند (در بررسی پیشنهادها).
+- **بار سرور هنگام سنجش:** ۵ هسته، load ۸ تا ۱۶، فشار CPU ۴۰ تا ۶۰٪، هم‌زمان با فرمان‌های دادۀ نشست‌های دیگر؛ `/up` از بیرون ۱٫۹ تا ۴٫۳ ثانیه.
+- **آزمون:** `HeavyPagesTest`.

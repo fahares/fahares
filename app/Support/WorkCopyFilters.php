@@ -138,7 +138,7 @@ class WorkCopyFilters
             ->join('libraries', 'libraries.id', '=', 'manuscripts.library_id')
             ->groupBy('libraries.id', 'libraries.name', 'libraries.city')
             ->selectRaw('libraries.id, libraries.name, libraries.city, COUNT(*) AS n')
-            ->orderByDesc('n')->orderBy('libraries.name')->get();
+            ->orderByDesc('n')->orderBy('libraries.name')->orderBy('libraries.id')->get();
         $sameName = $libraries->countBy('name');
         $options['library'] = $libraries->map(fn ($l) => [(int) $l->id, ($sameName[$l->name] > 1 && $l->city ? __(':name، :city', ['name' => self::shown(Library::class, $l->id, $l->name), 'city' => Vocab::term($l->city)]) : self::shown(Library::class, $l->id, $l->name)), (int) $l->n])->all();
 
