@@ -1,0 +1,931 @@
+{
+ "step": "14.931",
+ "note": "Hijri years the notes of Princeton give without «H», which the import had passed over for the coded Gregorian year; each one read in the note (tools/hijri_fixes.py). «authors»: five new works of the second Arabic batch got one name by a fault of the tool; four are not his.",
+ "dates": [
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "New Series no. 1781",
+   "from": "1772-1773م",
+   "copy_date_raw": "1186ق",
+   "page": "catalog.princeton.edu/catalog/9972540623506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "New Series no. 1790",
+   "from": "1772-1773م",
+   "copy_date_raw": "1186ق",
+   "page": "catalog.princeton.edu/catalog/9972658423506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Third Series no. 74/1",
+   "from": "1836م",
+   "copy_date_raw": "2 ربیع الاول 1252ق",
+   "page": "catalog.princeton.edu/catalog/9930605423506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Third Series no. 97/2",
+   "from": "1845م",
+   "copy_date_raw": "1261ق",
+   "page": "catalog.princeton.edu/catalog/9930605393506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Third Series no. 192",
+   "from": "1544م",
+   "copy_date_raw": "16 جمادی الثانی 951ق",
+   "page": "catalog.princeton.edu/catalog/9930605483506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 2L",
+   "from": "1612م",
+   "copy_date_raw": "1021ق",
+   "page": "catalog.princeton.edu/catalog/9953013373506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 131Hq",
+   "from": "1391م",
+   "copy_date_raw": "22 محرم 794ق",
+   "page": "catalog.princeton.edu/catalog/9951276283506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 140Y",
+   "from": "1488م",
+   "copy_date_raw": "7 رمضان 893ق",
+   "page": "catalog.princeton.edu/catalog/9950242973506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 178H",
+   "from": "1616م",
+   "copy_date_raw": "1025ق",
+   "page": "catalog.princeton.edu/catalog/9963572213506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 206B",
+   "from": "1706م",
+   "copy_date_raw": "1117ق",
+   "page": "catalog.princeton.edu/catalog/9947080113506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 284H",
+   "from": "1542م",
+   "copy_date_raw": "949ق",
+   "page": "catalog.princeton.edu/catalog/9963569443506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 300H",
+   "from": "1666م",
+   "copy_date_raw": "1077ق",
+   "page": "catalog.princeton.edu/catalog/9963569703506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 314H",
+   "from": "1560م",
+   "copy_date_raw": "968ق",
+   "page": "catalog.princeton.edu/catalog/9963569913506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 332H",
+   "from": "1564م",
+   "copy_date_raw": "972ق",
+   "page": "catalog.princeton.edu/catalog/9963570193506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 371H",
+   "from": "1771م",
+   "copy_date_raw": "1185ق",
+   "page": "catalog.princeton.edu/catalog/9963570693506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 426H",
+   "from": "1699م",
+   "copy_date_raw": "1111ق",
+   "page": "catalog.princeton.edu/catalog/9963571763506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 434Y",
+   "from": "1440م",
+   "copy_date_raw": "844ق",
+   "page": "catalog.princeton.edu/catalog/9950942913506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 467H",
+   "from": "1804م",
+   "copy_date_raw": "1219ق",
+   "page": "catalog.princeton.edu/catalog/9963574033506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 474Y",
+   "from": "1600م",
+   "copy_date_raw": "شعبان 1008ق",
+   "page": "catalog.princeton.edu/catalog/9949436283506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 497H",
+   "from": "1764م",
+   "copy_date_raw": "1178ق",
+   "page": "catalog.princeton.edu/catalog/9963573853506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 648H",
+   "from": "1286م",
+   "copy_date_raw": "685ق",
+   "page": "catalog.princeton.edu/catalog/9951434343506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 739H",
+   "from": "1766م",
+   "copy_date_raw": "1180ق",
+   "page": "catalog.princeton.edu/catalog/9963572533506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 743Y",
+   "from": "1388م",
+   "copy_date_raw": "790ق",
+   "page": "catalog.princeton.edu/catalog/9951449133506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 766Y",
+   "from": "1842م",
+   "copy_date_raw": "1258ق",
+   "page": "catalog.princeton.edu/catalog/9950275593506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 874Y",
+   "from": "1467م",
+   "copy_date_raw": "872ق",
+   "page": "catalog.princeton.edu/catalog/9950974873506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 889Y",
+   "from": "1465م",
+   "copy_date_raw": "3 جمادی الاول 870ق",
+   "page": "catalog.princeton.edu/catalog/9953044543506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 928Y",
+   "from": "1700م",
+   "copy_date_raw": "2 شوال 1111ق",
+   "page": "catalog.princeton.edu/catalog/9948672713506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 941Y",
+   "from": "حدود 1509م",
+   "copy_date_raw": "حدود 915ق",
+   "page": "catalog.princeton.edu/catalog/9949170343506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 988H",
+   "from": "1486م",
+   "copy_date_raw": "891ق",
+   "page": "catalog.princeton.edu/catalog/9950923333506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 1018Y",
+   "from": "1613م",
+   "copy_date_raw": "1 محرم 1022ق",
+   "page": "catalog.princeton.edu/catalog/9950544933506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 1033H",
+   "from": "1610م",
+   "copy_date_raw": "19 ذیحجه 1018ق",
+   "page": "catalog.princeton.edu/catalog/9952968733506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 1046H",
+   "from": "1852م",
+   "copy_date_raw": "4 جمادی الثانی 1268ق",
+   "page": "catalog.princeton.edu/catalog/9952934603506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 1127H",
+   "from": "1811م",
+   "copy_date_raw": "1226ق",
+   "page": "catalog.princeton.edu/catalog/9952982913506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 1202Y",
+   "from": "1559م",
+   "copy_date_raw": "967ق",
+   "page": "catalog.princeton.edu/catalog/9954115783506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 1408Y",
+   "from": "1678م",
+   "copy_date_raw": "ذیحجه 1088ق",
+   "page": "catalog.princeton.edu/catalog/9947886703506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 1585Y",
+   "from": "1757-1758م",
+   "copy_date_raw": "1171ق",
+   "page": "catalog.princeton.edu/catalog/9949574363506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 2233Y",
+   "from": "1654م",
+   "copy_date_raw": "1065ق",
+   "page": "catalog.princeton.edu/catalog/9950276793506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 2264Y",
+   "from": "1454م",
+   "copy_date_raw": "858ق",
+   "page": "catalog.princeton.edu/catalog/9951624903506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 2329Y",
+   "from": "1552م",
+   "copy_date_raw": "959ق",
+   "page": "catalog.princeton.edu/catalog/9950542523506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 2481Yq",
+   "from": "1487م",
+   "copy_date_raw": "رجب 892ق",
+   "page": "catalog.princeton.edu/catalog/9951432043506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 2548Y",
+   "from": "1424م",
+   "copy_date_raw": "827ق",
+   "page": "catalog.princeton.edu/catalog/9951447933506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 2564Yq",
+   "from": "1552م",
+   "copy_date_raw": "12 ربیع الثانی 959ق",
+   "page": "catalog.princeton.edu/catalog/9951425313506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 2677Y",
+   "from": "1511م",
+   "copy_date_raw": "916ق",
+   "page": "catalog.princeton.edu/catalog/9951619193506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 2836Y",
+   "from": "1594م",
+   "copy_date_raw": "1002ق",
+   "page": "catalog.princeton.edu/catalog/9951436493506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 2934Yq",
+   "from": "1558م",
+   "copy_date_raw": "966ق",
+   "page": "catalog.princeton.edu/catalog/9951428513506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 3232Y",
+   "from": "1692م",
+   "copy_date_raw": "28 صفر 1104ق",
+   "page": "catalog.princeton.edu/catalog/9950613653506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 3831Y",
+   "from": "1384م",
+   "copy_date_raw": "صفر 786ق",
+   "page": "catalog.princeton.edu/catalog/9951450553506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 4171Y",
+   "from": "1505م",
+   "copy_date_raw": "911ق",
+   "page": "catalog.princeton.edu/catalog/9951453363506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 4175Y",
+   "from": "1371م",
+   "copy_date_raw": "ذیحجه 772ق",
+   "page": "catalog.princeton.edu/catalog/9954853673506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 4359Y",
+   "from": "1481م",
+   "copy_date_raw": "شوال 886ق",
+   "page": "catalog.princeton.edu/catalog/9951451653506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 4418Y",
+   "from": "1442م",
+   "copy_date_raw": "846ق",
+   "page": "catalog.princeton.edu/catalog/9951846303506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 4748Y",
+   "from": "1589م",
+   "copy_date_raw": "محرم 998ق",
+   "page": "catalog.princeton.edu/catalog/9950541173506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 5032Y",
+   "from": "1757م",
+   "copy_date_raw": "1171ق",
+   "page": "catalog.princeton.edu/catalog/9951254693506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 5086Y",
+   "from": "1764م",
+   "copy_date_raw": "1178ق",
+   "page": "catalog.princeton.edu/catalog/9954371673506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 5133Y",
+   "from": "1491م",
+   "copy_date_raw": "ربیع الاول 896ق",
+   "page": "catalog.princeton.edu/catalog/9951425093506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 5185Y",
+   "from": "1850م",
+   "copy_date_raw": "1267ق",
+   "page": "catalog.princeton.edu/catalog/9953246593506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 5200Y",
+   "from": "1663م",
+   "copy_date_raw": "1074ق",
+   "page": "catalog.princeton.edu/catalog/9949616333506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 5619Yq",
+   "from": "1566م",
+   "copy_date_raw": "5 شوال 973ق",
+   "page": "catalog.princeton.edu/catalog/9951428243506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 5711Y",
+   "from": "1714م",
+   "copy_date_raw": "ربیع الثانی 1126ق",
+   "page": "catalog.princeton.edu/catalog/9950664733506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 5749Y",
+   "from": "1817م",
+   "copy_date_raw": "1233ق",
+   "page": "catalog.princeton.edu/catalog/9951449503506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 5767Y",
+   "from": "1556م",
+   "copy_date_raw": "964ق",
+   "page": "catalog.princeton.edu/catalog/9951430343506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 5782Y",
+   "from": "1509م",
+   "copy_date_raw": "915ق",
+   "page": "catalog.princeton.edu/catalog/9950975013506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 5833Y",
+   "from": "1551م",
+   "copy_date_raw": "ذیحجه 958ق",
+   "page": "catalog.princeton.edu/catalog/9951431313506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 5834Y",
+   "from": "1890م",
+   "copy_date_raw": "17 جمادی الاول 1308ق",
+   "page": "catalog.princeton.edu/catalog/9949413973506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "New Series no. 318",
+   "from": "1460م",
+   "copy_date_raw": "865ق",
+   "page": "catalog.princeton.edu/catalog/9951249523506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "New Series no. 1476",
+   "from": "1608م",
+   "copy_date_raw": "ربیع الثانی 1017ق",
+   "page": "catalog.princeton.edu/catalog/9955108053506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "New Series no. 1972",
+   "from": "1802-1803م",
+   "copy_date_raw": "1217ق",
+   "page": "catalog.princeton.edu/catalog/9949528393506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Third Series no. 54",
+   "from": "1836م",
+   "copy_date_raw": "1252ق",
+   "page": "catalog.princeton.edu/catalog/9930604233506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Third Series no. 444",
+   "from": "1740-1741م",
+   "copy_date_raw": "1153ق",
+   "page": "catalog.princeton.edu/catalog/9929680723506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 34H",
+   "from": "1730م",
+   "copy_date_raw": "ذیقعده 1142ق",
+   "page": "catalog.princeton.edu/catalog/9963567323506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 65H",
+   "from": "1723م",
+   "copy_date_raw": "1136ق",
+   "page": "catalog.princeton.edu/catalog/9963567793506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 73H",
+   "from": "1821م",
+   "copy_date_raw": "ربیع الاول 1236ق",
+   "page": "catalog.princeton.edu/catalog/9963568103506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 81H",
+   "from": "1751م",
+   "copy_date_raw": "1164ق",
+   "page": "catalog.princeton.edu/catalog/9963567983506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 117H",
+   "from": "حدود 1854م",
+   "copy_date_raw": "حدود 1271ق",
+   "page": "catalog.princeton.edu/catalog/9963568403506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 181H",
+   "from": "حدود 1621م",
+   "copy_date_raw": "3 ذیحجه 1030ق",
+   "page": "catalog.princeton.edu/catalog/9963572373506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 255H",
+   "from": "حدود 1851م",
+   "copy_date_raw": "7 شعبان 1267ق",
+   "page": "catalog.princeton.edu/catalog/9963573153506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 280H",
+   "from": "1738م",
+   "copy_date_raw": "1151ق",
+   "page": "catalog.princeton.edu/catalog/9963569483506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 318H",
+   "from": "1555م",
+   "copy_date_raw": "963ق",
+   "page": "catalog.princeton.edu/catalog/9963570003506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 324L",
+   "from": "1841م",
+   "copy_date_raw": "جمادی الاول 1257ق",
+   "page": "catalog.princeton.edu/catalog/9952977213506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 329Bq",
+   "from": "1653م",
+   "copy_date_raw": "7 رجب 1063ق",
+   "page": "catalog.princeton.edu/catalog/99126142446006421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 390H",
+   "from": "1715م",
+   "copy_date_raw": "1127ق",
+   "page": "catalog.princeton.edu/catalog/9963571043506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 420H",
+   "from": "1680م",
+   "copy_date_raw": "1091ق",
+   "page": "catalog.princeton.edu/catalog/9963571633506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 430H",
+   "from": "1574م",
+   "copy_date_raw": "981ق",
+   "page": "catalog.princeton.edu/catalog/9963571813506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 459H",
+   "from": "1693م",
+   "copy_date_raw": "1105ق",
+   "page": "catalog.princeton.edu/catalog/9963575033506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 462H",
+   "from": "1471م",
+   "copy_date_raw": "876ق",
+   "page": "catalog.princeton.edu/catalog/9950664533506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 503H",
+   "from": "حدود 1696م",
+   "copy_date_raw": "25 جمادی الثانی 1107ق",
+   "page": "catalog.princeton.edu/catalog/9963575153506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 578H",
+   "from": "1853م",
+   "copy_date_raw": "1270ق",
+   "page": "catalog.princeton.edu/catalog/9963576233506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 586H",
+   "from": "1657م",
+   "copy_date_raw": "15 ربیع الاول 1068ق",
+   "page": "catalog.princeton.edu/catalog/9963573663506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 623H",
+   "from": "1677م",
+   "copy_date_raw": "1088ق",
+   "page": "catalog.princeton.edu/catalog/9963577293506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 707H",
+   "from": "1308م",
+   "copy_date_raw": "5 ربیع الثانی 708ق",
+   "page": "catalog.princeton.edu/catalog/9963578783506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 730H",
+   "from": "حدود 1646م",
+   "copy_date_raw": "حدود 1056ق",
+   "page": "catalog.princeton.edu/catalog/9963578673506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 785Y/5",
+   "from": "1700م",
+   "copy_date_raw": "ربیع الثانی 1112ق",
+   "page": "catalog.princeton.edu/catalog/9930605173506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 924H",
+   "from": "1398م",
+   "copy_date_raw": "29 جمادی الثانی 800ق",
+   "page": "catalog.princeton.edu/catalog/9947079903506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 951Y",
+   "from": "1531م",
+   "copy_date_raw": "938ق",
+   "page": "catalog.princeton.edu/catalog/9951249573506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 1035H",
+   "from": "1604م",
+   "copy_date_raw": "9 جمادی الاول 1013ق",
+   "page": "catalog.princeton.edu/catalog/9952956423506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 1041H",
+   "from": "1577م",
+   "copy_date_raw": "985ق",
+   "page": "catalog.princeton.edu/catalog/9952977723506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 1337Y",
+   "from": "1336م",
+   "copy_date_raw": "737ق",
+   "page": "catalog.princeton.edu/catalog/9954641743506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 1813Y",
+   "from": "1704م",
+   "copy_date_raw": "12 ذیحجه 1115ق",
+   "page": "catalog.princeton.edu/catalog/9947855973506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 3251Y",
+   "from": "1843م",
+   "copy_date_raw": "1259ق",
+   "page": "catalog.princeton.edu/catalog/9955014623506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 3299Y",
+   "from": "1668م",
+   "copy_date_raw": "1079ق",
+   "page": "catalog.princeton.edu/catalog/9955012943506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 3522Y",
+   "from": "1323م",
+   "copy_date_raw": "724ق",
+   "page": "catalog.princeton.edu/catalog/9953165823506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 4096Y",
+   "from": "1537م",
+   "copy_date_raw": "944ق",
+   "page": "catalog.princeton.edu/catalog/9951355633506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 4106Y",
+   "from": "1683م",
+   "copy_date_raw": "19 ذیحجه 1094ق",
+   "page": "catalog.princeton.edu/catalog/9949823833506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 4479Y",
+   "from": "1677م",
+   "copy_date_raw": "1088ق",
+   "page": "catalog.princeton.edu/catalog/9954919473506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "New Series no. 690q",
+   "from": "1488م",
+   "copy_date_raw": "15 جمادی الاول 893ق",
+   "page": "catalog.princeton.edu/catalog/9947891923506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Third Series no. 63",
+   "from": "1678م",
+   "copy_date_raw": "محرم 1089ق",
+   "page": "catalog.princeton.edu/catalog/9930603683506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Third Series no. 99/2",
+   "from": "1658-1659م",
+   "copy_date_raw": "1069ق",
+   "page": "catalog.princeton.edu/catalog/9959060243506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Third Series no. 149/2",
+   "from": "1911م",
+   "copy_date_raw": "شوال 1329ق",
+   "page": "catalog.princeton.edu/catalog/9930605313506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Third Series no. 211",
+   "from": "1897م",
+   "copy_date_raw": "6 محرم 1315ق",
+   "page": "catalog.princeton.edu/catalog/9930603473506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Third Series no. 286/2",
+   "from": "1529م",
+   "copy_date_raw": "936ق",
+   "page": "catalog.princeton.edu/catalog/9930603983506421"
+  }
+ ],
+ "authors": [
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 4657Y/1",
+   "from": "جیلانی، عبدالقادر بن موسی",
+   "author_name": "السراج",
+   "page": "the record names no author; read from its title"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 2407Y/2",
+   "from": "جیلانی، عبدالقادر بن موسی",
+   "author_name": "بطرس، اسقف ملیج",
+   "page": "the record names no author; read from its title"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "New Series no. 9",
+   "from": "جیلانی، عبدالقادر بن موسی",
+   "author_name": "علی بن حسین (ع)، امام چهارم",
+   "author_slug": "ali-ebn-e-hoseyn-emam-e-caharom-4430",
+   "page": "the record names no author; read from its title"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 4177Y/2",
+   "from": "جیلانی، عبدالقادر بن موسی",
+   "author_name": "ارسطو",
+   "author_slug": "arastu-160",
+   "page": "the record names no author; read from its title"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 4710Y/2",
+   "from": "جیلانی، عبدالقادر بن موسی",
+   "author_name": "عبدالقادر جیلانی، عبدالقادر بن موسی",
+   "page": "his sayings; tied to the site's person",
+   "author_slug": "abd-ol-qader-e-jilani-abd-ol-qader-ebn-e-musa-5420"
+  }
+ ]
+}
