@@ -20647,3 +20647,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **زبان آثار تازه «ترکی» است** (واژۀ سایت، ۳٬۱۹۹ اثر)، نه «ترکی عثمانی» که در صافی زبان دیده نمی‌شد.
 - **اجرا در تولید (پس از انتشار، هر کدام با اجازۀ کاربر):** `catalogs:import-copies database/data/catalogue_copies/princeton-ottoman.json`؛ `catalogs:enrich-copies` با هر چهار فایل پرینستون؛ `fahares:fix-copy-side-findings --file=database/data/step14_931_princeton_fixes.json --apply`.
 - **برگرداندن:** نخست `catalogs:enrich-copies princeton-ottoman.jsonl.gz --undo`، سپس `catalogs:import-copies princeton-ottoman.json --undo`.
+### گام ۱۴.۹۲۹: `fahares:merge-azhar-duplicates`
+- **داده:** `database/data/azhar_duplicate_works.json` (شناسه و عنوان هر دو اثر، چنان‌که داوری شد؛ `older`، `author_differs`)، ساختۀ `../fahares-sources/azhar/tools/dups_data.py` از `dups/merge.tsv`. جفت‌های نیازمند نگاه در `dups/look.tsv` و هر دو در `dups/list.html`.
+- **رد می‌شود و فهرست می‌شود:** اثری که نیست یا عنوانش عوض شده، ستونی که داور اصلاح کرده (`ReviewedLock`)، و ادغامی که دو نسخه را یکی می‌کند (همان کتابخانه و شماره). در تمرین هیچ‌کدام پیش نیامد.
+- **فرق با پیش‌فرض پنل:** مقدار متفاوت «قول دیگر» نمی‌شود، چون پیش‌فرض ۵۲۰ قول برای نام مؤلف (بیشتر املای دیگر) و ۱۲۰ قول برای موضوع می‌ساخت. تنها ۱۲ جفت `author_differs` قول می‌گیرند. آوانگاری اثر حذف‌شده نمی‌آید، چون از آنِ عنوان دیگری است. اگر مؤلف اثر مانده پیوند ندارد، پیوند اثر حذف‌شده را با `ContributorRelations::set` می‌گیرد (۲۵ مورد و یک مورد قدیم) و عبارت خودش می‌ماند.
+- **تمرین** (`fahares_azhar`: کپی `fahares_iraq` و اجرای دوبارۀ ورود؛ شناسه و عنوان همۀ جفت‌ها جز آن ۱۳ با سایت یکی شد): ۸۹۱ ادغام در ۲ دقیقه و ۹ ثانیه، ۱٬۴۱۶ نسخه جابه‌جا، شمار نسخه‌ها ثابت، شمار نسخۀ هر ۷۵۹ اثر مانده درست، ۳۲ نشانی قدیم آزموده با ۳۰۱ به صفحۀ درست رفت. اجرای دوم کاری نکرد. ۱۲ اثر قدیم جدا (`--older`): ۳۱ نسخه؛ هیچ‌کدام اصلاح داور نداشت.
+- **بازگشت:** ۱ دقیقه و ۴۲ ثانیه؛ اثر انگشت ۱۸ جدول با آغاز یکی بود. تفاوت‌ها: نگارش JSON در ۱۲ `alternative_titles` (محتوا یکی) و بازۀ سدۀ میلادی دو نسخه که با ذخیره پر شد (گام ۱۴.۹۱۶).
+- **آزموده نشد:** نمایۀ جست‌وجو (تمرین با `SCOUT_DRIVER=null`) و آن ۱۳ جفت.
+- **پس از انتشار (با اجازۀ کاربر و پشتیبان):** `scripts/dev/prod-run azhar-catalogue -- 'php artisan fahares:merge-azhar-duplicates'` برای گزارش، سپس با `--apply`، و جدا با `--older --apply`. فایل پشتیبان فرمان را بی‌درنگ از کانتینر بیرون بیاورید.
+- **آزمون:** `AzharDuplicatesTest`.
