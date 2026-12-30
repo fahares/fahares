@@ -20629,3 +20629,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`SuggestionRegistry::manuscriptFields`:** `original_note` (متنی)؛ `fieldChoices` آن را برمی‌دارد مگر `is_facsimile` باشد یا یادداشت مادر موجود باشد. تأیید مثل هر فیلد متنی: ثبت `verify` در `audit_logs`، پس `ProtectedColumns` آن را از فرمان‌های دسته‌ای نگه می‌دارد.
 - **`manuscripts/show.blade.php`:** `<x-suggest.field name="original_note">` کنار «نسخۀ مادر». برچسب فیلد در `lang/ar.json`.
 - خروجی دادۀ باز (`OpenData\Tables`) این ستون را هنوز ندارد.
+
+### گام ۱۴.۹۲۷: نشست redirector در `ReviewDesk::run`
+- `app('redirect')->setSession($request->session())` پیش از صدا زدن اکشن و بازگرداندن نشست پیشین در `finally` (نشست پیشین با خواندن ویژگی `session` خود redirector).
+- `flashed()`: اگر پاسخ `RedirectResponse` با نشست باشد از همان می‌خواند، وگرنه از نشست درخواست.
+- اثر اشکال: ردهای `withErrors` و `with('error')` روی سرور `ok: true` می‌دادند و در تمرین `commit_code`؛ ثبت با آن کد چیزی نمی‌نوشت (اکشن خود رد کرده بود) ولی `committed: true` برمی‌گشت. خطاهای `ValidationException` و `abort()` از آغاز درست گزارش می‌شدند.
+- آزمون: `test_an_unknown_field_is_refused_and_gives_no_empty_success` با `session.driver=file`.
+
