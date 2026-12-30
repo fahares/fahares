@@ -220,6 +220,50 @@ class CopyDateRangeTest extends TestCase
     }
 
     /** Step 14.446: a span whose calendar mark stands after its last year only is a span of that calendar. */
+    public function test_a_christian_century_is_ranged_in_the_hijri_years_it_spans()
+    {
+        // 1601-1700, not the 17th Hijri century, and never a Hijri century of the same number (step 14.916)
+        $this->assertSame([1009, 1112], $this->range('سدۀ 17م'));
+        $this->assertSame([1009, 1112], $this->range('سدۀ ۱۷م'));
+        $this->assertSame([494, 597], $this->range('سدۀ 12م'));
+        $this->assertSame([494, 597], $this->range('قرن 12 میلادی'));
+        $this->assertSame([1215, 1318], $this->range("سده\u{0654} 19 م"));
+        // a list or a span, from the first to the last
+        $this->assertSame([1112, 1318], $this->range('سدۀ 18 و 19م'));
+        $this->assertSame([906, 1215], $this->range('سدۀ 16 و 17 و 18م'));
+        $this->assertSame([1112, 1421], $this->range('سدۀ 18 و 19 و 20م'));
+        $this->assertSame([1112, 1421], $this->range('سدۀ 18 و 20م'));
+        $this->assertSame([1009, 1318], $this->range('سدۀ 17 تا 19م'));
+        $this->assertSame([1112, 1318], $this->range('سدۀ 18م و سدۀ 19م'));
+        $this->assertSame([1112, 1318], $this->range('سده‌های 18 و 19م'));
+        // the parts of the Christian century
+        $this->assertSame([1215, 1249], $this->range('اوایل سدۀ 19م'));
+        $this->assertSame([1180, 1249], $this->range('اواخر سدۀ 18 و اوایل سدۀ 19م'));
+        // before Islam, partly before it, and past the last year the site knows
+        $this->assertSame([null, null], $this->range('سدۀ 5م'));
+        $this->assertSame([1, 81], $this->range('سدۀ 7م'));
+        $this->assertSame([1421, 1500], $this->range('سدۀ 21م'));
+        // one event at an unknown time; the hedge is kept
+        $this->assertSame(\App\Support\DateSpan::BETWEEN, CopyDateRange::parse('سدۀ 17م')['kind']);
+        $this->assertSame('probable', CopyDateRange::parse('احتمالاً سدۀ 17م')['certainty']);
+        $this->assertNull(CopyDateRange::parse('سدۀ 17م')['certainty']);
+        // no year to sort by, no reading as a short year, and no «far too old» for the 8th century (82-184)
+        $this->assertNull(\App\Support\HijriYear::parse('سدۀ 17م'));
+        $this->assertNull(CopyDateRange::shortYear('سدۀ 17م'));
+        $this->assertNull(CopyDateRange::early('سدۀ 8م'));
+    }
+
+    public function test_a_hijri_date_or_a_year_comes_before_a_christian_century()
+    {
+        $this->assertSame([1201, 1300], $this->range('سدۀ 13ق (سدۀ 19م)'));
+        $this->assertSame([1201, 1300], $this->range('سدۀ 19م، قرن 13'));
+        $this->assertSame([1236, 1236], $this->range('سدۀ 19م؛ 1236ق'));
+        $this->assertSame([1235, 1236], $this->range('سدۀ 19م (1820م)'));
+        // «م» that opens a word is no mark
+        $this->assertSame([1101, 1200], $this->range('سدۀ 12 محرم'));
+        $this->assertSame([1201, 1300], $this->range('سدۀ ۱۳ ق'));
+    }
+
     public function test_a_span_marked_after_its_last_year_is_of_that_calendar()
     {
         $this->assertSame([1352, 1354], $this->range('1313-1314ش'));
