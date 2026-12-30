@@ -20577,3 +20577,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **فرمان:** `fahares:fill-copy-date-ranges --christian-centuries [--apply] [--index]`. نوشتن اکنون ردیف‌های هم‌مقدار را در یک `UPDATE` می‌فرستد. `--index` سند نسخه‌ها را دسته‌دسته می‌فرستد و سال‌های کاتبان را تازه می‌کند (`Person::refreshScribesOf`)؛ اگر نیمه‌کاره ماند، همان فرمان بی `--apply` همۀ سندها را دوباره می‌فرستد. `updated_at` عوض نمی‌شود.
 - **پس از انتشار (با اجازۀ کاربر و پشتیبان):** `scripts/dev/prod-run <نشست> -- 'php -d memory_limit=1G artisan fahares:fill-copy-date-ranges --christian-centuries'` برای شمارش، سپس همان با `--apply --index`. برآوردها و نمودارها در اجرای شبانه تازه می‌شوند. نسخه‌ای که پس از انتشار از راه مدل ذخیره شود، بازه‌اش را خودش می‌گیرد؛ پس از ورودهای انبوهِ دیگر، اجرای دوباره بی‌خطر است.
 - **آزمون:** `CopyDateRangeTest` (دو آزمون تازه) و `DerivedDataTest::test_the_copies_dated_by_a_christian_century_are_ranged_on_their_own`؛ اجرای کامل ۲٬۲۱۲ آزمون موفق. فرستادن سند به Meilisearch واقعی (`--index`) محلی آزموده نشده، فقط با موتور `collection` در آزمون.
+
+### گام ۱۴.۹۲۳: `manuscripts.original_note`
+- **migration:** `2026_12_30_100001_add_original_note_to_manuscripts`: ستون `string(500)` تهی‌پذیر در پایان جدول (در MariaDB بی بازسازی جدول).
+- **`Manuscript::getOriginalNoteAttribute(?string $stored)`:** اگر ستون پر باشد همان را می‌دهد؛ وگرنه مثل پیش از متن فنخا می‌خواند. پس `current_value` پیشنهاد همان مقدار چاپ است.
+- **`SuggestionRegistry::manuscriptFields`:** `original_note` (متنی)؛ `fieldChoices` آن را برمی‌دارد مگر `is_facsimile` باشد یا یادداشت مادر موجود باشد. تأیید مثل هر فیلد متنی: ثبت `verify` در `audit_logs`، پس `ProtectedColumns` آن را از فرمان‌های دسته‌ای نگه می‌دارد.
+- **`manuscripts/show.blade.php`:** `<x-suggest.field name="original_note">` کنار «نسخۀ مادر». برچسب فیلد در `lang/ar.json`.
+- خروجی دادۀ باز (`OpenData\Tables`) این ستون را هنوز ندارد.
+

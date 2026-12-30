@@ -150,6 +150,8 @@
                     {{ __('آنچه این نسخه ندارد و با خط نقطه‌چین آمده، از آن نسخه است.') }}</p>
             @elseif($manuscript->is_facsimile)
                 <p>{{ __('این نسخه عکسی یا میکروفیلم است. نسخۀ مادر:') }} <span class="font-semibold">{{ $motherNote ? Num::digits($motherNote) : __('نامعلوم') }}</span>
+                    {{-- the mother as written here can be corrected, e.g. a shelfmark the catalogue printed wrongly (step 14.923) --}}
+                    <x-suggest.field name="original_note" class="ms-1" />
                     @if($photoChain)<span class="text-muted">{!! __('(همان مادرِ عکسیِ :copy)', ['copy' => '<a href="' . e(route('manuscripts.show', $photoChain[0])) . '" class="border-b border-line-strong hover:text-cinnabar">' . e(Num::digits(trim(\App\Support\Vocab::term($photoChain[0]->library ?? '') . ' ' . ($photoChain[0]->shownShelfmark() ?? '')))) . '</a>']) !!}</span>@endif
                 </p>
                 @if($motherNote)
