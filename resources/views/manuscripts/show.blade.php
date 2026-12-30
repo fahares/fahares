@@ -404,6 +404,7 @@
                         @else
                             <span class="text-muted">{{ __('ثبت نشده') }}</span>
                         @endif
+                        <x-statement.sayings :record="$manuscript" property="scribe" />
                     </x-ui.meta>
                     <x-ui.meta label="{{ __('تاریخ کتابت') }}" field="copy_date_raw">
                         @if($manuscript->copy_date_raw)
