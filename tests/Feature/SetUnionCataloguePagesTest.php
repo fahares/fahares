@@ -45,6 +45,7 @@ class SetUnionCataloguePagesTest extends TestCase
             ['number' => 1, 'page_first' => 1, 'page_last' => 22], ['number' => 2, 'page_first' => 1, 'page_last' => 30]]]));
         $this->write("$this->dir/pages/01.jsonl.gz", [
             ['work' => '1:0', 'slug' => $this->known->slug, 'was' => 9, 'page' => 9, 'page_end' => null, 'text' => '● اللمعة / فقه - عربي'],
+            ['work' => '1:0', 'slug' => $this->known->slug, 'was' => 9, 'page' => 9, 'page_end' => null, 'text' => '● شرح اللمعة / فقه - عربي'],
             ['copy' => '1.1', 'page' => 9, 'page_end' => 10, 'text' => "1. الموصل؛ المدرسة الرضوانية؛ رقم المخطوط: 7\nكا: مجهول"],
             ['copy' => '1.2', 'page' => 9, 'page_end' => null, 'text' => '2. الموصل؛ المدرسة الرضوانية؛ رقم المخطوط: 8'],
             ['work' => '1:1', 'was' => 10, 'page' => 11, 'page_end' => null, 'text' => '● ترتيل / تجويد - عربي'],
@@ -82,7 +83,7 @@ class SetUnionCataloguePagesTest extends TestCase
         $before = [DB::table('source_volumes')->count(), $this->copyEntry('1.1')->getAttributes(), Source::where('code', $this->code)->first()->getAttributes()];
         $output = $this->run_(['--dry-run' => true]);
         $this->assertStringContainsString('1 created, 1 updated, 0 unchanged', $output);
-        $this->assertStringContainsString('4 changed, 0 unchanged, 0 by hand, 1 not found', $output);
+        $this->assertStringContainsString('4 changed, 0 unchanged, 0 by hand, 1 not found, 1 repeated', $output);
         $this->assertSame($before, [DB::table('source_volumes')->count(), $this->copyEntry('1.1')->getAttributes(), Source::where('code', $this->code)->first()->getAttributes()]);
     }
 
@@ -107,6 +108,6 @@ class SetUnionCataloguePagesTest extends TestCase
         // the second run has nothing to do, though the work's entry has moved to another page
         $again = $this->run_();
         $this->assertStringContainsString('0 created, 0 updated, 2 unchanged', $again);
-        $this->assertStringContainsString('0 changed, 3 unchanged, 1 by hand, 1 not found', $again);
+        $this->assertStringContainsString('0 changed, 3 unchanged, 1 by hand, 1 not found, 1 repeated', $again);
     }
 }

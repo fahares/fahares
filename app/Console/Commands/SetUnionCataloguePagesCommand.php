@@ -127,7 +127,7 @@ class SetUnionCataloguePagesCommand extends Command
 
     private function entries(Source $source, int $volumeId, int $number, string $file, array $made, bool $dry): array
     {
-        $counts = ['changed' => 0, 'unchanged' => 0, 'by hand' => 0, 'not found' => 0];
+        $counts = ['changed' => 0, 'unchanged' => 0, 'by hand' => 0, 'not found' => 0, 'repeated' => 0];
         $lines = array_map(fn ($l) => json_decode($l, true, 512, JSON_THROW_ON_ERROR), array_filter(explode("\n", gzdecode(file_get_contents($file)))));
         $slugs = array_values(array_unique(array_filter(array_column($lines, 'slug'))));
         $works = [];
@@ -142,8 +142,9 @@ class SetUnionCataloguePagesCommand extends Command
             ->whereRaw("json_value(m.metadata, '$.union.source') = ?", [$source->code])->pluck('e.id', DB::raw("json_value(m.metadata, '$.union.key') AS k"));
         $byId = $entries->keyBy('id');
 
+        $done = [];
         foreach (array_chunk($lines, self::CHUNK) as $chunk) {
-            DB::transaction(function () use ($chunk, $byWork, $byCopy, $byId, $works, $made, $number, $dry, &$counts) {
+            DB::transaction(function () use ($chunk, $byWork, $byCopy, $byId, $works, $made, $number, $dry, &$counts, &$done) {
                 foreach ($chunk as $line) {
                     if (isset($line['copy'])) {
                         $entry = $byId->get($byCopy->get($line['copy']));
@@ -158,6 +159,13 @@ class SetUnionCataloguePagesCommand extends Command
 
                         continue;
                     }
+                    if (isset($done[$entry->id])) {
+                        // two headings of one page tied to one work of the site have one entry there, which keeps the first
+                        $counts['repeated']++;
+
+                        continue;
+                    }
+                    $done[$entry->id] = true;
                     if ($entry->text_status === SourceEntry::TEXT_EDITED) {
                         $counts['by hand']++;
 
