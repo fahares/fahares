@@ -2089,7 +2089,7 @@ class Insights
      */
     private static function collections(InsightsScope $scope, int $total): array
     {
-        $keyed = fn () => $scope->manuscripts()->whereNotNull('library_id')->whereNotNull('collection_key');
+        $keyed = fn () => $scope->manuscripts()->whereNotNull('library_id')->whereNotNull('collection_key')->where('collection_key', '<>', '');
         $sizes = $keyed()->selectRaw('COUNT(*) AS n')->groupBy('library_id', 'collection_key')->pluck('n')->map(fn ($n) => (int) $n)->all();
 
         $edges = config('insights.collection_bands');

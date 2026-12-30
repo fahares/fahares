@@ -236,4 +236,58 @@ class ReviewDeskActionsTest extends TestCase
         config(['services.review_desk.user' => null]);
         $this->assertSame(2, Artisan::call('suggestions:review', ['action' => 'reject', 'id' => $suggestion->id]));
     }
+
+    /** What the reviewer found with no suggestion behind it joins the queue (step 14.910), and a merge decided at the
+     *  approval may keep the place the copy left */
+    public function test_the_reviewer_raises_a_suggestion_and_keeps_the_former_place_at_its_approval(): void
+    {
+        $u = uniqid();
+        $old = \App\Models\Library::create(['name' => 'کتابخانۀ پیشین ' . $u, 'city' => 'مشهد', 'slug' => 'rd-old-' . $u]);
+        $now = \App\Models\Library::create(['name' => 'کتابخانۀ کنونی ' . $u, 'city' => 'مشهد', 'slug' => 'rd-now-' . $u]);
+        $copy = fn (\App\Models\Library $l, string $shelfmark) => \App\Models\Manuscript::create(['work_id' => $this->work->id, 'library_id' => $l->id,
+            'library' => $l->name, 'city' => 'مشهد', 'shelfmark' => $shelfmark, 'volume_number' => 1, 'page_start' => 1]);
+        $removed = $copy($old, '829/2');
+        $kept = $copy($now, '38060');
+        $input = ['kind' => 'relation', 'target_type' => 'manuscript', 'target_ref' => (string) $removed->id, 'field_name' => 'duplicate',
+            'relation_target' => (string) $kept->id, 'suggested_value' => 'این دو یک نسخه‌اند.', 'credit_name' => 'سنجش دو فهرست'];
+
+        $rehearsal = app(ReviewDesk::class)->run($this->admin, 'raise', null, $input, false);
+        $this->assertTrue($rehearsal['ok'], json_encode($rehearsal['errors'], JSON_UNESCAPED_UNICODE));
+        $this->assertCount(1, $rehearsal['made']);
+        $this->assertFalse(FieldSuggestion::where('suggestable_id', $removed->id)->where('field_name', 'duplicate')->exists());
+
+        $made = app(ReviewDesk::class)->run($this->admin, 'raise', null, $input, true)['made'][0];
+        $raised = FieldSuggestion::find($made['id']);
+        $this->assertSame(['pending', null, 'سنجش دو فهرست', $kept->id, $this->admin->id],
+            [$raised->status, $raised->user_id, $raised->credit_name, (int) $raised->payload['target_id'], (int) $raised->payload['opened_by']]);
+        $this->assertArrayNotHasKey('derived_from', $raised->payload);
+
+        // without the reviewer's word the place is not kept, as before
+        $plain = app(ReviewDesk::class)->run($this->admin, 'approve', $raised->id, ['keep' => 'target'], false);
+        $this->assertTrue($plain['ok'], json_encode($plain['errors'], JSON_UNESCAPED_UNICODE));
+        $this->assertArrayNotHasKey('former_location', collect($plain['changes'])->firstWhere('action', 'merge')['new']);
+
+        $result = app(ReviewDesk::class)->run($this->admin, 'approve', $raised->id,
+            ['keep' => 'target', 'keep_place' => true, 'place_note' => 'یک نسخه در دو فهرست'], true);
+        $this->assertTrue($result['committed'], json_encode($result['errors'], JSON_UNESCAPED_UNICODE));
+        $former = $kept->fresh()->metadata['former_locations'][0];
+        $this->assertSame(['829/2', 'یک نسخه در دو فهرست'], [$former['shelfmark'], $former['note']]);
+        $this->assertNull(\App\Models\Manuscript::find($removed->id));
+    }
+
+    public function test_a_raised_suggestion_needs_its_record_and_is_taken_back_by_the_reviewer(): void
+    {
+        $refused = app(ReviewDesk::class)->run($this->admin, 'raise', null, ['kind' => 'field', 'target_type' => 'work', 'field_name' => 'primary_title', 'suggested_value' => 'عنوان'], true);
+        $this->assertFalse($refused['ok']);
+        $this->assertSame([], $refused['made']);
+
+        $made = app(ReviewDesk::class)->run($this->admin, 'raise', null, ['kind' => 'field', 'target_type' => 'work', 'target_ref' => (string) $this->work->id,
+            'field_name' => 'primary_title', 'suggested_value' => 'اثر میز داوری، یافتۀ داور', 'rationale_citation' => 'فهرست، ج ۱، ص ۱'], true)['made'][0];
+        $raised = FieldSuggestion::find($made['id']);
+        $this->assertSame(['فهارس', 'اثر میز داوری', false], [$raised->credit_name, $raised->current_value, (bool) $raised->notify_submitter]);
+
+        $result = app(ReviewDesk::class)->run($this->admin, 'discard-derived', $raised->id, [], true);
+        $this->assertTrue($result['committed'], json_encode($result['errors'], JSON_UNESCAPED_UNICODE));
+        $this->assertNull(FieldSuggestion::find($raised->id));
+    }
 }

@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Models\Cataloger;
 use App\Models\CatalogVolume;
 use App\Models\Library;
+use App\Models\Source;
 use App\Models\SourceVolume;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
@@ -24,6 +25,8 @@ use Illuminate\Support\Facades\File;
  * A volume whose catalogue was not a source yet makes that source, and «source» says what else it is: a code of its
  * own, which does not hang on the library's id as the made one does (so its cover can be in the same release), its
  * language, short name and the like (step 14.806).
+ * A volume of no single library may be created too, when «source» names its code (step 14.905): it joins the source of
+ * that code when the site has one (the Mosul Awqaf catalogue, of which Fankha cites seven volumes out of nine).
  * Safe to run again: unchanged rows are reported and left alone.
  */
 class SetCatalogFacsimilesCommand extends Command
@@ -49,7 +52,8 @@ class SetCatalogFacsimilesCommand extends Command
         $dry = (bool) $this->option('dry-run');
         $specs = json_decode(File::get($path), true)['volumes'] ?? [];
 
-        $folders = collect($specs)->map(fn ($s) => $s['facsimile_code'] . '/' . $s['volume_number']);
+        // a volume with page texts and no page images has no folder (step 14.909)
+        $folders = collect($specs)->filter(fn ($s) => filled($s['facsimile_code'] ?? null))->map(fn ($s) => $s['facsimile_code'] . '/' . $s['volume_number']);
         if ($folders->duplicates()->isNotEmpty()) {
             $this->error('Two volumes share an image folder: ' . $folders->duplicates()->implode(', '));
 
@@ -61,7 +65,7 @@ class SetCatalogFacsimilesCommand extends Command
             $library = ($spec['library_slug'] ?? null) === null ? null : Library::where('slug', $spec['library_slug'])->first();
             if (! $library && ! $this->libraryless($spec)) {
                 $this->error(($spec['library_slug'] ?? null) === null
-                    ? "A volume with no library needs its exact title and no «create»: v{$spec['volume_number']}"
+                    ? "A volume with no library needs its exact title, or «create» with a source code: v{$spec['volume_number']}"
                     : "Library not found: {$spec['library_slug']}");
 
                 return self::FAILURE;
@@ -73,14 +77,14 @@ class SetCatalogFacsimilesCommand extends Command
 
             $values = collect($spec)->only(self::COLUMNS)->all();
             if (! $volume) {
-                $volume = new CatalogVolume(['library_id' => $library->id, 'volume_number' => $spec['volume_number']] + $spec['create']);
+                $volume = new CatalogVolume(['library_id' => $library?->id, 'volume_number' => $spec['volume_number']] + $spec['create']);
             }
             $volume->fill($values);
             $volume->metadata = array_merge((array) $volume->metadata, $spec['metadata'] ?? []);
 
             $state = ! $volume->exists ? 'create' : ($volume->isDirty() ? 'update' : 'unchanged');
             $counts[$state]++;
-            $this->line("{$state}: {$spec['facsimile_code']}/v{$spec['volume_number']} → " . ($volume->exists ? "#{$volume->id} " : '') . $volume->title);
+            $this->line("{$state}: " . ($spec['facsimile_code'] ?? 'no images') . "/v{$spec['volume_number']} → " . ($volume->exists ? "#{$volume->id} " : '') . $volume->title);
             if (! $dry && $state !== 'unchanged') {
                 $volume->save();
             }
@@ -128,7 +132,20 @@ class SetCatalogFacsimilesCommand extends Command
     /** What the data says of the source a created volume made; a source that had volumes before is left alone. */
     private function source(CatalogVolume $volume, array $spec): void
     {
-        $source = SourceVolume::findOrFail($volume->id)->source;
+        $row = SourceVolume::findOrFail($volume->id);
+        $source = $row->source;
+        $known = Source::where('code', $spec['code'])->first();
+        if ($known && $known->id !== $source->id) {
+            // the volume's title or library gave it a source of its own beside the one it belongs to
+            if ($source->volumes()->count() === 1 && str_starts_with($source->code, 'catalogue-') && ! $source->entries()->exists()) {
+                $row->update(['source_id' => $known->id]);
+                $source->delete();
+                $known->update(['volumes_count' => $known->volumes()->count()]);
+                $this->line("  joins source: {$known->code}");
+            }
+
+            return;
+        }
         if ($source->volumes()->count() === 1 && $source->code !== $spec['code']) {
             $source->update(collect($spec)->only(self::SOURCE_COLUMNS)->all());
             $this->line("  source: {$source->code}");
@@ -138,25 +155,30 @@ class SetCatalogFacsimilesCommand extends Command
     /**
      * A spec for a volume that belongs to no single library (step 14.178: the University of Tehran's «نشریه» daftars,
      * whose copies are in many libraries, have library_id null): «library_slug» null, found by its exact title among
-     * the volumes with no library. Such a volume is never created here.
+     * the volumes with no library. Such a volume is created only for a source named by its code (step 14.905).
      */
     private function libraryless(array $spec): bool
     {
         return array_key_exists('library_slug', $spec) && $spec['library_slug'] === null
-            && filled($spec['title'] ?? null) && ! isset($spec['create']);
+            && (isset($spec['create']) ? filled($spec['create']['title'] ?? null) && filled($spec['source']['code'] ?? null) : filled($spec['title'] ?? null));
     }
 
     /** The volume of the spec: null when it must be created, false (after an error) when the spec is ambiguous. */
     private function find(?Library $library, array $spec): CatalogVolume|null|false
     {
         $inLibrary = fn ($q) => $library ? $q->where('library_id', $library->id) : $q->whereNull('library_id');
-        // a volume made by an earlier run is known by its image folder
-        $made = CatalogVolume::where($inLibrary)->where('facsimile_code', $spec['facsimile_code'])
-            ->where('volume_number', $spec['volume_number'])->first();
+        $title = $spec['title'] ?? $spec['create']['title'] ?? null;
+        // a volume made by an earlier run is known by its image folder, or by its exact title when it was made
+        // without images (step 14.909); its images may come with a later run
+        $made = filled($spec['facsimile_code'] ?? null) ? CatalogVolume::where($inLibrary)->where('facsimile_code', $spec['facsimile_code'])
+            ->where('volume_number', $spec['volume_number'])->first() : null;
+        if (! $made && ! $library && isset($spec['create'])) {
+            $made = CatalogVolume::whereNull('library_id')->whereNull('facsimile_code')->whereNull('edition_of_id')
+                ->where('volume_number', $spec['volume_number'])->where('title', $title)->first();
+        }
         if ($made) {
             return $made;
         }
-        $title = $spec['title'] ?? $spec['create']['title'] ?? null;
         $rows = CatalogVolume::where($inLibrary)->whereNull('edition_of_id')
             ->where('volume_number', $spec['volume_number'])
             ->when($title !== null, fn ($q) => $q->where('title', $title))->get();

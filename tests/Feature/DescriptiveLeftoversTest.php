@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Console\Commands\RebuildScriptsCommand;
+use App\Models\AuditLog;
 use App\Models\Manuscript;
 use App\Models\Person;
 use App\Models\Script;
@@ -105,6 +106,53 @@ class DescriptiveLeftoversTest extends TestCase
 
         // a second run finds nothing left
         $this->artisan('fahares:fix-script-scribe-leftovers', ['--file' => $file])->expectsOutputToContain('already             5')->assertSuccessful();
+    }
+
+    public function test_a_correction_file_of_one_library_names_its_copies_without_a_work()
+    {
+        config(['scout.driver' => 'collection']);
+        $work = $this->work();
+        $dated = $this->copy($work, 'Garrett no. 1', ['copy_date_raw' => '1524م', 'explicit_text' => 'End as extant: متن پایان']);
+        $edited = $this->copy($work, 'Garrett no. 2', ['copy_date_raw' => '930ق']);
+        $key = fn (Manuscript $m) => ['city' => 'قم', 'library' => 'مرعشی', 'shelfmark' => $m->shelfmark, 'page' => 'test'];
+        $file = $this->file(['step' => '99.1',
+            'dates' => [$key($dated) + ['from' => '1524م', 'copy_date_raw' => 'ربیع الثانی 930ق'], $key($edited) + ['from' => '1524م', 'copy_date_raw' => 'رجب 931ق']],
+            'texts' => [$key($dated) + ['field' => 'explicit_text', 'from' => 'End as extant: متن پایان', 'to' => 'متن پایان']]]);
+
+        $this->artisan('fahares:fix-copy-side-findings', ['--file' => $file])->expectsOutputToContain('Dry run')->assertSuccessful();
+        $this->assertSame('1524م', $dated->fresh()->copy_date_raw);
+        $this->artisan('fahares:fix-copy-side-findings', ['--file' => $file, '--apply' => true])->assertSuccessful();
+        $this->assertSame(['ربیع الثانی 930ق', 930, 'متن پایان'], [$dated->fresh()->copy_date_raw, $dated->fresh()->copy_date_from, $dated->fresh()->explicit_text]);
+        $this->assertSame('930ق', $edited->fresh()->copy_date_raw, 'a value changed since the import is left alone');
+        $this->assertSame(2, DB::table('audit_logs')->where('auditable_id', $dated->id)->where('new_values', 'like', '%step 99.1%')->count());
+        $this->artisan('fahares:fix-copy-side-findings', ['--file' => $file])->expectsOutputToContain('already           3')->assertSuccessful();
+    }
+
+    /** Step 14.914: what an import missed goes only into the fields that are empty and that no reviewer decided. */
+    public function test_side_findings_fill_only_empty_undecided_fields_once()
+    {
+        config(['scout.driver' => 'collection']);
+        $work = $this->work();
+        $place = ['city' => 'تهران', 'library' => 'مجلس'];
+        $empty = $this->copy($work, 'P 1', $place + ['lines' => 9]);
+        $part = $this->copy($work, 'P 2/1', $place);
+        $decided = $this->copy($work, 'P 3', $place);
+        AuditLog::create(['auditable_type' => Manuscript::class, 'auditable_id' => $decided->id, 'action' => 'verify', 'old_values' => ['folios' => 5],
+            'new_values' => ['folios' => null, 'direct_edit' => true]]);
+        $row = fn (string $mark, array $set) => $place + ['shelfmark' => $mark, 'page' => 'test', 'set' => $set];
+        $file = $this->file(['step' => '99.2', 'fills' => [
+            $row('P 1', ['folios' => 213, 'lines' => 17, 'dimensions' => '11.6×19.4سم', 'scribe_name' => 'عثمان الگالیپولی']),
+            $row('P 2/1', ['range' => '27پ تا 38ر']),
+            $row('P 3', ['folios' => 12]),
+        ]]);
+
+        $this->artisan('fahares:fix-copy-side-findings', ['--file' => $file])->expectsOutputToContain('fills             2')->assertSuccessful();
+        $this->assertNull($empty->fresh()->folios);
+        $this->artisan('fahares:fix-copy-side-findings', ['--file' => $file, '--apply' => true])->assertSuccessful();
+        $this->assertSame([213, 9, '11.6×19.4سم', 'عثمان الگالیپولی'], array_values($empty->fresh()->only(['folios', 'lines', 'dimensions', 'scribe_name'])));
+        $this->assertSame([27, 38], array_map('intval', array_values($part->fresh()->only(['range_from_number', 'range_to_number']))));
+        $this->assertNull($decided->fresh()->folios, 'a field a reviewer emptied stays empty');
+        $this->artisan('fahares:fix-copy-side-findings', ['--file' => $file])->expectsOutputToContain('fills             0')->assertSuccessful();
     }
 
     public function test_the_script_line_stops_before_a_description()

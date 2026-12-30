@@ -89,7 +89,16 @@ class LinkDecidedWorksTest extends TestCase
             ->expectsOutputToContain('3 entries: 0 to add, 0 to remove, 3 kept')->expectsOutputToContain('2 relations: 0 to add, 0 to remove, 2 kept');
 
         // a decision taken out of the file takes its entry and its relation away
-        $this->artisan('works:link-decisions', ['file' => $this->file(array_slice($decisions, 1)), '--no-index' => true])->assertSuccessful()
+        // stopped before any write unless it is meant (step 14.913)
+        $rows = fn () => [DB::table('work_text_relations')->where('link_source', 'model')->orderBy('id')->get()->toArray(),
+            DB::table('work_relations')->where('source', 'model')->orderBy('id')->get()->toArray()];
+        $before = $rows();
+        foreach ([[], ['--dry-run' => true]] as $options) {
+            $this->artisan('works:link-decisions', ['file' => $this->file(array_slice($decisions, 1)), '--no-index' => true] + $options)
+                ->expectsOutputToContain('Stopped, nothing written')->assertFailed();
+            $this->assertEquals($before, $rows());
+        }
+        $this->artisan('works:link-decisions', ['file' => $this->file(array_slice($decisions, 1)), '--no-index' => true, '--take-back' => true])->assertSuccessful()
             ->expectsOutputToContain('2 entries: 0 to add, 1 to remove')->expectsOutputToContain('1 relations: 0 to add, 1 to remove');
         $this->assertFalse(DB::table('work_relations')->where('work_id', $sharh->id)->exists());
     }

@@ -8,11 +8,16 @@ use App\Console\Commands\MatchCatalogEditionCommand as Format;
  * The catalogue of the Faculty of Letters of Tehran. In the first volume an account of a work is closed by its shelfmark,
  * a number and the letter of its collection, «[۱۰۲ - ب]», and the copy is described after it: «ش۴ دفتر (۱۳پ-۱۴ر)» for a
  * treatise of a collected volume, or the script, the paper and last the leaves, «۱۱۸گ ۱۸×۲۸ - ۲۰س۱۱×۲۱». The photographs
- * have a number alone. The other two volumes (the Hikmat and Kerman collections) are read as the «نشریه» is.
+ * have a number alone. The catalogue of the Faculty of Law is of the same hand
+ * and form. The other two volumes (the Hikmat and Kerman collections) are read as the «نشریه» is.
  */
 class TehranAdabiyatCatalogueExtractor extends LinedCatalogueExtractor
 {
     private const CLOSER = '/^\[\s*(?:ش\s*)?(\d{1,3}(?:\s*(?:و|،|تا|' . self::DASH . ')\s*\d{1,3})*)\s*(?:\/\s*(\d{1,3})\s*)?(?:' . self::DASH . '\s*)?([بجد])?\s*(?:عکس[یي]?)?\s*\]\s*(.*)$/u';
+
+    private const ORDINALS = ['یکم' => 1, 'نخست' => 1, 'اول' => 1, 'دوم' => 2, 'سوم' => 3, 'چهارم' => 4, 'پنجم' => 5, 'ششم' => 6, 'هفتم' => 7, 'هشتم' => 8,
+        'نهم' => 9, 'دهم' => 10, 'یازدهم' => 11, 'دوازدهم' => 12, 'سیزدهم' => 13, 'چهاردهم' => 14, 'پانزدهم' => 15, 'شانزدهم' => 16, 'هفدهم' => 17,
+        'هجدهم' => 18, 'هیجدهم' => 18, 'نوزدهم' => 19, 'بیستم' => 20];
 
     /** A line of the description of a copy. */
     private const DESCRIPTION = '/^(?:ش\s*[\d(]|\d+\s*(?:گ|ص|برگ|س)|نسخ|نستعلیق|شکسته|تعلیق|ثلث|خط|بخط|کاغذ|جلد|عکس|در متن|بی.?تاریخ|دفتر|\(?\d{5}|نوشت[هۀ]|مورخ|\.)/u';
@@ -95,6 +100,12 @@ class TehranAdabiyatCatalogueExtractor extends LinedCatalogueExtractor
                 $work = [$from, max($from, $i - 1)];
             }
             $end = self::ending($lines, $i, $marks[$k + 1][0] ?? self::finish($lines, $i + 1));
+            for ($n = $i; ! $parts && $n <= min($end, $i + 3); $n++) {
+                // the Faculty of Law: «شمارۀ سوم دفتر است و بخط نستعلیق»
+                if (preg_match('/شمار[هۀة]\s*(?:(\d{1,3})|(\p{L}+?))(?:ا?ست)?\s*(?:این\s*)?دفتر/u', $lines[$n]['digits'], $m) && ($own = (int) $m[1] ?: self::ORDINALS[$m[2] ?? ''] ?? null)) {
+                    $parts = [$own];
+                }
+            }
             foreach ($parts ? [] : range($i, min($end, $i + 2)) as $n) {
                 if (preg_match('/(?:^|\]\s*)ش\s*(\d{1,3}(?:\s*(?:و|تا|' . self::DASH . ')\s*\d{1,3})*)/u', $lines[$n]['digits'], $m)) {
                     preg_match_all('/\d+/', $m[1], $all);

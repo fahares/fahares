@@ -127,6 +127,13 @@ class RecordEntries
         if ($fankha && (! $created || $fankha['source_id'])) {
             self::fankha($record, $fankha);
         }
+        // a record just made has no entries to bring in step: looking for them would only lock the end of the index, and
+        // hold every other writer of entries until this transaction ends (step 14.895)
+        $nothing = $created && array_filter(array_intersect_key($given, array_flip(['bibliography', 'catalog_citation', 'catalog_volume_id',
+            'catalog_volume_part_id', 'cataloger_id', 'raw_text'])), 'filled') === [];
+        if ($nothing) {
+            return;
+        }
         if ($record instanceof Work && ($created || array_key_exists('bibliography', $given))) {
             self::bibliography($record, SourceEntrySync::bibliographyStrings($given['bibliography'] ?? null));
         }
