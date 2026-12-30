@@ -6,11 +6,12 @@
 #   scripts/dev/test-suite [artisan test options]   wait for the lock, then run, e.g. --filter=ImportVolumePartsTest
 #   scripts/dev/test-suite --serial [options]        one process, as before
 #   scripts/dev/test-suite --processes=N [options]   N processes (N=1 is --serial)
+#   scripts/dev/test-suite --remote                the full suite on GitHub's runners, with no lock (step 14.928)
 #   scripts/dev/test-suite --status                 who holds the lock now, and the last runs
 #   scripts/dev/test-suite --tested                 exit 0 if this commit's code already passed a full run (no run)
 #
 # A run with no --filter goes in parallel (php artisan test --parallel, ParaTest) with $FAHARES_TEST_PROCESSES
-# processes, 3 by default: each process tests a share of the test classes against its own database,
+# processes, 2 by default (as fast as 3 and lighter, step 14.928): each process tests a share of the test classes against its own database,
 # fahares_test_test_1 … fahares_test_test_N (Laravel's TestDatabases), which this script creates and grants to the app
 # user. The lock covers those databases too, so two sessions never share one. A filtered run stays serial (a few
 # tests do not repay the migrations of N databases) unless --processes is given. A checkout whose vendor has no
@@ -20,6 +21,11 @@
 # in tested.tsv: the hash of every committed file except docs/ and the top-level *.md, which no test reads. --tested
 # looks the current commit up there, so a release whose code some session has already tested whole need not run the
 # suite again (a merge of docs only, or a fast-forward to a session's own commit). Untracked files are not counted.
+#
+# --remote pushes HEAD to a branch of its own under ci/ (the repository is public, so the code is visible from then on),
+# waits for the workflow .github/workflows/tests.yml, prints the failures, records a pass in tested.tsv as above and
+# deletes the branch. Sessions run it side by side. It needs the code committed and the network; exit 0 passed, 1 the
+# tests failed, 3 GitHub gave no result (then run the suite here). A commit already tested whole is not sent again.
 #
 # A run started without this script holds no lock, so after taking the lock it also waits for any phpunit still running.
 # A checkout outside the main repository (the only folder mounted in the container) cannot be tested this way.
@@ -32,7 +38,7 @@ LOG="$DIR/test-runs.log"
 TESTED="$DIR/tested.tsv"
 CONTAINER="${FAHARES_APP_CONTAINER:-fahares_app}"
 DB_CONTAINER="${FAHARES_DB_CONTAINER:-fahares_mariadb}"
-PROCESSES="${FAHARES_TEST_PROCESSES:-3}"
+PROCESSES="${FAHARES_TEST_PROCESSES:-2}"
 
 mkdir -p "$DIR"
 touch "$LOG"
@@ -56,6 +62,49 @@ if [[ "${1:-}" == "--status" ]]; then
     echo "last runs:"
     tail -n 8 "$LOG"
     exit 0
+fi
+
+if [[ "${1:-}" == "--remote" ]]; then
+    [[ $# -eq 1 ]] || { echo "--remote runs the whole suite and takes no other option" >&2; exit 2; }
+    code_clean || { echo "uncommitted code changes: commit first" >&2; exit 2; }
+    git cat-file -e HEAD:.github/workflows/tests.yml 2>/dev/null \
+        || { echo "this branch has no .github/workflows/tests.yml: merge origin/main first" >&2; exit 2; }
+    tree="$(code_tree)"
+    if [[ -f "$TESTED" ]] && grep -q "^$tree"$'\t' "$TESTED"; then echo "already tested: $(grep "^$tree"$'\t' "$TESTED" | tail -n 1)"; exit 0; fi
+    sha="$(git rev-parse HEAD)"; commit="$(git rev-parse --short HEAD)"; started="$(date '+%F %H:%M:%S')"
+    name="$(basename "$(git rev-parse --show-toplevel)")"
+    branch="ci/$name-$commit-$$"
+    # one command over a line that drops now and then
+    again() { local i; for i in 1 2 3 4 5 6; do timeout 90 "$@" && return 0; sleep 10; done; return 1; }
+    again git push -q --force origin "$sha:refs/heads/$branch" 2>/dev/null || { echo "could not push to GitHub" >&2; exit 3; }
+    trap 'again git push -q origin --delete "$branch" >/dev/null 2>&1 || echo "left behind on GitHub: $branch" >&2' EXIT
+    run=""
+    for ((i = 0; i < 30; i++)); do
+        sleep 4
+        run="$(timeout 30 gh run list --branch "$branch" --limit 1 --json databaseId --jq '.[0].databaseId // empty' 2>/dev/null || true)"
+        [[ "$run" =~ ^[0-9]+$ ]] && break
+        run=""
+    done
+    [[ -n "$run" ]] || { echo "GitHub started no run for $branch" >&2; exit 3; }
+    echo "GitHub run $run: https://github.com/fahares/fahares/actions/runs/$run"
+    result=""
+    for ((i = 0; i < 120; i++)); do
+        state="$(timeout 30 gh run view "$run" --json status,conclusion --jq '.status + " " + .conclusion' 2>/dev/null || true)"
+        if [[ "$state" == completed* ]]; then result="${state#completed }"; break; fi
+        # GitHub at times gives no machine for a long while (step 14.928): give up after some six minutes
+        if [[ "$state" == queued* && "$i" -ge 20 ]]; then result="none, still queued"; again gh run cancel "$run" >/dev/null 2>&1 || true; break; fi
+        sleep 15
+    done
+    printf '%s\t%s\t%s\t%s\t\tgithub\n' "$started" "$(date '+%H:%M:%S')" "/.claude/worktrees/$name" "exit ${result:-none}" >> "$LOG"
+    case "$result" in
+        success)
+            printf '%s\t%s\t%s\t%s\n' "$tree" "$commit" "$started" "github:$run" >> "$TESTED"
+            echo "passed: $commit"; exit 0 ;;
+        failure)
+            again gh run view "$run" --log-failed 2>/dev/null | cut -f3- | sed 's/^[^ ]* //' | grep -vE '^\.+ +[0-9]+ /' | tail -n 150
+            echo "failed: $commit"; exit 1 ;;
+        *) echo "no result from GitHub (${result:-timed out})" >&2; exit 3 ;;
+    esac
 fi
 
 top="$(git rev-parse --show-toplevel)"

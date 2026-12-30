@@ -20646,6 +20646,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - اثر اشکال: ردهای `withErrors` و `with('error')` روی سرور `ok: true` می‌دادند و در تمرین `commit_code`؛ ثبت با آن کد چیزی نمی‌نوشت (اکشن خود رد کرده بود) ولی `committed: true` برمی‌گشت. خطاهای `ValidationException` و `abort()` از آغاز درست گزارش می‌شدند.
 - آزمون: `test_an_unknown_field_is_refused_and_gives_no_empty_success` با `session.driver=file`.
 
+### گام ۱۴.۹۲۸: `tests.yml` و `test-suite --remote`
+
+- `.github/workflows/tests.yml` فقط با push به `ci/**` اجرا می‌شود و چیزی مستقر نمی‌کند. چهار بخش دارد؛ هر بخش از فهرست مرتب کلاس‌های آزمون یکی در میانِ چهار تا را برمی‌دارد (بازنویسی `testsuites` در `phpunit.xml`) و با `--parallel --processes=4` اجرا می‌کند.
+- PHP از ایمیج خود سایت (`ghcr.io/fahares/fahares:latest`) می‌آید و کد شاخه به‌جای `/app` سوار می‌شود. MariaDB 13.0 در `tmpfs` است.
+- `--remote` کامیت را به `ci/<worktree>-<commit>-<pid>` می‌فرستد. خروج: ۰ گذشت (در `tested.tsv` با نشان `github:<run>`)، ۱ افتاد، ۲ کاربرد نادرست، ۳ بی‌نتیجه. اگر اجرا حدود شش دقیقه در صف بماند، لغو می‌شود و خروج ۳ است.
+
 ### گام ۱۴.۹۲۹: `fahares:merge-azhar-duplicates`
 - **داده:** `database/data/azhar_duplicate_works.json` (شناسه و عنوان هر دو اثر، چنان‌که داوری شد؛ `older`، `author_differs`)، ساختۀ `../fahares-sources/azhar/tools/dups_data.py` از `dups/merge.tsv`. جفت‌های نیازمند نگاه در `dups/look.tsv` و هر دو در `dups/list.html`.
 - **رد می‌شود و فهرست می‌شود:** اثری که نیست یا عنوانش عوض شده، ستونی که داور اصلاح کرده (`ReviewedLock`)، و ادغامی که دو نسخه را یکی می‌کند (همان کتابخانه و شماره). در تمرین هیچ‌کدام پیش نیامد.
