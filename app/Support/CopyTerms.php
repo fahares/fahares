@@ -111,6 +111,10 @@ class CopyTerms
         if ($own === [] && $common === []) {
             return null;
         }
+        // a whole value with its own wording («نوعی ترمه», «محتملاً قرن 12») stands above its words (step 14.922)
+        if (isset($own[trim($value)])) {
+            return $own[trim($value)];
+        }
         // words and what stands between them, in turn: [gap, word, gap, word, …, gap]
         $tokens = preg_split('/([' . self::LETTERS . ']+)/u', trim($value), -1, PREG_SPLIT_DELIM_CAPTURE);
         $out = '';
@@ -145,7 +149,8 @@ class CopyTerms
             return null;
         }
 
-        return $out;
+        // Arabic writes «و» joined to the word after it: «أسود و أحمر» is «أسود وأحمر»
+        return $locale === 'ar' ? preg_replace('/(?<![\p{L}\p{M}])و\s+(?=\p{L})/u', 'و', $out) : $out;
     }
 
     /** @return array<string, array<string, string>> */

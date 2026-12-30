@@ -278,7 +278,10 @@ class SearchFilters
         foreach ($this->values as $param => $value) {
             $parts[] = match ($param) {
                 'work_id' => "work_id = {$value}",
-                'scribe_id' => "scribe_ids = {$value}" . ($plain ? " AND NOT hedged_scribe_ids = {$value}" : ''),
+                // with the copies the person is the scribe of by another saying (step 14.924), once the scribe is live and
+                // the index holds them; «no_hedged» leaves them out with the doubted ones
+                'scribe_id' => $plain ? "scribe_ids = {$value} AND NOT hedged_scribe_ids = {$value}"
+                    : (\App\Statements\Registry::live('scribe') ? "(scribe_ids = {$value} OR other_scribe_ids = {$value})" : "scribe_ids = {$value}"),
                 'author_id' => "author_ids = {$value}" . ($plain ? " AND NOT hedged_author_ids = {$value}" : ''),
                 'subject_id' => 'subjects IN [' . $this->subjectFamily()->map(fn ($s) => $quote($s->name))->implode(', ') . ']',
                 'language_id' => 'languages = ' . $quote($this->language->name),

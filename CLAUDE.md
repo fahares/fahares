@@ -102,7 +102,9 @@ until it is whole.
 - The short fields of a copy are shown in the page's language by a glossary (step 14.883): `CopyTerms::shown($value,
   'binding')` (also `paper`, `script_style`, `dimensions`, `extent`, `lines`), `$manuscript->shown_copy_date`,
   `CopyTerms::place($copyPlace)` and `CopyTerms::folio($leaf)` for a leaf with its side. The Arabic drafts are in
-  `lang/ar/copy-terms.php` by field and Persian word; a phrase with a word that is not there stays as it was written.
+  `lang/ar/copy-terms.php` by field and Persian word (a whole value or a run of two or three words may be an entry, read before its words;
+  step 14.922); a phrase with a word that is not there stays as it was written. A reviewer's corrections in the review
+  workbook are brought in with `scripts/dev/arabic-review-import`.
   Stored values, index fields, exports and the suggestion forms keep the cataloguer's words.
 - Other data (titles, a name with no person record, a cataloguer's text, source text) is never wrapped or translated. A cataloguer's text or a source's text
   says its language on a page of another one: `<div class="…"@datalang($sources->language())>` on the element that holds

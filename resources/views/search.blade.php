@@ -326,6 +326,9 @@
                                 <div class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                                     <a href="{{ route('manuscripts.show', $ms) }}" class="font-naskh text-lg font-bold text-ink hover:text-cinnabar transition leading-relaxed">@highlight($ms->work?->shown_title ?? __('نسخۀ بی‌عنوان'), $query)</a>
                                     @if($ms->is_autograph)<x-ui.chip tone="good" class="!text-[11px] !py-0">{{ $ms->autograph_label }}</x-ui.chip>@endif
+                                    {{-- in a scribe's list: a copy he is the scribe of by a saying not in effect (step 14.924) --}}
+                                    @php $otherSaidIds ??= ($scribeFilter = $filters->get('scribe_id')) ? array_flip(\App\Statements\OtherSayings::copiesOf((int) $scribeFilter)) : []; @endphp
+                                    @if(isset($otherSaidIds[$ms->id]))<x-ui.chip class="!text-[11px] !py-0">{{ __('قول دیگر') }}</x-ui.chip>@endif
                                     @if($ms->century_text)<span class="ms-auto text-xs text-muted whitespace-nowrap">{{ Num::digits($ms->century_text) }}</span>@endif
                                 </div>
                                 <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-ink/80">

@@ -155,6 +155,30 @@ class DescriptiveLeftoversTest extends TestCase
         $this->artisan('fahares:fix-copy-side-findings', ['--file' => $file])->expectsOutputToContain('fills             0')->assertSuccessful();
     }
 
+    public function test_side_findings_mend_the_author_of_a_copys_work_unless_a_reviewer_decided_it()
+    {
+        config(['scout.driver' => 'collection']);
+        $place = ['city' => 'پرینستون', 'library' => 'دانشگاه پرینستون'];
+        $aristotle = $this->person('ارسطوی آزمایشی');
+        [$tied, $named, $decided] = array_map(fn () => $this->work(['author_name' => 'جیلانی آزمایشی']), range(1, 3));
+        foreach ([[$tied, 'A 1'], [$named, 'A 2'], [$decided, 'A 3']] as [$work, $mark]) {
+            $this->copy($work, $mark, $place);
+        }
+        AuditLog::create(['auditable_type' => Work::class, 'auditable_id' => $decided->id, 'action' => 'verify', 'old_values' => ['author_name' => 'دیگری'],
+            'new_values' => ['author_name' => 'جیلانی آزمایشی', 'direct_edit' => true]]);
+        $row = fn (string $mark, array $to) => $place + ['shelfmark' => $mark, 'from' => 'جیلانی آزمایشی', 'page' => 'test'] + $to;
+        $file = $this->file(['step' => '99.3', 'authors' => [
+            $row('A 1', ['author_name' => 'ارسطو', 'author_slug' => $aristotle->slug]), $row('A 2', ['author_name' => 'السراج']), $row('A 3', ['author_name' => 'السراج'])]]);
+
+        $this->artisan('fahares:fix-copy-side-findings', ['--file' => $file])->expectsOutputToContain('authors           2')->assertSuccessful();
+        $this->assertSame('جیلانی آزمایشی', $tied->fresh()->author_name);
+        $this->artisan('fahares:fix-copy-side-findings', ['--file' => $file, '--apply' => true])->assertSuccessful();
+        $this->assertSame([$aristotle->id, 'ارسطوی آزمایشی'], [$tied->fresh()->author_id, $tied->fresh()->author_name]);
+        $this->assertSame([null, 'السراج'], [$named->fresh()->author_id, $named->fresh()->author_name]);
+        $this->assertSame('جیلانی آزمایشی', $decided->fresh()->author_name);
+        $this->artisan('fahares:fix-copy-side-findings', ['--file' => $file])->expectsOutputToContain('authors           0')->assertSuccessful();
+    }
+
     public function test_the_script_line_stops_before_a_description()
     {
         $line = function (string $text): ?string {

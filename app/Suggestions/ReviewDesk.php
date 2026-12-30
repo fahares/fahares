@@ -108,9 +108,14 @@ class ReviewDesk
         }
         $previousUser = Auth::user();
         $previousRequest = app('request');
+        // the panel's refusals are flashed by the redirector into ITS session, which on the site is the database's
+        // store and not the run's own: for the run it writes to the run's, or every refusal would read as a success
+        $redirector = app('redirect');
+        $redirectorSession = (fn () => $this->session ?? null)->call($redirector);
         DB::beginTransaction();
         try {
             $request = self::request($reviewer, $input);
+            $redirector->setSession($request->session());
             try {
                 $response = app()->call([app($class), $method], ['request' => $request, 'suggestion' => $suggestion]);
                 [$result['messages'], $result['errors']] = self::flashed($response, $request);
@@ -153,6 +158,9 @@ class ReviewDesk
                 Storage::forgetDisk('public');
             }
             $lock->release();
+            if ($redirectorSession) {
+                $redirector->setSession($redirectorSession);
+            }
             app()->instance('request', $previousRequest);
             $previousUser ? Auth::setUser($previousUser) : Auth::forgetUser();
         }
@@ -345,7 +353,8 @@ class ReviewDesk
      */
     private static function flashed(mixed $response, Request $request): array
     {
-        $session = $request->session();
+        // the response's own session where it has one: that is where its flashes went
+        $session = $response instanceof \Illuminate\Http\RedirectResponse && $response->getSession() ? $response->getSession() : $request->session();
         $messages = array_values(array_filter([(string) $session->get('success'), (string) $session->get('info')]));
         $errors = array_values(array_filter([(string) $session->get('error')]));
         if ($bag = $session->get('errors')) {
