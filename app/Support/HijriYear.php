@@ -66,7 +66,17 @@ class HijriYear
             return null;
         }
 
-        return [self::hijriOf($start, 1, 1), self::hijriOf($year, 12, 31)];
+        return self::ofGregorianYears($start, $year);
+    }
+
+    /**
+     * The first and last Hijri year that some Gregorian years, from the first day of $from to the last of $to, fall in.
+     *
+     * @return array{0: int, 1: int}
+     */
+    public static function ofGregorianYears(int $from, int $to): array
+    {
+        return [self::hijriOf($from, 1, 1), self::hijriOf($to, 12, 31)];
     }
 
     /** The Hijri year (tabular calendar) a Gregorian day falls in. */
