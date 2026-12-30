@@ -16,14 +16,14 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Records the judgements of a list the user approved (backlog item 206, step 14.932): for each copy of the file, the
- * statement that names the person is accepted, and in a treatise of a collection «بی‌کا» is kept as «قول دیگر» (the
- * user's decision of 4 Dey 1405). The list was read copy by copy and approved by group
+ * statement that names the person is accepted, and in a treatise of a collection, or an author's own copy, «بی‌کا» is kept as «قول دیگر»
+ * (the user's decisions of 4 and 9 Dey 1405). The list was read copy by copy and approved by group
  * (docs/plans/statement-model-cutover-judgements.md); the command carries out that decision and judges nothing itself.
  *
  * A copy is left alone, and named, where it is no longer as it was read: a reviewer has decided on it meanwhile, the
  * person is not among its sayings any more, or its «بی‌کا» is gone. Without --apply nothing is written.
  *
- * The file: manuscript_id, group (same_person, role, collection), person_id, tab-separated with a heading line.
+ * The file: manuscript_id, group (same_person, role, collection, autograph), person_id, tab-separated with a heading line.
  */
 class StatementsJudgeListCommand extends Command
 {
@@ -37,7 +37,11 @@ class StatementsJudgeListCommand extends Command
         'same_person' => 'دو منبع یک شخص را با دو عبارت می‌گویند (فهرست داوری‌های پیش از چرخش، دستۀ ۱)',
         'role' => 'فهرست کتابخانه فقط نقش را گفته و فنخا همان را به شخص رسانده است (فهرست داوری‌های پیش از چرخش، دستۀ ۲)',
         'collection' => 'رسالۀ مجموعه: کاتب پذیرفته، «بی‌کا» قول دیگر (تصمیم ۴ دی ۱۴۰۵)',
+        'autograph' => 'دست‌خط مؤلف: «کاتب = مؤلف»ِ فنخا پذیرفته، «بی‌کا»ی فهرست کتابخانه قول دیگر (تصمیم ۹ دی ۱۴۰۵)',
     ];
+
+    /** the groups where the library's «بی‌کا» stays beside the accepted scribe as another saying */
+    private const KEEPS_ABSENT = ['collection', 'autograph'];
 
     public function handle(Gateway $gateway, Refresh $refresh, ReviewList $list): int
     {
@@ -80,7 +84,7 @@ class StatementsJudgeListCommand extends Command
             $why = match (true) {
                 $statements->contains(fn (Statement $s) => in_array($s->status, [Statement::STATUS_ACCEPTED, Statement::STATUS_ALTERNATIVE, Statement::STATUS_REJECTED], true)) => 'decided already',
                 $accept === null => 'person not said',
-                $group === 'collection' && $absent === null => 'no «بی‌کا»',
+                in_array($group, self::KEEPS_ABSENT, true) && $absent === null => 'no «بی‌کا»',
                 default => null,
             };
             if ($why !== null) {
@@ -96,7 +100,7 @@ class StatementsJudgeListCommand extends Command
             DB::transaction(function () use ($gateway, $refresh, $list, $entity, $accept, $absent, $group, $user) {
                 $more = ['reason' => self::REASONS[$group], 'via' => 'panel'];
                 $gateway->judge($accept, Judgement::ACCEPT, $user->id, $more);
-                if ($group === 'collection') {
+                if (in_array($group, self::KEEPS_ABSENT, true)) {
                     $gateway->judge($absent, Judgement::ALTERNATIVE, $user->id, $more);
                 }
                 $refresh->entity($entity->fresh());

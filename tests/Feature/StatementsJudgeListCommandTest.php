@@ -85,7 +85,7 @@ class StatementsJudgeListCommandTest extends TestCase
         config(['statements.live' => ['scribe']]);
         [$copy, $person, $named, $absent] = $this->copy();
         $user = User::factory()->create();
-        $this->write([$copy->id, 'collection', $person->id, 'x']);
+        $this->write([$copy->id, 'autograph', $person->id, 'x']);
 
         $this->artisan("statements:judge-list {$this->file} --user={$user->id} --apply")->expectsOutputToContain('Recorded: 1 judged')->assertSuccessful();
 
