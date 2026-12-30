@@ -833,6 +833,8 @@ class Manuscript extends Model
             'languages' => $this->work?->languages->pluck('name')->all() ?? [],
             // Every scribe, not only the first: «the manuscripts this person copied» (backlog item 83, phase 6)
             'scribe_ids' => $this->scribes->pluck('id')->map(fn ($id) => (int) $id)->all(),
+            // The people its scribe is by a saying not in effect, «قول دیگر» (step 14.924); none until the scribe is live
+            'other_scribe_ids' => \App\Statements\OtherSayings::scribesOf((int) $this->id),
             // Every author of the work, so the copies of an author's works can be listed (step 14.114)
             'author_ids' => $this->work?->authors->pluck('id')->map(fn ($id) => (int) $id)->all() ?? [],
             // The printed catalogue volumes that describe the copy, so a source page's count of a volume's copies

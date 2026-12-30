@@ -259,6 +259,8 @@ return [
                     'collated_with_author_copy',
                     'corrected_by_author',
                     'scribe_ids',
+                    // the scribes by a saying not in effect (step 14.924); used in a filter only once the scribe is live
+                    'other_scribe_ids',
                     'source_volume_ids',
                     'author_ids',
                     'copy_from',
