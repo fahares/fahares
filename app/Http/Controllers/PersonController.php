@@ -46,6 +46,10 @@ class PersonController extends Controller
             ->with(['work.author', 'libraryRecord', 'scripts'])
             ->paginate(20, ['*'], 'manuscripts_page');
 
-        return view('people.show', compact('person', 'authoredWorks', 'scribedManuscripts'));
+        // the copies whose scribe this person is by a saying not in effect (step 14.924); none until the scribe is live
+        $otherSaid = ($ids = \App\Statements\OtherSayings::copiesOf($person)) === [] ? collect()
+            : \App\Models\Manuscript::query()->whereIn('id', array_slice($ids, 0, 100))->with(['work.author', 'libraryRecord'])->orderBy('id')->get();
+
+        return view('people.show', compact('person', 'authoredWorks', 'scribedManuscripts', 'otherSaid'));
     }
 }

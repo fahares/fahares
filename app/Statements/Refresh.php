@@ -43,6 +43,10 @@ final class Refresh
         if ($held !== null) {
             Entity::query()->whereKey($entity->id)->update(['laid_hash' => $projector->held($entity)]);
         }
+        // the search document holds the people of the copy's other sayings, which no column carries (step 14.924)
+        if ($held !== null && $entity->type === Entity::MANUSCRIPT) {
+            $entity->record()?->searchable();
+        }
     }
 
     /** The entities whose statements are behind what was said: the queue. */

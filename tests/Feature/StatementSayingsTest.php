@@ -160,4 +160,30 @@ class StatementSayingsTest extends TestCase
 
         $this->assertSame('', trim((string) $this->blade('<x-statement.sayings :record="$copy" property="scribe" />', ['copy' => $copy])));
     }
+
+    public function test_a_copy_whose_scribe_a_person_is_by_another_saying_is_on_his_page_and_in_his_search(): void
+    {
+        $copy = $this->copy();
+        $person = Person::create(['name' => 'بکر بن زید قمی', 'normalized_name' => 'بکر بن زید قمی', 'slug' => 'sy-' . uniqid()]);
+        $this->says($this->entry($copy, 'فنخای آزمایشی', union: true), Value::name('بکر بن زید قمی', Entity::for($person)->id));
+        $this->gateway->attest('scribe', Attestation::KIND_SOURCE, 'rule', stance: Attestation::STANCE_ABSENT, entry: $this->entry($copy, 'فهرست کتابخانه'));
+        (new Rebuild())->of(Entity::for($copy));
+
+        $this->assertSame([$copy->id], \App\Statements\OtherSayings::copiesOf($person));
+        $this->assertSame([$person->id], \App\Statements\OtherSayings::scribesOf($copy->id));
+        $this->assertSame([$person->id], $copy->fresh()->toSearchableArray()['other_scribe_ids']);
+        $this->assertStringContainsString("other_scribe_ids = {$person->id}", (string) \App\Support\SearchFilters::fromRequest(
+            \Illuminate\Http\Request::create('/', 'GET', ['type' => 'manuscripts', 'scribe_id' => $person->id]), 'manuscripts')->engine());
+        $this->get(route('people.show', $person))->assertOk()->assertSee('به قولی دیگر، کاتب این نسخه‌ها')->assertSee(route('manuscripts.show', $copy), false);
+
+        // a saying a reviewer rejected is no saying, and in shadow nothing is listed
+        $named = \App\Models\Statement::query()->where('subject_entity_id', Entity::for($copy)->id)->whereNotNull('value_entity_id')->firstOrFail();
+        $this->gateway->judge($named, Judgement::REJECT, null);
+        (new Rebuild())->of(Entity::for($copy));
+        $this->assertSame([], \App\Statements\OtherSayings::copiesOf($person));
+
+        config(['statements.live' => []]);
+        $this->assertStringNotContainsString('other_scribe_ids', (string) \App\Support\SearchFilters::fromRequest(
+            \Illuminate\Http\Request::create('/', 'GET', ['type' => 'manuscripts', 'scribe_id' => $person->id]), 'manuscripts')->engine());
+    }
 }

@@ -8,7 +8,8 @@
 @php
     // Show only tabs that have records; open on the one with data (or the one being paginated).
     $hasAuthored = $authoredWorks->total() > 0;
-    $hasScribed = $scribedManuscripts->total() > 0;
+    $otherSaid ??= collect();
+    $hasScribed = $scribedManuscripts->total() > 0 || $otherSaid->isNotEmpty();
     // Works this person translated, had dedicated to them, commissioned…: one tab per role that has any
     $workRoleGroups = $person->workRoles()->with('work')->orderBy('id')->limit(1000)->get()
         ->filter(fn ($r) => $r->work)
@@ -379,6 +380,26 @@
                     </ul>
                     @if($scribedManuscripts->hasPages())
                         <div class="pt-4">{{ $scribedManuscripts->links() }}</div>
+                    @endif
+                    {{-- copies whose scribe this person is by a saying of a source that is not in effect (step 14.924) --}}
+                    @if($otherSaid->isNotEmpty())
+                        <h3 class="mt-6 mb-1 text-sm font-bold text-ink">{{ __('به قولی دیگر، کاتب این نسخه‌ها') }}</h3>
+                        <p class="text-xs text-muted mb-2">{{ __('منبعی این شخص را کاتب این نسخه‌ها گفته، ولی مقدار منتخب صفحۀ نسخه چیز دیگری است.') }}</p>
+                        <ul class="divide-y divide-line border-y border-line" data-other-said>
+                            @foreach($otherSaid as $ms)
+                                <li class="py-3">
+                                    <a href="{{ route('manuscripts.show', $ms) }}" class="flex flex-wrap items-baseline gap-x-2 group">
+                                        <span class="font-naskh text-base font-bold text-ink group-hover:text-cinnabar transition">{{ $ms->work?->shown_title ?? __('نسخۀ بی‌عنوان') }}</span>
+                                        <x-ui.chip class="!text-[11px]">{{ __('قول دیگر') }}</x-ui.chip>
+                                    </a>
+                                    <div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+                                        <span class="text-ink" title="{{ $ms->libraryRecord?->display_name }}">{{ $ms->libraryRecord?->short_name ?? \App\Support\Vocab::term($ms->library) }}@if($ms->city)، {{ \App\Support\Vocab::term($ms->city) }}@endif</span>
+                                        <span>{{ __('شمارۀ') }} @if($ms->shelfmark)<span dir="ltr">{{ $ms->shownShelfmark() }}</span>@else — @endif</span>
+                                        @if($ms->copy_date_raw)<span>{{ __('کتابت') }} {{ Num::digits($ms->shown_copy_date) }}</span>@endif
+                                    </div>
+                                </li>
+                            @endforeach
+                        </ul>
                     @endif
                 </x-ui.section>
             @endif
