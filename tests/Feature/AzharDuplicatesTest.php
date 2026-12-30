@@ -134,4 +134,46 @@ class AzharDuplicatesTest extends TestCase
         $this->assertNull($older->fresh());
         $this->assertNotNull($renamed->fresh());
     }
+
+    public function test_a_kept_work_merged_before_is_followed_and_a_misplaced_copy_moves()
+    {
+        $final = $this->work('حدود النحو', '40');
+        $keep = $this->work('الحدود', '41');
+        $this->merge([$this->pair($final, $keep)], ['--apply' => true]);
+        unlink($this->backup);
+
+        $twin = $this->work('حدود نحویة', '42');
+        $text = $this->work('الهدایة', '43');
+        $copy = $text->manuscripts()->first();
+        $move = fn (Work $from, string $shelfmark) => ['library' => $this->library->slug, 'shelfmark' => $shelfmark, 'from' => $from->id, 'from_title' => $from->primary_title,
+            'to' => $keep->id, 'to_title' => $keep->primary_title];
+        file_put_contents($this->data, json_encode(['fix' => 'step 14.933', 'merges' => [$this->pair($keep, $twin)],
+            // the second is under another work than the one judged
+            'moves' => [$move($text, '43'), ['from' => $twin->id, 'from_title' => $twin->primary_title] + $move($text, '40')]]));
+        $run = fn (array $options) => $this->artisan('fahares:merge-azhar-duplicates', ['--data' => $this->data, '--backup' => $this->backup] + $options)->assertSuccessful();
+
+        $run([]);
+        $this->assertSame($text->id, $copy->fresh()->work_id, 'a dry run moves nothing');
+        $run(['--apply' => true]);
+        $this->assertNull($twin->fresh());
+        $this->assertSame($final->id, $copy->fresh()->work_id);
+        $this->assertSame(4, $final->manuscripts()->count());
+        $this->assertSame([4, 0], [$final->fresh()->manuscripts_count, $text->fresh()->manuscripts_count]);
+        $this->assertSame('step 14.933', AuditLog::where('auditable_type', Manuscript::class)->where('auditable_id', $copy->id)->where('action', 'verify')->first()->new_values['corpus_fix']);
+
+        $this->artisan('fahares:merge-azhar-duplicates', ['--revert' => $this->backup])->assertSuccessful();
+        $this->assertSame($text->id, $copy->fresh()->work_id);
+        $this->assertSame([1, 1], [$twin->manuscripts()->count(), $text->fresh()->manuscripts_count]);
+    }
+
+    public function test_the_princeton_list_is_whole()
+    {
+        $data = json_decode(file_get_contents(database_path('data/princeton_duplicate_works.json')), true);
+        $removed = array_column($data['merges'], 'remove');
+        $this->assertSame(count($removed), count(array_unique($removed)));
+        $this->assertSame([], array_intersect($removed, array_column($data['merges'], 'keep')), 'no kept work is removed too');
+        foreach (array_merge($data['merges'], $data['uncertain']) as $pair) {
+            $this->assertNotSame('', $pair['keep_title'] . $pair['remove_title']);
+        }
+    }
 }
