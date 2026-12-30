@@ -1,6 +1,6 @@
 {
  "step": "14.931",
- "note": "Hijri years the notes of Princeton give without «H», which the import had passed over for the coded Gregorian year; each one read in the note (tools/hijri_fixes.py). «authors»: five new works of the second Arabic batch got one name by a fault of the tool; four are not his.",
+ "note": "Hijri years the notes of Princeton give without «H», which the import had passed over for the coded Gregorian year; each one read in the note (tools/hijri_fixes.py). «authors»: five new works of the second Arabic batch got one name by a fault of the tool; four are not his. «fills»: leaves of copies whose record counts the fly leaves apart («(1), 108 leaves»).",
  "dates": [
   {
    "city": "پرینستون",
@@ -926,6 +926,944 @@
    "author_name": "عبدالقادر جیلانی، عبدالقادر بن موسی",
    "page": "his sayings; tied to the site's person",
    "author_slug": "abd-ol-qader-e-jilani-abd-ol-qader-ebn-e-musa-5420"
+  }
+ ],
+ "fills": [
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 87H",
+   "set": {
+    "folios": 51
+   },
+   "page": "catalog.princeton.edu/catalog/9963568003506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 89H",
+   "set": {
+    "folios": 63
+   },
+   "page": "catalog.princeton.edu/catalog/9963568033506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 140H",
+   "set": {
+    "folios": 228
+   },
+   "page": "catalog.princeton.edu/catalog/9963573813506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 178H",
+   "set": {
+    "folios": 36
+   },
+   "page": "catalog.princeton.edu/catalog/9963572213506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 179H",
+   "set": {
+    "folios": 132
+   },
+   "page": "catalog.princeton.edu/catalog/9963572263506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 211H",
+   "set": {
+    "folios": 250
+   },
+   "page": "catalog.princeton.edu/catalog/9963573113506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 219H",
+   "set": {
+    "folios": 194
+   },
+   "page": "catalog.princeton.edu/catalog/9963572613506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 220H",
+   "set": {
+    "folios": 21
+   },
+   "page": "catalog.princeton.edu/catalog/9963572623506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 221H",
+   "set": {
+    "folios": 37
+   },
+   "page": "catalog.princeton.edu/catalog/9963572643506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 225H",
+   "set": {
+    "folios": 103
+   },
+   "page": "catalog.princeton.edu/catalog/9963572703506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 284H",
+   "set": {
+    "folios": 321
+   },
+   "page": "catalog.princeton.edu/catalog/9963569443506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 325H",
+   "set": {
+    "folios": 133
+   },
+   "page": "catalog.princeton.edu/catalog/9963570133506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 332H",
+   "set": {
+    "folios": 93
+   },
+   "page": "catalog.princeton.edu/catalog/9963570193506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 336H",
+   "set": {
+    "folios": 33
+   },
+   "page": "catalog.princeton.edu/catalog/9963570343506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 341H",
+   "set": {
+    "folios": 174
+   },
+   "page": "catalog.princeton.edu/catalog/9963570403506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 348H",
+   "set": {
+    "folios": 263
+   },
+   "page": "catalog.princeton.edu/catalog/9963570563506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 413H",
+   "set": {
+    "folios": 17
+   },
+   "page": "catalog.princeton.edu/catalog/9963571533506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 415H",
+   "set": {
+    "folios": 173
+   },
+   "page": "catalog.princeton.edu/catalog/9963571573506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 424H",
+   "set": {
+    "folios": 126
+   },
+   "page": "catalog.princeton.edu/catalog/9963571683506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 426H",
+   "set": {
+    "folios": 29
+   },
+   "page": "catalog.princeton.edu/catalog/9963571763506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 440H",
+   "set": {
+    "folios": 322
+   },
+   "page": "catalog.princeton.edu/catalog/9963571993506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 441H",
+   "set": {
+    "folios": 91
+   },
+   "page": "catalog.princeton.edu/catalog/9963571973506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 481H",
+   "set": {
+    "folios": 159
+   },
+   "page": "catalog.princeton.edu/catalog/9963574383506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 497H",
+   "set": {
+    "folios": 62
+   },
+   "page": "catalog.princeton.edu/catalog/9963573853506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 498H",
+   "set": {
+    "folios": 13
+   },
+   "page": "catalog.princeton.edu/catalog/9963573863506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 621H",
+   "set": {
+    "folios": 7
+   },
+   "page": "catalog.princeton.edu/catalog/9963577163506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 645H",
+   "set": {
+    "folios": 171
+   },
+   "page": "catalog.princeton.edu/catalog/9963577603506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 738H",
+   "set": {
+    "folios": 61
+   },
+   "page": "catalog.princeton.edu/catalog/9963572523506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 1H",
+   "set": {
+    "folios": 270
+   },
+   "page": "catalog.princeton.edu/catalog/9963566903506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 17H",
+   "set": {
+    "folios": 117
+   },
+   "page": "catalog.princeton.edu/catalog/9963567073506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 30H",
+   "set": {
+    "folios": 51
+   },
+   "page": "catalog.princeton.edu/catalog/9963567563506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 51H",
+   "set": {
+    "folios": 81
+   },
+   "page": "catalog.princeton.edu/catalog/9963567543506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 53H",
+   "set": {
+    "folios": 26
+   },
+   "page": "catalog.princeton.edu/catalog/9963567583506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 56H",
+   "set": {
+    "folios": 128
+   },
+   "page": "catalog.princeton.edu/catalog/9963567663506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 58H",
+   "set": {
+    "folios": 108
+   },
+   "page": "catalog.princeton.edu/catalog/9963567653506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 82H",
+   "set": {
+    "folios": 88
+   },
+   "page": "catalog.princeton.edu/catalog/9963567773506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 88H",
+   "set": {
+    "folios": 11
+   },
+   "page": "catalog.princeton.edu/catalog/9963568223506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 91H",
+   "set": {
+    "folios": 136
+   },
+   "page": "catalog.princeton.edu/catalog/9963568063506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 93H",
+   "set": {
+    "folios": 243
+   },
+   "page": "catalog.princeton.edu/catalog/9963568023506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 95H",
+   "set": {
+    "folios": 32
+   },
+   "page": "catalog.princeton.edu/catalog/9963568093506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 99H",
+   "set": {
+    "folios": 2
+   },
+   "page": "catalog.princeton.edu/catalog/9963568243506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 100H",
+   "set": {
+    "folios": 7
+   },
+   "page": "catalog.princeton.edu/catalog/9963568253506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 110H",
+   "set": {
+    "folios": 56
+   },
+   "page": "catalog.princeton.edu/catalog/9963568073506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 112H",
+   "set": {
+    "folios": 56
+   },
+   "page": "catalog.princeton.edu/catalog/9963568353506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 113H",
+   "set": {
+    "folios": 117
+   },
+   "page": "catalog.princeton.edu/catalog/9963568363506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 118H",
+   "set": {
+    "folios": 29
+   },
+   "page": "catalog.princeton.edu/catalog/9963568413506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 159H",
+   "set": {
+    "folios": 164
+   },
+   "page": "catalog.princeton.edu/catalog/9963568853506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 161H",
+   "set": {
+    "folios": 18
+   },
+   "page": "catalog.princeton.edu/catalog/9963568943506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 162H",
+   "set": {
+    "folios": 210
+   },
+   "page": "catalog.princeton.edu/catalog/9963568963506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 164H",
+   "set": {
+    "folios": 203
+   },
+   "page": "catalog.princeton.edu/catalog/99116506953506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 171H",
+   "set": {
+    "folios": 40
+   },
+   "page": "catalog.princeton.edu/catalog/9963573513506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 173H",
+   "set": {
+    "folios": 299
+   },
+   "page": "catalog.princeton.edu/catalog/9963568733506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 176H",
+   "set": {
+    "folios": 128
+   },
+   "page": "catalog.princeton.edu/catalog/9963572193506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 180H",
+   "set": {
+    "folios": 75
+   },
+   "page": "catalog.princeton.edu/catalog/99116507033506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 181H",
+   "set": {
+    "folios": 34
+   },
+   "page": "catalog.princeton.edu/catalog/9963572373506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 183H",
+   "set": {
+    "folios": 56
+   },
+   "page": "catalog.princeton.edu/catalog/9963572383506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 187H",
+   "set": {
+    "folios": 219
+   },
+   "page": "catalog.princeton.edu/catalog/9963572363506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 200H",
+   "set": {
+    "folios": 145
+   },
+   "page": "catalog.princeton.edu/catalog/9963573123506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 222H",
+   "set": {
+    "folios": 414
+   },
+   "page": "catalog.princeton.edu/catalog/9963572653506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 231H",
+   "set": {
+    "folios": 59
+   },
+   "page": "catalog.princeton.edu/catalog/9963572833506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 232H",
+   "set": {
+    "folios": 6
+   },
+   "page": "catalog.princeton.edu/catalog/9963572803506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 249H",
+   "set": {
+    "folios": 59
+   },
+   "page": "catalog.princeton.edu/catalog/9963573083506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 255H",
+   "set": {
+    "folios": 225
+   },
+   "page": "catalog.princeton.edu/catalog/9963573153506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 277H",
+   "set": {
+    "folios": 120
+   },
+   "page": "catalog.princeton.edu/catalog/9963569453506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 281H",
+   "set": {
+    "folios": 160
+   },
+   "page": "catalog.princeton.edu/catalog/9963569493506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 286H",
+   "set": {
+    "folios": 196
+   },
+   "page": "catalog.princeton.edu/catalog/9963569403506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 289H",
+   "set": {
+    "folios": 4
+   },
+   "page": "catalog.princeton.edu/catalog/9963569343506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 290H",
+   "set": {
+    "folios": 50
+   },
+   "page": "catalog.princeton.edu/catalog/9963569153506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 291H",
+   "set": {
+    "folios": 95
+   },
+   "page": "catalog.princeton.edu/catalog/9963569163506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 294H",
+   "set": {
+    "folios": 51
+   },
+   "page": "catalog.princeton.edu/catalog/9963569303506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 302H",
+   "set": {
+    "folios": 46
+   },
+   "page": "catalog.princeton.edu/catalog/9963569743506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 319H",
+   "set": {
+    "folios": 17
+   },
+   "page": "catalog.princeton.edu/catalog/9963570043506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 329H",
+   "set": {
+    "folios": 204
+   },
+   "page": "catalog.princeton.edu/catalog/9963570273506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 333H",
+   "set": {
+    "folios": 210
+   },
+   "page": "catalog.princeton.edu/catalog/9963570303506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 349H",
+   "set": {
+    "folios": 235
+   },
+   "page": "catalog.princeton.edu/catalog/9963570573506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 350H",
+   "set": {
+    "folios": 454
+   },
+   "page": "catalog.princeton.edu/catalog/9963570583506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 352H",
+   "set": {
+    "folios": 142
+   },
+   "page": "catalog.princeton.edu/catalog/9963570613506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 362H",
+   "set": {
+    "folios": 49
+   },
+   "page": "catalog.princeton.edu/catalog/9963570793506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 388H",
+   "set": {
+    "folios": 160
+   },
+   "page": "catalog.princeton.edu/catalog/9963571113506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 389H",
+   "set": {
+    "folios": 182
+   },
+   "page": "catalog.princeton.edu/catalog/9963571123506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 396H",
+   "set": {
+    "folios": 42
+   },
+   "page": "catalog.princeton.edu/catalog/9963571183506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 402H",
+   "set": {
+    "folios": 43
+   },
+   "page": "catalog.princeton.edu/catalog/99116510473506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 408H",
+   "set": {
+    "folios": 20
+   },
+   "page": "catalog.princeton.edu/catalog/9963571453506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 410H",
+   "set": {
+    "folios": 67
+   },
+   "page": "catalog.princeton.edu/catalog/9963571503506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 420H",
+   "set": {
+    "folios": 97
+   },
+   "page": "catalog.princeton.edu/catalog/9963571633506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 422H",
+   "set": {
+    "folios": 307
+   },
+   "page": "catalog.princeton.edu/catalog/9963571673506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 423H",
+   "set": {
+    "folios": 71
+   },
+   "page": "catalog.princeton.edu/catalog/9963571723506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 430H",
+   "set": {
+    "folios": 82
+   },
+   "page": "catalog.princeton.edu/catalog/9963571813506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 434H",
+   "set": {
+    "folios": 27
+   },
+   "page": "catalog.princeton.edu/catalog/9963571833506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 482H",
+   "set": {
+    "folios": 27
+   },
+   "page": "catalog.princeton.edu/catalog/9963574393506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 483H",
+   "set": {
+    "folios": 54
+   },
+   "page": "catalog.princeton.edu/catalog/9963574403506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 492H",
+   "set": {
+    "folios": 198
+   },
+   "page": "catalog.princeton.edu/catalog/9963576403506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 509H",
+   "set": {
+    "folios": 54
+   },
+   "page": "catalog.princeton.edu/catalog/9963575503506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 539H",
+   "set": {
+    "folios": 69
+   },
+   "page": "catalog.princeton.edu/catalog/9963575083506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 573H",
+   "set": {
+    "folios": 58
+   },
+   "page": "catalog.princeton.edu/catalog/9963576143506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 574H",
+   "set": {
+    "folios": 52
+   },
+   "page": "catalog.princeton.edu/catalog/9963576213506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 586H",
+   "set": {
+    "folios": 80
+   },
+   "page": "catalog.princeton.edu/catalog/9963573663506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 590H",
+   "set": {
+    "folios": 122
+   },
+   "page": "catalog.princeton.edu/catalog/9963573753506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 597H",
+   "set": {
+    "folios": 95
+   },
+   "page": "catalog.princeton.edu/catalog/9963577953506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 615H",
+   "set": {
+    "folios": 368
+   },
+   "page": "catalog.princeton.edu/catalog/9963577313506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 629H",
+   "set": {
+    "folios": 52
+   },
+   "page": "catalog.princeton.edu/catalog/9963576993506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 661H",
+   "set": {
+    "folios": 4
+   },
+   "page": "catalog.princeton.edu/catalog/9963577753506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 662Hq",
+   "set": {
+    "folios": 329
+   },
+   "page": "catalog.princeton.edu/catalog/9963577583506421"
+  },
+  {
+   "city": "پرینستون",
+   "library": "کتابخانۀ دانشگاه پرینستون",
+   "shelfmark": "Garrett no. 736H",
+   "set": {
+    "folios": 80
+   },
+   "page": "catalog.princeton.edu/catalog/9963578753506421"
   }
  ]
 }

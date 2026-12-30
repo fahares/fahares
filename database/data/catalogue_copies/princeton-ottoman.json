@@ -29652,6 +29652,7 @@
     {
      "shelfmark": "Third Series no. 854",
      "copy_date_raw": "1553م",
+     "pages": 228,
      "dimensions": "10.6×19.3سم",
      "source_kind": "online",
      "source_url": "https://catalog.princeton.edu/catalog/9990617863506421",
@@ -29681,6 +29682,7 @@
     {
      "shelfmark": "Third Series no. 856",
      "copy_date_raw": "1713م",
+     "folios": 337,
      "dimensions": "14.5×27سم",
      "source_kind": "online",
      "source_url": "https://catalog.princeton.edu/catalog/9992036243506421",
@@ -29710,6 +29712,7 @@
     {
      "shelfmark": "Third Series no. 857q",
      "copy_date_raw": "1746م",
+     "folios": 310,
      "dimensions": "25.8×28.2سم",
      "source_kind": "online",
      "source_url": "https://catalog.princeton.edu/catalog/9992035933506421",
@@ -29738,6 +29741,7 @@
     },
     {
      "shelfmark": "Third Series no. 858",
+     "folios": 124,
      "dimensions": "15.5×26سم",
      "source_kind": "online",
      "source_url": "https://catalog.princeton.edu/catalog/9992036183506421",
