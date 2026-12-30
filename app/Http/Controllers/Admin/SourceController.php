@@ -15,9 +15,11 @@ use App\Sources\SourceRegistrar;
 use App\Sources\VolumeEditor;
 use App\Support\EntryColumns;
 use App\Support\ExternalLinks;
+use App\Support\SourceCoverImage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 /**
  * The sources registry in the admin panel (step 14.50, backlog items 70 and 111): the list of sources, a source's
@@ -193,8 +195,16 @@ class SourceController extends Controller
             'publication_year' => 'nullable|string|max:50',
             // the language the source is written in (App\Support\DataLang, step 14.604)
             'language' => ['sometimes', Rule::in(array_keys(\App\Support\DataLang::LANGUAGES))],
-        ], ExternalLinks::messages('links'));
-        unset($validated['links']);
+            // the picture of its cover (step 14.925)
+            'cover' => 'nullable|image|mimes:png,webp,jpg,jpeg|max:8192|dimensions:min_width=200,min_height=250,max_width=6000,max_height=6000',
+        ], ExternalLinks::messages('links') + [
+            'cover.uploaded' => 'تصویر جلد بارگذاری نشد؛ شاید حجمش بیش از ۸ مگابایت است.',
+            'cover.image' => 'تصویر جلد باید PNG، WebP یا JPEG باشد.',
+            'cover.mimes' => 'تصویر جلد باید PNG، WebP یا JPEG باشد.',
+            'cover.max' => 'حجم تصویر جلد حداکثر ۸ مگابایت است.',
+            'cover.dimensions' => 'تصویر جلد باید دست‌کم ۲۰۰ در ۲۵۰ و حداکثر ۶۰۰۰ در ۶۰۰۰ پیکسل باشد.',
+        ]);
+        unset($validated['links'], $validated['cover']);
         if ($request->boolean('links_sent')) {
             $validated['links'] = ExternalLinks::normalize($request->input('links') ?: null);
         }
@@ -244,6 +254,13 @@ class SourceController extends Controller
             if ($ids !== $had) {
                 $catalogers = [$had, $ids];
             }
+        }
+
+        if ($request->hasFile('cover')) {
+            $validated['cover_path'] = SourceCoverImage::store($source->code, $request->file('cover'))
+                ?? throw ValidationException::withMessages(['cover' => 'این تصویر خوانده نشد؛ پروندۀ دیگری بدهید.']);
+        } elseif ($request->boolean('remove_cover')) {
+            $validated['cover_path'] = null;
         }
 
         $source->fill($validated);
