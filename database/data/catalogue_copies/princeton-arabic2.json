@@ -85380,7 +85380,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "مقالة من قول انبا بطرس اسقف مدینة اتریب وملیج",
-      "author_name": "جیلانی، عبدالقادر بن موسی",
+      "author_name": "بطرس، اسقف ملیج",
       "language": "عربی",
       "key": "princeton:مقاله من قول انبا بطرس اسقف مدینه اتریب وملیج|جیلانی عبدالقادر موسی",
       "reuse_key": true,
@@ -127320,7 +127320,8 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "رسالة فی علم الفراسة",
-      "author_name": "جیلانی، عبدالقادر بن موسی",
+      "author_name": "ارسطو",
+      "author_slug": "arastu-160",
       "language": "عربی",
       "key": "princeton:علم فراسه|جیلانی عبدالقادر موسی",
       "reuse_key": true,
@@ -141808,7 +141809,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "مختصر الهیئات والمفاتیح فی علم الاوقات والمصابیح",
-      "author_name": "جیلانی، عبدالقادر بن موسی",
+      "author_name": "السراج",
       "language": "عربی",
       "key": "princeton:مختصر هییات والمفاتیح فی علم اوقات والمصابیح|جیلانی عبدالقادر موسی",
       "reuse_key": true,
@@ -176270,7 +176271,8 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "مناجات حضرة زین العابدین",
-      "author_name": "جیلانی، عبدالقادر بن موسی",
+      "author_name": "علی بن حسین (ع)، امام چهارم",
+      "author_slug": "ali-ebn-e-hoseyn-emam-e-caharom-4430",
       "language": "عربی",
       "key": "princeton:مناجات حضره زین عابدین|جیلانی عبدالقادر موسی",
       "reuse_key": true,
