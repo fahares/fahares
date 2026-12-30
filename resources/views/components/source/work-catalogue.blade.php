@@ -7,7 +7,6 @@
     $entry = $group['entry'];
     $vp = $entry->viewer();
     $place = fn ($e) => Num::digits(($e->sourceVolume?->volume_number ? __('ج') . ' ' . $e->sourceVolume->volume_number . '، ' : '') . __('ص') . ' ' . $e->page_start);
-    $shown = 12;
 @endphp
 <div class="space-y-2 pb-4 border-b border-line" data-viewer-card data-work-catalogue="{{ $entry->source?->code }}">
     <div class="text-sm font-bold text-ink">{{ $vp['catalogName'] }}، {{ $place($entry) }}</div>
@@ -25,11 +24,11 @@
         @if($group['others']->isNotEmpty())
             <span class="block" data-work-catalogue-pages>
                 {{ __('صفحه‌های دیگر:') }}
-                @foreach($group['others']->take($shown) as $other)
+                @foreach($group['others'] as $other)
                     <button type="button" @click="$dispatch('open-catalog-viewer', @js($other->viewer()))" class="hover:text-cinnabar underline decoration-dotted underline-offset-4">{{ $place($other) }}</button>@if(! $loop->last)، @endif
                 @endforeach
-                @if($group['others']->count() > $shown)
-                    {{ trans_choice('و :count صفحۀ دیگر', $group['others']->count() - $shown, ['count' => Num::num($group['others']->count() - $shown)]) }}
+                @if($group['more'])
+                    {{ trans_choice('و :count صفحۀ دیگر', $group['more'], ['count' => Num::num($group['more'])]) }}
                 @endif
             </span>
         @endif
