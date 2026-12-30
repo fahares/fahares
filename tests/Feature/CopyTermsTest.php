@@ -19,6 +19,18 @@ class CopyTermsTest extends TestCase
         $this->assertSame('15 سطراً', CopyTerms::shown('15 سطر', 'lines', 'ar'));
     }
 
+    /** Step 14.922: a phrase's own wording stands above its words, and «و» joins the word after it */
+    public function test_a_phrase_has_its_own_wording_and_a_joined_conjunction(): void
+    {
+        $this->assertSame('نوع من الترمة', CopyTerms::shown('نوعی ترمه', 'paper', 'ar'));
+        $this->assertSame('القرن 12 احتمالاً', CopyTerms::shown('محتملاً قرن 12', 'copy_date', 'ar'));
+        $this->assertSame('مقوّى بكعب تيماج أسود', CopyTerms::shown('مقوایی عطف تیماج مشکی', 'binding', 'ar'));
+        $this->assertSame('تيماج أسود وأحمر', CopyTerms::shown('تیماج مشکی و قرمز', 'binding', 'ar'));
+        $this->assertSame('أواخر القرن 11 وأوائل القرن 12', CopyTerms::shown('اواخر قرن 11 و اوایل قرن 12', 'copy_date', 'ar'));
+        // a number is not joined
+        $this->assertSame('القرن 10 و 11', CopyTerms::shown('قرن 10 و 11', 'copy_date', 'ar'));
+    }
+
     public function test_one_unknown_word_leaves_the_phrase_as_written(): void
     {
         $phrase = 'تیماج سبز ضربی با ضرب «محمد باقر»';
