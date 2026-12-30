@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\DB;
  * A copy is left alone, and named, where it is no longer as it was read: a reviewer has decided on it meanwhile, the
  * person is not among its sayings any more, or its «بی‌کا» is gone. Without --apply nothing is written.
  *
- * The file: manuscript_id, group (same_person, role, collection, autograph), person_id, tab-separated with a heading line.
+ * The file: manuscript_id, group (same_person, role, collection, autograph, single), person_id, tab-separated with a heading line.
  */
 class StatementsJudgeListCommand extends Command
 {
@@ -37,11 +37,12 @@ class StatementsJudgeListCommand extends Command
         'same_person' => 'دو منبع یک شخص را با دو عبارت می‌گویند (فهرست داوری‌های پیش از چرخش، دستۀ ۱)',
         'role' => 'فهرست کتابخانه فقط نقش را گفته و فنخا همان را به شخص رسانده است (فهرست داوری‌های پیش از چرخش، دستۀ ۲)',
         'collection' => 'رسالۀ مجموعه: کاتب پذیرفته، «بی‌کا» قول دیگر (تصمیم ۴ دی ۱۴۰۵)',
+        'single' => 'فنخا کاتب را نام برده و فهرست کتابخانه «بی‌کا» نوشته: کاتب پذیرفته، «بی‌کا» قول دیگر (تصمیم ۱۰ دی ۱۴۰۵)',
         'autograph' => 'دست‌خط مؤلف: «کاتب = مؤلف»ِ فنخا پذیرفته، «بی‌کا»ی فهرست کتابخانه قول دیگر (تصمیم ۹ دی ۱۴۰۵)',
     ];
 
     /** the groups where the library's «بی‌کا» stays beside the accepted scribe as another saying */
-    private const KEEPS_ABSENT = ['collection', 'autograph'];
+    private const KEEPS_ABSENT = ['collection', 'autograph', 'single'];
 
     public function handle(Gateway $gateway, Refresh $refresh, ReviewList $list): int
     {
