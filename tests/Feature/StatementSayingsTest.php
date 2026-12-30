@@ -140,12 +140,16 @@ class StatementSayingsTest extends TestCase
 
         $kept = $this->copy();
         $one = $this->says($this->entry($kept, 'فنخای آزمایشی', union: true), Value::name('بکر'));
-        $this->says($this->entry($kept, 'فهرست کتابخانه'), Value::name('عمرو'));
+        $two = $this->says($this->entry($kept, 'فهرست کتابخانه'), Value::name('عمرو'));
         (new Rebuild())->of(Entity::for($kept));
         $this->gateway->judge(Statement::findOrFail($one->fresh()->statement_id), Judgement::ACCEPT, null);
         $sayings = $this->sayings($kept);
         $this->assertTrue($sayings['judged']);
-        $this->assertSame('عمرو', $sayings['others'][0]['text']);
+        // what the decision left behind is not a saying of the page, until the reviewer keeps it as «قول دیگر»
+        $this->assertSame([], $sayings['others']);
+        $this->gateway->judge(Statement::findOrFail($two->fresh()->statement_id), Judgement::ALTERNATIVE, null);
+        $sayings = $this->sayings($kept);
+        $this->assertSame(['عمرو', true], [$sayings['others'][0]['text'], $sayings['others'][0]['kept']]);
     }
 
     public function test_the_one_source_the_record_was_made_from_is_not_repeated_under_the_row(): void

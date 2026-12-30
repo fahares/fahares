@@ -20,8 +20,8 @@ use Illuminate\Support\Facades\DB;
  *     first-hand one says is neither written nor counted.
  *   - Where a union catalogue alone says it and cites a catalogue of the library that the site has not read for this
  *     row, the source is that catalogue, «به نقل» the union catalogue: we read the latter, not the former.
- *   - Another saying is a statement not in effect that a source still says, or one a reviewer kept as «قول دیگر». A
- *     rejected one is not shown.
+ *   - Another saying is a statement not in effect that a source still says, while no reviewer has decided; after a
+ *     decision, only one the reviewer kept as «قول دیگر». A rejected one is not shown.
  *
  * Nothing while the property is not live: until then the row prints the record's columns, which the model does not
  * write, and a source printed under them could be the source of another value.
@@ -58,12 +58,15 @@ final class Sayings
         $inEffect = $statements->filter(fn (Statement $s) => $s->basis !== null);
         $sources = self::sources($said->whereIn('statement_id', $inEffect->pluck('id')), $entries, $cited, $record);
         $people = self::people($statements);
+        $judged = $inEffect->contains(fn (Statement $s) => $s->basis === Effective::JUDGED);
         $others = [];
         foreach ($statements->filter(fn (Statement $s) => $s->basis === null) as $statement) {
             $ofIt = $said->where('statement_id', $statement->id);
             $kept = $statement->status === Statement::STATUS_ALTERNATIVE;
-            // a candidate no source says any more, or one only a user says, is not a saying of the page
-            if ($ofIt->isEmpty() || (! $kept && $ofIt->where('kind', Attestation::KIND_SOURCE)->isEmpty())) {
+            // a candidate no source says any more, or one only a user says, is not a saying of the page; nor, once a
+            // reviewer has decided, what the decision left behind without keeping it as «قول دیگر» (the reading before
+            // a correction stays in the record's history)
+            if ($ofIt->isEmpty() || (! $kept && ($judged || $ofIt->where('kind', Attestation::KIND_SOURCE)->isEmpty()))) {
                 continue;
             }
             $first = $ofIt->first();
@@ -81,7 +84,7 @@ final class Sayings
         return [
             'sources' => $sources,
             'others' => $others,
-            'judged' => $inEffect->contains(fn (Statement $s) => $s->basis === Effective::JUDGED),
+            'judged' => $judged,
             'independent' => count(array_filter($sources, fn (array $s) => ! $s['second_hand'])),
         ];
     }
