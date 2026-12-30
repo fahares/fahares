@@ -20580,3 +20580,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **یافتۀ جانبی:** در بازۀ ۱۰۰۹-۱۱۱۲ نمایه ۱۸ نسخه کمتر از پایگاه دارد (نمونه: #10485 «996 یزدجرد … 1036هجری»). تاریخ این‌ها هجری است و ربطی به این گام ندارد: بازه‌شان را پرکردن‌های پیشین، بی نمایه‌سازی، عوض کرده بود. سند این نسخه‌ها باید دوباره فرستاده شود.
 - **#404385 («سدۀ 13م» برای اثری از ۱۰۱۰ق):** یادداشت خود پرینستون می‌گوید «probably from the XVIIIth century»؛ پس کد سدۀ رکورد نادرست است، نه پیوند.
 - **آزمون:** `CopyDateRangeTest` (دو آزمون تازه) و `DerivedDataTest::test_the_copies_dated_by_a_christian_century_are_ranged_on_their_own`؛ اجرای کامل ۲٬۲۱۲ آزمون موفق. فرستادن سند به Meilisearch واقعی (`--index`) محلی آزموده نشده، فقط با موتور `collection` در آزمون.
+
+### گام ۱۴.۹۲۱: سندهای کهنۀ نمایه و `step14_921_princeton_date.json`
+- **نمایه:** سنجش `copy_from`/`copy_to` هر سند با `copy_date_from`/`copy_date_to`: ۵۰ ناهمخوان. بیشتر از تغییرهای گام ۱۴.۱۷۵ و ۱۴.۱۸۶ (`fill-copy-date-ranges` تا گام ۱۴.۹۱۶ نمایه را به‌روز نمی‌کرد؛ اکنون `--index` دارد). با `makeAllSearchableUsing(...)->searchable()` فرستاده شد.
+- **سندهای بی‌رکورد:** #394482، #394484، #394485 و #394488 در نمایه هستند و در `manuscripts` نیستند. دست نخورده‌اند.
+- **تاریخ:** `fahares:fix-copy-side-findings --file=database/data/step14_921_princeton_date.json` در تولید (#398298 در تولید، #404385 در `fahares_prod`): ۱۱۱۲-۱۲۱۵، `probable`. کد رکورد `q12001299` است.
+- **کد سده در برابر یادداشت «Probably from …»، بررسی‌نشده:** Garrett no. 191H (۱۹م / XIV)، 206L (۱۵م / XVI)، 28G (۱۶م / XVIII–XIX)، 300L (۱۷م / XVIII)، 347B (۱۳م / XVIII)، 396B (۱۳م / XVIII)، 734H (۱۶ و ۱۷م / XVIII)، 761H (۱۸م / XIII)، 814H (۱۲م / XVII؛ مؤلف درگذشتۀ ۷۵۰ق، پس کد نادرست است) و 827H (۱۳م / XVIII).
