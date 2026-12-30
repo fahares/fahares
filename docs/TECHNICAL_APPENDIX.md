@@ -20490,6 +20490,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **بی متن می‌ماند:** ملی ج ۶، شماره‌های ۳۰۶۴ تا ۳۰۸۳ (ارجاع به ص ۸۶۴ تا ۸۷۹، که در برگه‌های سایت نمایه است)؛ نسخه‌های «بدون شماره»؛ و چند شمارۀ ناخوانا.
 - **متن مشترک:** رساله‌های 1900-ع ملی (ص ۵۵۲) در یک بند پیوسته آمده‌اند، پس ۲۹ نسخه وصف کامل مجموعه را دارند.
 - **اجرای دوم هیچ؛ `fahares:reviewed-drift` پاک.** آزمون: `ClosedHeadedAshnayiCatalogueTest`.
+- **اجرا در پروداکشن (۹ دی ۱۴۰۵، ۲۰:۳۹ تا ۲۰:۵۲، با تأیید کاربر):** ۱۰٬۶۸۰ متن، همه برابر با تمرین محلی (md5)؛ اجرای دوم هیچ؛ `fahares:reviewed-drift` پاک. پشتیبان: `step14.907-readers-before-20261230-2034.jsonl.gz`.
+- **مانده در پروداکشن:** متن 24/2-ب ادبیات تهران (#447245) با کد پیش از این گام بار شده است و باید با `sources:retext --entry=447245` تازه شود.
 - **فایل‌ها:** `ocr-claude/load/{chalus-imam-sadiq_v01,qazvin-imam-sadiq_v02,masumiye_v01,goharshad_v03,goharshad_v05,navab_v01,namazi-khoy_v01,melli_v06,melli_v10,ashnayi-qom_v01,tehran-hoquq_v01}.jsonl.gz` با md5؛ `sources:import-pages`، سپس `sources:take-texts <منبع> --by-title`.
 
 ### گام ۱۴.۹۰۸: تطبیق آثار و مؤلفان الازهر
