@@ -20491,7 +20491,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **متن مشترک:** رساله‌های 1900-ع ملی (ص ۵۵۲) در یک بند پیوسته آمده‌اند، پس ۲۹ نسخه وصف کامل مجموعه را دارند.
 - **اجرای دوم هیچ؛ `fahares:reviewed-drift` پاک.** آزمون: `ClosedHeadedAshnayiCatalogueTest`.
 - **اجرا در پروداکشن (۹ دی ۱۴۰۵، ۲۰:۳۹ تا ۲۰:۵۲، با تأیید کاربر):** ۱۰٬۶۸۰ متن، همه برابر با تمرین محلی (md5)؛ اجرای دوم هیچ؛ `fahares:reviewed-drift` پاک. پشتیبان: `step14.907-readers-before-20261230-2034.jsonl.gz`.
-- **مانده در پروداکشن:** متن 24/2-ب ادبیات تهران (#447245) با کد پیش از این گام بار شده است و باید با `sources:retext --changed --source=catalogue-280c7b8c9ca4` تازه شود.
+- **متن 24/2-ب ادبیات تهران (#447245):** با کد پیش از این گام بار شده بود و با `sources:retext --changed --source=catalogue-cd2ea8948ede` تازه شد (۹ دی ۱۴۰۵، با تأیید کاربر)؛ ۲٬۲۷۰ متن دیگر همان ماند. پشتیبان: `step14.901-retext-before-20261230-2054.jsonl.gz`.
 - **فایل‌ها:** `ocr-claude/load/{chalus-imam-sadiq_v01,qazvin-imam-sadiq_v02,masumiye_v01,goharshad_v03,goharshad_v05,navab_v01,namazi-khoy_v01,melli_v06,melli_v10,ashnayi-qom_v01,tehran-hoquq_v01}.jsonl.gz` با md5؛ `sources:import-pages`، سپس `sources:take-texts <منبع> --by-title`.
 
 ### گام ۱۴.۹۰۸: تطبیق آثار و مؤلفان الازهر
@@ -20513,6 +20513,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`sources:import-pages`:** برای جلد بی‌تصویر، کد منبع به‌جای `facsimile_code` می‌آید.
 - **تصویر:** `extract_edition_pages.py --offset 2 --width 900 --mupdf`؛ ۶۸: ۲۷۱ صفحه، ۷۱: ۴۳۸ صفحه. صفحه‌های دوستونی «من أنباء التراث» در `config/catalogs.php`: ۶۸ از ۲۵۱ و ۷۱ از ۴۱۹.
 - **ترتیب در پروداکشن:** تصویرهای `turathuna/v68` و `v71`؛ `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_turathuna.json`؛ `sources:import-pages catalogue-cddd31891851 <پرونده> --volume=N` برای ۲۲ دفتر و `sources:import-pages turathuna …` برای ۶۸ و ۷۱؛ `fahares:fill-source-imprints --file=database/data/source_imprints_turathuna.json --apply` (سال منبع).
+- **پروداکشن:** `../fahares-sources/turathuna/prod-14909/` (`run.sh`، `run.log`)؛ پشتیبان `backups/step13/step14_909_sources_before.json.gz` (`sources`، `source_volumes`، `catalog_volumes`، `catalog_volume_cataloger`).
 - **آزمون:** `SetCatalogFacsimilesTest::test_a_volume_without_images_is_made_takes_its_page_texts_and_later_its_images`.
 
 ### گام ۱۴.۹۱۰: `raise` و `keep_place` در داوری
@@ -20619,6 +20620,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **بار سرور هنگام سنجش:** ۵ هسته، load ۸ تا ۱۶، فشار CPU ۴۰ تا ۶۰٪، هم‌زمان با فرمان‌های دادۀ نشست‌های دیگر؛ `/up` از بیرون ۱٫۹ تا ۴٫۳ ثانیه.
 - **آزمون:** `HeavyPagesTest`.
 
+### گام ۱۴.۹۲۱: سندهای کهنۀ نمایه و `step14_921_princeton_date.json`
+- **نمایه:** سنجش `copy_from`/`copy_to` هر سند با `copy_date_from`/`copy_date_to`: ۵۰ ناهمخوان. بیشتر از تغییرهای گام ۱۴.۱۷۵ و ۱۴.۱۸۶ (`fill-copy-date-ranges` تا گام ۱۴.۹۱۶ نمایه را به‌روز نمی‌کرد؛ اکنون `--index` دارد). با `makeAllSearchableUsing(...)->searchable()` فرستاده شد.
+- **سندهای بی‌رکورد:** #394482، #394484، #394485 و #394488 در نمایه بودند و در `manuscripts` نبودند؛ همان نسخه‌ها با شناسۀ #394483، #394486، #394487 و #394489 هستند. با `deleteDocuments` برداشته شدند. سپس آثار #94932 تا #94934 و اشخاص #75338 تا #75342، #75350 و #75352 هم، پس از سنجش دوبارۀ نبودنشان در پایگاه، برداشته شدند (آثار ۱۲۸٬۵۶۲، اشخاص ۶۶٬۷۶۵، برابر با پایگاه).
+- **تاریخ:** `fahares:fix-copy-side-findings --file=database/data/step14_921_princeton_date.json` در تولید (پنج تاریخ؛ 357B: #398298 در تولید، #404385 در `fahares_prod`): ۱۱۱۲-۱۲۱۵، `probable`. کد رکورد `q12001299` است.
+- **کد سده در برابر یادداشت «Probably from …»؛ 814H، 347B، 396B و 827H اصلاح شد (سدۀ هجری ظاهراً به جای میلادی در کد نشسته)، 734H با `m16001670` و اجازه‌های ۱۰۳۲ تا ۱۰۸۰ق می‌خواند، و بقیه قرینه‌ای ندارند:** Garrett no. 191H (۱۹م / XIV)، 206L (۱۵م / XVI)، 28G (۱۶م / XVIII–XIX)، 300L (۱۷م / XVIII)، 347B (۱۳م / XVIII)، 396B (۱۳م / XVIII)، 734H (۱۶ و ۱۷م / XVIII)، 761H (۱۸م / XIII)، 814H (۱۲م / XVII؛ مؤلف درگذشتۀ ۷۵۰ق، پس کد نادرست است) و 827H (۱۳م / XVIII).
+
 ### گام ۱۴.۹۲۲: عبارت‌ها در `CopyTerms` و `scripts/dev/arabic-review-import`
 - **`CopyTerms::read`:** پیش از تکه‌کردن، خود مقدار (پس از `trim`) در فهرست همان فیلد جسته می‌شود؛ پس مدخلی با نقطه یا ویرگول («فرنگی، فاقد جلد»، «جلد مقوایی .») هم می‌تواند کلید باشد. در پایان، روی صفحۀ عربی، `و` تنها که پس از آن حرفی بیاید به آن می‌چسبد (`/(?<![\p{L}\p{M}])و\s+(?=\p{L})/u`)؛ پیش از عدد جدا می‌ماند («القرن 10 و 11»).
 - **مدخل‌های تازه:** زیر توضیح «phrases with their own wording» در پایان بخش‌های `binding`، `paper` و `copy_date`. مدخل‌های «و + واژه» که فقط برای چسباندن بودند کنار گذاشته شد، چون قاعده همان را می‌کند.
@@ -20632,6 +20639,22 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`SuggestionRegistry::manuscriptFields`:** `original_note` (متنی)؛ `fieldChoices` آن را برمی‌دارد مگر `is_facsimile` باشد یا یادداشت مادر موجود باشد. تأیید مثل هر فیلد متنی: ثبت `verify` در `audit_logs`، پس `ProtectedColumns` آن را از فرمان‌های دسته‌ای نگه می‌دارد.
 - **`manuscripts/show.blade.php`:** `<x-suggest.field name="original_note">` کنار «نسخۀ مادر». برچسب فیلد در `lang/ar.json`.
 - خروجی دادۀ باز (`OpenData\Tables`) این ستون را هنوز ندارد.
+
+### گام ۱۴.۹۲۷: نشست redirector در `ReviewDesk::run`
+- `app('redirect')->setSession($request->session())` پیش از صدا زدن اکشن و بازگرداندن نشست پیشین در `finally` (نشست پیشین با خواندن ویژگی `session` خود redirector).
+- `flashed()`: اگر پاسخ `RedirectResponse` با نشست باشد از همان می‌خواند، وگرنه از نشست درخواست.
+- اثر اشکال: ردهای `withErrors` و `with('error')` روی سرور `ok: true` می‌دادند و در تمرین `commit_code`؛ ثبت با آن کد چیزی نمی‌نوشت (اکشن خود رد کرده بود) ولی `committed: true` برمی‌گشت. خطاهای `ValidationException` و `abort()` از آغاز درست گزارش می‌شدند.
+- آزمون: `test_an_unknown_field_is_refused_and_gives_no_empty_success` با `session.driver=file`.
+
+### گام ۱۴.۹۲۹: `fahares:merge-azhar-duplicates`
+- **داده:** `database/data/azhar_duplicate_works.json` (شناسه و عنوان هر دو اثر، چنان‌که داوری شد؛ `older`، `author_differs`)، ساختۀ `../fahares-sources/azhar/tools/dups_data.py` از `dups/merge.tsv`. جفت‌های نیازمند نگاه در `dups/look.tsv` و هر دو در `dups/list.html`.
+- **رد می‌شود و فهرست می‌شود:** اثری که نیست یا عنوانش عوض شده، ستونی که داور اصلاح کرده (`ReviewedLock`)، و ادغامی که دو نسخه را یکی می‌کند (همان کتابخانه و شماره). در تمرین هیچ‌کدام پیش نیامد.
+- **فرق با پیش‌فرض پنل:** مقدار متفاوت «قول دیگر» نمی‌شود، چون پیش‌فرض ۵۲۰ قول برای نام مؤلف (بیشتر املای دیگر) و ۱۲۰ قول برای موضوع می‌ساخت. تنها ۱۲ جفت `author_differs` قول می‌گیرند. آوانگاری اثر حذف‌شده نمی‌آید، چون از آنِ عنوان دیگری است. اگر مؤلف اثر مانده پیوند ندارد، پیوند اثر حذف‌شده را با `ContributorRelations::set` می‌گیرد (۲۵ مورد و یک مورد قدیم) و عبارت خودش می‌ماند.
+- **تمرین** (`fahares_azhar`: کپی `fahares_iraq` و اجرای دوبارۀ ورود؛ شناسه و عنوان همۀ جفت‌ها جز آن ۱۳ با سایت یکی شد): ۸۹۱ ادغام در ۲ دقیقه و ۹ ثانیه، ۱٬۴۱۶ نسخه جابه‌جا، شمار نسخه‌ها ثابت، شمار نسخۀ هر ۷۵۹ اثر مانده درست، ۳۲ نشانی قدیم آزموده با ۳۰۱ به صفحۀ درست رفت. اجرای دوم کاری نکرد. ۱۲ اثر قدیم جدا (`--older`): ۳۱ نسخه؛ هیچ‌کدام اصلاح داور نداشت.
+- **بازگشت:** ۱ دقیقه و ۴۲ ثانیه؛ اثر انگشت ۱۸ جدول با آغاز یکی بود. تفاوت‌ها: نگارش JSON در ۱۲ `alternative_titles` (محتوا یکی) و بازۀ سدۀ میلادی دو نسخه که با ذخیره پر شد (گام ۱۴.۹۱۶).
+- **آزموده نشد:** نمایۀ جست‌وجو (تمرین با `SCOUT_DRIVER=null`) و آن ۱۳ جفت.
+- **پس از انتشار (با اجازۀ کاربر و پشتیبان):** `scripts/dev/prod-run azhar-catalogue -- 'php artisan fahares:merge-azhar-duplicates'` برای گزارش، سپس با `--apply`، و جدا با `--older --apply`. فایل پشتیبان فرمان را بی‌درنگ از کانتینر بیرون بیاورید.
+- **آزمون:** `AzharDuplicatesTest`.
 
 ### گام ۱۴.۹۳۱: `princeton-ottoman`
 - **ساختن:** همان زنجیرۀ `arabic2` در `../fahares-sources/princeton/ottoman/` (`README.md`). تازه‌ها: `author_changes.tsv` (مؤلف LC به شخص سایت با دست؛ برنده)، `records.tsv` (رکوردی که اثرش از گروهش جداست: دو نسخۀ «واردات» قائمی)، `tools/openings_site.py` (آغاز آثار تازه در برابر آغاز همۀ نسخه‌ها و آثار سایت، هفت‌حرفی‌های کم‌بسامد).
