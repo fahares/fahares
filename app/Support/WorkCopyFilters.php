@@ -153,11 +153,14 @@ class WorkCopyFilters
             ->groupByRaw('v')->havingRaw('v IS NOT NULL')->orderBy('v')->get()
             ->map(fn ($r) => [(int) $r->v, __('سدۀ :n', ['n' => Num::num((int) $r->v)]), (int) $r->n])->all();
 
-        $options['script'] = $this->apply($this->base(), 'script')
+        // counted first and named after: joined at once, MariaDB tries every script on every copy (step 14.920)
+        $scripts = $this->apply($this->base(), 'script')
             ->join('manuscript_script', 'manuscript_script.manuscript_id', '=', 'manuscripts.id')
-            ->join('scripts', 'scripts.id', '=', 'manuscript_script.script_id')
-            ->groupBy('scripts.id', 'scripts.name')
-            ->selectRaw('scripts.id, scripts.name, COUNT(DISTINCT manuscripts.id) AS n')
+            ->groupBy('manuscript_script.script_id')
+            ->selectRaw('manuscript_script.script_id, COUNT(*) AS n');
+        $options['script'] = DB::query()->fromSub($scripts, 'counted')
+            ->join('scripts', 'scripts.id', '=', 'counted.script_id')
+            ->select('scripts.id', 'scripts.name', 'counted.n')
             ->orderByDesc('n')->orderBy('scripts.name')->get()
             ->map(fn ($r) => [(int) $r->id, self::shown(Script::class, $r->id, $r->name), (int) $r->n])->all();
 

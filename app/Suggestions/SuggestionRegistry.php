@@ -565,7 +565,7 @@ class SuggestionRegistry
         'part' => ['title' => ['title', 'عنوان بخش', 2, true], 'pages' => ['pages', 'صفحه‌های بخش', 3, false]],
     ];
 
-    public static function sourceChildField(string $name, ?Model $row = null): ?array
+    public static function sourceChildField(string $name, ?Model $row = null, ?\App\Models\SourceVolume $volume = null): ?array
     {
         if (! preg_match('/^(volume|part)_(\d+)_(title|year|pages)$/', $name, $m) || ! isset(self::SOURCE_CHILDREN[$m[1]][$m[3]])) {
             return null;
@@ -576,7 +576,7 @@ class SuggestionRegistry
         if (! $row) {
             return null;
         }
-        $volume = $m[1] === 'volume' ? $row : \App\Models\SourceVolume::find($row->catalog_volume_id);
+        $volume = $m[1] === 'volume' ? $row : ($volume ?? \App\Models\SourceVolume::find($row->catalog_volume_id));
         if (! $volume) {
             return null;
         }
@@ -708,7 +708,7 @@ class SuggestionRegistry
                 }
                 foreach ($parts ? $volume->parts : [] as $part) {
                     foreach (['title', 'pages'] as $what) {
-                        $fields["part_{$part->id}_{$what}"] = self::sourceChildField("part_{$part->id}_{$what}", $part);
+                        $fields["part_{$part->id}_{$what}"] = self::sourceChildField("part_{$part->id}_{$what}", $part, $volume);
                     }
                 }
             }
@@ -1153,8 +1153,27 @@ class SuggestionRegistry
         return \App\Support\Fa::digits("ج {$volume}، {$unit} {$page}" . ($row ? "، {$number} {$row}" : ''));
     }
 
-    /** The field's current value as plain text, for the suggestion form and the reviewer's comparison. */
-    public static function currentValue(Model $record, array $field): ?string
+    /**
+     * The rows that the fields of a source's volumes and parts read, in one query for each table: [class => [id => row]].
+     * For a page that prints them all; the Azhar catalogue's 28 volumes took 56 queries (step 14.920).
+     */
+    public static function childRows(array $fields): array
+    {
+        $ids = [];
+        foreach ($fields as $field) {
+            if (isset($field['child'])) {
+                $ids[$field['child']['class']][$field['child']['id']] = $field['child']['id'];
+            }
+        }
+
+        return array_map(fn (string $class) => $class::whereKey(array_values($ids[$class]))->get()->keyBy('id')->all(), array_combine(array_keys($ids), array_keys($ids)));
+    }
+
+    /**
+     * The field's current value as plain text, for the suggestion form and the reviewer's comparison. $childRows, from
+     * childRows(), spares a query for each volume and part of a source.
+     */
+    public static function currentValue(Model $record, array $field, array $childRows = []): ?string
     {
         $name = $field['name'];
 
@@ -1180,11 +1199,12 @@ class SuggestionRegistry
         if (isset($field['child'])) {
             // a part's pages are two numbers, read as one range (step 14.689)
             if ($field['child']['column'] === 'pages') {
-                $row = $field['child']['class']::find($field['child']['id']);
+                $row = $childRows[$field['child']['class']][$field['child']['id']] ?? $field['child']['class']::find($field['child']['id']);
 
                 return $row?->page_first ? \App\Support\Fa::digits($row->page_last && $row->page_last !== $row->page_first ? "{$row->page_first}–{$row->page_last}" : (string) $row->page_first) : null;
             }
-            $value = $field['child']['class']::whereKey($field['child']['id'])->value($field['child']['column']);
+            $row = $childRows[$field['child']['class']][$field['child']['id']] ?? null;
+            $value = $row ? $row->{$field['child']['column']} : $field['child']['class']::whereKey($field['child']['id'])->value($field['child']['column']);
 
             return $value === null || $value === '' ? null : (string) $value;
         }

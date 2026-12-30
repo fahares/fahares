@@ -132,18 +132,18 @@ trait HasSourceEntries
     }
 
     /**
-     * Orders by a column of the record's Fankha entry through a subquery, for a query that cannot take a join
-     * (unqualified columns, a relation's own constraints); a record with no entry sorts as null.
+     * Orders by a column of the record's Fankha entry, joined once for all the columns asked for: a subquery for each
+     * read the entries of the Qur'an's 7,600 copies six times over (step 14.920). The query's own columns that the
+     * entries have too (id, created_at, updated_at) must be written with their table.
      */
     public function scopeOrderByFankhaColumn(Builder $query, string $column, string $direction = 'asc'): Builder
     {
-        $legacy = $this instanceof \App\Models\Manuscript ? 'manuscript' : 'work';
-        $value = \Illuminate\Support\Facades\DB::table('source_entries')->select($column)
-            ->whereColumn('legacy_id', $this->getTable() . '.id')->where('legacy_type', $legacy)->limit(1);
+        $alias = 'fankha_order';
+        if (! collect($query->getQuery()->joins)->contains(fn ($join) => $join->table === "source_entries as {$alias}")) {
+            $query->joinFankha($alias);
+        }
         // a record of no Fankha place (a copy made in the panel) comes after Fankha's, in the order it was made (step 14.405)
-        $query->orderByRaw('(' . $value->toSql() . ') is null', $value->getBindings());
-
-        return $query->orderBy($value, $direction);
+        return $query->orderByRaw("{$alias}.{$column} is null")->orderBy("{$alias}.{$column}", $direction);
     }
 
     /** Fankha's order: volume, page, and a copy's row in the work's entry. */
