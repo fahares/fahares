@@ -1,0 +1,85 @@
+<?php
+
+namespace App\Console\Commands;
+
+use App\Models\Entity;
+use App\Models\Manuscript;
+use App\Statements\OtherSayings;
+use App\Statements\Projector;
+use App\Statements\Refresh;
+use App\Statements\Registry;
+use App\Statements\ReviewList;
+use App\Statements\ShadowLog;
+use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
+
+/**
+ * The cutover of a property (backlog item 206, step 14.930; docs/plans/statement-model-phase2.md, «دستور کار چرخش»):
+ * once the property is live, the records whose columns differ from the statements are laid out from the statements,
+ * and the search documents of the copies with another saying are written again. Only those records: a record with no
+ * difference already holds what the model gives.
+ *
+ * Without --apply nothing is written: it says what stands in the way and how many records would change. It refuses
+ * while the property is in shadow, since the switch is the user's (STATEMENTS_LIVE) and comes after a backup.
+ *
+ * What a reviewer decided is not touched: the columns are written from the statements, where a decision stands above
+ * every source (App\Statements\Effective).
+ */
+class StatementsCutoverCommand extends Command
+{
+    protected $signature = 'statements:cutover {property=scribe}
+        {--apply : Write the columns and the search documents; without it only the counts are shown}
+        {--limit= : Lay out at most this many records (a trial run)}';
+
+    protected $description = 'Cutover: lay the columns of a live property out from its statements, where they differ';
+
+    public function handle(Refresh $refresh, Projector $projector): int
+    {
+        $property = (string) $this->argument('property');
+        if (! Registry::has($property)) {
+            $this->error("No property «{$property}».");
+
+            return self::FAILURE;
+        }
+        $differing = ShadowLog::open()->where('property', $property)->distinct()->orderBy('entity_id')->pluck('entity_id');
+        $waiting = DB::table(ReviewList::TABLE)->where('property', $property)->whereNull('gone_at')->whereNull('closed_at')
+            ->selectRaw('reason, count(*) as n')->groupBy('reason')->pluck('n', 'reason');
+        $live = Registry::live($property);
+
+        $this->line("property: {$property}, stage: " . ($live ? 'live' : 'shadow'));
+        $this->line('records whose columns differ from the statements: ' . $differing->count()
+            . ' (' . ShadowLog::unexplained()->where('property', $property)->distinct()->count('entity_id') . ' since the baseline and unexplained)');
+        $this->line('open items of the review list: ' . $waiting->sum() . ($waiting->isEmpty() ? '' : ' (' . $waiting->map(fn ($n, $reason) => "{$reason} {$n}")->implode(', ') . ')'));
+        if (! $live) {
+            $this->warn("«{$property}» is in shadow: nothing to lay out. The cutover begins with a backup and STATEMENTS_LIVE.");
+
+            return $this->option('apply') ? self::FAILURE : self::SUCCESS;
+        }
+        $others = $property === 'scribe' ? OtherSayings::copies() : [];
+        $this->line('copies with another saying that names a person (search documents to write): ' . count($others));
+        if (! $this->option('apply')) {
+            $this->info('Nothing written. With --apply the records above are laid out and those search documents written.');
+
+            return self::SUCCESS;
+        }
+
+        $limit = $this->option('limit') === null ? PHP_INT_MAX : (int) $this->option('limit');
+        $done = $changed = 0;
+        $started = microtime(true);
+        foreach ($differing->take($limit)->chunk(200) as $ids) {
+            foreach (Entity::query()->whereIn('id', $ids)->orderBy('id')->get() as $entity) {
+                $before = $projector->held($entity);
+                $refresh->entity($entity);
+                $changed += (int) ($projector->held($entity->fresh()) !== $before);
+                $done++;
+            }
+            $this->line(sprintf('%d laid out, %d changed (%.0f ms each)', $done, $changed, 1000 * (microtime(true) - $started) / max(1, $done)));
+        }
+        foreach (array_chunk($others, 200) as $ids) {
+            Manuscript::query()->whereIn('id', $ids)->get()->searchable();
+        }
+        $this->info("{$done} records laid out, {$changed} changed; " . count($others) . ' search documents written. Next: statements:nightly, which must find no difference left.');
+
+        return self::SUCCESS;
+    }
+}
