@@ -40,7 +40,7 @@
      "work": {
       "title": "روزنامۀ دارندوی",
       "author_name": "حکمتی، سلیمان",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:روزنامه دارندوی|حکمتی سلیمان",
       "reuse_key": true,
       "method": "reviewed"
@@ -81,7 +81,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[دعای ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -116,7 +116,7 @@
       "title": "لهجة اللغات",
       "author_name": "شیخ الاسلام رومی، محمد اسعد بن اسماعیل",
       "author_slug": "sayx-ol-eslam-rumi-mohammad-asad-ebn-e-esmail-13463",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:لهجه لغات|اسعد اسلام اسماعیل رومی",
       "reuse_key": true,
       "method": "reviewed"
@@ -230,7 +230,7 @@
       "title": "ترجمۀ قانون الادب",
       "author_name": "مستقیم زاده، سلیمان بن عبد الرحمن",
       "author_slug": "mostaqim-zade-soleyman-ebn-e-abd-or-rahman-17233",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:ترجمه قانون ادب|زاده سلیمان عبدالرحمن مستقیم",
       "reuse_key": true,
       "method": "reviewed"
@@ -324,7 +324,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "ترجمۀ شرعة الاسلام",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -372,7 +372,7 @@
      "work": {
       "title": "رساله در عمل اسطرلاب",
       "author_name": "سیدی علی رئیس",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:عمل اسطرلاب|رییس سیدی",
       "reuse_key": true,
       "method": "reviewed"
@@ -492,7 +492,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[رساله‌ای در نجوم]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -564,7 +564,7 @@
      "work": {
       "title": "شرح روزنامۀ شیخ وفا",
       "author_name": "طالب افندی، درویش",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:شرح روزنامه شیخ وفا|افندی درویش طالب",
       "reuse_key": true,
       "method": "reviewed"
@@ -1143,7 +1143,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[متنی دربارۀ فنون نظامی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -1175,7 +1175,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "رسالۀ کسوف و خسوف",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -1210,7 +1210,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "قوام التواریخ فی ترجمة نظام التواریخ",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -1245,7 +1245,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "رسالة فی بیان خواص احجار الجواهر",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -1310,7 +1310,7 @@
      "work": {
       "title": "رسالۀ وانی محمد افندی",
       "author_name": "وانی، محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:رساله وانی محمد افندی|وانی",
       "reuse_key": true,
       "method": "reviewed"
@@ -1423,7 +1423,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "حکایت نوشیروان وپند بوذرجمهر",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -1459,7 +1459,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ معما و لغز]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -1542,7 +1542,7 @@
       "title": "فتاوی مؤیدزاده",
       "author_name": "ابن المؤید، عبدالرحمن بن علی",
       "author_slug": "ebn-ol-moayyed-abd-or-rahman-ebn-e-ali-19305",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:فتاوی مویدزاده|عبدالرحمن موید",
       "reuse_key": true,
       "method": "reviewed"
@@ -1581,7 +1581,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[رساله‌ای جدلی در دفاع از دین]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -1705,7 +1705,7 @@
      "work": {
       "title": "ترجمۀ هدایة الطالبین",
       "author_name": "حفظی، محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:ترجمه هدایه طالبین|حفظی",
       "reuse_key": true,
       "method": "reviewed"
@@ -1782,7 +1782,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "فضل آیة الکرسی و فوائدها",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -1816,7 +1816,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[متنی دربارۀ احوال آخرت]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -1882,7 +1882,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[فهرست واژه‌های عربی بر پایۀ حرف آخر]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -1914,7 +1914,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[رساله‌ای در شطرنج]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -1945,7 +1945,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[متنی دربارۀ بازی دام]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -2184,7 +2184,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "شرح الشمائل",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -2232,7 +2232,7 @@
      "work": {
       "title": "مجموعۀ نفیسه",
       "author_name": "نفس‌زاده، مصطفی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:مجموعه نفیسه|زاده مصطفی نفس",
       "reuse_key": true,
       "method": "reviewed"
@@ -2263,7 +2263,7 @@
      "work": {
       "title": "تنصیص المنتظر فی شرح ابیات التلخیص والمختصر",
       "author_name": "عصام‌الدین، ابوالعصمه مصطفی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:تنصیص منتظر فی شرح ابیات تلخیص والمختصر|ابوالعصمه عصام مصطفی",
       "reuse_key": true,
       "method": "reviewed"
@@ -2558,7 +2558,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "زهر النسام فی عجائب الانام",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -2591,7 +2591,7 @@
       "title": "دیوان رضا",
       "author_name": "نجارزاده، مصطفی بن علی",
       "author_slug": "najjarzade-mostafa-bn-e-ali-8938",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان رضا|مصطفی نجارزاده",
       "reuse_key": true,
       "method": "reviewed"
@@ -2634,7 +2634,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "ترجمۀ نفحات الانس",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -2708,7 +2708,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "ترجمۀ رسالۀ توحید",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -2742,7 +2742,7 @@
      "work": {
       "title": "مفتاح السعادة المدنیة",
       "author_name": "ایوبی، عبدالله بن محمد صالح",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:مفتاح سعاده مدنیه|ایوبی صالح عبدالله",
       "reuse_key": true,
       "method": "reviewed"
@@ -2786,7 +2786,7 @@
      "work": {
       "title": "دیوان حلیمی",
       "author_name": "حلیمی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان حلیمی|حلیمی",
       "reuse_key": true,
       "method": "reviewed"
@@ -2874,7 +2874,7 @@
      "work": {
       "title": "بایزیدنامه",
       "author_name": "شوقی، محمد بن مصطفی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:بایزیدنامه|شوقی مصطفی",
       "reuse_key": true,
       "method": "reviewed"
@@ -2953,7 +2953,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "کمالات مقصد الموحدین",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -2985,7 +2985,7 @@
      "work": {
       "title": "دیوان مسیحی",
       "author_name": "مسیحی، عیسی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان مسیحی|عیسی مسیحی",
       "reuse_key": true,
       "method": "reviewed"
@@ -3088,7 +3088,7 @@
      "work": {
       "title": "دیوان فنایی",
       "author_name": "فنایی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان فنایی|فنایی",
       "reuse_key": true,
       "method": "reviewed"
@@ -3128,7 +3128,7 @@
      "work": {
       "title": "دیوان فنایی",
       "author_name": "فنایی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان فنایی|فنایی",
       "reuse_key": true,
       "method": "reviewed"
@@ -3172,7 +3172,7 @@
       "title": "کلیات باقی",
       "author_name": "باقی، محمود",
       "author_slug": "baqi-mahmud-33932",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:کلیات باقی|باقی محمود",
       "reuse_key": true,
       "method": "reviewed"
@@ -3264,7 +3264,7 @@
      "work": {
       "title": "دیوان سرمد",
       "author_name": "سرمد، فیض‌الله",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان سرمد|سرمد فیض",
       "reuse_key": true,
       "method": "reviewed"
@@ -3419,7 +3419,7 @@
       "title": "دیوان نادری",
       "author_name": "غنی زاده نادری، محمد بن عبدالغنی",
       "author_slug": "qani-zade-naderi-mohammad-ebn-e-abd-ol-qani-25182",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان نادری|زاده عبدالغنی غنی نادری",
       "reuse_key": true,
       "method": "reviewed"
@@ -3458,7 +3458,7 @@
      "work": {
       "title": "دیوان فیضی",
       "author_name": "فیضی، عثمان",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان فیضی|عثمان فیضی",
       "reuse_key": true,
       "method": "reviewed"
@@ -3611,7 +3611,7 @@
      "work": {
       "title": "رسالة فی تفسیر سورة العادیات",
       "author_name": "قیصری، محمد سعید",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:تفسیر سوره عادیات|سعید قیصری",
       "reuse_key": true,
       "method": "reviewed"
@@ -3650,7 +3650,7 @@
      "work": {
       "title": "رسالة فی التصوف",
       "author_name": "قیصری، محمد سعید",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:تصوف|سعید قیصری",
       "reuse_key": true,
       "method": "reviewed"
@@ -3944,7 +3944,7 @@
      "work": {
       "title": "تسهیل الادراک",
       "author_name": "قویوجاقلی، محمد عاطف",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:تسهیل ادراک|عاطف قویوجاقلی",
       "reuse_key": true,
       "method": "reviewed"
@@ -4102,7 +4102,7 @@
      "work": {
       "title": "واقعۀ کربلا",
       "author_name": "ادهم",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:واقعه کربلا|ادهم",
       "reuse_key": true,
       "method": "reviewed"
@@ -4188,7 +4188,7 @@
      "work": {
       "title": "دیوان ذهنی",
       "author_name": "ذهنی بایبوردی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان ذهنی|بایبوردی ذهنی",
       "reuse_key": true,
       "method": "reviewed"
@@ -4272,7 +4272,7 @@
       "title": "مزیل الاحزان",
       "author_name": "حقی برسوی، اسماعیل بن مصطفی",
       "author_slug": "haqqi-borsavi-esmail-ebn-e-mostafa-4859",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:مزیل احزان|اسماعیل برسوی حقی مصطفی",
       "reuse_key": true,
       "method": "reviewed"
@@ -4315,7 +4315,7 @@
      "work": {
       "title": "کلیات مثالی",
       "author_name": "مثالی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:کلیات مثالی|مثالی",
       "reuse_key": true,
       "method": "reviewed"
@@ -4359,7 +4359,7 @@
      "work": {
       "title": "شرح قصیدۀ برده",
       "author_name": "مکی، محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:شرح قصیده برده|مکی",
       "reuse_key": true,
       "method": "reviewed"
@@ -4406,7 +4406,7 @@
      "work": {
       "title": "مبدا ومعاد",
       "author_name": "ازنیقی، محیی‌الدین",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:مبدا ومعاد|ازنیقی محیی",
       "reuse_key": true,
       "method": "reviewed"
@@ -4454,7 +4454,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "شرح پندنامۀ عطار",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -4492,7 +4492,7 @@
      "work": {
       "title": "دیوان ذکائی",
       "author_name": "ذکائی، مصطفی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان ذکایی|ذکایی مصطفی",
       "reuse_key": true,
       "method": "reviewed"
@@ -4568,7 +4568,7 @@
      "work": {
       "title": "تحفۀ رومی",
       "author_name": "سری، علی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:تحفه رومی|سری",
       "reuse_key": true,
       "method": "reviewed"
@@ -4650,7 +4650,7 @@
      "work": {
       "title": "مجموعۀ غزلیات رسمی بابا",
       "author_name": "رسمی، علی بابا",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:مجموعه غزلیات رسمی بابا|بابا رسمی",
       "reuse_key": true,
       "method": "reviewed"
@@ -4792,7 +4792,7 @@
      "work": {
       "title": "منشآت دانش بک",
       "author_name": "دانش، محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:منشات دانش بک|دانش",
       "reuse_key": true,
       "method": "reviewed"
@@ -4830,7 +4830,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ منشآت ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -4871,7 +4871,7 @@
       "title": "شوق‌انگیز",
       "author_name": "وهبی قونوی، محمد",
       "author_slug": "vahabi-qunavi-mohammad-17192",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:شوق انگیز|قونوی وهبی",
       "reuse_key": true,
       "method": "reviewed"
@@ -4991,7 +4991,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ شعر ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -5030,7 +5030,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ شعر ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -5168,7 +5168,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[جنگ ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -5278,7 +5278,7 @@
      "work": {
       "title": "دیوان هاشم",
       "author_name": "هاشم، مصطفی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان هاشم|مصطفی هاشم",
       "reuse_key": true,
       "method": "reviewed"
@@ -5437,7 +5437,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "مجمع العناصر ومنبع السرائر",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -5588,7 +5588,7 @@
      "work": {
       "title": "دیوان حکمتی",
       "author_name": "حکمتی، اسماعیل",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان حکمتی|اسماعیل حکمتی",
       "reuse_key": true,
       "method": "reviewed"
@@ -5628,7 +5628,7 @@
      "work": {
       "title": "شرح خصائص منظومۀ حضرت سیدالمرسلین",
       "author_name": "حاکم، محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:شرح خصایص منظومه حضرت سیدالمرسلین|حاکم",
       "reuse_key": true,
       "method": "reviewed"
@@ -5671,7 +5671,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "مولود شریف",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -6193,7 +6193,7 @@
      "work": {
       "title": "مناسک الحج عن الغیر",
       "author_name": "سنان افندی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:مناسک الحج عن غیر|افندی سنان",
       "reuse_key": true,
       "method": "reviewed"
@@ -6269,7 +6269,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ شعر]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -6339,7 +6339,7 @@
       "title": "ترجمۀ اسرارنامه",
       "author_name": "احمدی، احمد بن ابراهیم",
       "author_slug": "ahmadi-ahmad-ebn-e-ebrahim-7182",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:ترجمه اسرارنامه|ابراهیم احمدی",
       "reuse_key": true,
       "method": "reviewed"
@@ -6394,7 +6394,7 @@
       "title": "حل معمیات اسماء الحسنی",
       "author_name": "سروری، مصطفی بن شعبان",
       "author_slug": "sarvari-mostafa-ben-saban-12462",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:حل معمیات اسماء حسنی|سروری شعبان مصطفی",
       "reuse_key": true,
       "method": "reviewed"
@@ -6512,7 +6512,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ لغز ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -6632,7 +6632,7 @@
      "work": {
       "title": "دیوان عزت پاشا",
       "author_name": "عزت پاشا، محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان عزت پاشا|عزت پاشا",
       "reuse_key": true,
       "method": "reviewed"
@@ -6673,7 +6673,7 @@
      "work": {
       "title": "دیوان طالب",
       "author_name": "طالب، محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان طالب|طالب",
       "reuse_key": true,
       "method": "reviewed"
@@ -6798,7 +6798,7 @@
       "title": "اکلیل التراجم",
       "author_name": "آقکرمانی، محمد بن مصطفی",
       "author_slug": "aqkermani-mohammad-ebn-e-mostafa-4986",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:اکلیل تراجم|اقکرمانی مصطفی",
       "reuse_key": true,
       "method": "reviewed"
@@ -6925,7 +6925,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "ترجمۀ مختارنامه",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -7003,7 +7003,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[رساله‌ای در آداب سلوک مبتدیان]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -7036,7 +7036,7 @@
       "title": "وسیلة المرام",
       "author_name": "حقی برسوی، اسماعیل بن مصطفی",
       "author_slug": "haqqi-borsavi-esmail-ebn-e-mostafa-4859",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:وسیله مرام|اسماعیل برسوی حقی مصطفی",
       "reuse_key": true,
       "method": "reviewed"
@@ -7169,7 +7169,7 @@
      "work": {
       "title": "تحفة العشاق",
       "author_name": "خطیب قاسم‌اوغلی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:تحفه عشاق|اوغلی خطیب قاسم",
       "reuse_key": true,
       "method": "reviewed"
@@ -7279,7 +7279,7 @@
      "work": {
       "title": "دیوان حلیم گرای",
       "author_name": "حلیم گرای سلطان",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان حلیم گرای|حلیم سلطان گرای",
       "reuse_key": true,
       "method": "reviewed"
@@ -7353,7 +7353,7 @@
      "work": {
       "title": "منشآت عمر راسم افندی",
       "author_name": "راسم، عمر",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:منشات عمر راسم افندی|راسم عمر",
       "reuse_key": true,
       "method": "reviewed"
@@ -7442,7 +7442,7 @@
      "work": {
       "title": "دیوان طفلی",
       "author_name": "طفلی، احمد چلبی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان طفلی|طفلی چلبی",
       "reuse_key": true,
       "method": "reviewed"
@@ -7479,7 +7479,7 @@
      "work": {
       "title": "دیوان کلیم",
       "author_name": "کلیم ایوبی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان کلیم|ایوبی کلیم",
       "reuse_key": true,
       "method": "reviewed"
@@ -7512,7 +7512,7 @@
      "work": {
       "title": "دیوان نظیف",
       "author_name": "نظیف",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان نظیف|نظیف",
       "reuse_key": true,
       "method": "reviewed"
@@ -7547,7 +7547,7 @@
      "work": {
       "title": "ترجمۀ سیاست‌نامه",
       "author_name": "عارف، مشرب‌زاده محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:ترجمه سیاست نامه|زاده عارف مشرب",
       "reuse_key": true,
       "method": "reviewed"
@@ -7745,7 +7745,7 @@
      "work": {
       "title": "دیوان اسعد",
       "author_name": "اسعد بغدادی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان اسعد|اسعد بغدادی",
       "reuse_key": true,
       "method": "reviewed"
@@ -7795,7 +7795,7 @@
      "work": {
       "title": "دیوان رشدی",
       "author_name": "رشدی، احمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان رشدی|رشدی",
       "reuse_key": true,
       "method": "reviewed"
@@ -7837,7 +7837,7 @@
      "work": {
       "title": "عنیزه",
       "author_name": "محیی‌الدین مکی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:عنیزه|محیی مکی",
       "reuse_key": true,
       "method": "reviewed"
@@ -7955,7 +7955,7 @@
       "title": "دیوان حالتی",
       "author_name": "عزمی زاده، مصطفی بن محمد",
       "author_slug": "azmi-zademostafa-ben-mohammad-70777",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان حالتی|زاده عزمی مصطفی",
       "reuse_key": true,
       "method": "reviewed"
@@ -7997,7 +7997,7 @@
      "work": {
       "title": "تفسیر آیة الکرسی",
       "author_name": "اسعد افندی، محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:تفسیر ایه کرسی|اسعد افندی",
       "reuse_key": true,
       "method": "reviewed"
@@ -8131,7 +8131,7 @@
      "work": {
       "title": "رسالۀ مرادیه",
       "author_name": "غزی‌زاده، عبداللطیف",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:رساله مرادیه|زاده عبداللطیف غزی",
       "reuse_key": true,
       "method": "reviewed"
@@ -8208,7 +8208,7 @@
      "work": {
       "title": "طریقتنامه",
       "author_name": "قسطمونی، علی الاطول",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:طریقتنامه|اطول قسطمونی",
       "reuse_key": true,
       "method": "reviewed"
@@ -8286,7 +8286,7 @@
      "work": {
       "title": "دیوان نامق",
       "author_name": "نامق",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان نامق|نامق",
       "reuse_key": true,
       "method": "reviewed"
@@ -8319,7 +8319,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "مقالات",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -8401,7 +8401,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "معجزات الانبیاء",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -8503,7 +8503,7 @@
      "work": {
       "title": "نو ظهور",
       "author_name": "قدسی، احمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:نو ظهور|قدسی",
       "reuse_key": true,
       "method": "reviewed"
@@ -8655,7 +8655,7 @@
       "title": "رباعیات حالتی",
       "author_name": "عزمی زاده، مصطفی بن محمد",
       "author_slug": "azmi-zademostafa-ben-mohammad-70777",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:رباعیات حالتی|زاده عزمی مصطفی",
       "reuse_key": true,
       "method": "reviewed"
@@ -8706,7 +8706,7 @@
       "title": "رباعیات حالتی",
       "author_name": "عزمی زاده، مصطفی بن محمد",
       "author_slug": "azmi-zademostafa-ben-mohammad-70777",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:رباعیات حالتی|زاده عزمی مصطفی",
       "reuse_key": true,
       "method": "reviewed"
@@ -8780,7 +8780,7 @@
       "title": "رسالۀ بیان نقط",
       "author_name": "نیازی مصری، محمد",
       "author_slug": "niyazi-mesri-mohammad-35987",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:رساله بیان نقط|مصری نیازی",
       "reuse_key": true,
       "method": "reviewed"
@@ -8820,7 +8820,7 @@
       "title": "رسالۀ اعاده",
       "author_name": "نیازی مصری، محمد",
       "author_slug": "niyazi-mesri-mohammad-35987",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:رساله اعاده|مصری نیازی",
       "reuse_key": true,
       "method": "reviewed"
@@ -8859,7 +8859,7 @@
      "work": {
       "title": "طریقتنامه",
       "author_name": "هاشم، مصطفی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:طریقتنامه|مصطفی هاشم",
       "reuse_key": true,
       "method": "reviewed"
@@ -8989,7 +8989,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ شعر ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -9059,7 +9059,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "ترجمۀ مفتاح الفلاح",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -9200,7 +9200,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "رسالۀ عاشقان",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -9226,7 +9226,7 @@
      "work": {
       "title": "مجموعۀ غزلیات",
       "author_name": "هوایی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:مجموعه غزلیات|هوایی",
       "reuse_key": true,
       "method": "reviewed"
@@ -9346,7 +9346,7 @@
      "work": {
       "title": "دیوان تجلی",
       "author_name": "تجلی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان تجلی|تجلی",
       "reuse_key": true,
       "method": "reviewed"
@@ -9381,7 +9381,7 @@
      "work": {
       "title": "سراج غیب",
       "author_name": "نورالعربی، محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:سراج غیب|نورالعربی",
       "reuse_key": true,
       "method": "reviewed"
@@ -9416,7 +9416,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[جنگ ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -9456,7 +9456,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "رسالۀ صرف فارسی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -9489,7 +9489,7 @@
      "work": {
       "title": "دیباچۀ لغت گلستان",
       "author_name": "ادریس بن یوسف",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیباچه لغت گلستان|ادریس یوسف",
       "reuse_key": true,
       "method": "reviewed"
@@ -9603,7 +9603,7 @@
      "work": {
       "title": "دیوان عالی",
       "author_name": "عالی، حسین",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان عالی|عالی",
       "reuse_key": true,
       "method": "reviewed"
@@ -9637,7 +9637,7 @@
      "work": {
       "title": "گلشن راز",
       "author_name": "الوان شیرازی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:گلشن راز|شیرازی وان",
       "reuse_key": true,
       "method": "reviewed"
@@ -9674,7 +9674,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "نظم کیمیای سعادت",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -9716,7 +9716,7 @@
      "work": {
       "title": "قصیده",
       "author_name": "شیخ‌اوغلی، مصطفی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:قصیده|اوغلی مصطفی",
       "reuse_key": true,
       "method": "reviewed"
@@ -9840,7 +9840,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "کشف‌نامۀ الهی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -9877,7 +9877,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "محبت الله",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -10324,7 +10324,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[رساله‌ای دربارۀ مناصب علمی عثمانی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -10353,7 +10353,7 @@
       "title": "مفتاح فتوحات",
       "author_name": "شمعی برزینی، مصطفی",
       "author_slug": "sami-barzini-mostafa-40833",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:مفتاح فتوحات|برزینی شمعی مصطفی",
       "reuse_key": true,
       "method": "reviewed"
@@ -10384,7 +10384,7 @@
      "work": {
       "title": "زیج لالاند",
       "author_name": "لالاند، ژوزف ژروم",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:زیج لالاند|لالاند ژروم ژوزف",
       "reuse_key": true,
       "method": "reviewed"
@@ -10416,7 +10416,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "رسالة فی مسائل مختلفة",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -10709,7 +10709,7 @@
      "work": {
       "title": "زیج مختصر",
       "author_name": "لالاند، ژوزف ژروم",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:زیج مختصر|لالاند ژروم ژوزف",
       "reuse_key": true,
       "method": "reviewed"
@@ -10874,7 +10874,7 @@
      "work": {
       "title": "گلستان شمائل",
       "author_name": "علی شیرین",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:گلستان شمایل|شیرین",
       "reuse_key": true,
       "method": "reviewed"
@@ -11056,7 +11056,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "قاموس فارسی و ترکی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -11123,7 +11123,7 @@
      "work": {
       "title": "شفاء المؤمنین",
       "author_name": "مناری، علی خلیفه",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:شفاء مومنین|خلیفه مناری",
       "reuse_key": true,
       "method": "reviewed"
@@ -11162,7 +11162,7 @@
       "title": "ترجمۀ تاریخ الجنابی",
       "author_name": "جنابی، مصطفی بن حسن",
       "author_slug": "jenabi-mostafa-ebn-e-asan-50807",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:ترجمه تاریخ جنابی|جنابی مصطفی",
       "reuse_key": true,
       "method": "reviewed"
@@ -11260,7 +11260,7 @@
      "work": {
       "title": "فتاوی",
       "author_name": "ضعیفی، پیر محمد بن اورنوس",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:فتاوی|اورنوس ضعیفی پیر",
       "reuse_key": true,
       "method": "reviewed"
@@ -11295,7 +11295,7 @@
       "title": "احکام نجوم",
       "author_name": "منجم باشی، احمد بن لطف الله",
       "author_slug": "monajjem-basiahmad-ebn-e-lotf-ol-lah-73348",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:احکام نجوم|باشی لطفالله منجم",
       "reuse_key": true,
       "method": "reviewed"
@@ -11327,7 +11327,7 @@
      "work": {
       "title": "لمظات حلوی از لمعات علوی",
       "author_name": "حلوی، جمال‌الدین محمود",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:لمظات حلوی از لمعات علوی|جمال حلوی محمود",
       "reuse_key": true,
       "method": "reviewed"
@@ -11357,7 +11357,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "لوغاریتمه",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -11384,7 +11384,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "رسالة فی الهیئة",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -11415,7 +11415,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ منشآت ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -11484,7 +11484,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "ترجمۀ فیصل التفرقة بین الاسلام والزندقة",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -11552,7 +11552,7 @@
      "work": {
       "title": "شرح العروض الاندلسی",
       "author_name": "قائمی کاشانی، علی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:شرح عروض اندلسی|قایمی کاشانی",
       "reuse_key": true,
       "method": "reviewed"
@@ -11659,7 +11659,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "اوراد شیخ پیر بهاء",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -11692,7 +11692,7 @@
       "title": "ترجمۀ اوضح المسالک الی معرفة البلدان والممالک",
       "author_name": "سپاهی زاده، محمد بن علی",
       "author_slug": "sepahi-zade-mohammad-ebn-e-ali-73434",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:ترجمه اوضح مسالک الی معرفه بلدان والممالک|زاده سپاهی",
       "reuse_key": true,
       "method": "reviewed"
@@ -11739,7 +11739,7 @@
      "work": {
       "title": "مرقاة المناجاة",
       "author_name": "وحید پاشا، محمد امین",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:مرقاه مناجاه|امین وحید پاشا",
       "reuse_key": true,
       "method": "reviewed"
@@ -11782,7 +11782,7 @@
       "title": "اصول الحکم فی نظام الامم",
       "author_name": "متفرقه، ابراهیم بن عبدالله",
       "author_slug": "motefarreqe-ebrahim-ebn-e-abd-ol-lah-14597",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:اصول حکم فی نظام امم|ابراهیم عبدالله متفرقه",
       "reuse_key": true,
       "method": "reviewed"
@@ -11817,7 +11817,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[رساله‌ای دربارۀ سپاه سرعت طوپچیلری]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -11846,7 +11846,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[رساله‌ای دربارۀ سپاه سرعت طوپچیلری]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -11876,7 +11876,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[رساله‌ای دربارۀ سپاه سرعت طوپچیلری]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -11909,7 +11909,7 @@
       "title": "فیوضات مقناطیسیه",
       "author_name": "متفرقه، ابراهیم بن عبدالله",
       "author_slug": "motefarreqe-ebrahim-ebn-e-abd-ol-lah-14597",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:فیوضات مقناطیسیه|ابراهیم عبدالله متفرقه",
       "reuse_key": true,
       "method": "reviewed"
@@ -11947,7 +11947,7 @@
       "title": "ترجمۀ دعای شاذلی",
       "author_name": "حقی برسوی، اسماعیل بن مصطفی",
       "author_slug": "haqqi-borsavi-esmail-ebn-e-mostafa-4859",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:ترجمه دعای شاذلی|اسماعیل برسوی حقی مصطفی",
       "reuse_key": true,
       "method": "reviewed"
@@ -12053,7 +12053,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "مجموعۀ فرائض",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -12083,7 +12083,7 @@
       "title": "مکتوب قانون سلطان سلیمان وصیتی حقنده",
       "author_name": "برکلی، محمد بن پیرعلی",
       "author_slug": "berkeli-mohammad-ebn-e-pir-ali-5074",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:مکتوب قانون سلطان سلیمان وصیتی حقنده|برکلی پیرعلی",
       "reuse_key": true,
       "method": "reviewed"
@@ -12117,7 +12117,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ منشآت ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -12147,7 +12147,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "شرح امثله",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -12177,7 +12177,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "رسالۀ منظوم نحو",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -12207,7 +12207,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[رساله‌ای در اصول قرائت قرآن]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -12242,7 +12242,7 @@
      "work": {
       "title": "نور الهدی ومبید الهموم",
       "author_name": "قزوینی، جمال‌الدین ابوعبدالله محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:نور هدی ومبید هموم|ابوعبدالله جمال قزوینی",
       "reuse_key": true,
       "method": "reviewed"
@@ -12274,7 +12274,7 @@
      "work": {
       "title": "مجموعة النقول الفقهیة",
       "author_name": "قزوینی، جمال‌الدین ابوعبدالله محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:مجموعه نقول فقهیه|ابوعبدالله جمال قزوینی",
       "reuse_key": true,
       "method": "reviewed"
@@ -12306,7 +12306,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ فتاوی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -12371,7 +12371,7 @@
      "work": {
       "title": "فتاوی",
       "author_name": "صنع‌الله",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:فتاوی|صنع",
       "reuse_key": true,
       "method": "reviewed"
@@ -12407,7 +12407,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ فتاوی دربارۀ اراضی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -12438,7 +12438,7 @@
      "work": {
       "title": "نور الفتاوی",
       "author_name": "مصطفی بن محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:نور فتاوی|مصطفی",
       "reuse_key": true,
       "method": "reviewed"
@@ -12511,7 +12511,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "شرح اخی للامثلة المختلفة",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -12539,7 +12539,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ شعر ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -12572,7 +12572,7 @@
       "title": "وامق وعذرا",
       "author_name": "لامعی برسوی، محمود بن عثمان",
       "author_slug": "lamei-borsavi-mahmud-ebn-e-osman-16978",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:وامق وعذرا|برسوی عثمان لامعی محمود",
       "reuse_key": true,
       "method": "reviewed"
@@ -12702,7 +12702,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "علم نجوم",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -12739,7 +12739,7 @@
      "work": {
       "title": "دیوان سیفی",
       "author_name": "سیفی، سیف‌الله قاسم",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان سیفی|سیف سیفی قاسم",
       "reuse_key": true,
       "method": "reviewed"
@@ -12815,7 +12815,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ شعر ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -12853,7 +12853,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "ترجمۀ عالم برزخ",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -12891,7 +12891,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "نظم معتمد فی احکام الرد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -12964,7 +12964,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "شرح حلیۀ شریف حضرت رسول الله",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -13439,7 +13439,7 @@
       "title": "شرح اصول عشرة",
       "author_name": "حقی برسوی، اسماعیل بن مصطفی",
       "author_slug": "haqqi-borsavi-esmail-ebn-e-mostafa-4859",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:شرح اصول عشره|اسماعیل برسوی حقی مصطفی",
       "reuse_key": true,
       "method": "reviewed"
@@ -13597,7 +13597,7 @@
      "work": {
       "title": "شرح دیوان فرشته",
       "author_name": "وهمی، صالح بن یوسف",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:شرح دیوان فرشته|صالح وهمی یوسف",
       "reuse_key": true,
       "method": "reviewed"
@@ -13725,7 +13725,7 @@
      "work": {
       "title": "تحفۀ کسکینی",
       "author_name": "عثمان بن کسکین",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:تحفه کسکینی|عثمان کسکین",
       "reuse_key": true,
       "method": "reviewed"
@@ -13992,7 +13992,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "ترجمۀ البارع فی احکام النجوم",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -14129,7 +14129,7 @@
      "work": {
       "title": "ترجمه وشرح مغنی",
       "author_name": "عشاقی، عبدالله صلاح‌الدین",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:ترجمه وشرح مغنی|صلاح عبدالله عشاقی",
       "reuse_key": true,
       "method": "reviewed"
@@ -14256,7 +14256,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "رسالۀ کلمۀ شهادت",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -14336,7 +14336,7 @@
      "work": {
       "title": "خلاصة غایة البیان",
       "author_name": "محمود، شیخ",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:خلاصه غایه بیان|محمود",
       "reuse_key": true,
       "method": "reviewed"
@@ -14387,7 +14387,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "حکایۀ آسمان ایله زیجان",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -14637,7 +14637,7 @@
      "work": {
       "title": "تسهیل قسینی",
       "author_name": "طوراق پاشازاده",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:تسهیل قسینی|طوراق پاشازاده",
       "reuse_key": true,
       "method": "reviewed"
@@ -14687,7 +14687,7 @@
      "work": {
       "title": "لمعات تصوف نقشبندیه",
       "author_name": "شیخی، سلیمان کوستندیلی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:لمعات تصوف نقشبندیه|سلیمان شیخی کوستندیلی",
       "reuse_key": true,
       "method": "reviewed"
@@ -14883,7 +14883,7 @@
      "work": {
       "title": "تاریخ حاکم",
       "author_name": "حاکم، محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:تاریخ حاکم|حاکم",
       "reuse_key": true,
       "method": "reviewed"
@@ -14920,7 +14920,7 @@
      "work": {
       "title": "تاریخ چشمی‌زاده",
       "author_name": "چشمی‌زاده، مصطفی رشید",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:تاریخ چشمی زاده|رشید زاده مصطفی چشمی",
       "reuse_key": true,
       "method": "reviewed"
@@ -14964,7 +14964,7 @@
      "work": {
       "title": "تاریخ چشمی‌زاده",
       "author_name": "چشمی‌زاده، مصطفی رشید",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:تاریخ چشمی زاده|رشید زاده مصطفی چشمی",
       "reuse_key": true,
       "method": "reviewed"
@@ -15002,7 +15002,7 @@
      "work": {
       "title": "تاریخ موسی‌زاده",
       "author_name": "موسی‌زاده، محمد عبیدالله",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:تاریخ موسی زاده|زاده عبیدالله موسی",
       "reuse_key": true,
       "method": "reviewed"
@@ -15040,7 +15040,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "سبحة الاخبار",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -15107,7 +15107,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "ترجمۀ حدیث اربعین",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -15142,7 +15142,7 @@
       "title": "ترجمۀ قصیدۀ روحانیه",
       "author_name": "موستاری، علی دده بن مصطفی",
       "author_slug": "mustari-ali-dada-ben-mostafa-61637",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:ترجمه قصیده روحانیه|دده مصطفی موستاری",
       "reuse_key": true,
       "method": "reviewed"
@@ -15218,7 +15218,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "ترجمۀ ظفرنامه",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -15265,7 +15265,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "سرگذشت ناپولئون بوناپارته",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -15337,7 +15337,7 @@
      "work": {
       "title": "اعجب العجاب",
       "author_name": "منیاس‌اوغلی، محمود",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:اعجب عجاب|اوغلی محمود منیاس",
       "reuse_key": true,
       "method": "reviewed"
@@ -15423,7 +15423,7 @@
      "work": {
       "title": "دیوان عبیدالله",
       "author_name": "عبیدالله، شیخ",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان عبیدالله|عبیدالله",
       "reuse_key": true,
       "method": "reviewed"
@@ -15504,7 +15504,7 @@
      "work": {
       "title": "دیوان سبزی",
       "author_name": "سبزی، محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان سبزی|سبزی",
       "reuse_key": true,
       "method": "reviewed"
@@ -15544,7 +15544,7 @@
      "work": {
       "title": "تخریب خرابات",
       "author_name": "نامق کمال، محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:تخریب خرابات|نامق کمال",
       "reuse_key": true,
       "method": "reviewed"
@@ -15805,7 +15805,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "اشارات قلبیه",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -15842,7 +15842,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "نظم وقایة الروایة",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -16055,7 +16055,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "طلوع الشمس والاشراق وتفریق الملحد والمقلد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -16208,7 +16208,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ شعر ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -16319,7 +16319,7 @@
      "work": {
       "title": "حلو الناصحین",
       "author_name": "انقروی، مصطفی بن محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:حلو ناصحین|انقروی مصطفی",
       "reuse_key": true,
       "method": "reviewed"
@@ -16363,7 +16363,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "سیف الملوک و بدیع الجمال",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -16547,7 +16547,7 @@
      "work": {
       "title": "[رساله‌ای در عقاید و اخلاق]",
       "author_name": "ریزوی، یونس وهبی بن محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -16587,7 +16587,7 @@
      "work": {
       "title": "دیوان منیف",
       "author_name": "منیف انطاکی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان منیف|انطاکی منیف",
       "reuse_key": true,
       "method": "reviewed"
@@ -16716,7 +16716,7 @@
      "work": {
       "title": "اکسیر سعادت",
       "author_name": "نرگسی، محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:اکسیر سعادت|نرگسی",
       "reuse_key": true,
       "method": "reviewed"
@@ -16771,7 +16771,7 @@
       "title": "شرح قصیدۀ فرزدق",
       "author_name": "نظمی زاده، مرتضی بن علی",
       "author_slug": "nazmi-zade-morteza-ebn-e-ali-22183",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:شرح قصیده فرزدق|زاده مرتضی نظمی",
       "reuse_key": true,
       "method": "reviewed"
@@ -17011,7 +17011,7 @@
      "work": {
       "title": "رساله فی بیان اصول اربعه",
       "author_name": "قسطمونی، علی الاطول",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:بیان اصول اربعه|اطول قسطمونی",
       "reuse_key": true,
       "method": "reviewed"
@@ -17056,7 +17056,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "خلقت‌نامه",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -17268,7 +17268,7 @@
      "work": {
       "title": "نصیحة المسلمین",
       "author_name": "بیگ‌پازاری، محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:نصیحه مسلمین|بیگ پازاری",
       "reuse_key": true,
       "method": "reviewed"
@@ -17407,7 +17407,7 @@
      "work": {
       "title": "عیون الهدایة",
       "author_name": "رسمی، علی بابا",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:عیون هدایه|بابا رسمی",
       "reuse_key": true,
       "method": "reviewed"
@@ -17532,7 +17532,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[جنگ ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -17985,7 +17985,7 @@
      "work": {
       "title": "الاحکام المجیدیة فی الاراضی الامیریة",
       "author_name": "ابراهیم خلیل بن عثمان",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:احکام مجیدیه فی اراضی امیریه|ابراهیم خلیل عثمان",
       "reuse_key": true,
       "method": "reviewed"
@@ -18028,7 +18028,7 @@
      "work": {
       "title": "موهبۀ سنیه من السیرة الزکیة",
       "author_name": "طوپخانوی، احمد بن ابراهیم",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:موهبه سنیه من سیره زکیه|ابراهیم طوپخانوی",
       "reuse_key": true,
       "method": "reviewed"
@@ -18068,7 +18068,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ شعر ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -18123,7 +18123,7 @@
      "work": {
       "title": "حیات ابدی",
       "author_name": "لطفی پاشا",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:حیات ابدی|لطفی پاشا",
       "reuse_key": true,
       "method": "reviewed"
@@ -18166,7 +18166,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[شرح ترکی اسماء حسنی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -18201,7 +18201,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "تفسیر سورۀ فاتحه",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -18277,7 +18277,7 @@
      "work": {
       "title": "ترجمۀ شجره و ثمره",
       "author_name": "شیروانی، بابا حسن بن محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:ترجمه شجره و ثمره|بابا شیروانی",
       "reuse_key": true,
       "method": "reviewed"
@@ -18356,7 +18356,7 @@
      "work": {
       "title": "تفسیر آیة الکرسی",
       "author_name": "اسعد افندی، محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:تفسیر ایه کرسی|اسعد افندی",
       "reuse_key": true,
       "method": "reviewed"
@@ -18441,7 +18441,7 @@
      "work": {
       "title": "ترجمۀ امالی",
       "author_name": "محمد بن مالقوچ",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:ترجمه امالی|مالقوچ",
       "reuse_key": true,
       "method": "reviewed"
@@ -18783,7 +18783,7 @@
      "work": {
       "title": "عیون الهدایة",
       "author_name": "رسمی، علی بابا",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:عیون هدایه|بابا رسمی",
       "reuse_key": true,
       "method": "reviewed"
@@ -18829,7 +18829,7 @@
      "work": {
       "title": "ترجمۀ فتوح الغیب",
       "author_name": "حلبی قادری، علی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:ترجمه فتوح غیب|حلبی قادری",
       "reuse_key": true,
       "method": "reviewed"
@@ -18945,7 +18945,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "مجمع العناصر ومنبع السرائر",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -19057,7 +19057,7 @@
      "work": {
       "title": "دیوان شیخی",
       "author_name": "شیخی، سلیمان کوستندیلی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان شیخی|سلیمان شیخی کوستندیلی",
       "reuse_key": true,
       "method": "reviewed"
@@ -19098,7 +19098,7 @@
      "work": {
       "title": "رسالۀ حقایق العشق",
       "author_name": "شیخی، سلیمان کوستندیلی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:رساله حقایق عشق|سلیمان شیخی کوستندیلی",
       "reuse_key": true,
       "method": "reviewed"
@@ -19141,7 +19141,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "ترجمۀ یوسف وزلیخا",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -19228,7 +19228,7 @@
      "work": {
       "title": "واقعۀ کربلا",
       "author_name": "ادهم",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:واقعه کربلا|ادهم",
       "reuse_key": true,
       "method": "reviewed"
@@ -19312,7 +19312,7 @@
      "work": {
       "title": "ترجمۀ حلبی",
       "author_name": "باباداغی، ابراهیم بن عبدالله",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:ترجمه حلبی|ابراهیم باباداغی عبدالله",
       "reuse_key": true,
       "method": "reviewed"
@@ -19360,7 +19360,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "علم صرف",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -19432,7 +19432,7 @@
      "work": {
       "title": "جواهر النفسیه",
       "author_name": "حقی دیاربکری",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:جواهر نفسیه|حقی دیاربکری",
       "reuse_key": true,
       "method": "reviewed"
@@ -19478,7 +19478,7 @@
       "title": "شرح سزائی",
       "author_name": "نیازی مصری، محمد",
       "author_slug": "niyazi-mesri-mohammad-35987",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:شرح سزایی|مصری نیازی",
       "reuse_key": true,
       "method": "reviewed"
@@ -19518,7 +19518,7 @@
      "work": {
       "title": "سلوک قویم",
       "author_name": "مستقیم نیازی، مصطفی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:سلوک قویم|مستقیم مصطفی نیازی",
       "reuse_key": true,
       "method": "reviewed"
@@ -19593,7 +19593,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "ترجمۀ باب الوصایا من الفتوحات المکیة",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -19635,7 +19635,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "مقصد اقصی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -19671,7 +19671,7 @@
      "work": {
       "title": "عیون الهدایة",
       "author_name": "رسمی، علی بابا",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:عیون هدایه|بابا رسمی",
       "reuse_key": true,
       "method": "reviewed"
@@ -19716,7 +19716,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "ترجمۀ سر الاسرار",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -19756,7 +19756,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "شرح مشارق الانوار",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -19878,7 +19878,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ فتاوی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -19916,7 +19916,7 @@
      "work": {
       "title": "مرشد الانام الی شرعة الاسلام",
       "author_name": "قریمی، عبدالغفار",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:مرشد انام الی شرعه اسلام|عبدالغفار قریمی",
       "reuse_key": true,
       "method": "reviewed"
@@ -19969,7 +19969,7 @@
      "work": {
       "title": "تفسیر جواهر الکلام",
       "author_name": "بدرالدین",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:تفسیر جواهر کلام|بدرالدین",
       "reuse_key": true,
       "method": "reviewed"
@@ -20012,7 +20012,7 @@
      "work": {
       "title": "دلائل نبوت محمدی وشمائل فتوت احمدی",
       "author_name": "آلتی‌پارمق، محمد بن محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دلایل نبوت محمدی وشمایل فتوت احمدی|التی پارمق",
       "reuse_key": true,
       "method": "reviewed"
@@ -20064,7 +20064,7 @@
      "work": {
       "title": "حقوق اربعۀ مرتبه ومقاصد تسعۀ عشر",
       "author_name": "وهبی، محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:حقوق اربعه مرتبه ومقاصد تسعه عشر|وهبی",
       "reuse_key": true,
       "method": "reviewed"
@@ -20108,7 +20108,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "ترجمۀ تاریخ طبری",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -20203,7 +20203,7 @@
      "work": {
       "title": "شرح دلائل الخیرات",
       "author_name": "قوجوی، داود بن کمال",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:شرح دلایل خیرات|داود قوجوی کمال",
       "reuse_key": true,
       "method": "reviewed"
@@ -20247,7 +20247,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "تاریخ دولت عثمانیه",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -20284,7 +20284,7 @@
      "work": {
       "title": "ترجمۀ مقدمۀ ابن خلدون",
       "author_name": "پیری‌زاده، محمد صاحب",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:ترجمه مقدمه ابن خلدون|زاده پیری",
       "reuse_key": true,
       "method": "reviewed"
@@ -20427,7 +20427,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[متنی دربارۀ سیرۀ پیامبر]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -20463,7 +20463,7 @@
      "work": {
       "title": "زبدة العقائد",
       "author_name": "رادویشی، حسین بن حسن",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:زبده عقاید|رادویشی",
       "reuse_key": true,
       "method": "reviewed"
@@ -20796,7 +20796,7 @@
      "work": {
       "title": "دیوان لیلی خانم",
       "author_name": "لیلی خانم",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان لیلی خانم|خانم لیلی",
       "reuse_key": true,
       "method": "reviewed"
@@ -20840,7 +20840,7 @@
      "work": {
       "title": "دیوان هاشم",
       "author_name": "هاشم، مصطفی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان هاشم|مصطفی هاشم",
       "reuse_key": true,
       "method": "reviewed"
@@ -20884,7 +20884,7 @@
      "work": {
       "title": "شرح دلائل الخیرات",
       "author_name": "انقروی، محمد شاکر بن صنع‌الله",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:شرح دلایل خیرات|انقروی شاکر صنع",
       "reuse_key": true,
       "method": "reviewed"
@@ -21045,7 +21045,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مثنوی ترکی ناشناخته]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -21504,7 +21504,7 @@
       "title": "شرح دیوان شاهی",
       "author_name": "شمعی برزینی، مصطفی",
       "author_slug": "sami-barzini-mostafa-40833",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:شرح دیوان شاهی|برزینی شمعی مصطفی",
       "reuse_key": true,
       "method": "reviewed"
@@ -21548,7 +21548,7 @@
      "work": {
       "title": "مجامع الاذکار",
       "author_name": "جعفر بن محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:مجامع اذکار|جعفر",
       "reuse_key": true,
       "method": "reviewed"
@@ -21594,7 +21594,7 @@
      "work": {
       "title": "واقعۀ کربلا",
       "author_name": "ادهم",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:واقعه کربلا|ادهم",
       "reuse_key": true,
       "method": "reviewed"
@@ -21640,7 +21640,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "احمدیه",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -21674,7 +21674,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[جنگ ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -21947,7 +21947,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[شرح حال خودنوشت محمد نامی در بغداد]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -22065,7 +22065,7 @@
      "work": {
       "title": "رسالۀ قوجه صوفی",
       "author_name": "قوجه صوفی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:رساله قوجه صوفی|صوفی قوجه",
       "reuse_key": true,
       "method": "reviewed"
@@ -22146,7 +22146,7 @@
       "title": "الالهام المقدس من الفیض الاقدس",
       "author_name": "حاجی خلیفه، مصطفی بن عبدالله",
       "author_slug": "haji-xalife-mostafa-ebn-e-abd-ol-lah-19952",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:الهام مقدس من فیض اقدس|خلیفه عبدالله مصطفی",
       "reuse_key": true,
       "method": "reviewed"
@@ -22339,7 +22339,7 @@
      "work": {
       "title": "دلائل نبوت محمدی وشمائل فتوت احمدی",
       "author_name": "آلتی‌پارمق، محمد بن محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دلایل نبوت محمدی وشمایل فتوت احمدی|التی پارمق",
       "reuse_key": true,
       "method": "reviewed"
@@ -22389,7 +22389,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "مفهوم مقصود",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -22426,7 +22426,7 @@
      "work": {
       "title": "تبصره",
       "author_name": "عاکف پاشا",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:تبصره|عاکف پاشا",
       "reuse_key": true,
       "method": "reviewed"
@@ -22470,7 +22470,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "ترجمۀ باب الوصایا من الفتوحات المکیة",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -22513,7 +22513,7 @@
      "work": {
       "title": "همایون‌نامۀ مختصر",
       "author_name": "ماهر، شریف ابراهیم",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:همایون نامه مختصر|ابراهیم شریف ماهر",
       "reuse_key": true,
       "method": "reviewed"
@@ -22593,7 +22593,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "قاعدة الفاروق",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -22757,7 +22757,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "جلال‌الدین",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -23079,7 +23079,7 @@
      "work": {
       "title": "جدول احکام کلیۀ طالع سال",
       "author_name": "محمد صادق",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:جدول احکام کلیه طالع سال|صادق",
       "reuse_key": true,
       "method": "reviewed"
@@ -23121,7 +23121,7 @@
      "work": {
       "title": "میزان الازهار",
       "author_name": "لاله‌زاری، محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:میزان ازهار|زاری لاله",
       "reuse_key": true,
       "method": "reviewed"
@@ -23208,7 +23208,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[داستان یوسف]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -23284,7 +23284,7 @@
      "work": {
       "title": "تواریخ سروری افندی",
       "author_name": "سروری، عثمان",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:تواریخ سروری افندی|سروری عثمان",
       "reuse_key": true,
       "method": "reviewed"
@@ -23373,7 +23373,7 @@
      "work": {
       "title": "برهان العارفین و نجاة الفارقین",
       "author_name": "سلیم بابا",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:برهان عارفین و نجاه فارقین|بابا سلیم",
       "reuse_key": true,
       "method": "reviewed"
@@ -23448,7 +23448,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "فی بیان اصل المایه",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -23554,7 +23554,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[واژه‌نامۀ لغات عربی گلستان به ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -23593,7 +23593,7 @@
      "work": {
       "title": "دیوان ویرانی بابا",
       "author_name": "ویرانی بابا",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان ویرانی بابا|بابا ویرانی",
       "reuse_key": true,
       "method": "reviewed"
@@ -23671,7 +23671,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "نظامیه",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -23752,7 +23752,7 @@
      "work": {
       "title": "صحبتنامه",
       "author_name": "غیبی، صنع‌الله",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:صحبتنامه|صنع غیبی",
       "reuse_key": true,
       "method": "reviewed"
@@ -23792,7 +23792,7 @@
      "work": {
       "title": "بیعت‌نامه",
       "author_name": "غیبی، صنع‌الله",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:بیعت نامه|صنع غیبی",
       "reuse_key": true,
       "method": "reviewed"
@@ -23833,7 +23833,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[تفسیر ترکی قرآن از کهف تا اعلی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -23867,7 +23867,7 @@
      "work": {
       "title": "شرح دلائل الخیرات",
       "author_name": "قوجوی، داود بن کمال",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:شرح دلایل خیرات|داود قوجوی کمال",
       "reuse_key": true,
       "method": "reviewed"
@@ -23912,7 +23912,7 @@
      "work": {
       "title": "عثمانلی - یونان اردولری آراسنده دومکه محاربه‌سی",
       "author_name": "محمد فرید",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:عثمانلی یونان اردولری اراسنده دومکه محاربه سی|فرید",
       "reuse_key": true,
       "method": "reviewed"
@@ -23995,7 +23995,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "منازل الحج",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -24032,7 +24032,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[متنی دربارۀ علم حال صوفیانه]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -24066,7 +24066,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "ترجمۀ واردات",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -24107,7 +24107,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "شرح تحفۀ شاهدی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -24144,7 +24144,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ شعر ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -24200,7 +24200,7 @@
      "work": {
       "title": "جاویدان در یتیم",
       "author_name": "مرتضی بکتاشی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:جاویدان در یتیم|بکتاشی مرتضی",
       "reuse_key": true,
       "method": "reviewed"
@@ -24252,7 +24252,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "حل الاحاجی ترجمۀ ایساغوجی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -24290,7 +24290,7 @@
      "work": {
       "title": "رسالۀ نوریه لفقراء القادریة",
       "author_name": "قاضی‌زاده، محمد طاهر",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:رساله نوریه لفقراء قادریه|زاده طاهر",
       "reuse_key": true,
       "method": "reviewed"
@@ -24331,7 +24331,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[رساله‌ای عرفانی دربارۀ خدا و انسان]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -24405,7 +24405,7 @@
      "work": {
       "title": "سر الدوران",
       "author_name": "ترسی، عبدالقادر بن عبدالله",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:سر دوران|ترسی عبدالقادر عبدالله",
       "reuse_key": true,
       "method": "reviewed"
@@ -24485,7 +24485,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[وقایع دولت عثمانی در ۱۲۲۲ق]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -24587,7 +24587,7 @@
      "work": {
       "title": "دیوان قائمی",
       "author_name": "قائمی، حسن",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان قایمی|قایمی",
       "reuse_key": true,
       "method": "reviewed"
@@ -24631,7 +24631,7 @@
      "work": {
       "title": "دیوان هاشم",
       "author_name": "هاشم، مصطفی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان هاشم|مصطفی هاشم",
       "reuse_key": true,
       "method": "reviewed"
@@ -24681,7 +24681,7 @@
      "work": {
       "title": "دیوان سامی",
       "author_name": "سامی، عبدالکریم",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان سامی|سامی عبدالکریم",
       "reuse_key": true,
       "method": "reviewed"
@@ -24724,7 +24724,7 @@
      "work": {
       "title": "دیوان بلیغ",
       "author_name": "بلیغ، محمد امین",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوان بلیغ|امین بلیغ",
       "reuse_key": true,
       "method": "reviewed"
@@ -24766,7 +24766,7 @@
      "work": {
       "title": "عشرت‌نامه",
       "author_name": "روانی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:عشرت نامه|روانی",
       "reuse_key": true,
       "method": "reviewed"
@@ -24847,7 +24847,7 @@
      "work": {
       "title": "بالیبلن",
       "author_name": "محیی گلشنی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:بالیبلن|محیی گلشنی",
       "reuse_key": true,
       "method": "reviewed"
@@ -24921,7 +24921,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[جنگ ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -24956,7 +24956,7 @@
      "work": {
       "title": "اینک منظومه‌سی",
       "author_name": "راتب بیگ",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:اینک منظومه سی|بیگ راتب",
       "reuse_key": true,
       "method": "reviewed"
@@ -24993,7 +24993,7 @@
      "work": {
       "title": "مرآت جنون",
       "author_name": "عونی، حسین",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:مرات جنون|عونی",
       "reuse_key": true,
       "method": "reviewed"
@@ -25070,7 +25070,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "رسالۀ معمیات",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -25103,7 +25103,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[تاریخ عمومی تا روزگار سلیم دوم]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -25168,7 +25168,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ الهیات و دعا]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -25206,7 +25206,7 @@
      "work": {
       "title": "منشآت",
       "author_name": "رسمی، احمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:منشات|رسمی",
       "reuse_key": true,
       "method": "reviewed"
@@ -25287,7 +25287,7 @@
      "work": {
       "title": "رؤیا",
       "author_name": "نامق کمال، محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:رویا|نامق کمال",
       "reuse_key": true,
       "method": "reviewed"
@@ -25365,7 +25365,7 @@
      "work": {
       "title": "دیوانچۀ نظیف دده",
       "author_name": "نظیف دده، حسن",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:دیوانچه نظیف دده|دده نظیف",
       "reuse_key": true,
       "method": "reviewed"
@@ -25401,7 +25401,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[متنی دربارۀ آموزش الفبا و املا]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -25432,7 +25432,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[متنی دربارۀ آموزش الفبا و املا]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -25464,7 +25464,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ شعر ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -25509,7 +25509,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "دستاویز وطن عزیز",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -25724,7 +25724,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "شرح شاهدی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -25801,7 +25801,7 @@
      "work": {
       "title": "[رساله‌ای ترکی در طب]",
       "author_name": "مالکی، عبدالوهاب بن یوسف",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -25835,7 +25835,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "ترجمۀ فرائض السراجیة",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -25877,7 +25877,7 @@
      "work": {
       "title": "رسالة فی بیع وشراء",
       "author_name": "عیسی افندی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:بیع وشراء|افندی عیسی",
       "reuse_key": true,
       "method": "reviewed"
@@ -25920,7 +25920,7 @@
      "work": {
       "title": "کتاب الاعتقاد",
       "author_name": "مغنیساوی، احمد حسینی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:کتاب اعتقاد|مغنیساوی",
       "reuse_key": true,
       "method": "reviewed"
@@ -25969,7 +25969,7 @@
      "work": {
       "title": "شرح رسالۀ عقائد",
       "author_name": "مغنیساوی، احمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:شرح رساله عقاید|مغنیساوی",
       "reuse_key": true,
       "method": "reviewed"
@@ -26009,7 +26009,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[متنی دربارۀ تقوا]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -26043,7 +26043,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "ترجمۀ رسالۀ مذاهب",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -26089,7 +26089,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "رسالۀ علم حال علی النساء والرجال",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -26124,7 +26124,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[رساله‌ای دربارۀ تجارت و ربا]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -26159,7 +26159,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[جنگ ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -26266,7 +26266,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[متنی دربارۀ موسیقی کلاسیک ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -26297,7 +26297,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ شعر ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -26329,7 +26329,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[متنی دربارۀ موسیقی کلاسیک ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -26360,7 +26360,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[متنی دربارۀ موسیقی کلاسیک ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -26391,7 +26391,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[متنی دربارۀ موسیقی کلاسیک ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -26422,7 +26422,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[متنی دربارۀ موسیقی کلاسیک ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -26453,7 +26453,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "چوجق محنه‌لری",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -26486,7 +26486,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "علم و وطنپرورلک",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -26520,7 +26520,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "۴۸ اوقه‌لق باش بلاسی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -26553,7 +26553,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "ایکی صاغرلر",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -26587,7 +26587,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "بر انتقام",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -26621,7 +26621,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "لبلبیجی خورخور آغا",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -26654,7 +26654,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "محافظۀ عفت",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -26761,7 +26761,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[لغت عربی به ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -26795,7 +26795,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "لغت منتخب",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -26867,7 +26867,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "رسالۀ مطالعه قلنلره",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -26910,7 +26910,7 @@
      "work": {
       "title": "قوس‌نامه",
       "author_name": "دربندی، محمود بن محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:قوس نامه|دربندی محمود",
       "reuse_key": true,
       "method": "reviewed"
@@ -26956,7 +26956,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "تاریخ بلغراد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -27150,7 +27150,7 @@
      "work": {
       "title": "[منظومۀ ترکی در تفسیر و شرح حدیث]",
       "author_name": "عشاقی، حسین",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -27260,7 +27260,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ تصنیف ترکی با نت موسیقی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -27367,7 +27367,7 @@
      "work": {
       "title": "قوانین العساکر الجهادیة",
       "author_name": "شانی‌زاده، محمد عطاءالله",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:قوانین عساکر جهادیه|زاده شانی عطاءالله",
       "reuse_key": true,
       "method": "reviewed"
@@ -27413,7 +27413,7 @@
      "work": {
       "title": "مناقب درویش خاکی",
       "author_name": "خاکی، محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:مناقب درویش خاکی|خاکی",
       "reuse_key": true,
       "method": "reviewed"
@@ -27460,7 +27460,7 @@
       "title": "ترجمۀ یواقیت الحرمین",
       "author_name": "مستقیم زاده، سلیمان بن عبد الرحمن",
       "author_slug": "mostaqim-zade-soleyman-ebn-e-abd-or-rahman-17233",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:ترجمه یواقیت حرمین|زاده سلیمان عبدالرحمن مستقیم",
       "reuse_key": true,
       "method": "reviewed"
@@ -27501,7 +27501,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ فتاوی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -27609,7 +27609,7 @@
       "title": "مجموعة المجربات من الکاف",
       "author_name": "ازنیقی، علی بن خسرو",
       "author_slug": "ازنیقی-علی-بن-خسرو-75273",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:مجموعه مجربات من کاف|ازنیقی خسرو",
       "reuse_key": true,
       "method": "reviewed"
@@ -27644,7 +27644,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "اطوار قلب",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -27680,7 +27680,7 @@
      "work": {
       "title": "قریم محاربه‌سی",
       "author_name": "فتحی، سلیمان",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:قریم محاربه سی|سلیمان فتحی",
       "reuse_key": true,
       "method": "reviewed"
@@ -27723,7 +27723,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[تفسیر ترکی چند سورۀ قرآن]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -27757,7 +27757,7 @@
      "work": {
       "title": "عجائب الملکوت وغرائب الجبروت",
       "author_name": "منیاس‌اوغلی، محمود",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:عجایب ملکوت وغرایب جبروت|اوغلی محمود منیاس",
       "reuse_key": true,
       "method": "reviewed"
@@ -27839,7 +27839,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "لیلۀ براتک دعاسی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -27882,7 +27882,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "در مکنون وعلم خضر نبی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -27916,7 +27916,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "شرح هفت هیکل",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -27953,7 +27953,7 @@
      "work": {
       "title": "رسالة العمل بالکرة ذات الکرسی المتحرکة",
       "author_name": "قبانی، حسین بن علی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:رساله عمل بالکره ذات کرسی متحرکه|قبانی",
       "reuse_key": true,
       "method": "reviewed"
@@ -27991,7 +27991,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ دعا و طلسم]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -28033,7 +28033,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ دعا و طلسم]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -28071,7 +28071,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ طلسمات و تعویذ]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -28107,7 +28107,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "شرح المحمدیه",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -28151,7 +28151,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "رسالۀ رمل",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -28413,7 +28413,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ دعا و طلسمات]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -28446,7 +28446,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ دعا و طلسمات]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -28510,7 +28510,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ دعا و طلسمات]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -28543,7 +28543,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "احوال قیامت",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -28575,7 +28575,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "رسالۀ رمل",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -28606,7 +28606,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[متنی دربارۀ مربعات طلسمی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -28636,7 +28636,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ شعر ترکی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -28665,7 +28665,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[متنی دربارۀ احکام نجوم]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -28699,7 +28699,7 @@
      "work": {
       "title": "آثار المشتاق اسرار العشاق",
       "author_name": "مشتاق بابا",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:اثار مشتاق اسرار عشاق|بابا مشتاق",
       "reuse_key": true,
       "method": "reviewed"
@@ -28738,7 +28738,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[متنی دربارۀ دعا و تقوا]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -28772,7 +28772,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[رساله‌ای دربارۀ مقام‌های موسیقی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -28803,7 +28803,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[رساله‌ای در رمل]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -28835,7 +28835,7 @@
      "work": {
       "title": "ترجمۀ شجره و ثمره",
       "author_name": "شیروانی، بابا حسن بن محمد",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:ترجمه شجره و ثمره|بابا شیروانی",
       "reuse_key": true,
       "method": "reviewed"
@@ -28874,7 +28874,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[تذکرۀ خوشنویسان و دانشمندان عثمانی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -28908,7 +28908,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ نمونۀ اسناد شرعی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -28964,7 +28964,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مثنوی ترکی در ملاحم و پیشگویی]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -28997,7 +28997,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ طب عامیانه و سحر]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -29031,7 +29031,7 @@
      "work": {
       "title": "رونق البستان",
       "author_name": "عنایت افندی",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:رونق بستان|افندی عنایت",
       "reuse_key": true,
       "method": "reviewed"
@@ -29070,7 +29070,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعه‌ای در طلسمات و علوم غریبه]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -29143,7 +29143,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ دعا و طلسمات]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -29214,7 +29214,7 @@
      "work": {
       "title": "فهرس اروام",
       "author_name": "هزارفن، حسین",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:فهرس اروام|هزارفن",
       "reuse_key": true,
       "method": "reviewed"
@@ -29317,7 +29317,7 @@
      "work": {
       "title": "رسالة الکی",
       "author_name": "خلیل بن ابراهیم",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:رساله الکی|ابراهیم خلیل",
       "reuse_key": true,
       "method": "reviewed"
@@ -29356,7 +29356,7 @@
       "title": "شرح اسماء الحسنی",
       "author_name": "نیازی مصری، محمد",
       "author_slug": "niyazi-mesri-mohammad-35987",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:شرح اسماء حسنی|مصری نیازی",
       "reuse_key": true,
       "method": "reviewed"
@@ -29398,7 +29398,7 @@
      "work": {
       "title": "هدیة الحجاج",
       "author_name": "ایوبی، عبدالله بن محمد صالح",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "key": "princeton:هدیه حجاج|ایوبی صالح عبدالله",
       "reuse_key": true,
       "method": "reviewed"
@@ -29440,7 +29440,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعه‌ای در طب و کیمیا]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -29514,7 +29514,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعه‌ای در علم حروف و اعداد]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -29550,7 +29550,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "[مجموعۀ نمونۀ منشآت]",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -29588,7 +29588,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "سوغ المآل فی نشر نظم لآل",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -29630,7 +29630,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "علم صرف",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
@@ -29659,7 +29659,7 @@
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
       "title": "خزینة البیان وسفینة العرفان فی مهمة الانسان ومقاصد الجنان",
-      "language": "ترکی عثمانی",
+      "language": "ترکی",
       "method": "reviewed"
      },
      "princeton": {
