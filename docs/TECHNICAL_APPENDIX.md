@@ -20594,6 +20594,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`FrontPage::imageUrl()`** فقط وقتی نشانی می‌دهد که پروندۀ تصویر باشد. `config/catalogs.php`: دو ستون برای ج ۱۷ تا ۲۰.
 - **ترتیب تولید:** تصویرها (پیش از انتشار هم بی‌اثر است، تا جلدها `facsimile_code` بگیرند) ← انتشار ← `../fahares-sources/iraq/run/pages-run.sh volumes`، `pages 1 20`، `front`، `texts 1-16` ← `run/dup-269.php`. زمان تمرین: متن مدخل‌ها ۳ دقیقه، متن صفحه‌ها ۲ دقیقه.
 - **آزمون:** `SetUnionCataloguePagesTest`، `SourceFrontPagesTest`.
+
 ### گام ۱۴.۹۱۸: `princeton-arabic2` در برابر آثار تازۀ عراق و الازهر
 - **فهرست آثار:** `works.tsv` از تولید (فقط خواندنی)؛ فهرست پیشین در `works-before-iraq.tsv`. آثار عراق از شناسۀ ۹۵۵۲۲ تا ۱۱۴۱۵۲ است.
 - **`tools/iraq.py <پوشه> <works.tsv پیشین>`:** جفت‌ها به تفکیک عنوان و مؤلف (`iraq-A` هم‌عنوان و هم‌مؤلف، `B` عنوان نزدیک و هم‌مؤلف، `C` یک سو بی مؤلف، `D` فقط نام‌های عام مشترک، `X` مؤلف دیگر، `M*` گروه‌هایی که از پیش زیر اثر سایت‌اند).
@@ -20605,6 +20606,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تصمیم‌های الازهر:** ۲۷۵ سطر با نشان `azhar:` در `arabic2/changes.txt`. جفت‌ها در `arabic2/azhar-pairs.tsv` با شناسۀ محلی است و `tools/azhar_apply.py` آن‌ها را با `key` ورود به شناسۀ تولید برمی‌گرداند. فهرست پیشین آثار `works-before-azhar.tsv` است. نشانی هر ۱٬۶۸۰ اثر موجود فایل در تولید یافته شد.
 - **جدا ماند:** «تحفة الأکابر بمناقب الشیخ عبد القادر» (خطبۀ دو فهرست یکی نیست)، «مسائل فی النحو» ابن هشام، «شرح التصریف العزی» جرجانی، «شرح الرسالة السمرقندیة» قول احمد، «حاشیة علی کتاب الطهارة» خطیب‌زاده (دو اثر الازهر با یک آغاز)، «رسالة فی بیان الحاصل بالمصدر» و هر شرحی که تنها اصلش در الازهر بود.
 - **تمرین (`fahares_princeton`: پشتیبان پس از عراق، به‌اضافۀ سطرهای آثار الازهر از تولید، بی نسخه‌هایشان):** ورود ۳۷ دقیقه، غنی‌سازی ۴۸ ثانیه، `fix-copy-side-findings --apply` پنج دقیقه (۱٬۰۶۳ تاریخ، ۲٬۵۲۴ پرکردن، ۳ متن). تکرار: ۶٬۰۱۷ و ۱۱٬۳۰۵ بی‌تغییر. `--undo` هر دو فرمان به شمارهای آغاز برگشت. از ۵٬۷۹۳ نسخۀ تاریخ‌دار تنها «سدۀ 5 تا 16م» بی بازه ماند. آزمون کامل روی `a020bfaf`: ۲٬۲۱۲ آزمون موفق.
+
 ### گام ۱۴.۹۲۰: صفحۀ اثرهای پرنسخه و منبع‌های چندجلدی
 - **`CopyLinks`:** `STRAIGHT_JOIN` از نسخه‌های اثر به `manuscript_relations`. MariaDB خود همۀ ۸٬۲۰۸ رابطه را می‌خواند و برای هر کدام دو نسخه را می‌جست: ۱٫۱ ثانیه → ۰٫۰۴ (برای قرآن).
 - **`orderByFankhaColumn`:** به جای شش زیرپرس‌وجو برای هر نسخه، یک `LEFT JOIN` با نام `fankha_order` که میان ستون‌ها مشترک است (`legacy_index` همۀ ردیف‌ها ۰ است، پس ردیفی تکرار نمی‌شود). ستون‌های `id`، `created_at` و `updated_at` در پرس‌وجویی که آن را به کار می‌برد باید با نام جدول بیایند.
@@ -20613,12 +20615,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`SuggestionRegistry::childRows`:** ردیف جلدها و بخش‌ها برای `suggest/desk` یک‌جا خوانده می‌شود. بی آن، `currentValue` مانند پیش از پایگاه می‌خواند (در بررسی پیشنهادها).
 - **بار سرور هنگام سنجش:** ۵ هسته، load ۸ تا ۱۶، فشار CPU ۴۰ تا ۶۰٪، هم‌زمان با فرمان‌های دادۀ نشست‌های دیگر؛ `/up` از بیرون ۱٫۹ تا ۴٫۳ ثانیه.
 - **آزمون:** `HeavyPagesTest`.
-### گام ۱۴.۹۲۳: `manuscripts.original_note`
-- **migration:** `2026_12_30_100001_add_original_note_to_manuscripts`: ستون `string(500)` تهی‌پذیر در پایان جدول (در MariaDB بی بازسازی جدول).
-- **`Manuscript::getOriginalNoteAttribute(?string $stored)`:** اگر ستون پر باشد همان را می‌دهد؛ وگرنه مثل پیش از متن فنخا می‌خواند. پس `current_value` پیشنهاد همان مقدار چاپ است.
-- **`SuggestionRegistry::manuscriptFields`:** `original_note` (متنی)؛ `fieldChoices` آن را برمی‌دارد مگر `is_facsimile` باشد یا یادداشت مادر موجود باشد. تأیید مثل هر فیلد متنی: ثبت `verify` در `audit_logs`، پس `ProtectedColumns` آن را از فرمان‌های دسته‌ای نگه می‌دارد.
-- **`manuscripts/show.blade.php`:** `<x-suggest.field name="original_note">` کنار «نسخۀ مادر». برچسب فیلد در `lang/ar.json`.
-- خروجی دادۀ باز (`OpenData\Tables`) این ستون را هنوز ندارد.
 
 ### گام ۱۴.۹۲۲: عبارت‌ها در `CopyTerms` و `scripts/dev/arabic-review-import`
 - **`CopyTerms::read`:** پیش از تکه‌کردن، خود مقدار (پس از `trim`) در فهرست همان فیلد جسته می‌شود؛ پس مدخلی با نقطه یا ویرگول («فرنگی، فاقد جلد»، «جلد مقوایی .») هم می‌تواند کلید باشد. در پایان، روی صفحۀ عربی، `و` تنها که پس از آن حرفی بیاید به آن می‌چسبد (`/(?<![\p{L}\p{M}])و\s+(?=\p{L})/u`)؛ پیش از عدد جدا می‌ماند («القرن 10 و 11»).
@@ -20626,3 +20622,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **ابزار واردکردن:** پایتون با کتابخانۀ استاندارد (xlsx را به‌صورت zip و XML می‌خواند). ردیف با فارسی و فیلد یا رمز منبعش پیدا می‌شود، نه با شمارۀ سطر، پس مرتب‌سازی و صافی کارشناس اثری ندارد. فایل‌های PHP سطر به سطر عوض می‌شوند تا توضیح‌ها و ترتیب بماند؛ `ar.json` با `indent=4` بازنویسی می‌شود که با قالب کنونی بایت به بایت یکی است. برچسب‌های عربی ستون «الحقل» و «النوع» در خود ابزار به کلید برمی‌گردند و نام خام کلید هم پذیرفته است (نسخۀ اول فایل سه گروه را خام داشت).
 - **ساخت فایل بازبینی:** `../fahares-sources/arabic-review/build.py` با شمارها در `counts/` کنارش (بیرون از مخزن، چون openpyxl می‌خواهد).
 - **یادداشت‌های قدیم:** شمارش با همان شرط صفحه (`keepsOldNotes`، نسخه‌هایی که منبعشان به زبان دیگر نیست): ۳٬۰۵۷ نسخه، ۱٬۹۵۹ متن، ۱٬۳۰۰ ترجمه‌دار. سطرها از نوع `manuscript_note` با `hash` متن‌اند و با `mt:import` وارد می‌شوند.
+
+### گام ۱۴.۹۲۳: `manuscripts.original_note`
+- **migration:** `2026_12_30_100001_add_original_note_to_manuscripts`: ستون `string(500)` تهی‌پذیر در پایان جدول (در MariaDB بی بازسازی جدول).
+- **`Manuscript::getOriginalNoteAttribute(?string $stored)`:** اگر ستون پر باشد همان را می‌دهد؛ وگرنه مثل پیش از متن فنخا می‌خواند. پس `current_value` پیشنهاد همان مقدار چاپ است.
+- **`SuggestionRegistry::manuscriptFields`:** `original_note` (متنی)؛ `fieldChoices` آن را برمی‌دارد مگر `is_facsimile` باشد یا یادداشت مادر موجود باشد. تأیید مثل هر فیلد متنی: ثبت `verify` در `audit_logs`، پس `ProtectedColumns` آن را از فرمان‌های دسته‌ای نگه می‌دارد.
+- **`manuscripts/show.blade.php`:** `<x-suggest.field name="original_note">` کنار «نسخۀ مادر». برچسب فیلد در `lang/ar.json`.
+- خروجی دادۀ باز (`OpenData\Tables`) این ستون را هنوز ندارد.
