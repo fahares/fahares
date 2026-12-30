@@ -11,7 +11,7 @@
 #   scripts/dev/test-suite --tested                 exit 0 if this commit's code already passed a full run (no run)
 #
 # A run with no --filter goes in parallel (php artisan test --parallel, ParaTest) with $FAHARES_TEST_PROCESSES
-# processes, 3 by default: each process tests a share of the test classes against its own database,
+# processes, 2 by default (as fast as 3 and lighter, step 14.928): each process tests a share of the test classes against its own database,
 # fahares_test_test_1 … fahares_test_test_N (Laravel's TestDatabases), which this script creates and grants to the app
 # user. The lock covers those databases too, so two sessions never share one. A filtered run stays serial (a few
 # tests do not repay the migrations of N databases) unless --processes is given. A checkout whose vendor has no
@@ -38,7 +38,7 @@ LOG="$DIR/test-runs.log"
 TESTED="$DIR/tested.tsv"
 CONTAINER="${FAHARES_APP_CONTAINER:-fahares_app}"
 DB_CONTAINER="${FAHARES_DB_CONTAINER:-fahares_mariadb}"
-PROCESSES="${FAHARES_TEST_PROCESSES:-3}"
+PROCESSES="${FAHARES_TEST_PROCESSES:-2}"
 
 mkdir -p "$DIR"
 touch "$LOG"
