@@ -162,6 +162,11 @@ A push to `main` deploys to production (Coolify) and runs the migrations, so pus
   the same lock); `--serial` runs it in one process, `--processes=N` or `FAHARES_TEST_PROCESSES` changes N. A filtered
   run stays serial. A test may not share a fixed file or directory with a test of another class: give it a unique
   name (`uniqid()`), since classes of one run go to different processes.
+- Run the full suite with `scripts/dev/test-suite --remote` (step 14.928): GitHub's runners test the committed code in
+  about two minutes, sessions run side by side and the laptop stays free. The commit goes to a short-lived `ci/…`
+  branch of the public repository, so commit no secret and nothing that may not be seen yet. Exit 0 is a pass (recorded
+  for `--tested`), 1 a failure with its output, 3 means GitHub gave no result: then run it here without the option. A
+  filtered run (`--filter`) stays here.
 - A full run (no options) that passes with the code committed records the commit's code tree (every file but `docs/`
   and the top-level `*.md`) in `~/.fahares/tested.tsv`. `scripts/dev/test-suite --tested` exits 0 when the current
   commit's code is there, so the releasing session runs the suite only when a batch's code is new: several branches
