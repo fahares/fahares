@@ -290,4 +290,31 @@ class ReviewDeskActionsTest extends TestCase
         $this->assertTrue($result['committed'], json_encode($result['errors'], JSON_UNESCAPED_UNICODE));
         $this->assertNull(FieldSuggestion::find($raised->id));
     }
+
+    /** A film's mother is read from the catalogue's text until a reviewer corrects it (step 14.923): the text stays */
+    public function test_a_films_mother_is_corrected_without_touching_the_catalogues_text(): void
+    {
+        $text = "تهران؛ دانشگاه؛ شماره نسخه: 3637/3-ف\nنسخه اصل: پاریس S. P. 1656؛ بی‌کا، بی‌تا [فیلمها ف: 2-207]";
+        $film = \App\Models\Manuscript::create(['work_id' => $this->work->id, 'library' => 'دانشگاه', 'city' => 'تهران', 'shelfmark' => '3637/3-ف',
+            'volume_number' => 1, 'page_start' => 1, 'is_facsimile' => true, 'raw_text' => $text]);
+        $entry = $film->fresh()->fankhaEntry;
+        $this->assertSame($text, $entry->copy_text);
+        $plain = \App\Models\Manuscript::create(['work_id' => $this->work->id, 'library' => 'ملک', 'city' => 'تهران', 'shelfmark' => 'rd-' . uniqid(), 'volume_number' => 1, 'page_start' => 1]);
+
+        $this->assertSame('پاریس S. P. 1656', $film->fresh()->original_note);
+        $names = fn ($copy) => array_column(\App\Suggestions\SuggestionRegistry::fieldChoices('manuscript', $copy), 'name');
+        $this->assertContains('original_note', $names($film->fresh()));
+        $this->assertNotContains('original_note', $names($plain));
+
+        $made = app(ReviewDesk::class)->run($this->admin, 'raise', null, ['kind' => 'field', 'target_type' => 'manuscript', 'target_ref' => (string) $film->id,
+            'field_name' => 'original_note', 'suggested_value' => 'پاریس S. P. 1659', 'rationale_citation' => 'بلوشه، ج ۲، ص ۲۵۸'], true)['made'][0];
+        $this->assertSame('پاریس S. P. 1656', FieldSuggestion::find($made['id'])->current_value);
+
+        $result = app(ReviewDesk::class)->run($this->admin, 'approve', $made['id'], ['applied_value' => 'پاریس S. P. 1659'], true);
+
+        $this->assertTrue($result['committed'], json_encode($result['errors'], JSON_UNESCAPED_UNICODE));
+        $this->assertSame('پاریس S. P. 1659', $film->fresh()->original_note);
+        $this->assertSame($text, $entry->fresh()->copy_text);
+        $this->get(route('manuscripts.show', $film))->assertOk()->assertSee(\App\Support\Num::digits('پاریس S. P. 1659'))->assertSee('data-suggest-field="original_note"', false);
+    }
 }

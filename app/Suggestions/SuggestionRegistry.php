@@ -750,6 +750,9 @@ class SuggestionRegistry
             if (! self::metaList($record, 'other_shelfmarks')) {
                 unset($fields['other_shelfmarks']);
             }
+            if (! $record->is_facsimile && blank($record->original_note)) {
+                unset($fields['original_note']);
+            }
             // a note of any type can be added (step 14.269); one of provenance not beside the old list of them
             foreach (ManuscriptNote::GROUPS as $key => $group) {
                 foreach ($key === 'provenance' && ! $provenance ? [] : $group['types'] as $type) {
@@ -1319,6 +1322,8 @@ class SuggestionRegistry
             'copy_place' => ['label' => 'محل کتابت', 'input' => 'text'],
             'commissioned_by' => ['label' => 'سفارش‌دهندۀ کتابت', 'input' => 'text'],
             'shelfmark' => ['label' => 'شمارۀ نسخه', 'input' => 'text'],
+            // what a photograph or film is a copy of; only on such a copy or one whose text names it (step 14.923)
+            'original_note' => ['label' => 'نسخۀ مادر (اصلِ عکس یا میکروفیلم)', 'input' => 'text'],
             // the numbers the copy has besides its own, one to a line; only on a copy that has one (step 14.689)
             'other_shelfmarks' => ['label' => 'شماره‌های دیگر نسخه', 'input' => 'list', 'meta_key' => 'other_shelfmarks', 'item_key' => 'shelfmark'],
             // chosen from the site's scripts, or a new one proposed (step 14.682, Vocabularies); approval relinks the copy

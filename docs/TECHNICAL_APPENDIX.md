@@ -20613,3 +20613,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`SuggestionRegistry::childRows`:** ردیف جلدها و بخش‌ها برای `suggest/desk` یک‌جا خوانده می‌شود. بی آن، `currentValue` مانند پیش از پایگاه می‌خواند (در بررسی پیشنهادها).
 - **بار سرور هنگام سنجش:** ۵ هسته، load ۸ تا ۱۶، فشار CPU ۴۰ تا ۶۰٪، هم‌زمان با فرمان‌های دادۀ نشست‌های دیگر؛ `/up` از بیرون ۱٫۹ تا ۴٫۳ ثانیه.
 - **آزمون:** `HeavyPagesTest`.
+### گام ۱۴.۹۲۳: `manuscripts.original_note`
+- **migration:** `2026_12_30_100001_add_original_note_to_manuscripts`: ستون `string(500)` تهی‌پذیر در پایان جدول (در MariaDB بی بازسازی جدول).
+- **`Manuscript::getOriginalNoteAttribute(?string $stored)`:** اگر ستون پر باشد همان را می‌دهد؛ وگرنه مثل پیش از متن فنخا می‌خواند. پس `current_value` پیشنهاد همان مقدار چاپ است.
+- **`SuggestionRegistry::manuscriptFields`:** `original_note` (متنی)؛ `fieldChoices` آن را برمی‌دارد مگر `is_facsimile` باشد یا یادداشت مادر موجود باشد. تأیید مثل هر فیلد متنی: ثبت `verify` در `audit_logs`، پس `ProtectedColumns` آن را از فرمان‌های دسته‌ای نگه می‌دارد.
+- **`manuscripts/show.blade.php`:** `<x-suggest.field name="original_note">` کنار «نسخۀ مادر». برچسب فیلد در `lang/ar.json`.
+- خروجی دادۀ باز (`OpenData\Tables`) این ستون را هنوز ندارد.
+
