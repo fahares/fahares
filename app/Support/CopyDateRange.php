@@ -14,7 +14,10 @@ namespace App\Support;
  *     («1082 و 1083ق», «1034 تا 1052») the span between the first and the last; «حدود 1086» is 1081-1091;
  *   - «پیش از 1100» has no start, «پس از 1100» no end;
  *   - a date with no Hijri year but a solar or Gregorian one («1370ش», «1886م») is the Hijri years that year spans
- *     (HijriYear::otherCalendar, step 14.181); the text keeps its own calendar.
+ *     (HijriYear::otherCalendar, step 14.181); the text keeps its own calendar;
+ *   - a century of the Christian calendar («سدۀ 17م», «سدۀ 18 و 19 و 20م», «قرن 19 میلادی») is the Hijri years its
+ *     years fall in, 1009-1112 for the 17th (christianCenturies, step 14.916). It is never read as a Hijri century, and
+ *     it is read only when the date says nothing of the Hijri calendar and names no year.
  * The hedge word («محتملاً», «گویا», «(؟)», also glued to the date: «محتملاًقرن12») is kept as written, with its
  * certainty (Certainty).
  *
@@ -36,8 +39,16 @@ namespace App\Support;
  */
 class CopyDateRange
 {
-    /** «قرن 13», «سده 13», and «ق 13» where the «ق» stands alone («1268ق» is a year). */
-    private const CENTURY = '(?:قرن|سده|(?<![\p{L}\d])ق\.?(?=\s*\d))';
+    /** «قرن», «سده», and «سدۀ» with its ezafe in one letter or two */
+    private const CENTURY_WORD = '(?:قرن|سد(?:ه\x{0654}?|ۀ))';
+
+    /** «قرن 13», «سدۀ 13», and «ق 13» where the «ق» stands alone («1268ق» is a year). */
+    private const CENTURY = '(?:' . self::CENTURY_WORD . '|(?<![\p{L}\d])ق\.?(?=\s*\d))';
+
+    private const PART = '(?:اوایل|اوائل|اوان|آغاز|اواسط|میانه|اواخر|پایان|نیمه\s*(?:اول|نخست|دوم))';
+
+    /** «م» standing for «میلادی», after a century or a list of them */
+    private const CHRISTIAN = '\s*(?:م(?!\p{L})|میلادی)';
 
     private const DIGITS = ['۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4', '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9',
         '٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4', '٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9'];
@@ -52,8 +63,10 @@ class CopyDateRange
         if ($text === '') {
             return $none;
         }
+        // the Christian centuries are taken out first, so that no «سدۀ 12م» is read as the 12th Hijri century
+        $christian = self::christianCenturies($text);
         $clause = null;
-        foreach (preg_split('/\s*[،؛]\s*/u', $text) as $part) {
+        foreach (preg_split('/\s*[،؛]\s*/u', $christian['rest']) as $part) {
             if (preg_match('/' . self::CENTURY . '\s*\d{1,2}(?!\d)/u', $part) || self::bareCenturies($part) !== null || HijriYear::all($part) !== []) {
                 $clause = $part;
                 break;
@@ -61,7 +74,7 @@ class CopyDateRange
         }
         if ($clause === null) {
             // a solar or Gregorian date with no Hijri year: the Hijri years it spans (step 14.181)
-            $other = HijriYear::otherCalendar($text);
+            $other = HijriYear::otherCalendar($christian['rest']) ?? $christian['range'];
             if ($other === null) {
                 return $none;
             }
@@ -283,6 +296,66 @@ class CopyDateRange
         return (bool) preg_match('/(?:عصر|زمان|روزگار|عهد|حیات|هنگام)\s*(?:' . self::AUTHOR . '|تألیف)/u', (string) $raw);
     }
 
+    /** Whether a date names a century of the Christian calendar («سدۀ 17م»), so that its range is made from it. */
+    public static function namesChristianCentury(?string $raw): bool
+    {
+        return self::christianCenturies(strtr((string) $raw, self::DIGITS))['range'] !== null;
+    }
+
+    /**
+     * The Hijri years of the Christian centuries a date names (step 14.916), and the text without them. «سدۀ 17م» is
+     * 1601 to 1700, so 1009-1112; of «سدۀ 18 و 19 و 20م», «سدۀ 17 تا 19م» or «سدۀ 18 و 20م» the range runs from the
+     * first to the last. A part («اوایل سدۀ 19م», «اواخر سدۀ 18 و اوایل سدۀ 19م») is that part of its Christian
+     * century. The range is null for a century before Islam or after the 21st, and it ends at HijriYear::MAX at the
+     * latest («سدۀ 21م»). «م» stands after the last century alone or after each.
+     *
+     * @return array{rest: string, range: array{0: int, 1: int}|null}
+     */
+    private static function christianCenturies(string $text): array
+    {
+        // «سدۀ», «قرن‌های»
+        $word = self::CENTURY_WORD . '(?:[\s\x{200C}]*های)?';
+        $century = '(?:' . self::PART . '\s*)?(?:' . $word . '\s*)?\d{1,2}(?!\d)';
+        $pattern = '/(?:' . self::PART . '\s*)?' . $word . '\s*\d{1,2}(?!\d)(?:(?:' . self::CHRISTIAN . ')?\s*(?:و|-|–|تا|یا)\s*' . $century . ')*' . self::CHRISTIAN . '/u';
+        if (! preg_match($pattern, $text, $found)) {
+            return ['rest' => $text, 'range' => null];
+        }
+        $rest = preg_replace($pattern, ' ', $text);
+        preg_match_all('/(' . self::PART . ')?\s*(?:' . $word . '\s*)?(\d{1,2})/u', $found[0], $named, PREG_SET_ORDER);
+        $from = $to = null;
+        foreach ($named as [, $part, $number]) {
+            $number = (int) $number;
+            if ($number < 7 || $number > 21) {
+                return ['rest' => $rest, 'range' => null];
+            }
+            [$first, $last] = self::partOf(($number - 1) * 100 + 1, $part);
+            $from = min($from ?? $first, $first);
+            $to = max($to ?? $last, $last);
+        }
+        $hijri = HijriYear::ofGregorianYears($from, $to);
+
+        return ['rest' => $rest, 'range' => [max(1, $hijri[0]), min(HijriYear::MAX, $hijri[1])]];
+    }
+
+    /**
+     * The years of a part of the century that starts in $from: a third of it, a half, or all of it with no part.
+     *
+     * @return array{0: int, 1: int}
+     */
+    private static function partOf(int $from, string $part): array
+    {
+        $to = $from + 99;
+
+        return match (preg_replace('/\s+/u', ' ', $part)) {
+            'اوایل', 'اوائل', 'اوان', 'آغاز' => [$from, $from + 32],
+            'اواسط', 'میانه' => [$from + 33, $from + 65],
+            'اواخر', 'پایان' => [$to - 33, $to],
+            'نیمه اول', 'نیمه نخست' => [$from, $from + 49],
+            'نیمه دوم' => [$from + 50, $to],
+            default => [$from, $to],
+        };
+    }
+
     /** @return array{0: int, 1: int}|null */
     private static function centuries(string $clause): ?array
     {
@@ -306,13 +379,7 @@ class CopyDateRange
             $to -= ['اوایل' => 67, 'اوائل' => 67, 'اواسط' => 34, 'اواخر' => 0][$m[3] ?? ''] ?? 0;
         }
         if ($first === $last) {
-            switch (preg_replace('/\s+/u', ' ', $m[1] ?? '')) {
-                case 'اوایل': case 'اوائل': case 'اوان': $to = $from + 32; break;
-                case 'اواسط': case 'میانه': [$from, $to] = [$from + 33, $from + 65]; break;
-                case 'اواخر': case 'پایان': $from = $to - 33; break;
-                case 'نیمه اول': case 'نیمه نخست': $to = $from + 49; break;
-                case 'نیمه دوم': $from += 50; break;
-            }
+            [$from, $to] = self::partOf($from, $m[1] ?? '');
         }
 
         return [$from, $to];

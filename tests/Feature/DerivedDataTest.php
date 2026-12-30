@@ -124,6 +124,38 @@ class DerivedDataTest extends TestCase
         $this->get(route('manuscripts.show', Manuscript::find($unread)))->assertOk()->assertSee('سال کتابت نامعلوم گرفته شد');
     }
 
+    public function test_the_copies_dated_by_a_christian_century_are_ranged_on_their_own()
+    {
+        $work = $this->work();
+        $dates = fn (int $id) => array_values((array) DB::table('manuscripts')->where('id', $id)->first(['copy_date_raw', 'copy_date_from', 'copy_date_to', 'copy_date_kind']));
+        // Written with DB::table, as an import does; the third has a drift of its own
+        $one = $this->copy($work, ['copy_date_raw' => 'سدۀ 17م']);
+        $list = $this->copy($work, ['copy_date_raw' => 'سدۀ 18 و 19 و 20م']);
+        $hijri = $this->copy($work, ['copy_date_raw' => 'قرن 13 محرم']);
+
+        $this->artisan('fahares:fill-copy-date-ranges', ['--christian-centuries' => true])->assertSuccessful();
+        $this->assertSame(['سدۀ 17م', null, null, null], $dates($one));
+
+        $this->artisan('fahares:fill-copy-date-ranges', ['--christian-centuries' => true, '--apply' => true, '--index' => true, '--sleep' => 0])->assertSuccessful();
+        $this->assertSame(['سدۀ 17م', 1009, 1112, 'between'], $dates($one));
+        $this->assertSame(['سدۀ 18 و 19 و 20م', 1112, 1421, 'between'], $dates($list));
+        $this->assertSame(['قرن 13 محرم', null, null, null], $dates($hijri));
+
+        // The date filter of the search takes a copy whose whole range lies in the years; no one Hijri century holds it
+        $this->assertSame(['copy_from' => 1009, 'copy_to' => 1112, 'copy_century' => null], Manuscript::find($one)->copyBounds());
+        $within = fn (int $from, int $to) => Manuscript::whereCopiedWithin(DB::table('manuscripts')->whereIn('id', [$one, $list]), $from, $to)->pluck('id')->all();
+        $this->assertSame([$one], $within(1000, 1150));
+        $this->assertSame([], $within(1001, 1100));
+
+        // Saved as a model: the hook gives the same
+        $copy = Manuscript::find($hijri);
+        $copy->update(['copy_date_raw' => 'سدۀ 12م']);
+        $this->assertSame([494, 597, null], [$copy->copy_date_from, $copy->copy_date_to, $copy->copy_date_hijri_year]);
+
+        $this->artisan('fahares:fill-copy-date-ranges', ['--works' => true, '--index' => true])->assertExitCode(2);
+        $this->artisan('fahares:fill-copy-date-ranges', ['--index' => true])->assertExitCode(2);
+    }
+
     public function test_a_copy_year_with_swapped_digits_is_read_as_another_treatise_of_its_volume_has_it()
     {
         $work = $this->work(['composition_date_raw' => '911ق', 'composition_date_from' => 911, 'composition_date_to' => 911]);
