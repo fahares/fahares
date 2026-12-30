@@ -113,7 +113,7 @@ class StatementsJudgeListCommandTest extends TestCase
     {
         [$copy, $person, $named] = $this->copy();
         $item = \Illuminate\Support\Facades\DB::table(\App\Statements\ReviewList::TABLE)->insertGetId(['entity_id' => $named->subject_entity_id,
-            'property_id' => $named->property_id, 'reason' => 'absent_and_named', 'why' => 'x', 'created_at' => now(), 'updated_at' => now()]);
+            'property' => 'scribe', 'reason' => 'absent_and_named', 'why' => 'x', 'first_seen_at' => now(), 'last_seen_at' => now()]);
         $this->write([$copy->id, 'leave', $person->id, 'x']);
 
         $this->artisan("statements:judge-list {$this->file} --user=" . User::factory()->create()->id . ' --apply')
