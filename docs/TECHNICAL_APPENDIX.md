@@ -20647,6 +20647,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **زبان آثار تازه «ترکی» است** (واژۀ سایت، ۳٬۱۹۹ اثر)، نه «ترکی عثمانی» که در صافی زبان دیده نمی‌شد.
 - **اجرا در تولید (پس از انتشار، هر کدام با اجازۀ کاربر):** `catalogs:import-copies database/data/catalogue_copies/princeton-ottoman.json`؛ `catalogs:enrich-copies` با هر چهار فایل پرینستون؛ `fahares:fix-copy-side-findings --file=database/data/step14_931_princeton_fixes.json --apply`.
 - **برگرداندن:** نخست `catalogs:enrich-copies princeton-ottoman.jsonl.gz --undo`، سپس `catalogs:import-copies princeton-ottoman.json --undo`.
+### گام ۱۴.۹۳۳: `princeton_duplicate_works.json`
+- **داده:** `merges` (۱۸۹)، `moves` (۱۲)، و دو فهرست `uncertain` (۸۲) و `uncertain_moves` (۸) که فرمان به آن‌ها دست نمی‌زند. فهرست خواندنی با آغازها: `princeton-duplicates.md` در پوشۀ یادداشت نشست‌ها.
+- **سنجه:** `../fahares-sources/princeton/tools/twins.py`؛ سهم رشته‌های حرفی مشترک، وزن‌دار با شمار آثاری که آن رشته را دارند. تنها جفت‌هایی قطعی شد که آغازشان ویژۀ همان متن باشد و عنوان، مؤلف و موضوع هم بخواند. مؤلف متفاوت، یا اثر موجود بی‌مؤلفی که چند متن را در خود دارد، «نامطمئن» شد؛ استثنا «الرحیق المختوم» (عنوان و آغاز ویژه، مؤلف دیگر) که مؤلف دوم «قول دیگر» می‌ماند.
+- **فرمان:** `fix` در فایل نام گام را در تاریخچه می‌گذارد. اگر اثر ماندنی را ادغام پیشینی برده باشد (سه مقصد در فهرست الازهر حذف می‌شوند)، از `entity_redirects` دنبال می‌شود. جابه‌جایی فقط وقتی انجام می‌شود که نسخه هنوز زیر همان اثر باشد.
+- **تمرین** (`fahares_princeton`، شناسۀ آثار دستۀ دوم با شمارۀ قفسه برگردانده شد): ۱۳ ثانیه؛ اجرای دوم کاری نکرد؛ بازگشت ۹ ثانیه و اثر انگشت هفت جدول با آغاز یکی. **آزموده نشد:** نمایۀ جست‌وجو (`SCOUT_DRIVER=null`).
+- **ترتیب در تولید (هر کدام با اجازۀ کاربر و پشتیبان):** ادغام‌های الازهر، ورود عثمانی و فایل اصلاح ۱۴.۹۳۱، سپس `php artisan fahares:merge-azhar-duplicates --data=database/data/princeton_duplicate_works.json` برای گزارش و بعد با `--apply`.
+- **خوانده نشد:** نسخه‌های زیر آثار موجود که رشتۀ مشترکشان کوتاه‌تر از ۹ واحد سنجه بود.
+- **آزمون:** `AzharDuplicatesTest`.
+
 ### گام ۱۴.۹۲۹: `fahares:merge-azhar-duplicates`
 - **داده:** `database/data/azhar_duplicate_works.json` (شناسه و عنوان هر دو اثر، چنان‌که داوری شد؛ `older`، `author_differs`)، ساختۀ `../fahares-sources/azhar/tools/dups_data.py` از `dups/merge.tsv`. جفت‌های نیازمند نگاه در `dups/look.tsv` و هر دو در `dups/list.html`.
 - **رد می‌شود و فهرست می‌شود:** اثری که نیست یا عنوانش عوض شده، ستونی که داور اصلاح کرده (`ReviewedLock`)، و ادغامی که دو نسخه را یکی می‌کند (همان کتابخانه و شماره). در تمرین هیچ‌کدام پیش نیامد.
