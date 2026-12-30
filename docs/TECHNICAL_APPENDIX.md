@@ -20513,6 +20513,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`sources:import-pages`:** برای جلد بی‌تصویر، کد منبع به‌جای `facsimile_code` می‌آید.
 - **تصویر:** `extract_edition_pages.py --offset 2 --width 900 --mupdf`؛ ۶۸: ۲۷۱ صفحه، ۷۱: ۴۳۸ صفحه. صفحه‌های دوستونی «من أنباء التراث» در `config/catalogs.php`: ۶۸ از ۲۵۱ و ۷۱ از ۴۱۹.
 - **ترتیب در پروداکشن:** تصویرهای `turathuna/v68` و `v71`؛ `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_turathuna.json`؛ `sources:import-pages catalogue-cddd31891851 <پرونده> --volume=N` برای ۲۲ دفتر و `sources:import-pages turathuna …` برای ۶۸ و ۷۱؛ `fahares:fill-source-imprints --file=database/data/source_imprints_turathuna.json --apply` (سال منبع).
+- **پروداکشن:** `../fahares-sources/turathuna/prod-14909/` (`run.sh`، `run.log`)؛ پشتیبان `backups/step13/step14_909_sources_before.json.gz` (`sources`، `source_volumes`، `catalog_volumes`، `catalog_volume_cataloger`).
 - **آزمون:** `SetCatalogFacsimilesTest::test_a_volume_without_images_is_made_takes_its_page_texts_and_later_its_images`.
 
 ### گام ۱۴.۹۱۰: `raise` و `keep_place` در داوری
