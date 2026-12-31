@@ -20831,14 +20831,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تکراری درون منبع:** ۳۱۳ نسخه دوبار آمده است، بیشتر یک‌بار از «معجم» و یک‌بار از فهرست فارسی همان کتابخانه؛ ۳۲۱ رکورد اضافه. فهرستش در `work/turkey-same-copy.tsv`.
 - **خطاهای خود فایل:** نام مأخذ «سالار جنگ» در ۷۷ رکورد قاضی‌زاده محمد افندی؛ اندازه‌های نورعثمانیه به میلی‌متر با یکای «س م»؛ ۵۶ رکورد بی شماره.
 
-### گام ۱۴.۹۵۳: فایل ورود متن‌های بی رکورد پرینستون (`princeton-partial`)
-- **زنجیره:** در `../fahares-sources/princeton/`: `volume_entries.py partial`، `partial/verdicts/make.py` (رأی‌ها)، `volume_decide.py`، `authors.py`، `plan.py`، `partial_marks.py`، `build_import.py partial 14.953`، `anonymous.py` و `enrich.py`.
-- **شمارۀ قفسه:** شماره‌گذاری «X/n» از پس آخرین شمارۀ همان مجموعه در سایت ادامه می‌یابد، پس شمارۀ متن در نشانی لزوماً ترتیب متن در مجموعه نیست (`partial/shelfmarks.tsv`). هیچ‌یک در سایت نبود.
-- **اصلاح‌ها:** `partial/origin.tsv` جملۀ درست تاریخ چهار متن را می‌دهد و `partial/corrections.tsv` تاریخ و کاتب را. در 4301Y «Text 1» کتابخانه همان متن دوم یادداشت است، چون برگ عنوان شمرده نشده است.
-- **پیوندهای برداشته‌شده:** 63، 66 و 80 (یک تا سه برگ از کتابی بیش از پنجاه برگ) کنار رفت؛ 265 (قصیدۀ دعبل در ۳۱ برگ) و 449 (الموضوعات قاری، دو تحریر بزرگ و کوچک) اثر تازه و نامطمئن شد.
-- **ستون‌ها:** تاریخ ۲۸۹، برگ ۲۸۶، اندازه ۲۸۱، کاتب ۳، آغاز ۲.
-- **فایل‌ها:** `database/data/catalogue_copies/princeton-partial.json` و `database/data/catalogue_enrichment/princeton-partial.jsonl.gz`.
-- **اجرا در تولید (پس از انتشار، با اجازۀ کاربر و پشتیبان):** `catalogs:import-copies database/data/catalogue_copies/princeton-partial.json`، سپس `catalogs:enrich-copies` با هر شش فایل `princeton-*.jsonl.gz` با هم. برگشت: همان دستور نخست با `--undo`. پیش از اجرا وجود ۵۹ اثر و ۲۷ شخص مقصد دوباره سنجیده شود.
 ### گام ۱۴.۹۴۵: `nlai-turkey-*` (حافظۀ ملی، ترکیه، مرحلۀ ۱)
 - **داده:** `database/data/catalogue_copies/nlai-turkey-{other,istanbul,suleymaniye}.json.gz` (۲٬۹۹۰، ۵٬۴۰۳ و ۳٬۵۹۷ نسخه) و `database/data/catalogue_enrichment/nlai-turkey.jsonl.gz` (یادداشت‌ها و جای کتابت ۸٬۸۴۸ نسخه). سازنده: `../fahares-sources/nlai-hafeze-melli/scripts/turkey_build_import.py`؛ جفت‌های خوانده‌شده در `match/pairs-to-read.txt` و شمارۀ ردشده‌ها در `REJECT` همان اسکریپت.
 - **منبع:** کد `nlai-hafeze`، نوع `union_catalogue`، نمایش `fallback` (پیش‌فرض نوع). بی جلد و صفحه است؛ `source_entries.url` نشانی رکورد است. `metadata.nlai` شناسۀ رکورد، نام کتابخانه و شماره و عنوان به نوشتۀ فایل، روش تطبیق (`match`)، فهرست مأخذ (`cited`) و رکوردهای یکی‌شده (`also`) را دارد.
@@ -20895,3 +20887,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **دام‌ها:** چاپ دوم ج ۸ از ص ۳۸۰ به بعد «مساجد وهدايا متفرقة» را دوباره از ۱ شماره می‌زند و در چاپ اول نیست (۴۵ نسخه کنار رفت). عنوان «القرآن الكريم» شماره‌ای را تأیید نمی‌کند. کنار برگ‌های افتاده (ج ۷: ۱۲۹–۱۴۴؛ ج ۸: ۱۹۳–۲۰۸، ۲۴۰، ۲۴۱) ردۀ T پذیرفته نمی‌شود. شماره‌ای که نسخۀ دیگری با عنوان درست دارد، به نسخۀ دیگر داده نمی‌شود.
 - **تمرین روی `fahares_prod`:** ۲٬۶۷۳ مدخل (ج ۷: ۱٬۱۶۳، ج ۸: ۱٬۵۱۰)، ۱ نسخه پیدا نشد؛ اجرای دوم ۰؛ برگشت ۲٬۶۷۳. تصویر هر ۵۶۴ صفحه در دست است.
 - **اجرا در پروداکشن (۱۰ دی ۱۴۰۵، ۱۸:۱۵ تا ۱۸:۱۶):** همان شمارش. فایل داده پیش از انتشار همراه اجرا فرستاده شد. اسکریپت‌ها در `../fahares-sources/iraq/first-hand/prod-14950/`؛ پشتیبان `step14_950_entries_before.json.gz`.
+
+### گام ۱۴.۹۵۳: فایل ورود متن‌های بی رکورد پرینستون (`princeton-partial`)
+- **زنجیره:** در `../fahares-sources/princeton/`: `volume_entries.py partial`، `partial/verdicts/make.py` (رأی‌ها)، `volume_decide.py`، `authors.py`، `plan.py`، `partial_marks.py`، `build_import.py partial 14.953`، `anonymous.py` و `enrich.py`.
+- **شمارۀ قفسه:** شماره‌گذاری «X/n» از پس آخرین شمارۀ همان مجموعه در سایت ادامه می‌یابد، پس شمارۀ متن در نشانی لزوماً ترتیب متن در مجموعه نیست (`partial/shelfmarks.tsv`). هیچ‌یک در سایت نبود.
+- **اصلاح‌ها:** `partial/origin.tsv` جملۀ درست تاریخ چهار متن را می‌دهد و `partial/corrections.tsv` تاریخ و کاتب را. در 4301Y «Text 1» کتابخانه همان متن دوم یادداشت است، چون برگ عنوان شمرده نشده است.
+- **پیوندهای برداشته‌شده:** 63، 66 و 80 (یک تا سه برگ از کتابی بیش از پنجاه برگ) کنار رفت؛ 265 (قصیدۀ دعبل در ۳۱ برگ) و 449 (الموضوعات قاری، دو تحریر بزرگ و کوچک) اثر تازه و نامطمئن شد.
+- **ستون‌ها:** تاریخ ۲۸۹، برگ ۲۸۶، اندازه ۲۸۱، کاتب ۳، آغاز ۲.
+- **فایل‌ها:** `database/data/catalogue_copies/princeton-partial.json` و `database/data/catalogue_enrichment/princeton-partial.jsonl.gz`.
+- **اجرا در تولید (پس از انتشار، با اجازۀ کاربر و پشتیبان):** `catalogs:import-copies database/data/catalogue_copies/princeton-partial.json`، سپس `catalogs:enrich-copies` با هر شش فایل `princeton-*.jsonl.gz` با هم. برگشت: همان دستور نخست با `--undo`. پیش از اجرا وجود ۵۹ اثر و ۲۷ شخص مقصد دوباره سنجیده شود.
