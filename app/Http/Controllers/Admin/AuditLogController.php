@@ -344,8 +344,7 @@ class AuditLogController extends Controller
             }
 
             // Recount works
-            $target->update(['works_count' => DB::table('subject_work')->where('subject_id', $target->id)->count()]);
-            Subject::where('id', $sourceId)->update(['works_count' => DB::table('subject_work')->where('subject_id', $sourceId)->count()]);
+            \App\Suggestions\RecordCreator::recountTerms('subjects', 'subject_work', 'subject_id', [$target->id, $sourceId]);
 
             // Remove entity redirect
             EntityRedirect::removeRedirect('subjects', (int) $sourceId);

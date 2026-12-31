@@ -202,6 +202,12 @@ A push to `main` deploys to production (Coolify) and runs the migrations, so pus
   latest daily backup with `scripts/dev/refresh-prod-copy`. One that must run on production runs outside a transaction
   and without a temporary table. Stopping its ssh or tinker does not stop the statement in MariaDB, which keeps its row
   locks: check `scripts/dev/prod-run --status` afterwards. Killing another session's thread needs the user's OK.
+- Take the full database backup before a run only with `scripts/dev/prod-backup <session-name> <label>`, in the
+  background, never with a `mariadb-dump` of your own: two dumps at once, beside a data run, fill the
+  host's CPU (step 14.949). It waits for the
+  lock of `prod-run`, dumps at low priority into the host's `~/backups`, and gives a backup of the last half hour again
+  when no run and no deploy has come since. Start the run only after its last line «BACKUP-OK <path>», and soon after:
+  another session's run in between is not in the backup.
 - A backup taken before a production run must leave the container at once: copy it to
   `../fahares-sources/backups/step13/` on this machine before reporting the run. `storage/app` and `/tmp` in the app
   container are wiped by the next deploy, which may start the moment your run frees the lock.
