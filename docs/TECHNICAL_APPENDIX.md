@@ -21008,7 +21008,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **مدخل:** سطری کوتاه و بی نقطۀ پایان، پس از سطری تمام‌شده. سطر زیر عنوان بی «=» شرح مؤلف است، حتی بی «از». «بخش …»، تک‌حرف الفبا و صفحه‌های نمایه مدخل نمی‌سازند.
 - **اجرا برای هر جلد N:** `sources:import-pages monzavi-nuskhe FILE --volume=N`، `sources:segment monzavi-nuskhe --volume=N --origin=ocr --entries=FILE`، `sources:link-items monzavi-nuskhe --volume=N --near`؛ و در پایان یک بار `sources:link-page-refs monzavi-nuskhe`.
 - **`ItemMatcher::otherNames()`:** نام‌های پس از «=» در سطر نخست مدخل (تا ۱۵۰ نویسه) هم با عنوان اثر سنجیده می‌شوند؛ «رساله در...» نام نیست. ارجاع‌های بی مدخل در سه جلد با این و با `--near` از ۴۲۰ به ۳۸۱ رسید.
-- **`App\Support\PageLinks\NumberedLines`:** خوانندۀ `numbered_lines` در `config/page_links.php`، با نام ۵۰ کتابخانۀ کتاب. نوع `general` شمارۀ عمومی رضوی را از پرانتز می‌خواند («رضوی ۳۴۸ ادبیات (۴۵۸۹)»)، و `dash` حرف مجموعه را با خط تیره می‌چسباند («۲۹۰/۸-ف»).
+- **`App\Support\PageLinks\NumberedLines`:** خوانندۀ `numbered_lines` در `config/page_links.php`، با ۵۸ نام کتابخانه در کتاب. نوع `general` شمارۀ عمومی رضوی را از پرانتز می‌خواند («رضوی ۳۴۸ ادبیات (۴۵۸۹)»)، و `dash` حرف مجموعه را با خط تیره می‌چسباند («۲۹۰/۸-ف»).
 - **روش‌های تازه:** `line:page+title` (بی شمارۀ عمومی: تنها نسخۀ آن کتابخانه در همان صفحۀ فهرست با همان عنوان؛ دو سطر به یک نسخه پیوند نمی‌خورد) و `line:exact+squashed` (همان شماره، و عنوانی که در چاپ سر هم است یا در سایت دنباله دارد).
 
 | روش | سطر | ثبت می‌شود |
