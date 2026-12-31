@@ -186,4 +186,36 @@ class StatementSayingsTest extends TestCase
         $this->assertStringNotContainsString('other_scribe_ids', (string) \App\Support\SearchFilters::fromRequest(
             \Illuminate\Http\Request::create('/', 'GET', ['type' => 'manuscripts', 'scribe_id' => $person->id]), 'manuscripts')->engine());
     }
+    public function test_each_source_shows_its_own_wording_where_they_word_one_scribe_differently(): void
+    {
+        $copy = $this->copy();
+        $person = \App\Models\Person::create(['name' => 'ابوالقاسم حسینی تفرشی', 'normalized_name' => 'ابوالقاسم حسینی تفرشی', 'slug' => 'sy-' . uniqid()]);
+        $named = Entity::for($person)->id;
+        $this->says($this->entry($copy, 'فهرست کتابخانه'), Value::name('ابوالقاسم حسینی تفرشی', $named));
+        // a second-hand source that words the name otherwise is listed with its wording; one that agrees would not be
+        $this->says($this->entry($copy, 'فنخای آزمایشی', union: true), Value::name('ابوالقاسم حسینی تفریشی', $named));
+
+        $sayings = $this->sayings($copy);
+
+        $this->assertSame([], $sayings['others']);
+        $this->assertSame(['ابوالقاسم حسینی تفرشی', 'ابوالقاسم حسینی تفریشی'], array_column($sayings['sources'], 'wording'));
+        $this->assertSame([false, true], array_column($sayings['sources'], 'second_hand'));
+        $html = \Illuminate\Support\Facades\Blade::render('<x-statement.sayings :record="$copy" property="scribe" />', ['copy' => $copy]);
+        $this->assertStringContainsString('«<span class="text-ink/80">ابوالقاسم حسینی تفریشی</span>»', $html);
+        $this->assertStringNotContainsString('اختلاف منابع', $html);
+    }
+
+    public function test_a_difference_of_spacing_is_no_other_wording(): void
+    {
+        $copy = $this->copy();
+        $person = \App\Models\Person::create(['name' => 'محمد رضا بن علی', 'normalized_name' => 'محمد رضا بن علی', 'slug' => 'sy-' . uniqid()]);
+        $named = Entity::for($person)->id;
+        $this->says($this->entry($copy, 'فهرست کتابخانه'), Value::name('محمد رضا بن علی', $named));
+        $this->says($this->entry($copy, 'فنخای آزمایشی', union: true), Value::name('محمدرضا ابن علی', $named));
+
+        $sayings = $this->sayings($copy);
+
+        $this->assertCount(1, $sayings['sources']);
+        $this->assertNull($sayings['sources'][0]['wording']);
+    }
 }
