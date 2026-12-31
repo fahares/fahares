@@ -20986,3 +20986,4 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 
 - **آزمون:** `VariedPrintsCatalogueTest` و `NumberedWorkCatalogueTest::test_a_treatise_out_of_the_long_account_of_a_volume`.
 - **بی متن مانده‌ها:** اهدایی ۱۵۰۰ نسخه (۱۰۹ نسخه؛ شماره‌های «ض 2xxxx» در چاپ نیست)، مینوی (۱۳۲؛ تنها شماره‌گذاری بخش سوم خوانده می‌شود)، چهار کتابخانۀ مشهد (۷۳؛ بیشتر بی شماره یا نامعلوم)، موزۀ ملی (۳۶) و اردکان ج ۱ (۳۱؛ تصویر صفحه‌های ۱۴۵ تا ۱۶۰ نیست).
+- **اجرا در پروداکشن (۱۰ دی ۱۴۰۵، ۲۱:۲۷ تا ۲۱:۲۸):** همان شمارش. اسکریپت‌ها در `../fahares-sources/iraq/first-hand/prod-14956/`؛ پشتیبان `step14_956_entries_before.json.gz` (۱٬۲۵۱ سطر پیشین منبع و بزرگ‌ترین شناسه، ۱٬۶۴۴٬۶۳۷).
