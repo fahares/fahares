@@ -582,6 +582,16 @@ class ImportCatalogueCopiesTest extends TestCase
         $this->assertSame([null, 'ادرنه'], $made->map(fn ($m) => $m->refresh()->copy_place)->all());
         $this->followingRedirects()->get(route('manuscripts.show', $made[1]->id))->assertOk()->assertSee('وقف سلطان محمود')->assertSee('به نقل از «فهرست آزمون»، ج ۲');
 
+        // a later file with another text of the volume: taken back alone, it leaves the texts the first file made (step 14.963)
+        $later = $this->file . '.later.gz';
+        File::put($later, gzencode(json_encode(array_replace(json_decode(gzdecode(File::get($gz)), true), ['libraries' => [
+            ['library' => $library->only(['slug', 'name', 'city', 'country']), 'copies' => [$copy('200', "5{$id}", $second)]]]]), JSON_UNESCAPED_UNICODE)));
+        $this->artisan('catalogs:import-copies', ['file' => $later])->assertSuccessful()->expectsOutputToContain('1 copies made (0 under new works), 0 unchanged');
+        $this->artisan('catalogs:import-copies', ['file' => $later, '--undo' => true])->assertSuccessful()->expectsOutputToContain('undo: 1 copies');
+        File::delete($later);
+        $this->assertSame($made->pluck('id')->all(), Manuscript::where('library_id', $library->id)->where('shelfmark', '200')->orderBy('id')->pluck('id')->all());
+        $this->assertTrue($same->refresh()->metadata['nlai']['added']);
+
         $this->artisan('catalogs:import-copies', ['file' => $gz, '--undo' => true])->assertSuccessful();
         File::delete($gz);
         $this->assertEqualsCanonicalizing([$another->id, $same->id], Manuscript::where('library_id', $library->id)->pluck('id')->all());

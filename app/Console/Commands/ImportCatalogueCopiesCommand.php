@@ -617,14 +617,19 @@ class ImportCatalogueCopiesCommand extends Command
         }
         // as ManuscriptCreator keeps it: a longer one is cut at 100 letters
         $shelfmarks = collect($data['copies'])->map(fn ($c) => mb_substr(trim((string) $c['shelfmark']), 0, 100))->all();
+        // a catalogue that gives the texts of one volume one number: only the copies of this file's records, not those another
+        // of its files made under the same number (step 14.963)
+        $records = empty($data['several_works']) ? null : array_column(array_column($data['copies'], $data['catalogue']), 'record');
+        $record = DB::raw("json_value(metadata, '$.{$data['catalogue']}.record')");
         // the copies the library had before, which only took the catalogue's record (step 14.820): never undone themselves
         $added = ! isset($data['libraries_file']) ? collect() : Manuscript::where('library_id', $library->id)->whereIn('shelfmark', $shelfmarks)
-            ->whereNotNull(DB::raw("json_value(metadata, '$.{$data['catalogue']}.record')"))->get()
+            ->whereNotNull($record)->when($records !== null, fn ($q) => $q->whereIn($record, $records))->get()
             ->filter(fn ($m) => ! empty($m->metadata[$data['catalogue']]['added']));
         $ids = Manuscript::where('library_id', $library->id)->whereIn('shelfmark', $shelfmarks)->whereNotIn('id', $added->pluck('id'))
             // in a library other catalogues have copies in too, only the copies this catalogue made: one it found there
             // («unchanged») is another's, and stays (step 14.807)
-            ->when(isset($data['libraries_file']), fn ($q) => $q->whereNotNull(DB::raw("json_value(metadata, '$.{$data['catalogue']}.record')")))
+            ->when(isset($data['libraries_file']), fn ($q) => $q->whereNotNull($record))
+            ->when($records !== null, fn ($q) => $q->whereIn($record, $records))
             ->pluck('id');
         $logs = \App\Models\AuditLog::where('auditable_type', Manuscript::class)->whereIn('auditable_id', $ids)
             // the newest first: a work made for the first copy of a key keeps it until its later copies are gone
