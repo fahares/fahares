@@ -24,8 +24,8 @@ use Illuminate\Support\Facades\DB;
  * Each removed work goes into the kept one through RecordMerger, as the panel's merge: its copies, titles, subjects
  * and entries move and its address leads to the kept work. A pair is left alone and listed when a work is gone or has
  * another title than the one judged, when a reviewer corrected a column the merge would change (ReviewedLock), or when
- * two copies would become one (same library and shelfmark), which this list did not judge. The works that were on the
- * site before the Azhar import (older) are taken only with --older.
+ * more copies would become one (same library and shelfmark) than the pair says were judged so («folds», else none).
+ * The works that were on the site before the Azhar import (older) are taken only with --older.
  *
  * Unlike the panel's defaults, a field the two give differently stays as the kept work has it and makes no
  * alternative reading: the two spell one author's name, or name one subject, in their own ways. Where the pair truly
@@ -73,7 +73,7 @@ class MergeAzharDuplicatesCommand extends Command
             @mkdir(dirname($path), 0775, true);
             file_put_contents($path, json_encode(['command' => $this->getName(), 'fix' => $this->fix]) . "\n");
         }
-        $counts = ['merged' => 0, 'copies moved' => 0, 'authors linked' => 0, 'readings' => 0, 'done before' => 0, 'not found' => 0, 'title changed' => 0, 'copies would fold' => 0, 'locked' => 0,
+        $counts = ['merged' => 0, 'copies moved' => 0, 'copies folded' => 0, 'authors linked' => 0, 'readings' => 0, 'done before' => 0, 'not found' => 0, 'title changed' => 0, 'copies would fold' => 0, 'locked' => 0,
             'copies put right' => 0];
 
         foreach ($pairs as $i => $pair) {
@@ -96,7 +96,7 @@ class MergeAzharDuplicatesCommand extends Command
                 continue;
             }
             $preview = $merger->preview($removed, $kept);
-            if ($preview['folded']) {
+            if ($preview['folded'] > (int) ($pair['folds'] ?? 0)) {
                 $this->skip($counts, 'copies would fold', "{$label} ({$preview['folded']})");
 
                 continue;
@@ -104,6 +104,7 @@ class MergeAzharDuplicatesCommand extends Command
             if (! $apply) {
                 $counts['merged']++;
                 $counts['copies moved'] += $preview['moved'];
+                $counts['copies folded'] += $preview['folded'];
 
                 continue;
             }
@@ -126,6 +127,7 @@ class MergeAzharDuplicatesCommand extends Command
             file_put_contents($path, json_encode($entry, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND);
             $counts['merged']++;
             $counts['copies moved'] += count($entry['result']['moved_manuscript_ids']);
+            $counts['copies folded'] += count($entry['result']['folded_manuscripts']);
             $counts['authors linked'] += $entry['author'] ? 1 : 0;
             $counts['readings'] += count($entry['result']['fields']['reading_ids']);
         }

@@ -1,0 +1,3670 @@
+{
+ "fix": "step 14.942 iraq-duplicates-2",
+ "about": "Second reading of the 482 pairs iraq_duplicate_works.json (step 14.934) left uncertain: opening, end, title, author, subject and copies of both works read side by side. merges: the ones that are one text. Run with fahares:merge-azhar-duplicates --data=database/data/iraq_duplicate_works_step14_942.json after iraq_duplicate_works.json, then once more with --older. folds is the number of copies that become one copy of the kept work: one shelfmark of one library that the mu'jam printed under both titles. uncertain is only a list for a reviewer, with what the second reading says of each pair.",
+ "merges": [
+  {
+   "keep": 861,
+   "remove": 95645,
+   "keep_title": "ابطال الشبهة",
+   "remove_title": "إبطال شبهة فی النص"
+  },
+  {
+   "keep": 1418,
+   "remove": 95825,
+   "keep_title": "اجازة لابی القاسم",
+   "remove_title": "إجازة لأبی القاسم"
+  },
+  {
+   "keep": 3071,
+   "remove": 96301,
+   "keep_title": "احکام وضو و نماز",
+   "remove_title": "أحکام وضو ونماز"
+  },
+  {
+   "keep": 6266,
+   "remove": 6196,
+   "keep_title": "اصل من اصول القدماء",
+   "remove_title": "الاصل",
+   "older": true
+  },
+  {
+   "keep": 6266,
+   "remove": 97175,
+   "keep_title": "اصل من اصول القدماء",
+   "remove_title": "أصل لبعض الأصحاب"
+  },
+  {
+   "keep": 7691,
+   "remove": 97557,
+   "keep_title": "اکمال تهذیب الکمال فی اسماء الرجال",
+   "remove_title": "إکمال تهذیب الکمال فی أسماء الرجال - إکمال تهذیب الکمال"
+  },
+  {
+   "keep": 9706,
+   "remove": 98109,
+   "keep_title": "بداء",
+   "remove_title": "البداء"
+  },
+  {
+   "keep": 12480,
+   "remove": 107939,
+   "keep_title": "التثبيت عند التبييت",
+   "remove_title": "فتنة القبور (أرجوزة فی)"
+  },
+  {
+   "keep": 18746,
+   "remove": 100620,
+   "keep_title": "جامعة الفوائد",
+   "remove_title": "جامعة الفوائد الفوائد"
+  },
+  {
+   "keep": 20759,
+   "remove": 100957,
+   "keep_title": "جواهر مکنونه",
+   "remove_title": "الجواهر المکنونة واللآلی المخزونة"
+  },
+  {
+   "keep": 21602,
+   "remove": 101119,
+   "keep_title": "حاشیة حاشیة الدوانی علی تهذیب المنطق",
+   "remove_title": "حاشیة حاشیة حاشیة الدوانی علی تهذیب المنطق"
+  },
+  {
+   "keep": 22843,
+   "remove": 106046,
+   "keep_title": "حاشیة معالم الاصول",
+   "remove_title": "شرح معالم الأصول"
+  },
+  {
+   "keep": 24648,
+   "remove": 109790,
+   "keep_title": "حکم الالهية",
+   "remove_title": "الکلمات الجاریة علی السنة الصوفیة"
+  },
+  {
+   "keep": 24906,
+   "remove": 102181,
+   "keep_title": "حل شبهة جذر الاصم",
+   "remove_title": "حل الجذر الأصم"
+  },
+  {
+   "keep": 26228,
+   "remove": 110881,
+   "keep_title": "الخلاف بين الشافعى و ابی حنيفة",
+   "remove_title": "المختصر فی الفقه لاختلاف الشافعی والحنفی",
+   "author_differs": true
+  },
+  {
+   "keep": 30068,
+   "remove": 103336,
+   "keep_title": "دیوان صائب تبریزی",
+   "remove_title": "دیوان المولوی الصائب"
+  },
+  {
+   "keep": 34613,
+   "remove": 104359,
+   "keep_title": "الزكاة",
+   "remove_title": "زکاة رشتی"
+  },
+  {
+   "keep": 39132,
+   "remove": 75833,
+   "keep_title": "شرح حدیث «من عرف نفسه فقد عرف ربه»",
+   "remove_title": "[رساله‌ای عربی منسوب به ابن عربی]",
+   "older": true
+  },
+  {
+   "keep": 39132,
+   "remove": 109611,
+   "keep_title": "شرح حدیث «من عرف نفسه فقد عرف ربه»",
+   "remove_title": "کشف حقائق التوحید"
+  },
+  {
+   "keep": 40068,
+   "remove": 105520,
+   "keep_title": "شرح شرایع الاسلام فی مسائل الحلال و الحرام",
+   "remove_title": "شرح شرائع الإسلام"
+  },
+  {
+   "keep": 44069,
+   "remove": 101496,
+   "keep_title": "ضوء المصباح",
+   "remove_title": "حاشیة علی المصباح"
+  },
+  {
+   "keep": 44876,
+   "remove": 96936,
+   "keep_title": "طور معانی",
+   "remove_title": "أسرار ترجمان دیوان غیب اللسان"
+  },
+  {
+   "keep": 46783,
+   "remove": 107558,
+   "keep_title": "عمدة الكتاب و عدة ذوى الالباب",
+   "remove_title": "عمدة الکتاب وعدة ذوی الألباب"
+  },
+  {
+   "keep": 48454,
+   "remove": 98587,
+   "keep_title": "فردوس التواریخ",
+   "remove_title": "تاریخ طوس"
+  },
+  {
+   "keep": 50472,
+   "remove": 105334,
+   "keep_title": "الفيروزجة الطوسية فى شرح الدرة النجفية",
+   "remove_title": "شرح الدرة النجفیة"
+  },
+  {
+   "keep": 53333,
+   "remove": 85973,
+   "keep_title": "كشف الاسرار عما خفى عن غوامض (فهم) الافكار",
+   "remove_title": "کشف الاسرار عما خفی علی الافکار",
+   "older": true
+  },
+  {
+   "keep": 53333,
+   "remove": 109586,
+   "keep_title": "كشف الاسرار عما خفى عن غوامض (فهم) الافكار",
+   "remove_title": "کشف الأسرار عما خفی عن الأقطار"
+  },
+  {
+   "keep": 63912,
+   "remove": 97220,
+   "keep_title": "منار الانوار",
+   "remove_title": "أصول الشرع (رسالة فی)"
+  },
+  {
+   "keep": 68769,
+   "remove": 113657,
+   "keep_title": "النوادر",
+   "remove_title": "نوادر الأشعری"
+  },
+  {
+   "keep": 70138,
+   "remove": 114012,
+   "keep_title": "وصیت",
+   "remove_title": "وصیت نامه"
+  },
+  {
+   "keep": 70522,
+   "remove": 110810,
+   "keep_title": "الوقف و الابتداء",
+   "remove_title": "مختصر سجاوندی"
+  },
+  {
+   "keep": 72657,
+   "remove": 98585,
+   "keep_title": "تاریخ صبحی",
+   "remove_title": "تاریخ صبحی"
+  },
+  {
+   "keep": 81028,
+   "remove": 110686,
+   "keep_title": "کتاب المحرّر",
+   "remove_title": "المحرر (مختصر)"
+  },
+  {
+   "keep": 90593,
+   "remove": 106378,
+   "keep_title": "الشمس المضیة علی الرسالة الفتحیة",
+   "remove_title": "الشمس المضیئة علی الرسالة الفتحیة"
+  },
+  {
+   "keep": 92990,
+   "remove": 100926,
+   "keep_title": "عقد الجواهر الثمینة فی مذهب عالم المدینة",
+   "remove_title": "الجواهر الثمینة فی مذهب عالم المدینة",
+   "folds": 1
+  },
+  {
+   "keep": 94794,
+   "remove": 108493,
+   "keep_title": "بدایع الفواید",
+   "remove_title": "الفوائد"
+  },
+  {
+   "keep": 95751,
+   "remove": 95904,
+   "keep_title": "الإجازات",
+   "remove_title": "إجازة للسید نعمان الآلوسی"
+  },
+  {
+   "keep": 96583,
+   "remove": 102013,
+   "keep_title": "أدلة معتقد أبی حنیفة فی حق ابوی الرسول",
+   "remove_title": "حقوق الوالدین (رسالة فی)"
+  },
+  {
+   "keep": 96800,
+   "remove": 98725,
+   "keep_title": "الأزهار المتناثرة فی الأخبار المتواترة",
+   "remove_title": "تجرید الفوائد المتکاثرة فی الأخبار المتواترة",
+   "folds": 1
+  },
+  {
+   "keep": 97617,
+   "remove": 100920,
+   "keep_title": "الإلمام بمسائل الأعلام فی قواطع الإسلام",
+   "remove_title": "جواهر الأصول فی علم حدیث الرسول (ص)"
+  },
+  {
+   "keep": 97750,
+   "remove": 97751,
+   "keep_title": "انتخاب الاقتضاب علی طریقة السؤال والجواب",
+   "remove_title": "انتخاب الاقتضاب علی طریقة السؤال والجواب"
+  },
+  {
+   "keep": 98475,
+   "remove": 125179,
+   "keep_title": "بیع الدخان",
+   "remove_title": "رسالة عالم محمد أفندی فی بیع الدخان"
+  },
+  {
+   "keep": 98743,
+   "remove": 104510,
+   "keep_title": "التجوید (مختصر فی)",
+   "remove_title": "سبعة الأبواب فی التجوید"
+  },
+  {
+   "keep": 99128,
+   "remove": 99181,
+   "keep_title": "تخمیس قصیدة البردة",
+   "remove_title": "تخمیس القصیدة الهمزیة"
+  },
+  {
+   "keep": 99130,
+   "remove": 99096,
+   "keep_title": "تخمیس القصیدة التائیة",
+   "remove_title": "تخمیس تائیة ابن المقری"
+  },
+  {
+   "keep": 99323,
+   "remove": 99322,
+   "keep_title": "ترتیل القرآن",
+   "remove_title": "ترتیل القرآن"
+  },
+  {
+   "keep": 99911,
+   "remove": 107530,
+   "keep_title": "تفسیر آیة من القرآن الکریم",
+   "remove_title": "علوم القرآن (رسالة فی)",
+   "folds": 1
+  },
+  {
+   "keep": 100022,
+   "remove": 100021,
+   "keep_title": "تفسیر القرآن الکریم",
+   "remove_title": "تفسیر القرآن الکریم"
+  },
+  {
+   "keep": 100171,
+   "remove": 100170,
+   "keep_title": "التقریرات فی الأصول",
+   "remove_title": "التقریرات فی الأصول"
+  },
+  {
+   "keep": 100292,
+   "remove": 108225,
+   "keep_title": "تلاوة القرآن (رسالة فی)",
+   "remove_title": "فضل تلاوة القرآن"
+  },
+  {
+   "keep": 101293,
+   "remove": 101531,
+   "keep_title": "حاشیة شرح رسالة الاستعارة",
+   "remove_title": "حاشیة فی ادب البحث"
+  },
+  {
+   "keep": 101450,
+   "remove": 99700,
+   "keep_title": "حاشیة علی تفسیر سورة الفاتحة",
+   "remove_title": "تعلیقات علی حاشیة تفسیر سورة الفاتحة",
+   "folds": 1
+  },
+  {
+   "keep": 101779,
+   "remove": 126153,
+   "keep_title": "حدود الاصطلاحات النحویة",
+   "remove_title": "حدود نحویة"
+  },
+  {
+   "keep": 103256,
+   "remove": 111574,
+   "keep_title": "دیوان الفاروقی",
+   "remove_title": "المطالع المشرقة فی المواهب المحقفة"
+  },
+  {
+   "keep": 103956,
+   "remove": 115709,
+   "keep_title": "رسالة للأمیر خایر بک فی شرط وقفه",
+   "remove_title": "رسالة فی شرط کتاب وقف خایر بک"
+  },
+  {
+   "keep": 104388,
+   "remove": 118802,
+   "keep_title": "الزهر الفائح فی وصف من تنزه عن الذنوب والقبائح",
+   "remove_title": "الزهر الفائح فی وصف من تنزه عن الذنوب والقبائح"
+  },
+  {
+   "keep": 104704,
+   "remove": 114874,
+   "keep_title": "سند أحمد التمیمی",
+   "remove_title": "سند التمیمی"
+  },
+  {
+   "keep": 105579,
+   "remove": 106776,
+   "keep_title": "شرح الضد (مسألة فی)",
+   "remove_title": "الضد(مسالة فی)"
+  },
+  {
+   "keep": 105594,
+   "remove": 97158,
+   "keep_title": "شرح عبارة وردت فی الدر المختار عن واجبات الصلاة",
+   "remove_title": "إصلاح الأسفار عن وجوه بعض مخدرات الدر المختار"
+  },
+  {
+   "keep": 105594,
+   "remove": 107087,
+   "keep_title": "شرح عبارة وردت فی الدر المختار عن واجبات الصلاة",
+   "remove_title": "عبارة وردت فی «الدر المختار»",
+   "folds": 2
+  },
+  {
+   "keep": 105820,
+   "remove": 125695,
+   "keep_title": "شرح قصیدة من ذاق طعم شراب القوم یدریه",
+   "remove_title": "وصیة تاج العارفین إلی الصدیق بن زین العابدین"
+  },
+  {
+   "keep": 106625,
+   "remove": 112831,
+   "keep_title": "الصلاة مواعظ الجاهلین (رسالة فی)",
+   "remove_title": "مواعظ الجاهلین"
+  },
+  {
+   "keep": 107184,
+   "remove": 113273,
+   "keep_title": "العرف الندی فی تخمیس لامیة ابن الوردی",
+   "remove_title": "نصیحة الإخوان فی تخمیس لامیة ابن الوردی"
+  },
+  {
+   "keep": 107265,
+   "remove": 109767,
+   "keep_title": "العقائد",
+   "remove_title": "کلام الله تعالی"
+  },
+  {
+   "keep": 107948,
+   "remove": 123598,
+   "keep_title": "الفتوحات الإلهیة فی التوجهات الروحیة",
+   "remove_title": "الفتوحات الإلهیة فی التوجهات الروحیة للحضرة المحمدیة"
+  },
+  {
+   "keep": 108327,
+   "remove": 107023,
+   "keep_title": "الفقه الأصیل",
+   "remove_title": "الطهارة"
+  },
+  {
+   "keep": 108415,
+   "remove": 108417,
+   "keep_title": "فن النحو",
+   "remove_title": "فن النحو من کتاب مطالع العلوم"
+  },
+  {
+   "keep": 109251,
+   "remove": 126157,
+   "keep_title": "مناقب سید عبد القادر",
+   "remove_title": "قلائد الجواهر فی مناقب الشیخ عبدالقادر"
+  },
+  {
+   "keep": 110289,
+   "remove": 98072,
+   "keep_title": "مجاز من أراد الحقیقة من مراد حماة الحقیقة",
+   "remove_title": "بحار من أراد الحقیقة من حماة الحقیقة"
+  },
+  {
+   "keep": 110975,
+   "remove": 114915,
+   "keep_title": "المدد بمعرفة علو السند",
+   "remove_title": "المدد بمعرفة علو السند"
+  },
+  {
+   "keep": 111533,
+   "remove": 106207,
+   "keep_title": "مصطلحات أهل الأثر علی شرح نخبة الفکر",
+   "remove_title": "شرح نخبة الفکر فی مصطلح أهل الاثر",
+   "folds": 1
+  },
+  {
+   "keep": 111826,
+   "remove": 110038,
+   "keep_title": "المعمی (رسالة فی)",
+   "remove_title": "لغز «ماشه» (رسالة فی)"
+  },
+  {
+   "keep": 113354,
+   "remove": 113323,
+   "keep_title": "نظم الغرر فی علم المیراث",
+   "remove_title": "نظم الدر"
+  },
+  {
+   "keep": 113700,
+   "remove": 102306,
+   "keep_title": "النور المبین فی تعیین ما قصده ابن حجر المکی بکلامه الجامع المتین",
+   "remove_title": "الحیض والاستحاضة والنفاس"
+  }
+ ],
+ "uncertain": [
+  {
+   "keep": 129,
+   "remove": 108414,
+   "keep_title": "آداب البحث",
+   "remove_title": "فن المناظرة (رسالة فی)",
+   "judged": "perhaps one",
+   "why": "Fann al-munazara; Majtaki-zada looks like garbled Sachaqli-zada"
+  },
+  {
+   "keep": 415,
+   "remove": 109964,
+   "keep_title": "الآداب النافعة بالألفاظ المختارة الجامعة",
+   "remove_title": "لباب الآداب",
+   "judged": "two works",
+   "why": "Lubab al-adab is another work; one copy misfiled"
+  },
+  {
+   "keep": 1156,
+   "remove": 95719,
+   "keep_title": "اثبات الواجب",
+   "remove_title": "إثبات الواجب",
+   "judged": "not decided",
+   "why": "Generic Ithbat al-wajib, same author, no text"
+  },
+  {
+   "keep": 1752,
+   "remove": 95981,
+   "keep_title": "اجازة لمحمد باقر الجزينی",
+   "remove_title": "إجازة لمحمد باقر الجزی",
+   "judged": "not decided",
+   "why": "Same giver and receiver; no date or text"
+  },
+  {
+   "keep": 2050,
+   "remove": 96081,
+   "keep_title": "اجوبة المسائل",
+   "remove_title": "أجوبة المسائل",
+   "judged": "not decided",
+   "why": "bag: miscellaneous answers, no matching text"
+  },
+  {
+   "keep": 2146,
+   "remove": 95682,
+   "keep_title": "اجوبة مسائل اعتقادية",
+   "remove_title": "إتحاف أهل الإیمان بفوائد تتعلق بالإسلام والإیمان",
+   "judged": "two works",
+   "why": "Ithaf is a separate work with its own opening"
+  },
+  {
+   "keep": 2146,
+   "remove": 107836,
+   "keep_title": "اجوبة مسائل اعتقادية",
+   "remove_title": "الفتاوی",
+   "judged": "not decided",
+   "why": "bag: Fatawa extract matches only one stray copy"
+  },
+  {
+   "keep": 2387,
+   "remove": 96109,
+   "keep_title": "اجوبة مسائل ملاکاظم بن علی نقی سمنانی",
+   "remove_title": "أجوبة مسائل ملاکاظم بن علی نقی السمنانی - الرسالة السمنانیة",
+   "judged": "not decided",
+   "why": "bag: A gathers unidentified Semnani answer treatises"
+  },
+  {
+   "keep": 2388,
+   "remove": 96109,
+   "keep_title": "اجوبة مسائل ملاکاظم بن علی نقی سمنانی (الاولى)",
+   "remove_title": "أجوبة مسائل ملاکاظم بن علی نقی السمنانی - الرسالة السمنانیة",
+   "judged": "perhaps one",
+   "why": "Same Semnaniyya title and author; Najaf opening matches"
+  },
+  {
+   "keep": 2883,
+   "remove": 96301,
+   "keep_title": "احکام طهارت و نماز",
+   "remove_title": "أحکام وضو ونماز",
+   "judged": "perhaps one",
+   "why": "Same author, purity-prayer treatise, titles close, no B text"
+  },
+  {
+   "keep": 2893,
+   "remove": 100702,
+   "keep_title": "احکام الغالب و المغلوب (جدول)",
+   "remove_title": "جدول الغالب والمغلوب",
+   "judged": "not decided",
+   "why": "Both anonymous tables, no text"
+  },
+  {
+   "keep": 2904,
+   "remove": 96246,
+   "keep_title": "احکام فی مسائل الحلال و الحرام",
+   "remove_title": "أحکام الحلال والحرام",
+   "judged": "not decided",
+   "why": "Generic title, one anonymous, no text to compare"
+  },
+  {
+   "keep": 3078,
+   "remove": 96585,
+   "keep_title": "احکام اليد",
+   "remove_title": "أدلة الید اللاحقة والسابقة فی التملک (فائدة فی)",
+   "judged": "not decided",
+   "why": "bag: matches only the tashah al-yad treatise among Na'ini's"
+  },
+  {
+   "keep": 3569,
+   "remove": 96444,
+   "keep_title": "اخلاق",
+   "remove_title": "الأخلاق العامة (رسالة فی)",
+   "judged": "not decided",
+   "why": "bag: first holds different texts; none matches second"
+  },
+  {
+   "keep": 3818,
+   "remove": 96503,
+   "keep_title": "ادعیه",
+   "remove_title": "الأدعیة (کتاب فی)",
+   "judged": "not decided",
+   "why": "Generic prayer collection by same author, no agreeing text"
+  },
+  {
+   "keep": 4151,
+   "remove": 100777,
+   "keep_title": "الاربعون حديثاً",
+   "remove_title": "جمع الأربعین فی فضل القرآن المبین",
+   "judged": "not decided",
+   "why": "bag: first holds several different arbains; openings differ"
+  },
+  {
+   "keep": 4652,
+   "remove": 96803,
+   "keep_title": "اساس الاصول",
+   "remove_title": "أساس الأصول وسلم الوصول",
+   "judged": "two works",
+   "why": "different authors and title; one stray A copy matches B"
+  },
+  {
+   "keep": 4952,
+   "remove": 96871,
+   "keep_title": "استخراج جواهر المعادن الفضة و الذهب",
+   "remove_title": "استخراج معادن الذهب والفضة",
+   "judged": "not decided",
+   "why": "anonymous, similar title, no text on one side"
+  },
+  {
+   "keep": 5391,
+   "remove": 107567,
+   "keep_title": "الاسطرلاب",
+   "remove_title": "عمل بالاسطرلاب",
+   "judged": "perhaps one",
+   "why": "Same Harrani, his astrolabe usage treatise; B textless"
+  },
+  {
+   "keep": 5541,
+   "remove": 97019,
+   "keep_title": "اسماء رجال المشكاة",
+   "remove_title": "أسماء الرجال",
+   "judged": "perhaps one",
+   "why": "attrib: same opening, Khatib Tabrizi's text under Tibi"
+  },
+  {
+   "keep": 6116,
+   "remove": 105041,
+   "keep_title": "اصطلاحات الصوفية",
+   "remove_title": "شرح اصطلاحات الصوفیة",
+   "judged": "perhaps one",
+   "why": "Ibn Arabi's one Sufi terms treatise, also called sharh"
+  },
+  {
+   "keep": 6116,
+   "remove": 109790,
+   "keep_title": "اصطلاحات الصوفية",
+   "remove_title": "الکلمات الجاریة علی السنة الصوفیة",
+   "judged": "two works",
+   "why": "Different opening and text from Istilahat (hikam collection)"
+  },
+  {
+   "keep": 6119,
+   "remove": 105042,
+   "keep_title": "اصطلاحات صوفیان",
+   "remove_title": "شرح اصطلاحات صوفیان",
+   "judged": "not decided",
+   "why": "B titled sharh, Persian; no opening to compare"
+  },
+  {
+   "keep": 6320,
+   "remove": 97186,
+   "keep_title": "اصول التراكيب من الطب",
+   "remove_title": "أصول التراکیب فی الطب",
+   "judged": "not decided",
+   "why": "Distinctive title but B anonymous without text"
+  },
+  {
+   "keep": 6331,
+   "remove": 97190,
+   "keep_title": "اصول الحدیث و اصول الفقه",
+   "remove_title": "أصول الحدیث والفقه",
+   "judged": "two works",
+   "why": "220-folio book versus 2-folio anonymous piece"
+  },
+  {
+   "keep": 6376,
+   "remove": 97203,
+   "keep_title": "اصول دین",
+   "remove_title": "أصول دین",
+   "judged": "perhaps one",
+   "why": "Mirza Qummi's Usul din; B language and text uncertain"
+  },
+  {
+   "keep": 6813,
+   "remove": 96232,
+   "keep_title": "اطفال المسلمین",
+   "remove_title": "أحکام أطفال المسلمین (رسالة فی)",
+   "judged": "perhaps one",
+   "why": "attrib: matching opening on Muslim children, Suyuti versus anonymous"
+  },
+  {
+   "keep": 7242,
+   "remove": 97434,
+   "keep_title": "اعمال مدینه طیبه",
+   "remove_title": "أعمال مدینه طیبه",
+   "judged": "two works",
+   "why": "copy dated 1078 predates Najmabadi, died 1347"
+  },
+  {
+   "keep": 7874,
+   "remove": 112304,
+   "keep_title": "الهی نامه",
+   "remove_title": "مناجات نامه",
+   "judged": "perhaps one",
+   "why": "Ansari munajat; title and specific opening agree"
+  },
+  {
+   "keep": 8208,
+   "remove": 97767,
+   "keep_title": "الاناجیل الاربعة (ترجمه)",
+   "remove_title": "الإنجیل الشریف",
+   "judged": "not decided",
+   "why": "bag: assorted Arabic Gospel translations on both sides"
+  },
+  {
+   "keep": 8241,
+   "remove": 97742,
+   "keep_title": "انباء نجباء الابناء",
+   "remove_title": "أنباء نجباء الأبناء",
+   "judged": "perhaps one",
+   "why": "attrib: distinctive title; Idrisi attribution doubtful, no B text"
+  },
+  {
+   "keep": 9089,
+   "remove": 109450,
+   "keep_title": "الاوضحة",
+   "remove_title": "الکتاب الأوضح فی شرح تصریف العزی",
+   "judged": "perhaps one",
+   "why": "Same specific opening; attrib: Mulan versus Hasan b. Musa"
+  },
+  {
+   "keep": 9105,
+   "remove": 114099,
+   "keep_title": "اوقاف",
+   "remove_title": "الوقف (رسالة فی)",
+   "judged": "not decided",
+   "why": "bag: one opening matches, both sides hold different texts"
+  },
+  {
+   "keep": 9534,
+   "remove": 98086,
+   "keep_title": "بحر الأنساب",
+   "remove_title": "بحر الأنساب",
+   "judged": "two works",
+   "why": "B is a fourteenth-century autograph, much longer than A"
+  },
+  {
+   "keep": 10206,
+   "remove": 105469,
+   "keep_title": "البشارة و النذارة فی تعبیر الرؤیا و المراقبة",
+   "remove_title": "شرح رسالة الواعظ فی تعبیر الرؤیا",
+   "judged": "perhaps one",
+   "why": "Second opens as Kharkushi's book itself, titled sharh"
+  },
+  {
+   "keep": 10219,
+   "remove": 110778,
+   "keep_title": "بصائر الدرجات (مختصر)",
+   "remove_title": "مختصر بصائر الدرجات",
+   "judged": "not decided",
+   "why": "B anonymous, title only; likely Hilli's Mukhtasar"
+  },
+  {
+   "keep": 10243,
+   "remove": 98225,
+   "keep_title": "بضاعة المزجاة",
+   "remove_title": "البضاعة المزجاة",
+   "judged": "not decided",
+   "why": "Common title, A anonymous without text"
+  },
+  {
+   "keep": 10879,
+   "remove": 98481,
+   "keep_title": "البيع و الخيارات",
+   "remove_title": "البیع والخیارات",
+   "judged": "not decided",
+   "why": "generic title, one anonymous, no text"
+  },
+  {
+   "keep": 11016,
+   "remove": 98493,
+   "keep_title": "پاسخ سه پرسش",
+   "remove_title": "پاسخ سه پرسش (رساله در)",
+   "judged": "not decided",
+   "why": "generic three-questions title, contents not comparable"
+  },
+  {
+   "keep": 12675,
+   "remove": 98740,
+   "keep_title": "تجوید القرآن",
+   "remove_title": "التجوید",
+   "judged": "not decided",
+   "why": "Generic tajwid title; short copies, no text to compare"
+  },
+  {
+   "keep": 13364,
+   "remove": 98890,
+   "keep_title": "تحفة الطالبین فی معرفة اصول الدین",
+   "remove_title": "تحفة الطالبین فی أصول الدین",
+   "judged": "not decided",
+   "why": "B anonymous, title only, no text"
+  },
+  {
+   "keep": 13450,
+   "remove": 101628,
+   "keep_title": "تحفة الغریب فی الکلام علی مغنی اللبیب",
+   "remove_title": "حاشیة مغنی اللبیب",
+   "judged": "not decided",
+   "why": "Damamini wrote several Mughni commentaries; which is B unclear"
+  },
+  {
+   "keep": 13952,
+   "remove": 108112,
+   "keep_title": "تخمیس القصيدة الدريدية",
+   "remove_title": "الفریدة الوردیة فی تخمیس الدریدیة",
+   "judged": "two works",
+   "why": "A's twelfth-century copy predates B's 1232 autograph"
+  },
+  {
+   "keep": 14760,
+   "remove": 98966,
+   "keep_title": "ترجمة محمد بن خالد البرقی",
+   "remove_title": "تحقیق حال محمد بن خالد البرقی (رسالة فی)",
+   "judged": "not decided",
+   "why": "B anonymous, title only, no text"
+  },
+  {
+   "keep": 14873,
+   "remove": 99422,
+   "keep_title": "الترغیب و الترهیب",
+   "remove_title": "الترغیب والترهیب",
+   "judged": "not decided",
+   "why": "Anonymous numbered chapters versus Qawam al-Sunna; unsettled"
+  },
+  {
+   "keep": 14987,
+   "remove": 99441,
+   "keep_title": "التسامح فی ادلة السنن",
+   "remove_title": "التسامح فی أدلة السنن (رسالة فی)",
+   "judged": "not decided",
+   "why": "generic usul topic, attributions differ, no text"
+  },
+  {
+   "keep": 15618,
+   "remove": 112668,
+   "keep_title": "تعریف الفئة باجوبة الاسئلة المائة",
+   "remove_title": "منظومة المائة سؤال التی سئل عنها الجلال السیوطی",
+   "judged": "not decided",
+   "why": "A mixes prose answers and verse; B verse poem only"
+  },
+  {
+   "keep": 15852,
+   "remove": 106110,
+   "keep_title": "تعلیقة علی المکاسب",
+   "remove_title": "شرح المکاسب",
+   "judged": "perhaps one",
+   "why": "Same Akhund Makasib gloss; B labelled Persian"
+  },
+  {
+   "keep": 15916,
+   "remove": 106794,
+   "keep_title": "تعلیم المتعلم فی طریق التعلم",
+   "remove_title": "ضوء العقائد",
+   "judged": "two works",
+   "why": "Creed commentary versus education manual despite shared opening words"
+  },
+  {
+   "keep": 16767,
+   "remove": 100377,
+   "keep_title": "التقدمة فی شرح المقدمة",
+   "remove_title": "تنبیه الأفهام علی معانی عمدة الأحکام لمحمد العلوانی",
+   "judged": "two works",
+   "why": "Different works, titles, authors and openings"
+  },
+  {
+   "keep": 17152,
+   "remove": 96040,
+   "keep_title": "تقلید و اجتهاد",
+   "remove_title": "الاجتهاد والتقلید (رسالة فی)",
+   "judged": "not decided",
+   "why": "Same author likely, generic title, second lacks text"
+  },
+  {
+   "keep": 17155,
+   "remove": 103887,
+   "keep_title": "تقلیدیة",
+   "remove_title": "رسالة عملیة",
+   "judged": "perhaps one",
+   "why": "same author, identical specific opening"
+  },
+  {
+   "keep": 17538,
+   "remove": 100350,
+   "keep_title": "التمحيص فی بیان موجبات تمحیص ذنوب المؤمنين",
+   "remove_title": "التمحیص",
+   "judged": "perhaps one",
+   "why": "attrib: identical Tamhis opening; Nuri was only the copyist"
+  },
+  {
+   "keep": 17618,
+   "remove": 100373,
+   "keep_title": "التنبيهات العلية على وظائف الصلاة القلبية (ترجمه)",
+   "remove_title": "التنبیهات العلیة علی وظائف الصلاة القلبیة (ترجمه)",
+   "judged": "not decided",
+   "why": "Several translations exist; second anonymous, no agreeing text"
+  },
+  {
+   "keep": 17947,
+   "remove": 107248,
+   "keep_title": "التوحید",
+   "remove_title": "العقائد (رسالة فی)",
+   "judged": "not decided",
+   "why": "bag: anonymous Tawhid holds different texts"
+  },
+  {
+   "keep": 18270,
+   "remove": 100562,
+   "keep_title": "ثبت الکزبری",
+   "remove_title": "ثبت الحلبی",
+   "judged": "not decided",
+   "why": "Near-identical khutba but Kuzbari versus Halabi thabat"
+  },
+  {
+   "keep": 19245,
+   "remove": 111880,
+   "keep_title": "الجفر",
+   "remove_title": "مفاتیح الأسرار",
+   "judged": "not decided",
+   "why": "bag: al-Jafr mixes texts; one Malik copy matches B"
+  },
+  {
+   "keep": 19301,
+   "remove": 100759,
+   "keep_title": "جلاء العیون (منتخب)",
+   "remove_title": "جلاء العیون فی تاریخ النبی والأئمة",
+   "judged": "not decided",
+   "why": "bag: A mixes selection and full Arabic translation"
+  },
+  {
+   "keep": 20635,
+   "remove": 108457,
+   "keep_title": "جواهر البحرين في علماء البحرين",
+   "remove_title": "فهرس علماء البحرین",
+   "judged": "not decided",
+   "why": "same author and subject, but openings differ"
+  },
+  {
+   "keep": 20812,
+   "remove": 112383,
+   "keep_title": "الجوهر الفرد فی المناظرة بین النرجس و الورد",
+   "remove_title": "مناظرة الورد مع النرجس",
+   "judged": "perhaps one",
+   "why": "Same rose-narcissus debate; Azhar names Ali b. Mushrif Mardini"
+  },
+  {
+   "keep": 21127,
+   "remove": 104916,
+   "keep_title": "حاشیة آداب البحث و المناظرة",
+   "remove_title": "شرح آداب البحث العضدیة",
+   "judged": "perhaps one",
+   "why": "identical opening and ending with Jurjani's gloss"
+  },
+  {
+   "keep": 21267,
+   "remove": 101118,
+   "keep_title": "حاشية انوار التنزيل",
+   "remove_title": "حاشیة حاشیة التفتازانی - علی أنوار التنزیل",
+   "judged": "not decided",
+   "why": "same author; coverage Baqara versus Naba-Shams"
+  },
+  {
+   "keep": 21507,
+   "remove": 101256,
+   "keep_title": "حاشية حاشية تسديد القواعد فی شرح تجريد العقائد",
+   "remove_title": "حاشیة شرح تجرید العقائد",
+   "judged": "perhaps one",
+   "why": "attrib: identical gloss opening, Ajam Sinan versus Akhawayn"
+  },
+  {
+   "keep": 21589,
+   "remove": 101128,
+   "keep_title": "حاشية حاشية الخيالى على شرح عقائد النسفى",
+   "remove_title": "حاشیة حاشیة الخیالی علی شرح العقائد النسفیة",
+   "judged": "perhaps one",
+   "why": "attrib: identical Qul Ahmad opening, B names Shirwani"
+  },
+  {
+   "keep": 21681,
+   "remove": 101580,
+   "keep_title": "حاشية حاشية الكفاية",
+   "remove_title": "حاشیة کفایة الأصول",
+   "judged": "not decided",
+   "why": "Gloss-on-gloss title versus Kifaya gloss; no texts to compare"
+  },
+  {
+   "keep": 22517,
+   "remove": 105608,
+   "keep_title": "حاشية الفوائد الضيائية",
+   "remove_title": "شرح عصام الدین",
+   "judged": "not decided",
+   "why": "Sharh Isam al-Din generic; base book unstated"
+  },
+  {
+   "keep": 22792,
+   "remove": 101608,
+   "keep_title": "حاشیة المطول",
+   "remove_title": "حاشیة مختصر المعانی",
+   "judged": "two works",
+   "why": "gloss on Mutawwal versus gloss on Mukhtasar"
+  },
+  {
+   "keep": 22807,
+   "remove": 101608,
+   "keep_title": "حاشية المطول",
+   "remove_title": "حاشیة مختصر المعانی",
+   "judged": "not decided",
+   "why": "bag"
+  },
+  {
+   "keep": 22882,
+   "remove": 106110,
+   "keep_title": "حاشية المكاسب",
+   "remove_title": "شرح المکاسب",
+   "judged": "perhaps one",
+   "why": "same author's only Makasib gloss; Persian label doubtful, no text"
+  },
+  {
+   "keep": 23287,
+   "remove": 101754,
+   "keep_title": "حجية الظواهر",
+   "remove_title": "حجیة ظواهر الکتاب",
+   "judged": "not decided",
+   "why": "Anonymous generic treatises, no matching text"
+  },
+  {
+   "keep": 23472,
+   "remove": 101779,
+   "keep_title": "حدود النحو",
+   "remove_title": "حدود الاصطلاحات النحویة",
+   "judged": "not decided",
+   "why": "bag: B mixes Fakihi text with Abbadi's own"
+  },
+  {
+   "keep": 23895,
+   "remove": 102780,
+   "keep_title": "الحزب الكبير",
+   "remove_title": "الدعاء (رسالة فی)",
+   "judged": "not decided",
+   "why": "bag: B holds two different prayers; one matches"
+  },
+  {
+   "keep": 23946,
+   "remove": 101939,
+   "keep_title": "الحساب",
+   "remove_title": "حساب الفرائض",
+   "judged": "not decided",
+   "why": "bag: al-Hisab heading mixes many different texts"
+  },
+  {
+   "keep": 23946,
+   "remove": 101940,
+   "keep_title": "الحساب",
+   "remove_title": "حساب الفرائض",
+   "judged": "not decided",
+   "why": "bag"
+  },
+  {
+   "keep": 25730,
+   "remove": 102415,
+   "keep_title": "خطب",
+   "remove_title": "خطب شیخ أحمد بحرانی",
+   "judged": "not decided",
+   "why": "Generic sermons, same author, no agreeing text"
+  },
+  {
+   "keep": 26078,
+   "remove": 111539,
+   "keep_title": "خلاصة الخلاصة",
+   "remove_title": "مصطلح الحدیث (رسالة فی)",
+   "judged": "not decided",
+   "why": "bag: second mixes another treatise with Jurjani's"
+  },
+  {
+   "keep": 26651,
+   "remove": 102553,
+   "keep_title": "خواص لفظ الجلالة",
+   "remove_title": "خواص لفظ الجلالة (رسالة فی)",
+   "judged": "two works",
+   "why": "B is on reciting formulas; A is exegetical treatise"
+  },
+  {
+   "keep": 26821,
+   "remove": 105634,
+   "keep_title": "دائرة النجم",
+   "remove_title": "شرح العلام فی شرح الغلام",
+   "judged": "perhaps one",
+   "why": "attrib: same distinctive opening, different titles and Mardinis"
+  },
+  {
+   "keep": 27499,
+   "remove": 96756,
+   "keep_title": "درر الفوائد",
+   "remove_title": "إرشاد، لفحول فی قواعد الأصول",
+   "judged": "two works",
+   "why": "Different authors and different openings"
+  },
+  {
+   "keep": 27644,
+   "remove": 98849,
+   "keep_title": "الدر المنظم فی السر الاعظم",
+   "remove_title": "تحفة البدایع فی علم الأسماء والأوفاق والرصد والسوابع والطب وعلم الصنایع",
+   "judged": "not decided",
+   "why": "Shared Ibn Talha incipit; B seems larger differently titled compilation"
+  },
+  {
+   "keep": 28913,
+   "remove": 110470,
+   "keep_title": "دیوان ابن نباته",
+   "remove_title": "مجموعة خطب فی الموعظة والإرشاد",
+   "judged": "two works",
+   "why": "poetry diwan versus anonymous monthly sermons"
+  },
+  {
+   "keep": 29905,
+   "remove": 103171,
+   "keep_title": "دیوان شاذلی",
+   "remove_title": "دیوان الششتری",
+   "judged": "perhaps one",
+   "why": "attrib: identical Princeton opening; Shadhili versus Shushtari diwan"
+  },
+  {
+   "keep": 30947,
+   "remove": 103329,
+   "keep_title": "دیوان منصف قاجار",
+   "remove_title": "دیوان منصف",
+   "judged": "not decided",
+   "why": "Same poet name and pen name; diwan openings differ"
+  },
+  {
+   "keep": 31718,
+   "remove": 103453,
+   "keep_title": "ذیل نفحة الریحانه و رشحة طلاء الحانة",
+   "remove_title": "ذیل نفحة الریحانة ورشحة طلاء الحانة",
+   "judged": "perhaps one",
+   "why": "attrib: same opening; Ibn al-Samman compiled Muhibbi's drafts"
+  },
+  {
+   "keep": 33370,
+   "remove": 104133,
+   "keep_title": "الرمل",
+   "remove_title": "الرمل (کتاب فی)",
+   "judged": "perhaps one",
+   "why": "Same Ibn Mahfuf raml treatise; no B text"
+  },
+  {
+   "keep": 33375,
+   "remove": 104136,
+   "keep_title": "الرمل",
+   "remove_title": "الرمل",
+   "judged": "not decided",
+   "why": "bag: anonymous raml collections"
+  },
+  {
+   "keep": 33387,
+   "remove": 104583,
+   "keep_title": "رمل سرخاب",
+   "remove_title": "سرخاب فی علم الرمل",
+   "judged": "not decided",
+   "why": "Surkhab raml title; B anonymous without text"
+  },
+  {
+   "keep": 34164,
+   "remove": 112253,
+   "keep_title": "الرياض المستطابه في جملة من روى فى الصحيحين من الصحابة",
+   "remove_title": "ملتقی مناقب الأبرار الموجودة أسماءهم فی مشارق الأنوار",
+   "judged": "perhaps one",
+   "why": "Harar copy opening identical to anonymous B's"
+  },
+  {
+   "keep": 34296,
+   "remove": 108396,
+   "keep_title": "الزاهرات الزوية في شرح الروضة البهية",
+   "remove_title": "الفلک المشحون",
+   "judged": "perhaps one",
+   "why": "attrib: B copy ends like A, signed Ali b. Muhammad"
+  },
+  {
+   "keep": 34367,
+   "remove": 104303,
+   "keep_title": "زبده",
+   "remove_title": "زبدة البیان",
+   "judged": "not decided",
+   "why": "Similar titles and author names; no B text"
+  },
+  {
+   "keep": 35277,
+   "remove": 104525,
+   "keep_title": "ستاره شناسی",
+   "remove_title": "ستاره شناسی رساله در",
+   "judged": "two works",
+   "why": "Anonymous miscellaneous notes versus a treatise with different opening"
+  },
+  {
+   "keep": 35278,
+   "remove": 104525,
+   "keep_title": "ستاره شناسی",
+   "remove_title": "ستاره شناسی رساله در",
+   "judged": "two works",
+   "why": "A is miscellaneous astrology fragments; B single Persian treatise"
+  },
+  {
+   "keep": 35279,
+   "remove": 104525,
+   "keep_title": "ستاره شناسی (جدول)",
+   "remove_title": "ستاره شناسی رساله در",
+   "judged": "two works",
+   "why": "six-folio table versus 69-folio autograph treatise"
+  },
+  {
+   "keep": 37756,
+   "remove": 95546,
+   "keep_title": "شرح آداب البحث و المناظرة",
+   "remove_title": "آداب البحث والمناظرة",
+   "judged": "not decided",
+   "why": "bag: anonymous side holds different adab texts"
+  },
+  {
+   "keep": 38264,
+   "remove": 97976,
+   "keep_title": "شرح الایساغوجی",
+   "remove_title": "إیساغوجی",
+   "judged": "not decided",
+   "why": "bag: anonymous Isaghuji base texts versus Kati's commentary"
+  },
+  {
+   "keep": 38516,
+   "remove": 105135,
+   "keep_title": "شرح التصریف العزی",
+   "remove_title": "شرح البناء",
+   "judged": "two works",
+   "why": "Different base texts; only a stray Mosul copy matches B"
+  },
+  {
+   "keep": 38607,
+   "remove": 105212,
+   "keep_title": "شرح تهذیب الوصول الى علم الاصول",
+   "remove_title": "شرح تهذیب الأصول",
+   "judged": "not decided",
+   "why": "Similar Jurjani names, different century; B textless, no opening"
+  },
+  {
+   "keep": 39492,
+   "remove": 105350,
+   "keep_title": "شرح دعاء سیفی",
+   "remove_title": "شرح دعاء السیفی",
+   "judged": "not decided",
+   "why": "Persian versus Arabic language; generic opening, similar author names"
+  },
+  {
+   "keep": 39738,
+   "remove": 105464,
+   "keep_title": "شرح الربع المجيب",
+   "remove_title": "شرح الرسالة الماردینیة فی العمل بالربع المجیب",
+   "judged": "not decided",
+   "why": "bag: heading mixes Tajuri's commentary with other texts"
+  },
+  {
+   "keep": 39871,
+   "remove": 101306,
+   "keep_title": "شرح الرسالة الوضعية العضدية",
+   "remove_title": "حاشیة شرح الرسالة الوضعیة العضدیة",
+   "judged": "not decided",
+   "why": "bag: first mixed commentaries; second is Jurjani's gloss"
+  },
+  {
+   "keep": 40194,
+   "remove": 106424,
+   "keep_title": "شرح شواهد مغنی اللبیب",
+   "remove_title": "شواهد مغنی اللبیب",
+   "judged": "not decided",
+   "why": "Twelve-leaf fragment of verses; commentary not shown"
+  },
+  {
+   "keep": 40432,
+   "remove": 110826,
+   "keep_title": "شرح العوامل لملامحسن",
+   "remove_title": "مختصر شرح العوامل",
+   "judged": "not decided",
+   "why": "B abridgement; opening matches only some A copies"
+  },
+  {
+   "keep": 40722,
+   "remove": 105736,
+   "keep_title": "شرح قصيدة بانت سعاد",
+   "remove_title": "شرح قصیدة بانت سعاد",
+   "judged": "not decided",
+   "why": "bag: anonymous mixed commentaries; opening differs"
+  },
+  {
+   "keep": 41433,
+   "remove": 96798,
+   "keep_title": "شرح مصابیح السنة",
+   "remove_title": "الأزهار شرح المصابیح",
+   "judged": "not decided",
+   "why": "bag"
+  },
+  {
+   "keep": 41605,
+   "remove": 106109,
+   "keep_title": "شرح مقصورة ابن درید",
+   "remove_title": "شرح المقصورة الدریدیة",
+   "judged": "perhaps one",
+   "why": "Ibn Khalawayh transmission opening matches; B copies uncertain"
+  },
+  {
+   "keep": 41910,
+   "remove": 106255,
+   "keep_title": "شرح الورقات",
+   "remove_title": "شرح الورقات",
+   "judged": "perhaps one",
+   "why": "attrib: identical opening and ending; Zakariya versus Imam al-Kamiliyya"
+  },
+  {
+   "keep": 42001,
+   "remove": 106273,
+   "keep_title": "الشرط ضمن العقد",
+   "remove_title": "شرط ضمن العقد",
+   "judged": "not decided",
+   "why": "anonymous common title, no text"
+  },
+  {
+   "keep": 43357,
+   "remove": 98958,
+   "keep_title": "صلاة الجمعة",
+   "remove_title": "تحقیق الجمعة (رسالة فی)",
+   "judged": "not decided",
+   "why": "bag: many anonymous Friday-prayer texts"
+  },
+  {
+   "keep": 43454,
+   "remove": 96560,
+   "keep_title": "الصلوات",
+   "remove_title": "الأدعیة والصلوات",
+   "judged": "not decided",
+   "why": "General prayers title, no B text"
+  },
+  {
+   "keep": 43923,
+   "remove": 108321,
+   "keep_title": "صیغ عقود و ایقاعات",
+   "remove_title": "فقه",
+   "judged": "not decided",
+   "why": "bag: generic fiqh heading includes Abadei's text among others"
+  },
+  {
+   "keep": 43928,
+   "remove": 106764,
+   "keep_title": "صیغ العقود و الایقاعات",
+   "remove_title": "صیغ العقود والإیقاعات (رسالة فی)",
+   "judged": "not decided",
+   "why": "common title, anonymous, no text"
+  },
+  {
+   "keep": 45400,
+   "remove": 107165,
+   "keep_title": "عذاب القبر",
+   "remove_title": "عذاب القبر (رسالة فی)",
+   "judged": "not decided",
+   "why": "generic title, one side anonymous, no text"
+  },
+  {
+   "keep": 45904,
+   "remove": 100509,
+   "keep_title": "عقائد أهل السنة و الجماعة",
+   "remove_title": "التوحید",
+   "judged": "not decided",
+   "why": "bag: Tawhid heading holds several different texts"
+  },
+  {
+   "keep": 46232,
+   "remove": 96904,
+   "keep_title": "العلاقة بین المجاز و الحقیقة",
+   "remove_title": "الاستعارة",
+   "judged": "not decided",
+   "why": "bag: mu'jam heading holds different texts; one matches opening"
+  },
+  {
+   "keep": 46233,
+   "remove": 96904,
+   "keep_title": "العلاقة بین المجاز و الحقیقة",
+   "remove_title": "الاستعارة",
+   "judged": "not decided",
+   "why": "bag: B mixes texts; one opening matches A"
+  },
+  {
+   "keep": 46755,
+   "remove": 105625,
+   "keep_title": "عمدة اهل التوفيق و التسديد فی شرح عقيدة اهل التوحيد",
+   "remove_title": "شرح عقیدة التوحید الوسطی",
+   "judged": "two works",
+   "why": "Kubra commentary versus Wusta creed, openings differ"
+  },
+  {
+   "keep": 46774,
+   "remove": 111541,
+   "keep_title": "عمدة العلم الراسخ فی معرفة المنسوخ و الناسخ",
+   "remove_title": "المصفی باکف أهل الرسوخ فی علم الناسخ والمنسوخ",
+   "judged": "two works",
+   "why": "A is Nawasikh opening; B its abridgement al-Musaffa"
+  },
+  {
+   "keep": 46882,
+   "remove": 98446,
+   "keep_title": "عمل فاتحه عمل گهر",
+   "remove_title": "بیان مفتاح عمل گهر",
+   "judged": "perhaps one",
+   "why": "same author, short Persian 'amal-e gohar' piece, no text"
+  },
+  {
+   "keep": 47327,
+   "remove": 100702,
+   "keep_title": "غالب و مغلوب (جدول)",
+   "remove_title": "جدول الغالب والمغلوب",
+   "judged": "not decided",
+   "why": "anonymous tables, no text"
+  },
+  {
+   "keep": 47529,
+   "remove": 107722,
+   "keep_title": "غرر و درر",
+   "remove_title": "الغرر والدرر",
+   "judged": "perhaps one",
+   "why": "Same author name and title Ghurar wa durar, Persian"
+  },
+  {
+   "keep": 47726,
+   "remove": 112375,
+   "keep_title": "الغیبة",
+   "remove_title": "مناظرة فی الغیبة",
+   "judged": "not decided",
+   "why": "Mufid wrote several ghayba pieces; B has no text"
+  },
+  {
+   "keep": 48168,
+   "remove": 107950,
+   "keep_title": "فتوحات غیبیة",
+   "remove_title": "الفتوحات الغیبیة",
+   "judged": "not decided",
+   "why": "B anonymous with title only, no text"
+  },
+  {
+   "keep": 48582,
+   "remove": 108052,
+   "keep_title": "الفرق بين الواحد و الاحد",
+   "remove_title": "الفرق بین الأحد والواحد",
+   "judged": "not decided",
+   "why": "short anonymous excerpt; other side attributed, no text"
+  },
+  {
+   "keep": 48599,
+   "remove": 98414,
+   "keep_title": "الفرق الضالة",
+   "remove_title": "بیان الفرق الضالة",
+   "judged": "not decided",
+   "why": "Generic sects title, both anonymous, no agreeing text"
+  },
+  {
+   "keep": 49415,
+   "remove": 100509,
+   "keep_title": "الفقه الاکبر",
+   "remove_title": "التوحید",
+   "judged": "not decided",
+   "why": "bag"
+  },
+  {
+   "keep": 49698,
+   "remove": 108549,
+   "keep_title": "الفوائد",
+   "remove_title": "فوائد الشیخ یعقوب",
+   "judged": "not decided",
+   "why": "Same author, generic Fawa'id title, no agreeing text"
+  },
+  {
+   "keep": 51072,
+   "remove": 108846,
+   "keep_title": "القرانات فی الکواکب السبعة",
+   "remove_title": "قرانات الکواکب السبعة (رسالة فی)",
+   "judged": "not decided",
+   "why": "B anonymous without text; same topical title only"
+  },
+  {
+   "keep": 51794,
+   "remove": 96106,
+   "keep_title": "القطيفية",
+   "remove_title": "أجوبة المسائل القطیفیة",
+   "judged": "not decided",
+   "why": "bag: A mixes several answers to Qatifi"
+  },
+  {
+   "keep": 52181,
+   "remove": 111786,
+   "keep_title": "قوس و قزح",
+   "remove_title": "معرفة القوس والقزح (رسالة فی)",
+   "judged": "not decided",
+   "why": "bag: A has different rainbow texts; one matches B"
+  },
+  {
+   "keep": 52366,
+   "remove": 98521,
+   "keep_title": "كاشف الحق",
+   "remove_title": "تاریخ الأئمة",
+   "judged": "perhaps one",
+   "why": "attrib: identical distinctive opening under another author name"
+  },
+  {
+   "keep": 53349,
+   "remove": 109583,
+   "keep_title": "كشف الاسرار للطالبین",
+   "remove_title": "کشف الأسرار",
+   "judged": "not decided",
+   "why": "generic title, doubtful author identity, B lacks text"
+  },
+  {
+   "keep": 56049,
+   "remove": 110144,
+   "keep_title": "لوامع الافكار المضية في شرح مخمس الماء الورقی و الارض النجمية",
+   "remove_title": "ما ورد فی الثلج والجمد والبرد (رسالة فی)",
+   "judged": "two works",
+   "why": "borrowed khutba; alchemy commentary versus autograph treatise on snow"
+  },
+  {
+   "keep": 57032,
+   "remove": 103794,
+   "keep_title": "المجسطى (مختصر)",
+   "remove_title": "الرسالة الأولی",
+   "judged": "not decided",
+   "why": "bag: B matches only the appended treatise within A"
+  },
+  {
+   "keep": 60254,
+   "remove": 97209,
+   "keep_title": "مصباح العلوم فی معرفة الحی القيوم",
+   "remove_title": "أصول الدین",
+   "judged": "not decided",
+   "why": "bag: one copy matches Rassas's thirty questions, others differ"
+  },
+  {
+   "keep": 60698,
+   "remove": 98849,
+   "keep_title": "معادن الحکمة و مظاهر النعمة",
+   "remove_title": "تحفة البدایع فی علم الأسماء والأوفاق والرصد والسوابع والطب وعلم الصنایع",
+   "judged": "not decided",
+   "why": "Opening agrees but titles and authors differ"
+  },
+  {
+   "keep": 61117,
+   "remove": 105185,
+   "keep_title": "معراج الادراک فی شرح تشریح الافلاک",
+   "remove_title": "شرح تشریح الأفلاک",
+   "judged": "perhaps one",
+   "why": "Same opening; attrib: Muhammad Baqir Albani misread as Majlisi"
+  },
+  {
+   "keep": 62779,
+   "remove": 112036,
+   "keep_title": "المقامات",
+   "remove_title": "مقامات الزهریة",
+   "judged": "two works",
+   "why": "single flower maqama versus Suyuti's whole maqamat collection"
+  },
+  {
+   "keep": 63125,
+   "remove": 110051,
+   "keep_title": "مقدمة فی علم الميقات",
+   "remove_title": "لقط الجواهر فی معرفة الدوائر",
+   "judged": "not decided",
+   "why": "bag"
+  },
+  {
+   "keep": 63131,
+   "remove": 112145,
+   "keep_title": "المقدمة في معرفة انواع علم الحديث",
+   "remove_title": "مقدمة فی معرفة أنواع الحدیث",
+   "judged": "two works",
+   "why": "Different authors, generic title, no B text"
+  },
+  {
+   "keep": 63625,
+   "remove": 99406,
+   "keep_title": "ملجأ القضاة عند تعارض البینات",
+   "remove_title": "ترجیح البینات",
+   "judged": "two works",
+   "why": "Different authors and openings; Hamzawi's later work"
+  },
+  {
+   "keep": 63669,
+   "remove": 98849,
+   "keep_title": "ملحمة",
+   "remove_title": "تحفة البدایع فی علم الأسماء والأوفاق والرصد والسوابع والطب وعلم الصنایع",
+   "judged": "not decided",
+   "why": "Shared Ibn Talha incipit; three-page extract versus compilation"
+  },
+  {
+   "keep": 63748,
+   "remove": 112541,
+   "keep_title": "الملل و النحل (منتخب)",
+   "remove_title": "المنتخب من الملل والنحل",
+   "judged": "not decided",
+   "why": "Selections of Milal; compiler unknown on one, no text"
+  },
+  {
+   "keep": 63800,
+   "remove": 112304,
+   "keep_title": "مناجات",
+   "remove_title": "مناجات نامه",
+   "judged": "not decided",
+   "why": "First is mixed qasida and hadiths; no agreeing text"
+  },
+  {
+   "keep": 63876,
+   "remove": 99149,
+   "keep_title": "مناجات منظوم 1",
+   "remove_title": "تخمیس القصیدة العینیة",
+   "judged": "perhaps one",
+   "why": "Same takhmis opening; first anonymous, includes base poem copy"
+  },
+  {
+   "keep": 65517,
+   "remove": 112728,
+   "keep_title": "منهاج المتعلم",
+   "remove_title": "منهاج المتعلم",
+   "judged": "perhaps one",
+   "why": "Identical opening and ending; attrib: Ghazali versus Harawi"
+  },
+  {
+   "keep": 65631,
+   "remove": 113719,
+   "keep_title": "منية الراغب فی شرح بغية الطالب",
+   "remove_title": "نیة الراغب فی شرح نیة الطالب",
+   "judged": "not decided",
+   "why": "garbled title suggests Munya, but author differs, no text"
+  },
+  {
+   "keep": 65948,
+   "remove": 113220,
+   "keep_title": "الموسيقى",
+   "remove_title": "النسب الموسیقیة",
+   "judged": "perhaps one",
+   "why": "attrib: identical specific opening under another author name"
+  },
+  {
+   "keep": 66429,
+   "remove": 111541,
+   "keep_title": "الناسخ و المنسوخ",
+   "remove_title": "المصفی باکف أهل الرسوخ فی علم الناسخ والمنسوخ",
+   "judged": "perhaps one",
+   "why": "attrib: identical opening; Ahmad Sharif versus Ibn al-Jawzi"
+  },
+  {
+   "keep": 66436,
+   "remove": 112988,
+   "keep_title": "الناسخ و المنسوخ فی الحدیث",
+   "remove_title": "الناسخ والمنسوخ من الحدیث",
+   "judged": "perhaps one",
+   "why": "attrib: Ibn al-Jawzi opening under Qari's name"
+  },
+  {
+   "keep": 67166,
+   "remove": 113085,
+   "keep_title": "نجاة العباد فی یوم المعاد (ترجمه)",
+   "remove_title": "نجاة العباد فی یوم المعاد (ترجمه)",
+   "judged": "not decided",
+   "why": "bag: A holds various translations of Najat al-ibad"
+  },
+  {
+   "keep": 67219,
+   "remove": 113094,
+   "keep_title": "نجاسة عرق الجنب من الحرام",
+   "remove_title": "نجاسة عرق الجنب بالحرام (رسالة فی)",
+   "judged": "two works",
+   "why": "Two autographs by writers of different centuries"
+  },
+  {
+   "keep": 67338,
+   "remove": 113117,
+   "keep_title": "النحو (منظوم)",
+   "remove_title": "النحو",
+   "judged": "two works",
+   "why": "Composition dates 1095 versus 958, different Amili authors"
+  },
+  {
+   "keep": 67372,
+   "remove": 107186,
+   "keep_title": "نحو منظوم",
+   "remove_title": "العروة الوثقی",
+   "judged": "not decided",
+   "why": "bag: one poem matches Yazdi's, others differ"
+  },
+  {
+   "keep": 67531,
+   "remove": 110280,
+   "keep_title": "نزهة الارواح",
+   "remove_title": "مثنوی",
+   "judged": "not decided",
+   "why": "Generic Mathnawi title; B opens with stock Arabic"
+  },
+  {
+   "keep": 68201,
+   "remove": 96895,
+   "keep_title": "نظم الرسالة الوضعیة",
+   "remove_title": "الاستعارات (منظومة فی)",
+   "judged": "two works",
+   "why": "B is the metaphors poem; A mainly the wad' poem"
+  },
+  {
+   "keep": 69391,
+   "remove": 113856,
+   "keep_title": "الوافية فى شرح الشافية",
+   "remove_title": "الوافیة فی شرح الشافیة",
+   "judged": "perhaps one",
+   "why": "Same incipit and 810 date; one author's name variants"
+  },
+  {
+   "keep": 69606,
+   "remove": 113886,
+   "keep_title": "الوجوه و النظائر في القرآن الكريم",
+   "remove_title": "الوجوه والنظائر فی القرآن",
+   "judged": "perhaps one",
+   "why": "attrib: same opening; Matruh is transmitter of Harun's book"
+  },
+  {
+   "keep": 69703,
+   "remove": 104042,
+   "keep_title": "الوجيزة في فرض الصلاة",
+   "remove_title": "رسالة وجیزة فی فرض الصلاة",
+   "judged": "not decided",
+   "why": "Common prayer title, B anonymous, no text"
+  },
+  {
+   "keep": 69704,
+   "remove": 104042,
+   "keep_title": "الوجيزة فی فرض الصلاة",
+   "remove_title": "رسالة وجیزة فی فرض الصلاة",
+   "judged": "not decided",
+   "why": "Both anonymous; same title, no text on second"
+  },
+  {
+   "keep": 69877,
+   "remove": 113945,
+   "keep_title": "وسيلة الانام الى احکام الصيام",
+   "remove_title": "وسیلة الانام إلی أحکام الصیام",
+   "judged": "not decided",
+   "why": "One anonymous; same title, language differs, no matching text"
+  },
+  {
+   "keep": 70020,
+   "remove": 96380,
+   "keep_title": "وصايا الملوک و ابناء الملوک من اولاد قحطان بن هود",
+   "remove_title": "أخبار ملوک العرب الأولین من بنی جرهم وهود",
+   "judged": "two works",
+   "why": "Main openings differ; only one stray Qadiriyya copy matches"
+  },
+  {
+   "keep": 70270,
+   "remove": 114019,
+   "keep_title": "الوضع",
+   "remove_title": "الوضع (رسالة فی)",
+   "judged": "not decided",
+   "why": "bag: anonymous Wad'; only stock definition agrees"
+  },
+  {
+   "keep": 70360,
+   "remove": 111767,
+   "keep_title": "الوفق مخمس خالی الوسط",
+   "remove_title": "معرفة طریق وفق المخمس الخالی الوسط",
+   "judged": "not decided",
+   "why": "Both anonymous, topic title only, no agreeing text"
+  },
+  {
+   "keep": 70466,
+   "remove": 114099,
+   "keep_title": "الوقف",
+   "remove_title": "الوقف (رسالة فی)",
+   "judged": "not decided",
+   "why": "bag: anonymous waqf headings with different texts"
+  },
+  {
+   "keep": 72729,
+   "remove": 107891,
+   "keep_title": "حاشیة فتح الجلیل علی شرح ابن عقیل",
+   "remove_title": "فتح الجلیل علی شرح شواهد لابن عقیل",
+   "judged": "perhaps one",
+   "why": "Same author and title; 832 folios fit full hashiya"
+  },
+  {
+   "keep": 72908,
+   "remove": 113627,
+   "keep_title": "غنیة الطالبین ومنیة الراغبین",
+   "remove_title": "نهایة المبتدی وتذکرة المنتهی",
+   "judged": "perhaps one",
+   "why": "attrib: same distinctive preface sentence, different title and author"
+  },
+  {
+   "keep": 72963,
+   "remove": 97696,
+   "keep_title": "الامثلة المختلفة",
+   "remove_title": "الأمثلة الصرفیة",
+   "judged": "not decided",
+   "why": "bag: conjugation tables in Arabic, Persian, Turkish"
+  },
+  {
+   "keep": 72963,
+   "remove": 97698,
+   "keep_title": "الامثلة المختلفة",
+   "remove_title": "أمثلة الفرس",
+   "judged": "two works",
+   "why": "Persian prose morphology treatise, not the Amthila tables"
+  },
+  {
+   "keep": 73280,
+   "remove": 111788,
+   "keep_title": "کتاب فی معرفة الکرة والعمل بها",
+   "remove_title": "معرفة الکرة والعمل بها (رسالة فی)",
+   "judged": "not decided",
+   "why": "B anonymous, title only; no comparable opening"
+  },
+  {
+   "keep": 73389,
+   "remove": 97387,
+   "keep_title": "شرح العوامل المائة",
+   "remove_title": "إعراب العوامل",
+   "judged": "not decided",
+   "why": "bag: A holds several Awamil texts; one matches B"
+  },
+  {
+   "keep": 73389,
+   "remove": 97388,
+   "keep_title": "شرح العوامل المائة",
+   "remove_title": "إعراب العوامل",
+   "judged": "not decided",
+   "why": "bag: A holds several Awamil texts; one matches B"
+  },
+  {
+   "keep": 73557,
+   "remove": 113395,
+   "keep_title": "[قصیده‌ای در ۱۸ بند منسوب به شافعی]",
+   "remove_title": "نظم الوتریات فی مدح صاحب الآیات والمعجزات",
+   "judged": "perhaps one",
+   "why": "attrib: identical opening verse, Shafii versus Witriyyat"
+  },
+  {
+   "keep": 75316,
+   "remove": 112834,
+   "keep_title": "کتاب مواعظ شریفة والفاظ مختصرة لطیفة لیوحنا فم الذهب",
+   "remove_title": "مواعظ شریفة وألفاظ مختصرة لطیفة لابنیا العظیم فی القدیسین یوحنا فم الذهب",
+   "judged": "not decided",
+   "why": "bag: mixed sermon collections"
+  },
+  {
+   "keep": 77117,
+   "remove": 107871,
+   "keep_title": "قنیة الفتاوی",
+   "remove_title": "فتاوی القنیة",
+   "judged": "not decided",
+   "why": "Likely Zahidi's Qunya, but anonymous and no text"
+  },
+  {
+   "keep": 77331,
+   "remove": 113192,
+   "keep_title": "مختصر نزهة المشتاق فی ذکر اختراق الافاق",
+   "remove_title": "نزهة المشتاق فی اختراق الآفاق (مختصر)",
+   "judged": "not decided",
+   "why": "Abridgement of Nuzha; first anonymous without text"
+  },
+  {
+   "keep": 77408,
+   "remove": 103446,
+   "keep_title": "ذیل ثمرات الاوراق",
+   "remove_title": "الذیل علی الثمرات",
+   "judged": "perhaps one",
+   "why": "attrib: openings agree, Ibn al-Sabiq versus Maydani"
+  },
+  {
+   "keep": 78331,
+   "remove": 95553,
+   "keep_title": "رسالة فی آداب الحجّ و العمره",
+   "remove_title": "آداب الحج والعمرة",
+   "judged": "not decided",
+   "why": "Common hajj manual title, A anonymous, no text"
+  },
+  {
+   "keep": 79709,
+   "remove": 112209,
+   "keep_title": "مکتوبات",
+   "remove_title": "مکتوبات (ترجمه)",
+   "judged": "two works",
+   "why": "different authors; B is Turkish translation"
+  },
+  {
+   "keep": 80387,
+   "remove": 110224,
+   "keep_title": "اللمعة فی أجوبة الأسئلة السبعة",
+   "remove_title": "مبحث المیعاد",
+   "judged": "perhaps one",
+   "why": "Mabhath shares Lum'a opening, may extend beyond it"
+  },
+  {
+   "keep": 80390,
+   "remove": 95689,
+   "keep_title": "إتحاف الفرقة بلبس الخرقة",
+   "remove_title": "إتحاف الفرقة برفو الخرقة",
+   "judged": "not decided",
+   "why": "A's Azhar text is khirqa sanad, other copy textless"
+  },
+  {
+   "keep": 80407,
+   "remove": 100325,
+   "keep_title": "فی أصول الفقه",
+   "remove_title": "التلخیص فی أصول الفقه",
+   "judged": "two works",
+   "why": "seven folios cannot be the large Talkhis"
+  },
+  {
+   "keep": 80763,
+   "remove": 100700,
+   "keep_title": "جدول فضل الدائر",
+   "remove_title": "جدول الدائر وفضل الدائر",
+   "judged": "not decided",
+   "why": "anonymous astronomical table, title only"
+  },
+  {
+   "keep": 82953,
+   "remove": 109365,
+   "keep_title": "کتاب طلوع الشعری الیمانیة",
+   "remove_title": "القول علی طلوع الشعری الیمانیة",
+   "judged": "not decided",
+   "why": "Same star subject, different titles, no texts"
+  },
+  {
+   "keep": 83746,
+   "remove": 103261,
+   "keep_title": "دیوان علی اصفهانی",
+   "remove_title": "دیوان الفنائی",
+   "judged": "two works",
+   "why": "Bodleian Digby copy unlikely by poet who died 1350"
+  },
+  {
+   "keep": 84244,
+   "remove": 98319,
+   "keep_title": "بهجة الالباب فی علم الاسطرلاب",
+   "remove_title": "بهجة الألباب فی علم الأسطرلاب",
+   "judged": "perhaps one",
+   "why": "attrib: identical opening, Suwaylim Zada versus Ibn al-Majdi"
+  },
+  {
+   "keep": 84410,
+   "remove": 104072,
+   "keep_title": "رشیدیه در علم مناظره",
+   "remove_title": "رشیدیة فی علم المناظرة",
+   "judged": "not decided",
+   "why": "one side anonymous; title only"
+  },
+  {
+   "keep": 84466,
+   "remove": 112414,
+   "keep_title": "مناقب اهل البیت",
+   "remove_title": "مناقب أهل البیت",
+   "judged": "not decided",
+   "why": "Anonymous generic manaqib; no agreeing text"
+  },
+  {
+   "keep": 84779,
+   "remove": 100737,
+   "keep_title": "جعفریه در فقه",
+   "remove_title": "الجعفریة فی فقه الإمامیة",
+   "judged": "perhaps one",
+   "why": "Ja'fariyya by Ali b. Abd al-Ali; Karaki/Maysi confusion"
+  },
+  {
+   "keep": 84877,
+   "remove": 103642,
+   "keep_title": "الرسائل",
+   "remove_title": "رسائل",
+   "judged": "not decided",
+   "why": "Generic collected treatises, contents not comparable"
+  },
+  {
+   "keep": 84893,
+   "remove": 108297,
+   "keep_title": "[رساله در فقه]",
+   "remove_title": "الفقه (رسالة فی)",
+   "judged": "not decided",
+   "why": "generic fiqh treatise, no agreeing text"
+  },
+  {
+   "keep": 85392,
+   "remove": 104745,
+   "keep_title": "السیاسه الشرعیه",
+   "remove_title": "السیاسة الشرعیة",
+   "judged": "perhaps one",
+   "why": "Same Dede Efendi, identical opening"
+  },
+  {
+   "keep": 86092,
+   "remove": 98275,
+   "keep_title": "المدخل فی علم المعانی والبیان والبدیع",
+   "remove_title": "البلاغة",
+   "judged": "not decided",
+   "why": "bag: anonymous balagha heading holds many texts"
+  },
+  {
+   "keep": 86262,
+   "remove": 107860,
+   "keep_title": "عمدة المفتی والمستفتی",
+   "remove_title": "الفتاوی الصغری",
+   "judged": "not decided",
+   "why": "Openings agree but two distinct Sadr Shahid titles"
+  },
+  {
+   "keep": 86577,
+   "remove": 110803,
+   "keep_title": "الارشاد",
+   "remove_title": "مختصر الحکمة النبویة",
+   "judged": "not decided",
+   "why": "bag: A copies differ; some match Hakim Ishaq text"
+  },
+  {
+   "keep": 87704,
+   "remove": 98613,
+   "keep_title": "تاریخ مصر",
+   "remove_title": "تاریخ مصر (ترجمة)",
+   "judged": "perhaps one",
+   "why": "Same author's Turkish history of Egypt; no B text"
+  },
+  {
+   "keep": 87724,
+   "remove": 102780,
+   "keep_title": "[کتاب دعا]",
+   "remove_title": "الدعاء (رسالة فی)",
+   "judged": "not decided",
+   "why": "Shared opening is only a Qur'an verse; A anonymous"
+  },
+  {
+   "keep": 88005,
+   "remove": 109401,
+   "keep_title": "کآشف المشکلات شرح فصوص",
+   "remove_title": "کاشف الأسرار فی شرح فصوص الحکم",
+   "judged": "perhaps one",
+   "why": "Same author, one Fusus commentary, openings agree, title near"
+  },
+  {
+   "keep": 88449,
+   "remove": 107551,
+   "keep_title": "عمدة الناظر علی الاشباه والنظایر",
+   "remove_title": "عمدة ذوی الالباب والبصائر لحل مبهمات الأشباه والنظائر",
+   "judged": "two works",
+   "why": "Different authors and titles; openings shared but endings differ"
+  },
+  {
+   "keep": 88599,
+   "remove": 104745,
+   "keep_title": "رسالة فی السیاسة الشرعیة",
+   "remove_title": "السیاسة الشرعیة",
+   "judged": "perhaps one",
+   "why": "exact opening as Princeton copy; both names are Dede"
+  },
+  {
+   "keep": 88619,
+   "remove": 112171,
+   "keep_title": "رسالة فی المیقات",
+   "remove_title": "المقنطرات",
+   "judged": "perhaps one",
+   "why": "Kalanbawi, matching distinctive opening on quadrant treatise"
+  },
+  {
+   "keep": 88628,
+   "remove": 96817,
+   "keep_title": "اسیلة واجوبة",
+   "remove_title": "أسئلة",
+   "judged": "not decided",
+   "why": "Generic questions and answers, no B text"
+  },
+  {
+   "keep": 88665,
+   "remove": 113372,
+   "keep_title": "نظم قلاید العقیان فی مورثات الفقر والنسیان",
+   "remove_title": "نظم قلائد العقیان فیما یورث الفقر والنسیان",
+   "judged": "perhaps one",
+   "why": "Same distinctive nazm title and author name; death dates differ"
+  },
+  {
+   "keep": 88960,
+   "remove": 109946,
+   "keep_title": "رساله لام عهدیه",
+   "remove_title": "اللام العهدیة (رسالة فی)",
+   "judged": "not decided",
+   "why": "Both anonymous, topic title, no comparable text"
+  },
+  {
+   "keep": 89021,
+   "remove": 107295,
+   "keep_title": "عین البدیع فی مدح الشفیع",
+   "remove_title": "العقد البدیع فی مدح الشفیع",
+   "judged": "not decided",
+   "why": "Titles differ (Ayn versus Iqd); first lacks text"
+  },
+  {
+   "keep": 89086,
+   "remove": 113742,
+   "keep_title": "حواشی شرح الهدایه",
+   "remove_title": "الهدایة",
+   "judged": "not decided",
+   "why": "Vague title al-Hidaya; no text to compare"
+  },
+  {
+   "keep": 89333,
+   "remove": 97838,
+   "keep_title": "الأنوار القدسیة فی معرفة قواعد الصوفیة",
+   "remove_title": "الأنوار القدسیة فی معرفة آداب العبودیة",
+   "judged": "perhaps one",
+   "why": "Sharani, matching 931 preface; A has mixed copies"
+  },
+  {
+   "keep": 90176,
+   "remove": 106597,
+   "keep_title": "جزء لطیف فی صلاة الضحی",
+   "remove_title": "صلاة الضحی",
+   "judged": "perhaps one",
+   "why": "Suyuti's duha tract; B opening is stock"
+  },
+  {
+   "keep": 90206,
+   "remove": 105866,
+   "keep_title": "شرح علی متن الورقات لامام الحرمین وشرحها للشیخ جلال الدین المحلی فی علم الاصول",
+   "remove_title": "الشرح الکبیر علی شرح الورقات",
+   "judged": "two works",
+   "why": "short commentary versus large commentary on Waraqat"
+  },
+  {
+   "keep": 90224,
+   "remove": 111281,
+   "keep_title": "فتاوی",
+   "remove_title": "مسائل وفتاوی للامام النووی",
+   "judged": "not decided",
+   "why": "bag: A mixes famous and other Nawawi fatwas"
+  },
+  {
+   "keep": 90291,
+   "remove": 98837,
+   "keep_title": "تحفة الاکیاس فی حسن الظن بالناس",
+   "remove_title": "تحفة الأکباس فی حسن الظن بالناس",
+   "judged": "perhaps one",
+   "why": "attrib: identical opening, Ali al-Misri versus Isa al-Maghribi"
+  },
+  {
+   "keep": 90345,
+   "remove": 111772,
+   "keep_title": "الرسالة فی العمل بالربع الشمالی المقطوع",
+   "remove_title": "معرفة العمل بالربع المقطوع الشمالی (رسالة فی)",
+   "judged": "not decided",
+   "why": "Generic quadrant title, B anonymous, no text"
+  },
+  {
+   "keep": 90979,
+   "remove": 108252,
+   "keep_title": "رسالة فی أفضلیة نبینا محمد صلی الله علیه وسلم",
+   "remove_title": "فضیلة الرسول الأعظم محمد صلی الله علیه وسلم ابن کمال باشا (رسالة فی)",
+   "judged": "perhaps one",
+   "why": "same author, same subject treatise; B lacks text"
+  },
+  {
+   "keep": 91037,
+   "remove": 105290,
+   "keep_title": "جلیل القدر فی شرح حزب البحر",
+   "remove_title": "شرح حزب البحر",
+   "judged": "perhaps one",
+   "why": "Commentary on Hizb al-bahr by Muhammad Izmiri; no matching text"
+  },
+  {
+   "keep": 91094,
+   "remove": 101166,
+   "keep_title": "حاشیة علی حاشیة الأمیر أبی الفتح فی الآداب",
+   "remove_title": "حاشیة حاشیة میر أبی الفتح علی الرسالة العضدیة فی الآداب",
+   "judged": "perhaps one",
+   "why": "Same Kurdish author, same gloss on Abu al-Fath"
+  },
+  {
+   "keep": 91209,
+   "remove": 108010,
+   "keep_title": "رسالة فی الفرائض",
+   "remove_title": "الفرائض",
+   "judged": "not decided",
+   "why": "Generic faraid, related author names, stock opening"
+  },
+  {
+   "keep": 91651,
+   "remove": 99054,
+   "keep_title": "تخمیس لامیة ابن الوردی",
+   "remove_title": "تخامیس لقصیدة ابن الوردی",
+   "judged": "not decided",
+   "why": "bag: several takhmis; one copy matches second opening"
+  },
+  {
+   "keep": 91651,
+   "remove": 107184,
+   "keep_title": "تخمیس لامیة ابن الوردی",
+   "remove_title": "العرف الندی فی تخمیس لامیة ابن الوردی",
+   "judged": "not decided",
+   "why": "bag: anonymous takhmis includes Mallah's and another"
+  },
+  {
+   "keep": 91870,
+   "remove": 99646,
+   "keep_title": "نظم عدد الکبائر",
+   "remove_title": "تعداد الکبائر (منظومة فی)",
+   "judged": "perhaps one",
+   "why": "attrib: same first verse; authors possibly one Ala al-Din"
+  },
+  {
+   "keep": 92043,
+   "remove": 113273,
+   "keep_title": "[تخمیس «نصیحة الاخوان» ابن وردی]",
+   "remove_title": "نصیحة الإخوان فی تخمیس لامیة ابن الوردی",
+   "judged": "not decided",
+   "why": "Anonymous takhmis; several exist, no text"
+  },
+  {
+   "keep": 92134,
+   "remove": 113273,
+   "keep_title": "[تخمیس «نصیحة الاخوان» ابن وردی]",
+   "remove_title": "نصیحة الإخوان فی تخمیس لامیة ابن الوردی",
+   "judged": "not decided",
+   "why": "Anonymous takhmis; no opening for Mallah's"
+  },
+  {
+   "keep": 92210,
+   "remove": 113647,
+   "keep_title": "فتح مفرج الکرب علی عروض المنفرجة",
+   "remove_title": "نهج المنفرجة",
+   "judged": "not decided",
+   "why": "bag: B holds several poems; one opening matches A"
+  },
+  {
+   "keep": 93521,
+   "remove": 102780,
+   "keep_title": "أحزاب أبی الحسن الشاذلی",
+   "remove_title": "الدعاء (رسالة فی)",
+   "judged": "not decided",
+   "why": "bag: B holds two different prayers; one matches"
+  },
+  {
+   "keep": 93660,
+   "remove": 112643,
+   "keep_title": "عقیدة الأوجلی",
+   "remove_title": "المنظومة الاوجلیة فی علم الکلام",
+   "judged": "perhaps one",
+   "why": "attrib: same Awjali creed poem opening, author names differ"
+  },
+  {
+   "keep": 93920,
+   "remove": 111587,
+   "keep_title": "تقیید مختصر علی المقنع فی إختصار نظم أبی مقرع",
+   "remove_title": "المطلع علی مسائل المقنع",
+   "judged": "perhaps one",
+   "why": "Azhar copy of B has A's exact opening, same author"
+  },
+  {
+   "keep": 94343,
+   "remove": 97028,
+   "keep_title": "أسماء الرسوم المرسومة علی الآلة المسماة بالأسطرلاب الشمالی",
+   "remove_title": "أسماء الرسوم المرسومة علی آلة الأسطرلاب الشمالی (رسالة فی)",
+   "judged": "not decided",
+   "why": "B anonymous, title only, no text"
+  },
+  {
+   "keep": 94900,
+   "remove": 112882,
+   "keep_title": "المواهب السنیة فی شرح الاشنهیة",
+   "remove_title": "المواهب السنیة فی شرح الأشنهیة",
+   "judged": "perhaps one",
+   "why": "attrib: same distinctive commentary; father versus son Ibn Qadi Shuhba"
+  },
+  {
+   "keep": 95546,
+   "remove": 104915,
+   "keep_title": "آداب البحث والمناظرة",
+   "remove_title": "شرح آداب البحث السمرقندیة",
+   "judged": "not decided",
+   "why": "bag: anonymous generic headings, mixed openings"
+  },
+  {
+   "keep": 95558,
+   "remove": 123838,
+   "keep_title": "آداب الذکر فی التصوف",
+   "remove_title": "رسالة قطرب فی آداب الذکر",
+   "judged": "perhaps one",
+   "why": "same opening on dhikr manners; Qutrub attribution implausible"
+  },
+  {
+   "keep": 95632,
+   "remove": 111995,
+   "keep_title": "الأبحاث المخلصة فی حکم کی الحمصة",
+   "remove_title": "المقاصد المخصصة فی بیان کی الحمصة",
+   "judged": "two works",
+   "why": "distinct titles and openings; one misfiled copy in B"
+  },
+  {
+   "keep": 95703,
+   "remove": 103286,
+   "keep_title": "إثبات الدلیل فی صفات الخلیل",
+   "remove_title": "دیوان الماردینی",
+   "judged": "perhaps one",
+   "why": "Identical specific opening; attrib: two different Mardini authors"
+  },
+  {
+   "keep": 95749,
+   "remove": 95902,
+   "keep_title": "الإجازات",
+   "remove_title": "إجازة للسید نعمان آلالوسی",
+   "judged": "perhaps one",
+   "why": "Same giver, Nu'man Alusi ijaza, identical opening, both 1281"
+  },
+  {
+   "keep": 95837,
+   "remove": 95838,
+   "keep_title": "إجازة لتلمیذه حسین التستری",
+   "remove_title": "إجازة لتلمیذه محمد حسین التستری",
+   "judged": "not decided",
+   "why": "same shelfmark, recipient names and dates unclear"
+  },
+  {
+   "keep": 95837,
+   "remove": 95990,
+   "keep_title": "إجازة لتلمیذه حسین التستری",
+   "remove_title": "إجازة لمحمد حسین بن حیدر علی التستری",
+   "judged": "not decided",
+   "why": "Recipient names differ slightly; separate shelfmarks, no text"
+  },
+  {
+   "keep": 95890,
+   "remove": 100567,
+   "keep_title": "إجازة للسید عبد المنان الترکمانی",
+   "remove_title": "ثبت الشیخ یحیی المروزی",
+   "judged": "not decided",
+   "why": "Shared preamble, but ijaza to one person versus thabat"
+  },
+  {
+   "keep": 95890,
+   "remove": 107441,
+   "keep_title": "إجازة للسید عبد المنان الترکمانی",
+   "remove_title": "علم الحدیث (رسالة فی)",
+   "judged": "not decided",
+   "why": "bag: one copy shares ijaza opening, others differ"
+  },
+  {
+   "keep": 95907,
+   "remove": 95908,
+   "keep_title": "إجازة للسید نعمان الآلوسی",
+   "remove_title": "إجازة للسید نعمان الآلوسی",
+   "judged": "two works",
+   "why": "ijazas from two different givers"
+  },
+  {
+   "keep": 95966,
+   "remove": 95967,
+   "keep_title": "إجازة لعبد الله بن الحسین التستری",
+   "remove_title": "إجازة لعبد الله بن الحسین التستری",
+   "judged": "two works",
+   "why": "Different ijaza givers (son and father), separate pages"
+  },
+  {
+   "keep": 96116,
+   "remove": 108664,
+   "keep_title": "أجوبة وفوائد مختلفة",
+   "remove_title": "فوائد ومسائل وإجازات مختلفة",
+   "judged": "not decided",
+   "why": "Generic miscellany titles, no agreeing text"
+  },
+  {
+   "keep": 96138,
+   "remove": 99881,
+   "keep_title": "أحادیث الأتراک",
+   "remove_title": "التفسیر (فوائد فی)",
+   "judged": "not decided",
+   "why": "same Ibn Kathir opening; B may be mixed excerpts"
+  },
+  {
+   "keep": 96486,
+   "remove": 112310,
+   "keep_title": "الأدعیة",
+   "remove_title": "من أدعیة الإمام السجاد",
+   "judged": "not decided",
+   "why": "generic prayer collections, no text"
+  },
+  {
+   "keep": 96508,
+   "remove": 96509,
+   "keep_title": "الأدعیة",
+   "remove_title": "الأدعیة",
+   "judged": "not decided",
+   "why": "bag: generic prayer collections"
+  },
+  {
+   "keep": 96577,
+   "remove": 121741,
+   "keep_title": "أدل الخیرات والأقرب الحسنات فی الصلاة علی محمد سید السادات",
+   "remove_title": "أدل الخیرات فی الصلاة علی سید السادات",
+   "judged": "not decided",
+   "why": "distinctive title, different Shaykhani authors, openings do not agree"
+  },
+  {
+   "keep": 97000,
+   "remove": 122550,
+   "keep_title": "أسماء الله الحسنی (منظومة فی)",
+   "remove_title": "أسماء الله الحسنی",
+   "judged": "not decided",
+   "why": "No opening for the anonymous poem"
+  },
+  {
+   "keep": 97004,
+   "remove": 102369,
+   "keep_title": "أسماء أهل بدر",
+   "remove_title": "خصائص أهل البدر",
+   "judged": "not decided",
+   "why": "Different titles on Badr people, no comparable text"
+  },
+  {
+   "keep": 97038,
+   "remove": 127978,
+   "keep_title": "أسماء الصحابة البدریین",
+   "remove_title": "اسماء الصحابة البدریین",
+   "judged": "not decided",
+   "why": "anonymous, A without text, A entry inconsistent"
+  },
+  {
+   "keep": 97040,
+   "remove": 127978,
+   "keep_title": "أسماء الصحابة من البدریین",
+   "remove_title": "اسماء الصحابة البدریین",
+   "judged": "not decided",
+   "why": "Both anonymous, title only; B's entry inconsistent"
+  },
+  {
+   "keep": 97041,
+   "remove": 97045,
+   "keep_title": "أسماء الطریقة المنسوبة",
+   "remove_title": "الأسماء للطریقة القادریة",
+   "judged": "not decided",
+   "why": "same author, similar names title, no text"
+  },
+  {
+   "keep": 97094,
+   "remove": 109290,
+   "keep_title": "الاشتقاق والأبدال (منظوم)",
+   "remove_title": "قواعد صفة «فعلان» (منظومة فی)",
+   "judged": "perhaps one",
+   "why": "same author, identical opening verse, endings differ"
+  },
+  {
+   "keep": 97123,
+   "remove": 111308,
+   "keep_title": "إشکالات مسائل الفقه",
+   "remove_title": "مسألتان فی القصر والاتمام",
+   "judged": "perhaps one",
+   "why": "Identical question opening; Shirazi likely is Mahallati"
+  },
+  {
+   "keep": 97147,
+   "remove": 100715,
+   "keep_title": "أصحاب الحافظ السلفی أبی طاهر",
+   "remove_title": "الجزء الثانی من انتخاب الحافظ أبی طاهر السلفی",
+   "judged": "perhaps one",
+   "why": "Identical isnad opening; B is photograph of Awqaf 2841"
+  },
+  {
+   "keep": 97202,
+   "remove": 97294,
+   "keep_title": "أصول الدین",
+   "remove_title": "أصول وفروع دین",
+   "judged": "not decided",
+   "why": "Usul versus usul and furu'; no comparable text"
+  },
+  {
+   "keep": 97238,
+   "remove": 97239,
+   "keep_title": "أصول الفقه (رسالة فی)",
+   "remove_title": "أصول الفقه (کتاب فی)",
+   "judged": "not decided",
+   "why": "same author, generic usul title, no text"
+  },
+  {
+   "keep": 97348,
+   "remove": 117490,
+   "keep_title": "اعتقاد أهل السنة والجماعة",
+   "remove_title": "رسالة فی بیان اعتقاد أهل السنة والجماعة",
+   "judged": "not decided",
+   "why": "Generic creed title, both anonymous, no agreement"
+  },
+  {
+   "keep": 97349,
+   "remove": 108076,
+   "keep_title": "اعتقاد الفرقة الناجیة",
+   "remove_title": "الفرقة الناجیة المنصورة (القاعدة فی)",
+   "judged": "not decided",
+   "why": "Al-firqa al-najiya may be Wasitiyya; B lacks text"
+  },
+  {
+   "keep": 97390,
+   "remove": 128276,
+   "keep_title": "إعراب العوامل المائة",
+   "remove_title": "اعراب العوامل المائة",
+   "judged": "not decided",
+   "why": "anonymous common title, one side without text"
+  },
+  {
+   "keep": 97402,
+   "remove": 117401,
+   "keep_title": "إعراب لا اله الا الله",
+   "remove_title": "خاتمة السعادة والالتجاء إلی الله فی تحقیق معنی لا إله إلا الله",
+   "judged": "perhaps one",
+   "why": "attrib: identical text under Ujhuri and Jawhari"
+  },
+  {
+   "keep": 97604,
+   "remove": 128146,
+   "keep_title": "ألف کلمة من کلام الإمام علی بن ابی طالب",
+   "remove_title": "الف کلمة",
+   "judged": "perhaps one",
+   "why": "Same thousand sayings of Ali; no text to confirm"
+  },
+  {
+   "keep": 97804,
+   "remove": 101409,
+   "keep_title": "أنفس نفائس الدرر",
+   "remove_title": "حاشیة شرح الهمزیة",
+   "judged": "perhaps one",
+   "why": "attrib: same khutba; Hifni versus Suhrani dated 1048"
+  },
+  {
+   "keep": 97826,
+   "remove": 99183,
+   "keep_title": "الأنوار الجلیة فی تخمیس الهمزیة",
+   "remove_title": "تخمیس لابن کمال بک",
+   "judged": "perhaps one",
+   "why": "attrib: same takhmis, signed Ahmad Khalidi, under Ibn Kamal"
+  },
+  {
+   "keep": 97871,
+   "remove": 97872,
+   "keep_title": "أنیس المسافرین",
+   "remove_title": "أنیس المسافرین",
+   "judged": "not decided",
+   "why": "Same author and title, but Arabic versus Persian autographs"
+  },
+  {
+   "keep": 97874,
+   "remove": 103121,
+   "keep_title": "أنیس من دیوان خیر جلیس",
+   "remove_title": "دیوان خیر جلیس ونعم انیس",
+   "judged": "two works",
+   "why": "A is a selection from the Diwan"
+  },
+  {
+   "keep": 98029,
+   "remove": 106526,
+   "keep_title": "الإیمان (رسالة فی)",
+   "remove_title": "صفة الإیمان (رسالة فی)",
+   "judged": "not decided",
+   "why": "bag: A holds different faith treatises; one opening matches"
+  },
+  {
+   "keep": 98036,
+   "remove": 125893,
+   "keep_title": "الإیمان من کتب الصحاح",
+   "remove_title": "أحادیث من کتاب الإیمان من الصحاح",
+   "judged": "perhaps one",
+   "why": "Kitab al-iman from Sihah, same opening hadith"
+  },
+  {
+   "keep": 98100,
+   "remove": 110200,
+   "keep_title": "بحوث السید الخوئی علی العروة الوثقی فی الصلاة",
+   "remove_title": "مباحث علی العروة الوثقی للسید الخوئی",
+   "judged": "perhaps one",
+   "why": "Same author, Khui lectures on Urwa; parts unspecified"
+  },
+  {
+   "keep": 98148,
+   "remove": 112739,
+   "keep_title": "بدیع المعانی",
+   "remove_title": "منهج البیان",
+   "judged": "perhaps one",
+   "why": "attrib: identical opening verse, titles and authors differ"
+  },
+  {
+   "keep": 98275,
+   "remove": 119911,
+   "keep_title": "البلاغة",
+   "remove_title": "المنقحات المشروحة فی المعانی",
+   "judged": "not decided",
+   "why": "bag: anonymous balagha heading holds many texts"
+  },
+  {
+   "keep": 98322,
+   "remove": 117018,
+   "keep_title": "البهجة الجدیدة والنهجة الرشیدة",
+   "remove_title": "البهجة المرصعة بدر ینابیع اختلاف الأربعة",
+   "judged": "two works",
+   "why": "Different titles and second hemistich of opening verse"
+  },
+  {
+   "keep": 98326,
+   "remove": 110651,
+   "keep_title": "بهجة الشیخ حسین بن منصور الحلاج",
+   "remove_title": "محاسن الإحسان ببیان أحکام الجان",
+   "judged": "two works",
+   "why": "Text matches one mislabelled copy; B's real work concerns jinn"
+  },
+  {
+   "keep": 98521,
+   "remove": 103555,
+   "keep_title": "تاریخ الأئمة",
+   "remove_title": "رد التصوف",
+   "judged": "not decided",
+   "why": "Same opening, but titles and author names differ"
+  },
+  {
+   "keep": 98614,
+   "remove": 122973,
+   "keep_title": "تاریخ مصر وأخبارها",
+   "remove_title": "فضائل مصر وأخبارها وخواصها",
+   "judged": "perhaps one",
+   "why": "Same Ibn Zulaq Egypt work; openings differ"
+  },
+  {
+   "keep": 98634,
+   "remove": 112713,
+   "keep_title": "تأسیس التقدیس فی کشف تلبیس داود بن جرجیس",
+   "remove_title": "منهاج التأسیس والتقدیس فی کشف شبهات داود بن جرجیس",
+   "judged": "two works",
+   "why": "different titles and clearly different openings"
+  },
+  {
+   "keep": 99036,
+   "remove": 99038,
+   "keep_title": "تخامیس",
+   "remove_title": "تخامیس",
+   "judged": "not decided",
+   "why": "Generic takhmis title, no comparable text"
+  },
+  {
+   "keep": 99162,
+   "remove": 118206,
+   "keep_title": "تخمیس قصیدة «من ذاق طعم شراب القوم یدریه»",
+   "remove_title": "حال السلوک",
+   "judged": "two works",
+   "why": "A is takhmis of B's base poem"
+  },
+  {
+   "keep": 99170,
+   "remove": 99179,
+   "keep_title": "تخمیس القصیدة الهمزیة",
+   "remove_title": "تخمیس القصیدة الهمزیة",
+   "judged": "not decided",
+   "why": "Hamziyya takhmis; author names may differ, openings unshared"
+  },
+  {
+   "keep": 99173,
+   "remove": 99179,
+   "keep_title": "تخمیس القصیدة الهمزیة",
+   "remove_title": "تخمیس القصیدة الهمزیة",
+   "judged": "perhaps one",
+   "why": "same Umari author, takhmis of Hamziyya"
+  },
+  {
+   "keep": 99175,
+   "remove": 99179,
+   "keep_title": "تخمیس القصیدة الهمزیة",
+   "remove_title": "تخمیس القصیدة الهمزیة",
+   "judged": "not decided",
+   "why": "Two Umari names, father or son; B has no text"
+  },
+  {
+   "keep": 99226,
+   "remove": 103379,
+   "keep_title": "تذکرة الألباب ونصیحة الأحباب",
+   "remove_title": "ذخیرة العقبی فی أحادیث المصطفی",
+   "judged": "perhaps one",
+   "why": "Same specific opening; titles differ, one anonymous, dates clash"
+  },
+  {
+   "keep": 99321,
+   "remove": 115733,
+   "keep_title": "ترتیب الوظائف فی شرط الواقف",
+   "remove_title": "رسالة فی واقف رتب وظائف",
+   "judged": "not decided",
+   "why": "B record missing from dossier"
+  },
+  {
+   "keep": 99508,
+   "remove": 99510,
+   "keep_title": "تشطیر فی مناظرة ابن الوردی",
+   "remove_title": "تشطیر قصیدة ابن الوردی",
+   "judged": "not decided",
+   "why": "same author, titles differ slightly, A no text"
+  },
+  {
+   "keep": 99538,
+   "remove": 116389,
+   "keep_title": "تصحیح الحاوی",
+   "remove_title": "تصحیح الحاوی",
+   "judged": "not decided",
+   "why": "Same title; authors' names and death years differ"
+  },
+  {
+   "keep": 99653,
+   "remove": 104047,
+   "keep_title": "تعریب الکبری فی المنطق",
+   "remove_title": "الرسالة الولدیة",
+   "judged": "perhaps one",
+   "why": "attrib: same shelfmark 4343/2 and identical opening"
+  },
+  {
+   "keep": 99713,
+   "remove": 101229,
+   "keep_title": "تعلیقات علی شرح الرسالة الوضعیة",
+   "remove_title": "حاشیة شرح آداب البحث العضدیة",
+   "judged": "perhaps one",
+   "why": "same author, identical opening; titles name different base works"
+  },
+  {
+   "keep": 99734,
+   "remove": 100105,
+   "keep_title": "تعلیقة الحلی علی أبحاث النائینی",
+   "remove_title": "تقریرات أبحاث النائینی",
+   "judged": "not decided",
+   "why": "Same author and scribe; taliqa versus taqrirat, volumes unclear"
+  },
+  {
+   "keep": 99754,
+   "remove": 99755,
+   "keep_title": "تعلیقة علی رسالة قاعدة لاضرر للشیخ موسی",
+   "remove_title": "تعلیقة علی رسالة قاعدة لاضرر للنائینی",
+   "judged": "not decided",
+   "why": "same author; Shaykh Musa may record Na'ini; sizes differ"
+  },
+  {
+   "keep": 99767,
+   "remove": 105571,
+   "keep_title": "التعلیقة علی صفوة الزبد",
+   "remove_title": "شرح صفوة الزبد",
+   "judged": "not decided",
+   "why": "same author; taliqa on sharh versus sharh, no matching text"
+  },
+  {
+   "keep": 99808,
+   "remove": 101157,
+   "keep_title": "تعلیقة محمد الشوانسی",
+   "remove_title": "حاشیة حاشیة محمد الشیرانشی",
+   "judged": "perhaps one",
+   "why": "Identical specific opening; B catalogued as gloss on A"
+  },
+  {
+   "keep": 99984,
+   "remove": 108745,
+   "keep_title": "تفسیر سورة الکوثر",
+   "remove_title": "قاعدة فی القرآن",
+   "judged": "two works",
+   "why": "Different titles and subjects; no agreeing text"
+  },
+  {
+   "keep": 100065,
+   "remove": 100067,
+   "keep_title": "تفضیل بنی هاشم (رسالة فی)",
+   "remove_title": "تفضیل هاشم علی عبد شمس",
+   "judged": "not decided",
+   "why": "Two differently titled Jahiz risalas; only A has opening"
+  },
+  {
+   "keep": 100128,
+   "remove": 110200,
+   "keep_title": "تقریرات السید الخوئی علی مباحث العروة الوثقی فی الصوم",
+   "remove_title": "مباحث علی العروة الوثقی للسید الخوئی",
+   "judged": "not decided",
+   "why": "Fasting notes versus general mabahith; scope unclear, no text"
+  },
+  {
+   "keep": 100136,
+   "remove": 100137,
+   "keep_title": "تقریرات السید محمد شبر",
+   "remove_title": "تقریرات السید محمد شبر",
+   "judged": "not decided",
+   "why": "same author, generic lecture notes, no text"
+  },
+  {
+   "keep": 100136,
+   "remove": 112833,
+   "keep_title": "تقریرات السید محمد شبر",
+   "remove_title": "مواعظ سید محمد شبر",
+   "judged": "not decided",
+   "why": "Taqrirat versus sermons; different titles, no comparable text"
+  },
+  {
+   "keep": 100165,
+   "remove": 100174,
+   "keep_title": "التقریرات فی الأصول",
+   "remove_title": "تقریرات فی الأصول",
+   "judged": "two works",
+   "why": "Different authors (father's name, century); generic taqrirat"
+  },
+  {
+   "keep": 100170,
+   "remove": 100172,
+   "keep_title": "التقریرات فی الأصول",
+   "remove_title": "التقریرات فی الأصول",
+   "judged": "not decided",
+   "why": "Same author, different parts or sections; no agreeing text"
+  },
+  {
+   "keep": 100171,
+   "remove": 100172,
+   "keep_title": "التقریرات فی الأصول",
+   "remove_title": "التقریرات فی الأصول",
+   "judged": "not decided",
+   "why": "Same author's taqrirat, different sections; generic title"
+  },
+  {
+   "keep": 100264,
+   "remove": 117961,
+   "keep_title": "تقیدات علی متن إیساغوجی",
+   "remove_title": "شرح الکیلانی علی إیساغوجی",
+   "judged": "perhaps one",
+   "why": "attrib: identical opening and ending, Jarbi versus Kilani"
+  },
+  {
+   "keep": 100336,
+   "remove": 103411,
+   "keep_title": "تلقین الذکر علی الطریقة النقشبندیة",
+   "remove_title": "الذکر علی طریق النقشبندیة (رسالة فی)",
+   "judged": "not decided",
+   "why": "Naqshbandi dhikr tracts, names close, only stock openings"
+  },
+  {
+   "keep": 100567,
+   "remove": 107441,
+   "keep_title": "ثبت الشیخ یحیی المروزی",
+   "remove_title": "علم الحدیث (رسالة فی)",
+   "judged": "not decided",
+   "why": "bag: one copy matches opening, others are different texts"
+  },
+  {
+   "keep": 100575,
+   "remove": 126353,
+   "keep_title": "ثبت النابلسی",
+   "remove_title": "ثبت",
+   "judged": "not decided",
+   "why": "Generic thabat; openings differ, first is stock"
+  },
+  {
+   "keep": 100640,
+   "remove": 119283,
+   "keep_title": "جامع الفنون وسلوة المجنون",
+   "remove_title": "جامع الفنون وسلوة المحزون",
+   "judged": "not decided",
+   "why": "Same title, different Harrani authors, different openings"
+  },
+  {
+   "keep": 100700,
+   "remove": 122376,
+   "keep_title": "جدول الدائر وفضل الدائر",
+   "remove_title": "جدول فضل الدائر وعمل اللیل والنهار",
+   "judged": "perhaps one",
+   "why": "Same Khalili da'ir tables; no B-side text to compare"
+  },
+  {
+   "keep": 100895,
+   "remove": 100896,
+   "keep_title": "جواز الاقتداء بالمخالف (رسالة فی)",
+   "remove_title": "جواز الاقتداء بالمخالف وعدمه (رسالة فی)",
+   "judged": "two works",
+   "why": "Two different Ibn Abi Sharif brothers; B has no text"
+  },
+  {
+   "keep": 101022,
+   "remove": 117275,
+   "keep_title": "حاشیة إتحاف المرید بشرح جوهرة التوحید",
+   "remove_title": "تقییدات الشافعی الفضالی علی إتحاف المرید",
+   "judged": "perhaps one",
+   "why": "attrib: identical opening; Shanawani versus Fadali"
+  },
+  {
+   "keep": 101094,
+   "remove": 101260,
+   "keep_title": "حاشیة التذکرة",
+   "remove_title": "حاشیة شرح التذکرة",
+   "judged": "not decided",
+   "why": "no text; hashiya of Tadhkira versus of its sharh"
+  },
+  {
+   "keep": 101120,
+   "remove": 127487,
+   "keep_title": "حاشیة حاشیة حاشیة شرح العقائد النسفیة",
+   "remove_title": "تعلیقات علی حاشیة قول احمد",
+   "judged": "perhaps one",
+   "why": "attrib: identical opening and length, different authors"
+  },
+  {
+   "keep": 101137,
+   "remove": 101261,
+   "keep_title": "حاشیة حاشیة شرح التصریف العزی",
+   "remove_title": "حاشیة شرح التصریف العزی",
+   "judged": "not decided",
+   "why": "Gloss on Laqani's gloss versus gloss on Sharh; openings differ"
+  },
+  {
+   "keep": 101194,
+   "remove": 101196,
+   "keep_title": "حاشیة درر الحکام فی شرح غرر الأحکام",
+   "remove_title": "حاشیة الدر المختار فی شرح تنویر الأبصار",
+   "judged": "perhaps one",
+   "why": "attrib: B's copy text identical to Azmizade's gloss, opening and end"
+  },
+  {
+   "keep": 101241,
+   "remove": 105639,
+   "keep_title": "حاشیة شرح الأسئلة",
+   "remove_title": "شرح علی الاسئلة",
+   "judged": "two works",
+   "why": "Consecutive items in one volume with different openings"
+  },
+  {
+   "keep": 101245,
+   "remove": 117350,
+   "keep_title": "حاشیة شرح أم البراهین",
+   "remove_title": "حاشیة الملوی علی شرح القیروانی علی أم البراهین",
+   "judged": "perhaps one",
+   "why": "Same Mallawi gloss on Umm al-Barahin commentary; no B text"
+  },
+  {
+   "keep": 101285,
+   "remove": 115385,
+   "keep_title": "حاشیة شرح الدوانی علی العقائد العضدیة",
+   "remove_title": "الدرة الثمینة فی الغوص عن معانی الفریدة فی العقیدة",
+   "judged": "two works",
+   "why": "different works; one Azhar copy shares Tablawi's preamble, likely stray"
+  },
+  {
+   "keep": 101308,
+   "remove": 122744,
+   "keep_title": "حاشیة شرح الرسالة الوضعیة العضدیة",
+   "remove_title": "حاشیة الحفنی علی شرح أبی اللیث السمرقندی علی الرسالة الوضعیة العضدیة",
+   "judged": "not decided",
+   "why": "Second record is gone; nothing to compare"
+  },
+  {
+   "keep": 101308,
+   "remove": 124629,
+   "keep_title": "حاشیة شرح الرسالة الوضعیة العضدیة",
+   "remove_title": "حاشیة الحفنی علی شرح السمرقندی علی الرسالة الوضعیة العضدیة",
+   "judged": "not decided",
+   "why": "Second record is gone; nothing to compare"
+  },
+  {
+   "keep": 101348,
+   "remove": 119502,
+   "keep_title": "حاشیة شرح قطر الندی وبل الصدی",
+   "remove_title": "شرح الفیشی علی شرح قطر الندی وبل الصدی",
+   "judged": "not decided",
+   "why": "B record is gone; nothing to compare"
+  },
+  {
+   "keep": 101350,
+   "remove": 105841,
+   "keep_title": "حاشیة شرح قطر الندی وبل الصدی",
+   "remove_title": "شرح قطر الندی وبل الصدی",
+   "judged": "perhaps one",
+   "why": "Alusi's one work on Qatr al-nada commentary"
+  },
+  {
+   "keep": 101363,
+   "remove": 119092,
+   "keep_title": "حاشیة شرح اللیثی السمرقندی علی الرسالة العضدیة",
+   "remove_title": "حاشیة ابن خلف علی شرح السمرقندی علی الرسالة الوضعیة",
+   "judged": "not decided",
+   "why": "bag: Qushji heading includes Ibn Khalaf's text and others"
+  },
+  {
+   "keep": 101501,
+   "remove": 101518,
+   "keep_title": "حاشیة علی المقصد الثالث من فرائد الأصول",
+   "remove_title": "حاشیة فرائد الأصول",
+   "judged": "not decided",
+   "why": "same volume; may be separate parts of one gloss"
+  },
+  {
+   "keep": 101655,
+   "remove": 101656,
+   "keep_title": "حاشیة موصل الطلاب إلی قواعد الإعراب",
+   "remove_title": "حاشیة موصل الطلاب إلی قواعد الإعراب",
+   "judged": "not decided",
+   "why": "same generic gloss heading, doubtful attribution, no text"
+  },
+  {
+   "keep": 101675,
+   "remove": 106255,
+   "keep_title": "حاشیة الورقات",
+   "remove_title": "شرح الورقات",
+   "judged": "perhaps one",
+   "why": "attrib: identical specific opening, Hamawi versus Zakariya Ansari"
+  },
+  {
+   "keep": 101970,
+   "remove": 115611,
+   "keep_title": "حصر المسائل وقصر الدلائل",
+   "remove_title": "حصر المسائل وقصر الدلائل",
+   "judged": "perhaps one",
+   "why": "attrib: distinctive title; Samarqandi d.553 likely Usmandi d.552"
+  },
+  {
+   "keep": 102026,
+   "remove": 128059,
+   "keep_title": "حقیقة الروح والقلب والنفس (رسالة فی)",
+   "remove_title": "رسالة فی بیان حقیقة النفس و الروح",
+   "judged": "not decided",
+   "why": "Same author, related titles, openings not comparable"
+  },
+  {
+   "keep": 102467,
+   "remove": 102469,
+   "keep_title": "خلاصة الطب",
+   "remove_title": "خلاصة الطب",
+   "judged": "not decided",
+   "why": "Similar author names, Arabic versus Persian, no shared text"
+  },
+  {
+   "keep": 102498,
+   "remove": 126680,
+   "keep_title": "خلافیات",
+   "remove_title": "خلافیات الحکماء",
+   "judged": "not decided",
+   "why": "A holds two khilafiyyat parts; B title matches one"
+  },
+  {
+   "keep": 102592,
+   "remove": 109291,
+   "keep_title": "دائرة المعارف الطبیة",
+   "remove_title": "قواعد الطب",
+   "judged": "not decided",
+   "why": "Qawaid al-tibb may be one volume of the encyclopedia"
+  },
+  {
+   "keep": 102592,
+   "remove": 110386,
+   "keep_title": "دائرة المعارف الطبیة",
+   "remove_title": "مجمع العلاج",
+   "judged": "not decided",
+   "why": "same author; consecutive shelfmarks and volumes, titles differ"
+  },
+  {
+   "keep": 102652,
+   "remove": 117411,
+   "keep_title": "الدرة الفریدة علی الحفیدة",
+   "remove_title": "الدرة الفریدة شرح العقیدة المسماة بالحفیدة",
+   "judged": "not decided",
+   "why": "near-identical preamble, different authors and lengths; one stray copy"
+  },
+  {
+   "keep": 102863,
+   "remove": 122037,
+   "keep_title": "دعاء یقرأ بعد ختم الدلائل",
+   "remove_title": "رسالة فی الأدعیة والأوراد",
+   "judged": "perhaps one",
+   "why": "Identical prayer opening; endings differ, B heading general"
+  },
+  {
+   "keep": 102904,
+   "remove": 128647,
+   "keep_title": "دلائل الرسوخ فی الرد علی المنفوخ",
+   "remove_title": "دلائل الرسوخ فی الرد علی المنفوخ",
+   "judged": "not decided",
+   "why": "Distinctive title, conflicting authors, no text for B"
+  },
+  {
+   "keep": 102975,
+   "remove": 108915,
+   "keep_title": "دیوان",
+   "remove_title": "قصائد فی مدح محمد سعید باشا",
+   "judged": "not decided",
+   "why": "bag: generic diwan; one copy shares the opening"
+  },
+  {
+   "keep": 103469,
+   "remove": 111204,
+   "keep_title": "الرؤیة (رسالة فی)",
+   "remove_title": "مسائل فی الرؤیة",
+   "judged": "not decided",
+   "why": "same author, generic treatises on vision, no text"
+  },
+  {
+   "keep": 103635,
+   "remove": 103636,
+   "keep_title": "رسائل",
+   "remove_title": "رسائل",
+   "judged": "not decided",
+   "why": "generic Bahai treatise collections, contents unknown"
+  },
+  {
+   "keep": 103635,
+   "remove": 103701,
+   "keep_title": "رسائل",
+   "remove_title": "رسائل الشیخ البهائی",
+   "judged": "not decided",
+   "why": "Generic collected treatises, no comparable text"
+  },
+  {
+   "keep": 103636,
+   "remove": 103701,
+   "keep_title": "رسائل",
+   "remove_title": "رسائل الشیخ البهائی",
+   "judged": "not decided",
+   "why": "generic collections of Bahai's treatises, contents unknown"
+  },
+  {
+   "keep": 103772,
+   "remove": 118234,
+   "keep_title": "الرسالة الإلهیة",
+   "remove_title": "الرسالة الإلهیة",
+   "judged": "perhaps one",
+   "why": "Ibn Arabi, same title; B copy lacks text"
+  },
+  {
+   "keep": 103841,
+   "remove": 103842,
+   "keep_title": "الرسالة الذاتیة",
+   "remove_title": "الرسالة الذاتیة",
+   "judged": "perhaps one",
+   "why": "same distinctive title and Ali Hamadani, similar short length"
+  },
+  {
+   "keep": 103957,
+   "remove": 115709,
+   "keep_title": "رسالة للأمیر خایر بک فی شرط کتاب وقفه (الأخری)",
+   "remove_title": "رسالة فی شرط کتاب وقف خایر بک",
+   "judged": "not decided",
+   "why": "Title marks a second risala on Khayir Bek waqf"
+  },
+  {
+   "keep": 103972,
+   "remove": 103973,
+   "keep_title": "رسالة مختصرة فی الطب",
+   "remove_title": "رسالة مختصرة فی الطب القدیم",
+   "judged": "not decided",
+   "why": "same author, medical treatise titles, no text"
+  },
+  {
+   "keep": 104312,
+   "remove": 120200,
+   "keep_title": "الزبدة الرائقة فی شرح البردة الفائقة",
+   "remove_title": "شرح السعد التفتازانی علی البردة",
+   "judged": "two works",
+   "why": "Different openings and authors"
+  },
+  {
+   "keep": 104607,
+   "remove": 109304,
+   "keep_title": "السفر الأول من قواعد اللغة الآرامیة",
+   "remove_title": "قواعد اللغة الآرامیة",
+   "judged": "not decided",
+   "why": "First part versus whole grammar unclear; no text"
+  },
+  {
+   "keep": 104654,
+   "remove": 122330,
+   "keep_title": "السلسلة العلیة النقشبندیة",
+   "remove_title": "ورد سلسلة النقشبندیة الخالدیة",
+   "judged": "perhaps one",
+   "why": "same prayer opening, Naqshbandi chain ending with Khalid"
+  },
+  {
+   "keep": 104809,
+   "remove": 104810,
+   "keep_title": "سیر وسلوک",
+   "remove_title": "سیر وسلوک",
+   "judged": "not decided",
+   "why": "Generic sayr wa suluk; Qazvini answer versus two pages"
+  },
+  {
+   "keep": 105231,
+   "remove": 117567,
+   "keep_title": "شرح الجزائریة فی العقائد",
+   "remove_title": "شرح الصفوری علی الجزائریة فی التوحید",
+   "judged": "perhaps one",
+   "why": "attrib: identical Azhar opening under Khani and Safuri"
+  },
+  {
+   "keep": 105339,
+   "remove": 114448,
+   "keep_title": "شرح الدر الیتیم",
+   "remove_title": "شرح الدر الیتیم فی التجوید",
+   "judged": "perhaps one",
+   "why": "attrib: same opening; Birgivi is base author"
+  },
+  {
+   "keep": 105341,
+   "remove": 106107,
+   "keep_title": "شرح الدریدیة",
+   "remove_title": "شرح مقصورة ابن درید",
+   "judged": "not decided",
+   "why": "bag: Duraydiyya commentaries differ; shared line is base text"
+  },
+  {
+   "keep": 105528,
+   "remove": 112025,
+   "keep_title": "شرح شرایع الإسلام",
+   "remove_title": "مقالید الافهام فی شرح شرائع الإسلام",
+   "judged": "not decided",
+   "why": "possibly same Yazdi author; no comparable text"
+  },
+  {
+   "keep": 105603,
+   "remove": 119151,
+   "keep_title": "شرح العزی فی التصریف",
+   "remove_title": "شرح الزنجانی علی العزی فی التصریف",
+   "judged": "not decided",
+   "why": "same nisba; openings differ but Azhar starts mid-preface"
+  },
+  {
+   "keep": 105623,
+   "remove": 105624,
+   "keep_title": "شرح العقیدة الإصفهانیة",
+   "remove_title": "شرح العقیدة الإصفهانیة الصغری",
+   "judged": "perhaps one",
+   "why": "Same opening question; 'sughra' label is only difference"
+  },
+  {
+   "keep": 105663,
+   "remove": 114508,
+   "keep_title": "شرح فتح الملک المتعال علی متن تحفة الأطفال",
+   "remove_title": "فتح الملک المتعال شرح تحفة الأطفال",
+   "judged": "not decided",
+   "why": "B dossier is missing (GONE); nothing to compare"
+  },
+  {
+   "keep": 105727,
+   "remove": 120292,
+   "keep_title": "شرح قصیدة ابن فرح الاشبیلی",
+   "remove_title": "قصیدة الصنعانی فی مدح العقیدة الوهابیة",
+   "judged": "perhaps one",
+   "why": "A's copy opens with B's Najd poem, same author"
+  },
+  {
+   "keep": 105756,
+   "remove": 105760,
+   "keep_title": "شرح قصیدة البردة",
+   "remove_title": "شرح قصیدة البردة",
+   "judged": "not decided",
+   "why": "bag: B mixes commentaries; one matches A"
+  },
+  {
+   "keep": 105866,
+   "remove": 122555,
+   "keep_title": "الشرح الکبیر علی شرح الورقات",
+   "remove_title": "شرح العبادی علی الورقات فی الأصول",
+   "judged": "two works",
+   "why": "B opening is another Abbadi commentary, likely the small one"
+  },
+  {
+   "keep": 105987,
+   "remove": 116168,
+   "keep_title": "شرح مختصر الشیخ خلیل علی شرح الوسیط",
+   "remove_title": "شرح بهرام علی مختصر خلیل (الشرح الصغیر)",
+   "judged": "two works",
+   "why": "Bahram's middle commentary versus his small commentary"
+  },
+  {
+   "keep": 106172,
+   "remove": 106173,
+   "keep_title": "شرح منظومة ما جاء من الأفعال علی فعلته فانفعل",
+   "remove_title": "شرح منظومة ما جاء من الأفعال علی«فعلته ففعل»",
+   "judged": "two works",
+   "why": "Different verb patterns, openings, adjacent separate items"
+  },
+  {
+   "keep": 106444,
+   "remove": 127530,
+   "keep_title": "الصبر (رسالة فی)",
+   "remove_title": "قاعدة فی الصبر",
+   "judged": "perhaps one",
+   "why": "same author's treatise on patience; one side lacks text"
+  },
+  {
+   "keep": 106884,
+   "remove": 111858,
+   "keep_title": "طبقات المحدثین والرواة (کتاب فی)",
+   "remove_title": "المعین فی طبقات المحدثین",
+   "judged": "not decided",
+   "why": "same author, different titles, no text to compare"
+  },
+  {
+   "keep": 106895,
+   "remove": 111955,
+   "keep_title": "الطب المختار",
+   "remove_title": "مفردات الطب المختار",
+   "judged": "two works",
+   "why": "Mufradat is a separate part, much larger autograph"
+  },
+  {
+   "keep": 106939,
+   "remove": 106940,
+   "keep_title": "طریقة البصائر إلی حدیقة السرائر فی نظم الکبائر",
+   "remove_title": "طریقة البصائر إلی حدیقة السرائر فی نظم الکبائر",
+   "judged": "two works",
+   "why": "different authors; A copy dated 811 predates Bituni"
+  },
+  {
+   "keep": 106952,
+   "remove": 108091,
+   "keep_title": "الطریق الحکمیة فی السیاسة الشرعیة",
+   "remove_title": "الفروسیة",
+   "judged": "two works",
+   "why": "distinct books; B's Qadiriya copy is actually Turuq hukmiyya"
+  },
+  {
+   "keep": 107084,
+   "remove": 126218,
+   "keep_title": "العبادات والمواعظ (رسالة فی)",
+   "remove_title": "العبادات",
+   "judged": "not decided",
+   "why": "Ghazali, generic title, second has no text"
+  },
+  {
+   "keep": 107255,
+   "remove": 107270,
+   "keep_title": "العقائد (رسالة فی)",
+   "remove_title": "العقائد",
+   "judged": "not decided",
+   "why": "bag: generic aqaid heading, no matching opening"
+  },
+  {
+   "keep": 107369,
+   "remove": 109362,
+   "keep_title": "عقیدة الشیخ محیی الدین بن عربی",
+   "remove_title": "قول الشیخ محیی الدین بن عربی",
+   "judged": "not decided",
+   "why": "different Ibn Arabi names, different titles, no text"
+  },
+  {
+   "keep": 107369,
+   "remove": 113473,
+   "keep_title": "عقیدة الشیخ محیی الدین بن عربی",
+   "remove_title": "نقل عن محیی الدین بن عربی",
+   "judged": "two works",
+   "why": "Arabic creed versus Turkish quotation"
+  },
+  {
+   "keep": 107369,
+   "remove": 118296,
+   "keep_title": "عقیدة الشیخ محیی الدین بن عربی",
+   "remove_title": "رسالة فی طریقة محیی الدین بن عربی",
+   "judged": "two works",
+   "why": "Different openings and subjects"
+  },
+  {
+   "keep": 107421,
+   "remove": 107422,
+   "keep_title": "علم البیان (رسالة فی)",
+   "remove_title": "علم البیان",
+   "judged": "not decided",
+   "why": "bag: anonymous side holds several different texts"
+  },
+  {
+   "keep": 107421,
+   "remove": 112770,
+   "keep_title": "علم البیان (رسالة فی)",
+   "remove_title": "منیة الطالب وغنیة الراغب فی علم البیان",
+   "judged": "perhaps one",
+   "why": "Identical specific opening; attrib: two different Alusi authors"
+  },
+  {
+   "keep": 107515,
+   "remove": 113345,
+   "keep_title": "علم الوضع (منظومة فی) - منظومة فی علم الوضع",
+   "remove_title": "نظم العضدیة",
+   "judged": "perhaps one",
+   "why": "Same versified opening; attrib: Attar versus Alusi"
+  },
+  {
+   "keep": 107679,
+   "remove": 122555,
+   "keep_title": "غایة المأمول فی شرح ورقات الأصول",
+   "remove_title": "شرح العبادی علی الورقات فی الأصول",
+   "judged": "not decided",
+   "why": "Ibadi wrote two Waraqat commentaries; first lacks text"
+  },
+  {
+   "keep": 107682,
+   "remove": 116676,
+   "keep_title": "غایة المرام فی ما یتعلق بأنکحة الأنام",
+   "remove_title": "مانع السفاح فی تعلیم عاقد النکاح",
+   "judged": "perhaps one",
+   "why": "attrib: near-identical opening; one Sharqawi copy matches Dayrabi"
+  },
+  {
+   "keep": 107799,
+   "remove": 111982,
+   "keep_title": "الفائدة فی الأوزان والمقادیر",
+   "remove_title": "المقادیر الشرعیة - الأوزان الشرعیة",
+   "judged": "not decided",
+   "why": "compatible author names, generic topic, no text"
+  },
+  {
+   "keep": 107896,
+   "remove": 120979,
+   "keep_title": "فتح الرحمن فی بدء خلق الإنسان",
+   "remove_title": "فتح الرحمن فی بدء خلق الإنسان",
+   "judged": "perhaps one",
+   "why": "same distinctive title, author Ali, copy date fits"
+  },
+  {
+   "keep": 108065,
+   "remove": 112273,
+   "keep_title": "الفرق بین الفرق وبیان الفرقة الناجیة",
+   "remove_title": "الملل والنحل",
+   "judged": "perhaps one",
+   "why": "Identical opening under Farq and Milal titles"
+  },
+  {
+   "keep": 108246,
+   "remove": 124351,
+   "keep_title": "فضل یوم عاشوراء",
+   "remove_title": "فضل یوم عاشوراء",
+   "judged": "not decided",
+   "why": "generic Ashura title, A lacks text"
+  },
+  {
+   "keep": 108284,
+   "remove": 108285,
+   "keep_title": "الفقه",
+   "remove_title": "الفقه (کتاب فی)",
+   "judged": "not decided",
+   "why": "Generic title al-Fiqh; second copy has no text"
+  },
+  {
+   "keep": 108284,
+   "remove": 108286,
+   "keep_title": "الفقه",
+   "remove_title": "الفقه",
+   "judged": "not decided",
+   "why": "Generic fiqh title, no comparable text"
+  },
+  {
+   "keep": 108285,
+   "remove": 108286,
+   "keep_title": "الفقه (کتاب فی)",
+   "remove_title": "الفقه",
+   "judged": "not decided",
+   "why": "Generic fiqh book, no agreeing text"
+  },
+  {
+   "keep": 108415,
+   "remove": 108416,
+   "keep_title": "فن النحو",
+   "remove_title": "فن النحو من کتاب زهرة الفنون",
+   "judged": "perhaps one",
+   "why": "Same Umari nahw section, both copied 1281"
+  },
+  {
+   "keep": 108509,
+   "remove": 114512,
+   "keep_title": "الفوائد البدریة فی بیان علم القرآن من العلل والمراتب والوقوف",
+   "remove_title": "الفوائد البدریة فی بیان علم القرآن من العلل والمراتب والوقوف اللازم",
+   "judged": "perhaps one",
+   "why": "attrib: same title and matching preface, author names differ"
+  },
+  {
+   "keep": 108704,
+   "remove": 114763,
+   "keep_title": "الفیض القدسی فی فضل آیة الکرسی",
+   "remove_title": "الفیض القدسی فی فضل آیة الکرسی",
+   "judged": "perhaps one",
+   "why": "attrib: identical preface, Zahid versus Bakri"
+  },
+  {
+   "keep": 109088,
+   "remove": 112676,
+   "keep_title": "القصیدة الحلیة",
+   "remove_title": "منظومة وشرحها فی مدح الرسول (صلی الله علیه وسلم)",
+   "judged": "two works",
+   "why": "same first verse, but one is poem with commentary"
+  },
+  {
+   "keep": 109169,
+   "remove": 112293,
+   "keep_title": "قصیدة فی المناجاة",
+   "remove_title": "مناجاة أمیر المؤمنین (ع)",
+   "judged": "not decided",
+   "why": "Generic munajat attributed to Ali, no text"
+  },
+  {
+   "keep": 109307,
+   "remove": 109316,
+   "keep_title": "قواعد اللغة السریانیة",
+   "remove_title": "قواعد اللغة الکلدانیة",
+   "judged": "not decided",
+   "why": "Bar Hebraeus wrote several grammars; no text"
+  },
+  {
+   "keep": 109434,
+   "remove": 125076,
+   "keep_title": "الکبائر والصغائر",
+   "remove_title": "رسالة البلقینی فی الصغائر والکبائر وبیان حدهما",
+   "judged": "perhaps one",
+   "why": "attrib: identical text, Ibn Nujaym versus Bulqini"
+  },
+  {
+   "keep": 109449,
+   "remove": 116511,
+   "keep_title": "کتاب أمهات الأولاد",
+   "remove_title": "رسالة أمهات الأولاد",
+   "judged": "not decided",
+   "why": "generic chapter title, both anonymous, one side lacks text"
+  },
+  {
+   "keep": 109728,
+   "remove": 109729,
+   "keep_title": "کفایة الطالب",
+   "remove_title": "کفایة الطالب",
+   "judged": "perhaps one",
+   "why": "attrib: identical opening, Majlisi versus Bihbahani"
+  },
+  {
+   "keep": 110100,
+   "remove": 112835,
+   "keep_title": "اللوامع الشبریة فی مواعظ شهر رمضان",
+   "remove_title": "مواعظ شهر رمضان",
+   "judged": "not decided",
+   "why": "Same author, Ramadan sermons; no text, sizes differ"
+  },
+  {
+   "keep": 110315,
+   "remove": 112835,
+   "keep_title": "مجالس شهر رمضان",
+   "remove_title": "مواعظ شهر رمضان",
+   "judged": "not decided",
+   "why": "same author; majalis versus mawaiz, no text"
+  },
+  {
+   "keep": 110418,
+   "remove": 110592,
+   "keep_title": "مجموعة",
+   "remove_title": "مجموعة نعمان الآلوسی",
+   "judged": "two works",
+   "why": "Different shelfmarks and contents of two Alusi collections"
+  },
+  {
+   "keep": 111246,
+   "remove": 111248,
+   "keep_title": "مسائل مختارة منقولة من کتب الفقه الحنفیة",
+   "remove_title": "مسائل مختارة من کتب فقهیة",
+   "judged": "two works",
+   "why": "Same author, different titles, sizes (7 vs 140 leaves), dates"
+  },
+  {
+   "keep": 111440,
+   "remove": 126205,
+   "keep_title": "المشروع وغیر المشروع",
+   "remove_title": "رسالة فی المشروع وغیر المشروع",
+   "judged": "not decided",
+   "why": "A anonymous, title only, no text"
+  },
+  {
+   "keep": 111445,
+   "remove": 111446,
+   "keep_title": "المشکاة الزجاجیة فی شرح المنظومة السراجیة",
+   "remove_title": "المشکاة الزجاجیة فی شرح المنظومة السراجیة",
+   "judged": "perhaps one",
+   "why": "attrib: same distinctive title; 1003 date favours Bajammal"
+  },
+  {
+   "keep": 111486,
+   "remove": 116972,
+   "keep_title": "المصابیح المضیة فی شرح السراجیة فی علم الفرائض",
+   "remove_title": "المصابیح المضیئة فی شرح السراجیة",
+   "judged": "not decided",
+   "why": "same distinctive title, different author names, A no text"
+  },
+  {
+   "keep": 111532,
+   "remove": 111686,
+   "keep_title": "مصطلحات أمراض",
+   "remove_title": "معجم مصطلحات أمراض",
+   "judged": "perhaps one",
+   "why": "Same author's disease-terms glossary, neighbouring shelfmarks"
+  },
+  {
+   "keep": 111587,
+   "remove": 121675,
+   "keep_title": "المطلع علی مسائل المقنع",
+   "remove_title": "مختصر المطلع علی مسائل المقنع",
+   "judged": "perhaps one",
+   "why": "identical opening; 'mukhtasar' is only Azhar's title"
+  },
+  {
+   "keep": 111775,
+   "remove": 126271,
+   "keep_title": "معرفة العمل بنصف دائرة المعدل",
+   "remove_title": "مقدمة فی العمل بنصف دائرة المعدل",
+   "judged": "perhaps one",
+   "why": "attrib: openings agree on quadrant treatise, authors differ"
+  },
+  {
+   "keep": 111791,
+   "remove": 124001,
+   "keep_title": "معرفة لیلة القدر (رسالة فی)",
+   "remove_title": "قاعدة لمعرفة لیلة القدر",
+   "judged": "two works",
+   "why": "B is a Turkish text, A Arabic"
+  },
+  {
+   "keep": 111919,
+   "remove": 115934,
+   "keep_title": "مفتاح السعادة",
+   "remove_title": "مفتاح السعادة فی الفقه",
+   "judged": "perhaps one",
+   "why": "attrib: identical openings and endings, author names differ"
+  },
+  {
+   "keep": 112100,
+   "remove": 112101,
+   "keep_title": "مقتل الحسین (ع)",
+   "remove_title": "مقتل الحسین (منظومة فی)",
+   "judged": "not decided",
+   "why": "Prose or verse relation unclear; separate copies, no text"
+  },
+  {
+   "keep": 112401,
+   "remove": 127279,
+   "keep_title": "مناقب أحمد الرفاعی",
+   "remove_title": "مناقب الشیخ احمد الرفاعی",
+   "judged": "not decided",
+   "why": "anonymous manaqib of Rifa'i, no comparable text"
+  },
+  {
+   "keep": 112403,
+   "remove": 120806,
+   "keep_title": "مناقب الإمام الأعظم أبی حنیفة",
+   "remove_title": "مناقب الإمام الأعظم أبی حنیفة النعمان",
+   "judged": "perhaps one",
+   "why": "Same Muharram al-Zili, same work on Abu Hanifa's virtues"
+  },
+  {
+   "keep": 112436,
+   "remove": 127471,
+   "keep_title": "مناقب عبد القادر الجیلانی",
+   "remove_title": "مناقب الشیخ عبدالقادر الجیلانی",
+   "judged": "not decided",
+   "why": "generic manaqib, anonymous, one side lacks text"
+  },
+  {
+   "keep": 112777,
+   "remove": 122501,
+   "keep_title": "منیة النفوس فی تلخیص کتاب شمس الشموس",
+   "remove_title": "منیة النفوس فی تلخیص کتاب شمس الشموس",
+   "judged": "perhaps one",
+   "why": "attrib: same distinctive title; Ajami versus Ibn Arabi"
+  },
+  {
+   "keep": 112819,
+   "remove": 112820,
+   "keep_title": "مواعظ",
+   "remove_title": "المواعظ کتاب فی",
+   "judged": "not decided",
+   "why": "Generic Mawaiz title, same author, no texts"
+  },
+  {
+   "keep": 114106,
+   "remove": 114108,
+   "keep_title": "الوقف (منظومة فی)",
+   "remove_title": "وقف النبی (ص)",
+   "judged": "not decided",
+   "why": "Similar author names, waqf verses versus treatise; unclear"
+  }
+ ]
+}

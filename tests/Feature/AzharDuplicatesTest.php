@@ -135,6 +135,25 @@ class AzharDuplicatesTest extends TestCase
         $this->assertNotNull($renamed->fresh());
     }
 
+    public function test_a_copy_judged_to_be_entered_twice_folds_and_comes_back()
+    {
+        $keep = $this->work('شرح عبارة وردت في الدر المختار', '40');
+        $remove = $this->work('عبارة وردت في الدر المختار', '40');
+        $copy = $remove->manuscripts()->first();
+        $copy->update(['metadata' => ['union' => ['source' => 'mujam-iraq', 'key' => '2.2']]]);
+        $keep->manuscripts()->first()->update(['metadata' => ['union' => ['source' => 'mujam-iraq', 'key' => '1.1']]]);
+
+        $this->merge([$this->pair($keep, $remove, ['folds' => 1])], ['--apply' => true]);
+        $this->assertNull($remove->fresh());
+        $this->assertNull($copy->fresh());
+        $this->assertSame(['1.1'], $keep->manuscripts()->get()->pluck('metadata.union.key')->all());
+
+        $this->artisan('fahares:merge-azhar-duplicates', ['--revert' => $this->backup])->assertSuccessful();
+        $this->assertSame($remove->id, $copy->fresh()->work_id);
+        $this->assertSame('2.2', $copy->fresh()->metadata['union']['key']);
+        $this->assertSame(1, $keep->manuscripts()->count());
+    }
+
     public function test_a_kept_work_merged_before_is_followed_and_a_misplaced_copy_moves()
     {
         $final = $this->work('حدود النحو', '40');

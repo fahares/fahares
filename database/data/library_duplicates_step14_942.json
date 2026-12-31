@@ -1,0 +1,13 @@
+{
+ "_comment": "Step 14.942, two libraries of Najaf entered twice. «مکتبة الروضة الحیدریة» (its one copy came from Early Islamic Works) is the library of the shrine, «العتبة العلویة»: its copy, Qur'an codex MS 1, is the shrine's no. 1 (attributed to Ali, year 40, 18 x 12 cm; the suras 108-111 missing in the one are the lone leaf's in the other). «مکتبة عزالدین الجزائری» is «مکتبة الجزائری النجفی»: the mu'jam cites the first by نشریه 7: 716-719 and the second by the offprint of the same list, pp. 16-21, with the same items of one collective volume (nos. 6, 7 and 14, the majmua of Muhammad b. Sa'id al-Maqabi, 1143-1146). «مکتبة بحر العلوم» and «مکتبة السید محمد صادق بحر العلوم» stay apart: no common work, and the first is known only by numbers of the national register. Run: php artisan catalogs:merge-duplicates --data=database/data/library_duplicates_step14_942.json",
+ "libraries": [
+  {
+   "target": "iq-najaf-al-ataba-al-alawiyya",
+   "sources": [{"slug": "iq-najaf-haydariyya"}]
+  },
+  {
+   "target": "iq-najaf-al-jazairi-al-najafi",
+   "sources": [{"slug": "iq-najaf-izz-al-din-al-jazairi"}]
+  }
+ ]
+}
