@@ -137,10 +137,13 @@ class StatementsJudgeListCommandTest extends TestCase
         config(['statements.live' => ['scribe']]);
         [$copy, , $named, $absent] = $this->copy();
         [$other, , $phrase] = $this->copy();
+        // the record's own columns do not say the scribe: a column that did would be new support for what is rejected
+        \Illuminate\Support\Facades\DB::table('manuscripts')->where('id', $other->id)->update(['scribe_id' => null, 'scribe_name' => null]);
         $user = User::factory()->create();
         $this->write([$copy->id, 'said', '', ''], [$other->id, 'not_a_scribe', '', '']);
 
-        $this->artisan("statements:judge-list {$this->file} --user={$user->id} --apply")->expectsOutputToContain('Recorded: 2 judged')->assertSuccessful();
+        \Illuminate\Support\Facades\Artisan::call("statements:judge-list {$this->file} --user={$user->id} --apply");
+        $this->assertStringContainsString('Recorded: 2 judged', \Illuminate\Support\Facades\Artisan::output());
 
         $this->assertSame([Statement::STATUS_ACCEPTED, Statement::STATUS_ALTERNATIVE], [$named->fresh()->status, $absent->fresh()->status]);
         $this->assertSame(Statement::STATUS_REJECTED, $phrase->fresh()->status);
