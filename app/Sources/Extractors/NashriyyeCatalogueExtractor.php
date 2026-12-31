@@ -38,6 +38,10 @@ class NashriyyeCatalogueExtractor extends LinedCatalogueExtractor
         if (! isset($pages[$page]) || ! preg_match('/\S/u', $shelfmark)) {
             return null;
         }
+        // vol 1, the list of an exhibition (step 14.959)
+        if (VariedCatalogueExtractor::format($pages) === 'exhibited') {
+            return app(VariedCatalogueExtractor::class)->extract($pages, $shelfmark, $page, $hints);
+        }
         ['lines' => $lines, 'copies' => $copies] = self::volume($pages);
         $digits = Format::digits($shelfmark);
         preg_match('/(\d+)(?:\s*\/\s*(\d+))?/', $digits, $m);

@@ -9,7 +9,7 @@ namespace App\Sources\Extractors;
  */
 class MarashiHeadedCatalogueExtractor extends HeadedCopyCatalogueExtractor
 {
-    private const HEAD = '/^[(«]\s*(\d[\d ]{0,6})\s*[)»]$/u';
+    protected const HEAD = '/^[(«]\s*(\d[\d ]{0,6})\s*[)»]$/u';
 
     private const LEAVES = '/^\W*\d+\s*(?:گ|برگ)(?!\p{L})/u';
 
@@ -22,11 +22,11 @@ class MarashiHeadedCatalogueExtractor extends HeadedCopyCatalogueExtractor
     }
 
     /** @return list<array{0: int, 1: int}> every number in brackets on a line alone */
-    private static function bracketed(array $lines): array
+    protected static function bracketed(array $lines): array
     {
         $all = [];
         foreach ($lines as $i => $line) {
-            if (preg_match(self::HEAD, $line['digits'], $m)) {
+            if (preg_match(static::HEAD, $line['digits'], $m)) {
                 $all[] = [$i, (int) str_replace(' ', '', $m[1])];
             }
         }
