@@ -37,7 +37,7 @@ class LinkUnionCitationsTest extends TestCase
         $this->union = Source::create(['code' => "luc-union-{$this->u}", 'kind' => Source::KIND_UNION_CATALOGUE, 'title' => 'معجم آزمون', 'rank' => 90, 'visibility' => 'fallback']);
         $this->catalogue = Source::create(['code' => "luc-cat-{$this->u}", 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'title' => 'فهرس الأوقاف', 'rank' => 10]);
         $this->volume = SourceVolume::create(['source_id' => $this->catalogue->id, 'volume_number' => 2, 'title' => 'فهرس الأوقاف - جلد 2',
-            'facsimile_code' => "luc-{$this->u}", 'page_first' => 1, 'page_last' => 300]);
+            'facsimile_code' => "luc-{$this->u}", 'page_first' => 1, 'page_last' => 300, 'edition_label' => 'چاپ دوم']);
         $library = Library::create(['slug' => "luc-{$this->u}", 'name' => 'الأوقاف', 'city' => 'موصل', 'country' => 'عراق']);
         $work = Work::create(['primary_title' => 'اللمعة', 'clean_title' => 'اللمعة', 'slug' => "luc-{$this->u}"]);
         foreach (['3.1', '3.2', '3.3'] as $key) {
@@ -80,6 +80,7 @@ class LinkUnionCitationsTest extends TestCase
         $this->assertSame(['union_citation', 'unverified', 'entry', 40, $this->volume->id, '[ف: 2-40]'],
             [$entry->origin, $entry->status, $entry->role, $entry->page_start, $entry->source_volume_id, $entry->citation_text]);
         $this->assertSame(40, $entry->viewer()['page']);
+        $this->assertSame('فهرس الأوقاف - جلد ۲، ج ۲، ص ۴۰', $entry->cardLabel());
         // a printed citation is no machine match: it waits for no reviewer
         $this->assertSame(0, SourceEntry::awaitingReview()->whereKey($entry->id)->count());
         // the copy is now seen first-hand, so the union catalogue is only a fallback; the other copy still needs it

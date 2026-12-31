@@ -564,7 +564,7 @@ class SourceEntry extends Model
 
         return Num::digits(implode(__('،') . ' ', array_filter([
             $this->sourceLabel(),
-            $this->origin !== self::ORIGIN_FANKHA_CITATION && $this->editionLabel() ? __('چاپ :edition', ['edition' => $this->shownEditionLabel()]) : null,
+            ! in_array($this->origin, self::CITED_ORIGINS, true) && $this->editionLabel() ? __('چاپ :edition', ['edition' => $this->shownEditionLabel()]) : null,
             $this->placeLabel($record instanceof Work),
             $this->itemLabel(),
             $row,
