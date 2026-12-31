@@ -140,14 +140,17 @@ class AzharDuplicatesTest extends TestCase
         $keep = $this->work('شرح عبارة وردت في الدر المختار', '40');
         $remove = $this->work('عبارة وردت في الدر المختار', '40');
         $copy = $remove->manuscripts()->first();
+        $copy->update(['metadata' => ['union' => ['source' => 'mujam-iraq', 'key' => '2.2']]]);
+        $keep->manuscripts()->first()->update(['metadata' => ['union' => ['source' => 'mujam-iraq', 'key' => '1.1']]]);
 
         $this->merge([$this->pair($keep, $remove, ['folds' => 1])], ['--apply' => true]);
         $this->assertNull($remove->fresh());
         $this->assertNull($copy->fresh());
-        $this->assertSame(1, $keep->manuscripts()->count());
+        $this->assertSame(['1.1'], $keep->manuscripts()->get()->pluck('metadata.union.key')->all());
 
         $this->artisan('fahares:merge-azhar-duplicates', ['--revert' => $this->backup])->assertSuccessful();
         $this->assertSame($remove->id, $copy->fresh()->work_id);
+        $this->assertSame('2.2', $copy->fresh()->metadata['union']['key']);
         $this->assertSame(1, $keep->manuscripts()->count());
     }
 
