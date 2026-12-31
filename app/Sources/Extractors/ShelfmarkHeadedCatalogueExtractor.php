@@ -58,12 +58,18 @@ class ShelfmarkHeadedCatalogueExtractor implements EntryTextExtractor
     /** @var array<string, bool> whether a volume gives its shelfmarks in another format (vols 8–10, 15–17, 19, 22, 23) */
     private static array $marked = [];
 
+    /** @var array<string, bool> whether it is one of those EarlyMajlisCatalogueExtractor reads (vols 3–7, 18, 21, 39, 51) */
+    private static array $early = [];
+
     public function extract(array $pages, string $shelfmark, int $page, array $hints = []): ?array
     {
         if (! $pages || ! preg_match('/(\d+)(?:\s*\/\s*(\d+))?/', Format::digits($shelfmark), $m)) {
             return null;
         }
         $key = md5(implode(',', array_keys($pages)) . '|' . array_sum(array_map('strlen', $pages)));
+        if (self::$early[$key] ??= (bool) EarlyMajlisCatalogueExtractor::format($pages)) {
+            return app(EarlyMajlisCatalogueExtractor::class)->extract($pages, $shelfmark, $page, $hints);
+        }
         if (self::$marked[$key] ??= (bool) MarkedShelfmarkCatalogueExtractor::format($pages)) {
             return app(MarkedShelfmarkCatalogueExtractor::class)->extract($pages, $shelfmark, $page, $hints);
         }

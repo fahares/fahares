@@ -6,6 +6,7 @@ namespace App\Sources\Extractors;
  * The catalogue of the Marashi library from its volume 28 on: every copy is an entry of its own, closed by its
  * shelfmark on a line alone, «شمارۀ ۱۱۰۷۰/۴ مجموعه» or شمارۀ: «۱۴۳۷۳/۲». A treatise of a collected volume is described
  * whole, with its own leaves. In volume 37 the shelfmark may end the line of references above it. The entry text runs from the numbered title to «گزارش نسخه», the copy text from there.
+ * Volumes 1 to 27 are read by MarashiHeadedCatalogueExtractor.
  */
 class MarashiCatalogueExtractor extends LinedCatalogueExtractor
 {
@@ -19,8 +20,17 @@ class MarashiCatalogueExtractor extends LinedCatalogueExtractor
 
     private const COPY = '/^(?:گزارش\s*نسخه|نسخه\s*شناسی|\W{0,3}نوع\s*خط)/u';
 
+    /** @var array{0: array, 1: bool}|null the pages last read, and whether they are of volumes 1 to 27 */
+    private static ?array $headed = null;
+
     public function extract(array $pages, string $shelfmark, int $page, array $hints = []): ?array
     {
+        if ((self::$headed[0] ?? null) !== $pages) {
+            self::$headed = [$pages, MarashiHeadedCatalogueExtractor::reads($pages)];
+        }
+        if (self::$headed[1]) {
+            return app(MarashiHeadedCatalogueExtractor::class)->extract($pages, $shelfmark, $page, $hints);
+        }
         $mark = self::shelfmark($shelfmark);
         if (! $mark) {
             return null;
