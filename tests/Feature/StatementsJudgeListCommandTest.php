@@ -132,4 +132,19 @@ class StatementsJudgeListCommandTest extends TestCase
 
         $this->assertSame([Statement::STATUS_ACCEPTED, Statement::STATUS_ALTERNATIVE], [$named->fresh()->status, $absent->fresh()->status]);
     }
+    public function test_a_saying_with_no_person_is_accepted_or_rejected_by_its_group(): void
+    {
+        config(['statements.live' => ['scribe']]);
+        [$copy, , $named, $absent] = $this->copy();
+        [$other, , $phrase] = $this->copy();
+        $user = User::factory()->create();
+        $this->write([$copy->id, 'said', '', ''], [$other->id, 'not_a_scribe', '', '']);
+
+        $this->artisan("statements:judge-list {$this->file} --user={$user->id} --apply")->expectsOutputToContain('Recorded: 2 judged')->assertSuccessful();
+
+        $this->assertSame([Statement::STATUS_ACCEPTED, Statement::STATUS_ALTERNATIVE], [$named->fresh()->status, $absent->fresh()->status]);
+        $this->assertSame(Statement::STATUS_REJECTED, $phrase->fresh()->status);
+        $this->assertTrue((bool) $other->fresh()->is_bika);
+        $this->assertNull($other->fresh()->scribe_id);
+    }
 }
