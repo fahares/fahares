@@ -10,16 +10,16 @@ namespace App\Sources\Extractors;
  */
 class HeadedCopyCatalogueExtractor extends LinedCatalogueExtractor
 {
-    private const LETTERED = '/^\W{0,2}(\d{3,5})\s*\/\s*(?:[فع]|[یيد](?!\p{L}))\s*(?:\/\s*(\d{1,3}))?(?!\d)/u';
+    private const LETTERED = '/^\W{0,2}(\d{1,5})\s*(?:\[؟\])?\s*\/?\s*(?:رف|[فع](?![\p{L}\p{M}])|(?<=\/)\s*[یيد](?!\p{L}))\s*(?:\/\s*(\d{1,3}))?(?!\d)/u';
 
     private const ALONE = '/^\W{0,2}(\d{1,4})\W{0,2}$/u';
 
     /** «۳۵۷ طراز الاوّل … (زبانشناسی - عربی)» */
     private const TITLED = '/^(\d{1,4})\s+(?=[\p{L}«(\[])(?!(?:ق|ه|هـ|م|برگ|گ|س|سطر|ص|صفحه|سال)(?!\p{L}))/u';
 
-    private const COPY = '/^(?:[○*]|(?:این\s*(?:مجموعه|نسخه)\s*)?(?:به\s*|ب)?(?:خط\s*)?' . self::SCRIPTS . '(?!\p{L})|(?:(?:هر\s*(?:دو|سه|چهار)\s*)?رسال[هۀة]|این\s*(?:مجموعه|بیاض|کتاب|نسخه)).{0,60}?(?:' . self::SCRIPTS . '(?!\p{L})|ب?خط).{0,80}?(?:سطر|کاتب|تحریر))/u';
+    protected const COPY = '/^(?:[○*]|(?:این\s*(?:مجموعه|نسخه)\s*)?(?:به\s*|ب)?(?:خط\s*)?' . self::SCRIPTS . '(?!\p{L})|(?:(?:هر\s*(?:دو|سه|چهار)\s*)?رسال[هۀة]|این\s*(?:مجموعه|بیاض|کتاب|نسخه)).{0,60}?(?:' . self::SCRIPTS . '(?!\p{L})|ب?خط).{0,80}?(?:سطر|کاتب|تحریر))/u';
 
-    private const ITEM = '/^\d{1,3}\s*(?:' . self::DASH . '|[.)])\s*[\p{L}\[«]/u';
+    protected const ITEM = '/^\d{1,3}\s*(?:' . self::DASH . '|[.)])\s*[\p{L}\[«]/u';
 
     public function extract(array $pages, string $shelfmark, int $page, array $hints = []): ?array
     {
@@ -28,7 +28,13 @@ class HeadedCopyCatalogueExtractor extends LinedCatalogueExtractor
             return null;
         }
         ['lines' => $lines, 'copies' => $copies] = self::volume($pages);
-        $copy = array_values(array_filter($copies[$mark['number']] ?? [], fn ($c) => $page >= $c['first'] && $page <= $c['last']))[0] ?? null;
+        $here = array_values(array_filter($copies[$mark['number']] ?? [], fn ($c) => $page >= $c['first'] && $page <= $c['last']));
+        if (count($here) > 1) {
+            // the treatises of a collected volume that stand in different chapters under its number: the title tells
+            $score = array_map(fn ($c) => self::score($hints, self::join($lines, range($c['from'], min($c['to'] - 1, $c['from'] + 3)))), $here);
+            $here = [$here[array_search(max($score), $score, true)]];
+        }
+        $copy = $here[0] ?? null;
         if (! $copy) {
             return null;
         }
@@ -68,7 +74,7 @@ class HeadedCopyCatalogueExtractor extends LinedCatalogueExtractor
                 $title = max(0, $i - 1);
             } elseif ($title !== null && $i - $title < 80 && preg_match('/^ش\s*(\d{1,4})\s*:/u', $line['digits'], $m)) {
                 for ($to = $i + 1; $to < count($lines) && ! preg_match('/^ش\s*\d+\s*:|^\W{0,2}\d+\W{0,2}$|\([^()]*(?:عربی|فارسی|ترکی)\)\W*$/u', $lines[$to]['digits']); $to++);
-                for ($split = $i + 1; $split < $to && ! preg_match(self::COPY, $lines[$split]['digits']); $split++);
+                for ($split = $i + 1; $split < $to && ! preg_match(static::COPY, $lines[$split]['digits']); $split++);
                 $copies[(int) $m[1]][] = ['from' => $i, 'split' => $split, 'to' => $to, 'first' => $line['page'], 'last' => $lines[$to - 1]['page'], 'parts' => [], 'work' => $title];
             }
         }
@@ -76,7 +82,12 @@ class HeadedCopyCatalogueExtractor extends LinedCatalogueExtractor
         return $copies;
     }
 
-    protected static function copies(array $lines): array
+    /**
+     * The lines that head the copies, with their numbers, and those that head a treatise.
+     *
+     * @return array{0: list<array{0: int, 1: int}>, 1: array<int, array<int, int>>}
+     */
+    protected static function heads(array $lines): array
     {
         $lettered = $alone = $titled = $parts = [];
         foreach ($lines as $i => $line) {
@@ -106,6 +117,21 @@ class HeadedCopyCatalogueExtractor extends LinedCatalogueExtractor
             sort($all);
             $marks = self::repaired(self::growing($all), $alone);
         }
+
+        return [$marks, $parts];
+    }
+
+    /** Where the description of the copy begins among the lines after its last treatise. */
+    protected static function split(array $lines, int $from, int $to): int
+    {
+        for ($split = $from; $split < $to && ! preg_match(static::COPY, $lines[$split]['digits']); $split++);
+
+        return $split;
+    }
+
+    protected static function copies(array $lines): array
+    {
+        [$marks, $parts] = static::heads($lines);
         $copies = self::volumes($lines);
         foreach ($marks as $k => [$i, $number]) {
             $to = $marks[$k + 1][0] ?? self::finish($lines, $i + 1);
@@ -116,14 +142,14 @@ class HeadedCopyCatalogueExtractor extends LinedCatalogueExtractor
             if ($own) {
                 // the description stands in the head of the volume, before its first treatise
                 $head = $starts[0] > $i ? $starts[0] : $to;
-                for ($split = $from; $split < $head && ! preg_match(self::COPY, $lines[$split]['digits']); $split++);
+                for ($split = $from; $split < $head && ! preg_match(static::COPY, $lines[$split]['digits']); $split++);
                 $copies[$number][] = ['from' => $from, 'split' => $split < $head ? $split : $head, 'to' => $head, 'first' => $lines[$i]['page'], 'last' => $lines[$to - 1]['page'],
                     'parts' => array_map(fn ($p) => [$p, $starts[array_search($p, $starts, true) + 1] ?? $to], $own)];
 
                 continue;
             }
             for ($last = $to - 1; $last > $from && ! preg_match(self::ITEM, $lines[$last]['digits']); $last--);
-            for ($split = $last + 1; $split < $to && ! preg_match(self::COPY, $lines[$split]['digits']); $split++);
+            $split = static::split($lines, $last + 1, $to);
             $copies[$number][] = ['from' => $from, 'split' => $split, 'to' => $to, 'first' => $lines[$i]['page'], 'last' => $lines[$to - 1]['page'], 'parts' => []];
         }
 
