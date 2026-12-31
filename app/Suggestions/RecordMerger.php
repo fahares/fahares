@@ -399,7 +399,7 @@ class RecordMerger
     public static function repeatedCitations(int $sourceId, int $targetId): array
     {
         $entries = fn (int $id) => DB::table('source_entries')->where('citable_type', Manuscript::class)->where('citable_id', $id)
-            ->where('origin', SourceEntry::ORIGIN_FANKHA_CITATION)->whereNotNull('citation_text');
+            ->whereIn('origin', SourceEntry::CITED_ORIGINS)->whereNotNull('citation_text');
         $held = $entries($targetId)->get()->groupBy(fn ($row) => RepeatedCitations::key($row->citation_text));
 
         return $entries($sourceId)->orderBy('id')->get()

@@ -20692,6 +20692,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **خوانده نشد:** نسخه‌های زیر آثار موجود که رشتۀ مشترکشان کوتاه‌تر از ۹ واحد سنجه بود.
 - **آزمون:** `AzharDuplicatesTest`.
 
+### گام ۱۴.۹۳۶: `catalogs:link-union-citations`
+- **مدخل:** `source_entries` با `origin = union_citation` (ثابت `SourceEntry::ORIGIN_UNION_CITATION`)، `role = entry`، `status = unverified`، بی‌متن، با ارجاع چاپی در `citation_text`. نشان ⓘ و صف داوری ندارد، چون تطبیق ماشینی نیست.
+- **`SourceEntry::CITED_ORIGINS`:** هر جا کد `fankha_citation` را «ارجاعِ فهرست مشترک» می‌فهمید (ترتیب مآخذ، برچسب، گزاره‌ها، ادغام، پیوند متن صفحه، پوشش دست‌اول) حالا هر دو را می‌گیرد. جاهایی که با `legacy_type` کار می‌کنند ویژۀ فنخا ماندند. فهرست‌نگار این مدخل‌ها پر نمی‌شود.
+- **یافتن نسخه:** `metadata.union.key`؛ برای نسخۀ ادغام‌شده، شمارۀ مدخل معجم اگر تنها یک نسخه داشته باشد. ۲۵ کلید پیدا نشد (بیشتر `.p1`/`.p2` که ورود معجم با نسخۀ دیگر یکی کرده است).
+- **تکرار:** نسخه‌ای که در همان جلد و صفحه مدخلی دارد، حتی ردشده، مدخل تازه نمی‌گیرد. `--undo` مدخل بازبینی‌شده یا متن‌دار را نگه می‌دارد.
+- **تمرین** (`fahares_prod`، پشتیبان ۱۰ دی): ۲۴٬۷۶۹ مدخل در ۴۱ ثانیه. در نمونۀ ۴۱۳ نسخه‌ای، همه تصویر داشتند و `seesFirstHand` بودند. صفحۀ سه نسخه رندر شد (۲۰۰). **سنجیده نشد:** زمان صفحۀ منبع، چون پایگاه محلی زیر بار نشست‌های دیگر بود.
+- **آزمون:** `LinkUnionCitationsTest`.
 ### گام ۱۴.۹۳۴: `database/data/iraq_duplicate_works.json`
 - **قالب و فرمان:** همان قالب گام ۱۴.۹۳۳، با `fix: step 14.934 iraq-duplicates`. اجرا: `fahares:merge-azhar-duplicates --data=database/data/iraq_duplicate_works.json` (گزارش، سپس `--apply`)، و جدا با `--older` برای سه جفتی که هر دو از پیش در سایت بودند. به گزینۀ `--data` از گام ۱۴.۹۳۳ وابسته است.
 - **ابزار** (در `../fahares-sources/iraq/tools/`): `twins_find.py` (وزن سه‌واژه‌ای‌های کمیاب آغاز، شباهت عنوان، مؤلف)، `twins_pick.py`، `twins_make.py`، `twins_score.py`، `twins_list.py` (تصمیم‌های نهایی و ساخت پرونده)، `twins_report.py`؛ داده در `twins/`.
