@@ -264,7 +264,8 @@ class RecordMerger
         $this->recountSubjects($subjectIds);
         $this->recountLanguages($languageIds);
         Manuscript::whereIn('id', $moved)->searchable();
-        $target->searchable();
+        // read again: the count of copies was written on another instance of the work
+        Work::whereKey($target->id)->searchable();
 
         return [
             'source_snapshot' => $snapshot,
@@ -332,8 +333,8 @@ class RecordMerger
         $this->recountSubjects(DB::table('subject_work')->whereIn('work_id', [$source->id, $target->id])->pluck('subject_id')->all());
         $this->recountLanguages(DB::table('language_work')->whereIn('work_id', [$source->id, $target->id])->pluck('language_id')->all());
         Manuscript::where('work_id', $source->id)->searchable();
-        $source->searchable();
-        $target->searchable();
+        // read again: the count of copies was written on another instance of the work
+        Work::whereKey([$source->id, $target->id])->searchable();
 
         return $source;
     }
