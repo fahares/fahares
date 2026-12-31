@@ -21,6 +21,12 @@ use Illuminate\Support\Facades\DB;
  * copy that has an entry at that place, whoever made it and even a rejected one, takes none, so it is safe to run again.
  * A copy merged into another is found by its entry in the union catalogue, which went with it.
  *
+ * A file may instead hold places found by comparing the copy with a catalogue the union catalogue does not cite (step
+ * 14.956: the copies of Amir al-Mu'minin's library in «تراثنا»). Its rows have more columns:
+ *   method, confidence, number, copy_page, entry_text, copy_text: how the place was found, the printed entry's number,
+ *   the page of the copy's own lines, and the printed text of the entry and of the copy («\n» for a new line).
+ * Such an entry is a machine match (origin match), marked as one on the site and open to review, never a citation.
+ *
  * --undo removes the entries of the file that nobody has reviewed or added a text to.
  */
 class LinkUnionCitationsCommand extends Command
@@ -31,7 +37,7 @@ class LinkUnionCitationsCommand extends Command
         {--dry-run : Report what would be written, without saving}
         {--undo : Remove the entries this file made}';
 
-    protected $description = 'Link the copies of a union catalogue to the pages of the library catalogues it cites';
+    protected $description = 'Link the copies of a union catalogue to the pages of the library catalogues it cites, or that describe them';
 
     public function handle(): int
     {
@@ -85,9 +91,8 @@ class LinkUnionCitationsCommand extends Command
             $new[] = [
                 'citable_type' => Manuscript::class, 'citable_id' => $copy, 'source_id' => $volume->source_id, 'source_volume_id' => $volume->id,
                 'volume_number' => (int) $r['volume'], 'page_start' => (int) $r['page'], 'role' => SourceEntry::ROLE_ENTRY,
-                'citation_text' => $r['raw'], 'text_status' => SourceEntry::TEXT_NONE, 'origin' => SourceEntry::ORIGIN_UNION_CITATION,
-                'status' => SourceEntry::STATUS_UNVERIFIED, 'created_at' => $now, 'updated_at' => $now,
-            ];
+                'citation_text' => $r['raw'] ?: null, 'status' => SourceEntry::STATUS_UNVERIFIED, 'created_at' => $now, 'updated_at' => $now,
+            ] + (self::matched($r) ? $this->match($r) : ['text_status' => SourceEntry::TEXT_NONE, 'origin' => SourceEntry::ORIGIN_UNION_CITATION]);
         }
         ksort($by);
         foreach ($by as $volume => $n) {
@@ -104,11 +109,34 @@ class LinkUnionCitationsCommand extends Command
         return self::SUCCESS;
     }
 
+    /** A row whose place was found by comparison, not cited by the union catalogue. */
+    private static function matched(array $r): bool
+    {
+        return ($r['method'] ?? '') !== '';
+    }
+
+    private function match(array $r): array
+    {
+        $text = fn (string $column) => trim(str_replace('\n', "\n", $r[$column] ?? '')) ?: null;
+
+        return [
+            'origin' => SourceEntry::ORIGIN_MATCH, 'match_method' => $r['method'], 'confidence' => (int) $r['confidence'],
+            'entry_number' => (int) $r['number'] ?: null, 'shelfmark_page' => (int) $r['copy_page'] ?: null,
+            'entry_text' => $text('entry_text'), 'copy_text' => $text('copy_text'),
+            'text_volume_number' => (int) $r['volume'], 'text_page' => (int) $r['page'], 'text_status' => SourceEntry::TEXT_AUTO,
+        ];
+    }
+
     private function undo(array $places): int
     {
         $ids = [];
-        foreach ($this->held($places) as $entry) {
-            if ($entry->origin === SourceEntry::ORIGIN_UNION_CITATION && $entry->reviewed_by === null && $entry->text_status === SourceEntry::TEXT_NONE) {
+        foreach ($this->held($places) as $at => $entry) {
+            $r = $places[$at][2];
+            $own = self::matched($r)
+                ? $entry->origin === SourceEntry::ORIGIN_MATCH && $entry->match_method === $r['method'] && $entry->status === SourceEntry::STATUS_UNVERIFIED
+                    && $entry->text_status === SourceEntry::TEXT_AUTO
+                : $entry->origin === SourceEntry::ORIGIN_UNION_CITATION && $entry->text_status === SourceEntry::TEXT_NONE;
+            if ($own && $entry->reviewed_by === null) {
                 $ids[] = $entry->id;
             }
         }
@@ -129,7 +157,7 @@ class LinkUnionCitationsCommand extends Command
         $held = [];
         foreach (array_chunk(array_values(array_unique(array_column($places, 0))), 1000) as $chunk) {
             $entries = DB::table('source_entries')->where('citable_type', Manuscript::class)->whereIn('citable_id', $chunk)
-                ->whereNotNull('source_volume_id')->get(['id', 'citable_id', 'source_volume_id', 'page_start', 'origin', 'reviewed_by', 'text_status']);
+                ->whereNotNull('source_volume_id')->get(['id', 'citable_id', 'source_volume_id', 'page_start', 'origin', 'match_method', 'status', 'reviewed_by', 'text_status']);
             foreach ($entries as $e) {
                 $at = "{$e->citable_id}|{$e->source_volume_id}|{$e->page_start}";
                 isset($places[$at]) && $held[$at] = $e;
@@ -139,7 +167,7 @@ class LinkUnionCitationsCommand extends Command
         return $held;
     }
 
-    /** @return list<array{key: string, source: string, volume: string, page: string, raw: string}>|null */
+    /** @return list<array<string, string>>|null */
     private function rows(string $path): ?array
     {
         if (! is_file($path)) {
