@@ -20776,6 +20776,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **دست نمی‌زند به:** اثری که عنوانش عوض شده، نسخه‌ای که زیر اثر دیگری رفته، پیوندی که داوری شده و نسخه‌ای که داور اثرش را تعیین کرده (`ReviewedLock`). اثر ادغام‌شده از `entity_redirects` دنبال می‌شود (105625 اکنون 90821 است).
 - **تمرین:** پایگاه کوچکی از `fahares_iraq` با ۳۹۷ اثر و ۷٬۹۰۰ نسخه. ۱٬۶۶۷ تأیید، ۱۰۵ جابه‌جایی و ۱۲ اثر در ۱۳ ثانیه؛ اجرای دوم هیچ؛ پس از بازگشت اثرها، نسخه‌ها و مدخل‌ها همان‌اند (جز `people.works_count` که در پایگاه کوچک از نو شمرده می‌شود). ۱۶ نسخه در آن کپی زیر اثر دیگری بود؛ در تولید چنین موردی نیست.
 - **آزمون:** `SettleAzharGuessesTest`.
+- **اجرای تولید (۱۰ دی ۱۴۰۵):** دستۀ تأیید ۵۱۹۴۸۸ به نام کاربر ۱؛ اثرهای تازه 129133 تا 129144. در `../fahares-sources/backups/step13/`: ردیف‌های پیش از اجرا `step14_940_before_20261231.jsonl.gz` (md5 `8b510eab44c896481eae4875ddeb8ee6`) و فایل بازگشت `step14_940_undo_20261231.jsonl` (md5 `bc69e8ec6a33d76d392999b6ddf268d7`) برای `--revert`.
 
 ### گام ۱۴.۹۴۱: فایل ورود مجموعه‌های پرینستون (`princeton-volumes`)
 - **زنجیره:** `volume_entries.py`، `volume_sheets.py`، `volume_decide.py`، `volume_same.py`، سپس `authors.py`، `plan.py`، `build_import.py volumes 14.941`، `anonymous.py` و `enrich.py`، همه در `../fahares-sources/princeton/tools/`. دور دوم داوری در `volumes/changes.txt` و پیوند مؤلفان در `volumes/author_changes.tsv` است.
