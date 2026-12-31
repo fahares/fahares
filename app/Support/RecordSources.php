@@ -143,8 +143,8 @@ class RecordSources
 
     private function ranked(Collection $entries): Collection
     {
-        // within a rank, a page seen in the source before one known only from Fankha's citation of it
-        return $entries->sortBy(fn (SourceEntry $e) => [$e->source?->rank ?? Source::KIND_RANKS[Source::KIND_OTHER], $e->origin === SourceEntry::ORIGIN_FANKHA_CITATION,
+        // within a rank, a page seen in the source before one known only from a union catalogue's citation of it
+        return $entries->sortBy(fn (SourceEntry $e) => [$e->source?->rank ?? Source::KIND_RANKS[Source::KIND_OTHER], in_array($e->origin, SourceEntry::CITED_ORIGINS, true),
             $e->source_id, $e->volumeNumber() ?? 0, $e->page_start ?? 0, $e->id])->values();
     }
 }
