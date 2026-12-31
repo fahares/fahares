@@ -24,7 +24,7 @@ class EarlyMajlisCatalogueExtractor extends LinedCatalogueExtractor
         'grouped' => ['/^\s*\d{4}\s*\(\s*\d{4}\s*\)\s*$/mu', 60],
         'sized' => ['/^\s*[\d\/]+\s*در\s*[\d\/]+\s*سانتی/mu', 100],
         'specified' => ['/^\s*(?:فهرست\s*)?مشخصات\s*نسخ/mu', 80],
-        'measured' => ['/اندازه\s*\d+\s*×\s*\d+\s*میلیمتر/mu', 20],
+        'measured' => ['/^\s*\p{L}[^\d\n:.،]{4,50}\s\d{1,2}\s*$(?=(?s:.{20,6000}?)^\s*خط\s.*اندازه\s*نوشته)/mu', 14],
         'leaves' => ['/شمار[هۀ]\s*برگها.*شمار[هۀ]\s*دفتر/mu', 150],
         'bracketed' => ['/^\s*\[\s*\d{1,3}(?:\s*\/\s*\d{1,3})?\s*\]\s*$/mu', 100],
         'registered' => ['/ثبت\s*قدیم\s*:?\s*\d+.{0,20}جدید/mu', 80],

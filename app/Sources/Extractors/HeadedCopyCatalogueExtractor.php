@@ -10,7 +10,7 @@ namespace App\Sources\Extractors;
  */
 class HeadedCopyCatalogueExtractor extends LinedCatalogueExtractor
 {
-    private const LETTERED = '/^\W{0,2}(\d{1,5})\s*(?:\[؟\])?\s*\/?\s*(?:رف|[فع](?!\p{L})|(?<=\/)\s*[یيد](?!\p{L}))\s*(?:\/\s*(\d{1,3}))?(?!\d)/u';
+    private const LETTERED = '/^\W{0,2}(\d{1,5})\s*(?:\[؟\])?\s*\/?\s*(?:رف|[فع](?![\p{L}\p{M}])|(?<=\/)\s*[یيد](?!\p{L}))\s*(?:\/\s*(\d{1,3}))?(?!\d)/u';
 
     private const ALONE = '/^\W{0,2}(\d{1,4})\W{0,2}$/u';
 

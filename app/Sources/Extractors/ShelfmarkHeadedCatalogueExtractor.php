@@ -41,7 +41,7 @@ class ShelfmarkHeadedCatalogueExtractor implements EntryTextExtractor
     private const DASHED_ITEM = '/^\s*(\d{1,3})\s*[ـ—–-]\s*(?![\d\s])/u';
 
     /** Where the copy's description begins: its script, paper, (vol 29) the hand of its first part, or (vol 2/40) «نسخه شناسی:». */
-    private const COPY = '/^\s*(?:(?:خط|نوع\s*خط|خط\s*مجموعه|خطوط|کاغذ|نسخه\s*‌?\s*شناسی)\s*:|بخش\s*(?:اول|نخست|یکم)\s)/u';
+    private const COPY = '/^\s*(?:(?:خط|نوع\s*خط|خط\s*مجموعه|خطوط|کاغذ|نسخه\s*‌?\s*شناسی)\s*:|نوع\s*خط\s*(?:شکسته|نسخ|نستعلیق|تعلیق|ثلث|تحریری)|رسال[ۀه]\s*اول\s*(?:و\s*\p{L}+\s*)?خط\s*:|بخش\s*(?:اول|نخست|یکم)\s)/u';
 
     /** The description of vol 2, «تاریخ کتابت : ۱۲۰۱ ، خط شکسته …», and of vols 36–38, with no label: «نستعلیق؛ بی‌کا، بی‌تا؛ …», then «۲۳۴ برگ؛ ۱۱×۲۱ سانتی متر؛ …». */
     private const UNLABELLED_COPY = '/^\s*(?:تاریخ\s*کتابت\s*:|خط\s+(?:نسخ|نستعلیق|شکسته|ثلث|تعلیق)(?!\p{L})[^«:]{0,80}،\s*(?:هر\s*)?صفحه|(?:شکست[هۀ]|نستعلیق|نسخ|ثلث|تعلیق|سیاق|تحریری|خطوط)(?![\p{L}])[^:«]{0,70}؛|\d+\s*(?:برگ|صفحه)\s*[؛،].*سانتی)/u';
@@ -58,7 +58,7 @@ class ShelfmarkHeadedCatalogueExtractor implements EntryTextExtractor
     /** @var array<string, bool> whether a volume gives its shelfmarks in another format (vols 8–10, 15–17, 19, 22, 23) */
     private static array $marked = [];
 
-    /** @var array<string, bool> whether it is one of those EarlyMajlisCatalogueExtractor reads (vols 3–7, 18, 21, 39, 51) */
+    /** @var array<string, string> its print, of those EarlyMajlisCatalogueExtractor reads (vols 3–7, 18, 21, 39, 51), or '' */
     private static array $early = [];
 
     public function extract(array $pages, string $shelfmark, int $page, array $hints = []): ?array
@@ -67,7 +67,9 @@ class ShelfmarkHeadedCatalogueExtractor implements EntryTextExtractor
             return null;
         }
         $key = md5(implode(',', array_keys($pages)) . '|' . array_sum(array_map('strlen', $pages)));
-        if (self::$early[$key] ??= (bool) EarlyMajlisCatalogueExtractor::format($pages)) {
+        // vols 17 and 19 give the register number as vol. 21 does, but head the entry with the shelfmark
+        $early = self::$early[$key] ??= EarlyMajlisCatalogueExtractor::format($pages) ?? '';
+        if ($early !== '' && ($early !== 'registered' || ! (self::$marked[$key] ??= (bool) MarkedShelfmarkCatalogueExtractor::format($pages)))) {
             return app(EarlyMajlisCatalogueExtractor::class)->extract($pages, $shelfmark, $page, $hints);
         }
         if (self::$marked[$key] ??= (bool) MarkedShelfmarkCatalogueExtractor::format($pages)) {
