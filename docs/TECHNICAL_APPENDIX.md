@@ -20993,3 +20993,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **پشتیبان:** `~/backups/before_step14_959_ocr_texts_20261231_214419.sql.zst` روی میزبان.
 - **آزمون:** `VariedPrintsCatalogueTest::test_majlis_vol_24_gives_the_copy_below_its_work_and_vol_3_is_still_told_by_its_leaves`.
 - **اجرا در پروداکشن (۱۰ دی ۱۴۰۵، ۲۱:۲۷ تا ۲۱:۲۸):** همان شمارش. اسکریپت‌ها در `../fahares-sources/iraq/first-hand/prod-14956/`؛ پشتیبان `step14_956_entries_before.json.gz` (۱٬۲۵۱ سطر پیشین منبع و بزرگ‌ترین شناسه، ۱٬۶۴۴٬۶۳۷).
+
+### گام ۱۴.۹۶۱: `sources:verify-sure-links` برای تراثنا
+- **[SureLinks](../app/Support/SureLinks.php):** `HEADED_SOURCES` (`catalogue-cddd31891851`) به `COPY_SOURCES` افزوده شد. برای این منبع `sameWork()` هم لازم است: شمار واژه‌های `UPON` (شرح، حاشیه، ترجمه …) در سطر نخست `entry_text` بیش از `works.primary_title` نباشد؛ و اگر سال، برگ یا کاتب در `copy_text` یافت نشد، واژه‌ای از نام مؤلف (بیرون از `COMMON`) در `entry_text` باشد. مؤلف ناشناخته چیزی نمی‌خواهد. قاعدۀ سپهسالار و مسجد اعظم عوض نشد.
+- **نادرست‌ها:** نسخه‌های ۴۲۵۶۸۷ (حاشیۀ خطایی به مدخل حاشیۀ یزدی بر آن)، ۴۰۲۰۱۳ (آداب البحث به مدخل شرح آن) و ۴۴۵۷۵۹ (نماز جمعۀ جیلانی به رسالۀ مجلسی اول). در اجرای پروداکشن با `SourceEntry::review` رد می‌شوند.
+- **تمرین (`fahares_prod`):** ۱٬۴۵۵ از ۱٬۵۷۵؛ اجرای دوم هیچ؛ پس از `catalogs:revert-bulk-verify` شمار و جمع CRC وضع هر ۵۲٬۷۰۸ پیوند ماشینی همان پیشین.
+- **اجرای پروداکشن (آماده):** `../fahares-sources/iraq/first-hand/prod-14961/run.sh`؛ پشتیبان وضع‌ها، سپس شمارش و تنها اگر ۱٬۴۴۰ تا ۱٬۴۷۵ باشد ثبت.
+- **آزمون:** `VerifySureLinksTest::test_a_printed_heading_must_be_the_copys_work`.
