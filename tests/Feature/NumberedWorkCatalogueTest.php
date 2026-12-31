@@ -43,4 +43,15 @@ class NumberedWorkCatalogueTest extends TestCase
         // away from its page another treatise of the volume is not taken
         $this->assertNull($this->read('1030/7', 44, ['strict_part' => true]));
     }
+
+    public function test_a_treatise_out_of_the_long_account_of_a_volume(): void
+    {
+        $account = str_repeat("درین رساله از چیزهای بسیار سخن رفته است .\n", 60);
+        $pages = [500 => "[۲۰۱۹ - ۲۰۲۲] رساله‌های عرفانی (فارسی)\n۱ ـ رسالۀ یکم\n{$account}۲ ـ رسالۀ دوم\n{$account}۳ ـ رسالۀ سوم\n{$account}[۲۲۰۰]\n۱۲۵۷ این نسخه بخط نسخ است ."];
+        $entry = app(Numbered::class)->extract($pages, '1257/2', 500)['entry_text'];
+        $this->assertStringStartsWith("[۲۰۱۹ - ۲۰۲۲] رساله‌های عرفانی (فارسی)\n۲ ـ رسالۀ دوم", $entry);
+        $this->assertStringNotContainsString('رسالۀ سوم', $entry);
+        // a number the account does not list gets the whole of it
+        $this->assertStringContainsString('رسالۀ یکم', app(Numbered::class)->extract($pages, '1257/9', 500)['entry_text']);
+    }
 }

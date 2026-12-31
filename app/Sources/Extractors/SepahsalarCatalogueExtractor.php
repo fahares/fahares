@@ -29,6 +29,10 @@ class SepahsalarCatalogueExtractor extends LinedCatalogueExtractor
 
     public function extract(array $pages, string $shelfmark, int $page, array $hints = []): ?array
     {
+        // vol 1, the copy of a numbered account closed with «نمرۀ کتابخانه (۱۸۹۶)» (step 14.959)
+        if ($pages && VariedCatalogueExtractor::format($pages) === 'library') {
+            return app(VariedCatalogueExtractor::class)->extract($pages, $shelfmark, $page, $hints);
+        }
         $mark = $pages ? self::shelfmark($shelfmark) : null;
         if (! $mark) {
             return null;

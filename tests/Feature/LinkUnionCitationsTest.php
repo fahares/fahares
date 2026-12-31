@@ -123,4 +123,30 @@ class LinkUnionCitationsTest extends TestCase
         $this->assertCount(0, $this->links('3.1'));
         $this->assertCount(1, $this->links('3.2'));
     }
+
+    /** Step 14.956: a place found by comparison in a volume that has page texts and no images. */
+    public function test_a_matched_place_is_a_machine_match_with_the_printed_text(): void
+    {
+        $this->volume->update(['facsimile_code' => null]);
+        $head = "key\tsource\tvolume\tpage\traw\tmethod\tconfidence\tnumber\tcopy_page\tentry_text\tcopy_text";
+        $row = "3.1\t{$this->catalogue->code}\t2\t40\t\tshelfmark_title\t95\t87\t44\t(87) اللمعة\\nللشهيد\tنسخة في ١٢ ورقة ، رقم ٣";
+        file_put_contents($this->file, gzencode("{$head}\n{$row}\n"));
+        $run = fn (array $options = []) => $this->artisan('catalogs:link-union-citations', ['--data' => $this->file, '--union' => $this->union->code] + $options);
+        $run()->expectsOutputToContain('1 written')->assertExitCode(0);
+
+        $entry = $this->links('3.1')->sole();
+        $this->assertSame(['match', 'shelfmark_title', 95, 'unverified', 87, 40, 44, "(87) اللمعة\nللشهيد", 'نسخة في ١٢ ورقة ، رقم ٣', 'auto', null],
+            [$entry->origin, $entry->match_method, (int) $entry->confidence, $entry->status, (int) $entry->entry_number, $entry->page_start, $entry->shelfmark_page,
+                $entry->entry_text, $entry->copy_text, $entry->text_status, $entry->citation_text]);
+        $this->assertTrue($entry->isAwaitingReview());
+        $this->assertTrue((new RecordSources($this->copies['3.1']->sourceEntries()->with(['source.library', 'sourceVolume', 'sourceItem'])->get()))->seesFirstHand());
+        $this->get(route('manuscripts.show', $this->copies['3.1']))->assertOk()->assertSee('نسخة في ۱۲ ورقة');
+
+        $run()->expectsOutputToContain('0 written, 1 there already')->assertExitCode(0);
+        $entry->update(['status' => 'verified']);
+        $run(['--undo' => true])->expectsOutputToContain('0 removed')->assertExitCode(0);
+        $entry->update(['status' => 'unverified']);
+        $run(['--undo' => true])->expectsOutputToContain('1 removed')->assertExitCode(0);
+        $this->assertCount(0, $this->links('3.1'));
+    }
 }
