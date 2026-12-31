@@ -20715,11 +20715,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **برگه‌هایی که در تصویرهای سایت نیستند:** ۲۱۰ شمارۀ صفحه در ۲۰ جلد (`_night/image-gaps-1405-10-10.txt`)، از جمله رضوی ج ۱، ص ۶۰۰ تا ۶۲۶.
 - **آنچه خواننده باید بداند:** ملی دو شماره را روی هم چاپ کرده است («۱۴۳۸/س» بر روی «۳۱۵۴») و در متن به چند شکل آمده است: «۱۴۳۸/س/۳۱۵۴»، «۱۰۲۴/س ۱۱۵۴». نشان‌های تکریمی ناخوانا کنار نام‌ها نوشته نشده‌اند.
 
-### گام ۱۴.۹۳۸: `RecordMerger` و شمار نسخه‌ها در نمایه
-- `recountWorks` شمار را روی نمونه‌ای تازه از `Work` می‌نویسد، ولی `mergeWork` و بازگشت آن همان `$target` پیشین را `searchable()` می‌کردند و سند کهنه روی سند درست می‌نشست. اکنون `Work::whereKey(…)->searchable()` است. `PersonMerger` این نقص را ندارد.
-- **آزمون:** `AzharDuplicatesTest::test_the_index_gets_the_new_count_of_copies` (بدون اصلاح رد می‌شود).
-- **سنجش در تولید (فقط خواندنی):** از ۱٬۲۵۴ اثر ماندنی در `entity_redirects` از ۲۹ دسامبر ۲۰۲۶ به بعد، ۱٬۰۲۴ اثر در `works_index` شمار کهنه داشت.
-
 ### گام ۱۴.۹۳۷: خواننده‌های ۶۸ جلد کهن
 - **مرعشی ج ۱ تا ۲۷ ([MarashiHeadedCatalogueExtractor](../app/Sources/Extractors/MarashiHeadedCatalogueExtractor.php)):** «(۵۳۱۰)» در سطری جدا بر سر وصف، «مجموعه :» با رساله‌های شماره‌دار، و وصف نسخه در پایان («نسخ ، … ۳۱۵ گ ، ۲۶ س»). شماره‌ای که در چاپ غلط است با هر دو صورت یافته می‌شود.
 - **مجلس ([EarlyMajlisCatalogueExtractor](../app/Sources/Extractors/EarlyMajlisCatalogueExtractor.php)):** `format()` شکل جلد را از شمار نشان‌هایش می‌شناسد و `ShelfmarkHeadedCatalogueExtractor` جلد را به آن می‌سپارد.
@@ -20751,3 +20746,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سه متن پیشین بهتر شد** و پس از بار کردن با `sources:retext --changed --entry` تازه می‌شود: 1622/3-ع ملی (#605518) و 10102/1 و 2 مجلس (#557743، #592747).
 - **ناهمخوانی پیشین، دست‌نخورده:** ۱۳ متن مجلس (ج ۹، ۱۰، ۲۰، ۲۹ و ۳۲) را کد `main` هم اکنون جور دیگری می‌دهد، بیشتر رساله‌هایی که شماره‌شان در مجموعه نیست (10119/73). این متن‌ها با کد پیش‌تری گرفته شده‌اند.
 - **فایل‌ها:** `ocr-claude/load/{marashi,majlis,melli,razavi}_vNN.jsonl.gz` با md5؛ `sources:import-pages`، سپس `sources:take-texts <منبع> --by-title`. آزمون: `OldPrintsCatalogueTest`.
+
+### گام ۱۴.۹۳۸: `RecordMerger` و شمار نسخه‌ها در نمایه
+- `recountWorks` شمار را روی نمونه‌ای تازه از `Work` می‌نویسد، ولی `mergeWork` و بازگشت آن همان `$target` پیشین را `searchable()` می‌کردند و سند کهنه روی سند درست می‌نشست. اکنون `Work::whereKey(…)->searchable()` است. `PersonMerger` این نقص را ندارد.
+- **آزمون:** `AzharDuplicatesTest::test_the_index_gets_the_new_count_of_copies` (بدون اصلاح رد می‌شود).
+- **سنجش در تولید (فقط خواندنی):** از ۱٬۲۵۴ اثر ماندنی در `entity_redirects` از ۲۹ دسامبر ۲۰۲۶ به بعد، ۱٬۰۲۴ اثر در `works_index` شمار کهنه داشت.
