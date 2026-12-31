@@ -132,4 +132,21 @@ class StatementsJudgeListCommandTest extends TestCase
 
         $this->assertSame([Statement::STATUS_ACCEPTED, Statement::STATUS_ALTERNATIVE], [$named->fresh()->status, $absent->fresh()->status]);
     }
+    public function test_a_saying_with_no_person_is_accepted_or_rejected_by_its_group(): void
+    {
+        [$copy, , $named, $absent] = $this->copy();
+        [$other, , $phrase] = $this->copy();
+        $user = User::factory()->create();
+        $this->write([$copy->id, 'said', '', ''], [$other->id, 'not_a_scribe', '', '']);
+
+        \Illuminate\Support\Facades\Artisan::call("statements:judge-list {$this->file} --user={$user->id} --apply");
+        $this->assertStringContainsString('Recorded: 2 judged', \Illuminate\Support\Facades\Artisan::output());
+
+        $this->assertSame([Statement::STATUS_ACCEPTED, Statement::STATUS_ALTERNATIVE], [$named->fresh()->status, $absent->fresh()->status]);
+        // what the verdict then does to the statement is the rebuild's own matter (StatementDecidedTest)
+        $this->assertSame([Judgement::REJECT, $user->id], [Judgement::query()->where('statement_id', $phrase->id)->value('verdict'),
+            Judgement::query()->where('statement_id', $phrase->id)->value('user_id')]);
+        $this->assertSame(0, Judgement::query()->where('statement_id', '!=', $phrase->id)->whereIn('statement_id',
+            Statement::query()->where('subject_entity_id', $phrase->subject_entity_id)->select('id'))->count());
+    }
 }

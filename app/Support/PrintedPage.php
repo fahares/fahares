@@ -1067,7 +1067,7 @@ class PrintedPage
             return $marks;
         }
         $cited = SourceEntry::with(['source', 'sourceVolume'])->where('citable_type', Manuscript::class)->whereIn('citable_id', $copies)
-            ->where('origin', SourceEntry::ORIGIN_FANKHA_CITATION)->where('status', '!=', SourceEntry::STATUS_REJECTED)
+            ->whereIn('origin', SourceEntry::CITED_ORIGINS)->where('status', '!=', SourceEntry::STATUS_REJECTED)
             ->whereNotNull('page_start')->whereNotNull('citation_text')->get()->groupBy('citable_id');
         $byUrl = $entries->filter(fn (SourceEntry $e) => $e->citable instanceof Manuscript)->keyBy(fn (SourceEntry $e) => route('manuscripts.show', $e->citable));
 

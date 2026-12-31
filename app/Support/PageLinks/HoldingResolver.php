@@ -179,7 +179,7 @@ class HoldingResolver
                     $library[$r->id] = (int) $r->library_id;
                 }
             });
-        DB::table('source_entries')->where('citable_type', Manuscript::class)->where('origin', SourceEntry::ORIGIN_FANKHA_CITATION)
+        DB::table('source_entries')->where('citable_type', Manuscript::class)->whereIn('origin', SourceEntry::CITED_ORIGINS)
             ->where('status', '!=', SourceEntry::STATUS_REJECTED)->whereNotNull('page_start')->whereNotNull('volume_number')
             ->select('id', 'citable_id', 'volume_number', 'page_start', 'page_end')->orderBy('id')
             ->chunk(50000, function ($rows) use ($library) {
