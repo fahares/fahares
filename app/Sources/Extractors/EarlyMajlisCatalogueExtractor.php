@@ -173,9 +173,18 @@ class EarlyMajlisCatalogueExtractor extends LinedCatalogueExtractor
             for ($j = $i + 1; ! isset($heads[$k + 1]) && $j < $to; $j++) {
                 if (preg_match(self::REGISTER, $lines[$j]['digits']) || $format === 'measured' && preg_match(self::COPIES[$format], $lines[$j]['digits'])) {
                     $to = $j + 1; // the last copy: what follows it is the volume's end matter
+                    break;
+                }
+            }
+            for ($j = $i + 2; $format === 'specified' && $j < $to; $j++) {
+                if (preg_match(self::REGISTER, $lines[$j - 1]['digits']) && preg_match('/^\p{L}[^:،.]{3,60}\s\d{4}$/u', $lines[$j]['digits'])) {
+                    $to = $j; // the next title, its number misprinted: «الاصول الآصفیه ۱۱۷۱» for 1711
                 }
             }
             for ($split = $i + 1; $split < $to && ! preg_match(self::COPIES[$format], $lines[$split]['digits']); $split++);
+            if ($format === 'measured' && $to - $split > 40) {
+                $to = $split + 1; // the list of printed books after the first collection of vol. 18
+            }
             if ($split === $to) {
                 for ($j = $i + 1; $j < $to && ! preg_match(self::REGISTER, $lines[$j]['digits']); $j++);
                 $split = min($j, $to);
