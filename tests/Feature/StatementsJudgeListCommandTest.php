@@ -134,11 +134,8 @@ class StatementsJudgeListCommandTest extends TestCase
     }
     public function test_a_saying_with_no_person_is_accepted_or_rejected_by_its_group(): void
     {
-        config(['statements.live' => ['scribe']]);
         [$copy, , $named, $absent] = $this->copy();
         [$other, , $phrase] = $this->copy();
-        // the record's own columns do not say the scribe: a column that did would be new support for what is rejected
-        \Illuminate\Support\Facades\DB::table('manuscripts')->where('id', $other->id)->update(['scribe_id' => null, 'scribe_name' => null]);
         $user = User::factory()->create();
         $this->write([$copy->id, 'said', '', ''], [$other->id, 'not_a_scribe', '', '']);
 
@@ -146,8 +143,10 @@ class StatementsJudgeListCommandTest extends TestCase
         $this->assertStringContainsString('Recorded: 2 judged', \Illuminate\Support\Facades\Artisan::output());
 
         $this->assertSame([Statement::STATUS_ACCEPTED, Statement::STATUS_ALTERNATIVE], [$named->fresh()->status, $absent->fresh()->status]);
-        $this->assertSame(Statement::STATUS_REJECTED, $phrase->fresh()->status);
-        $this->assertTrue((bool) $other->fresh()->is_bika);
-        $this->assertNull($other->fresh()->scribe_id);
+        // what the verdict then does to the statement is the rebuild's own matter (StatementDecidedTest)
+        $this->assertSame([Judgement::REJECT, $user->id], [Judgement::query()->where('statement_id', $phrase->id)->value('verdict'),
+            Judgement::query()->where('statement_id', $phrase->id)->value('user_id')]);
+        $this->assertSame(0, Judgement::query()->where('statement_id', '!=', $phrase->id)->whereIn('statement_id',
+            Statement::query()->where('subject_entity_id', $phrase->subject_entity_id)->select('id'))->count());
     }
 }
