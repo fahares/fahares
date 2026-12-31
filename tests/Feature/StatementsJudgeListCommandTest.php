@@ -109,4 +109,27 @@ class StatementsJudgeListCommandTest extends TestCase
             ->expectsOutputToContain('0 judged, 0 decided already, 1 person not said')->assertSuccessful();
         $this->assertSame(0, Judgement::query()->count());
     }
+    public function test_a_copy_left_to_the_order_of_sources_is_not_judged_and_its_item_is_closed(): void
+    {
+        [$copy, $person, $named] = $this->copy();
+        $item = \Illuminate\Support\Facades\DB::table(\App\Statements\ReviewList::TABLE)->insertGetId(['entity_id' => $named->subject_entity_id,
+            'property' => 'scribe', 'reason' => 'absent_and_named', 'why' => 'x', 'first_seen_at' => now(), 'last_seen_at' => now()]);
+        $this->write([$copy->id, 'leave', $person->id, 'x']);
+
+        $this->artisan("statements:judge-list {$this->file} --user=" . User::factory()->create()->id . ' --apply')
+            ->expectsOutputToContain('1 left to the order of sources')->assertSuccessful();
+
+        $this->assertSame(0, Judgement::query()->count());
+        $this->assertNotNull(\Illuminate\Support\Facades\DB::table(\App\Statements\ReviewList::TABLE)->where('id', $item)->value('closed_at'));
+    }
+
+    public function test_a_copy_that_was_read_keeps_every_other_saying_beside_the_accepted_person(): void
+    {
+        [$copy, $person, $named, $absent] = $this->copy();
+        $this->write([$copy->id, 'read', $person->id, 'x']);
+
+        $this->artisan("statements:judge-list {$this->file} --user=" . User::factory()->create()->id . ' --apply')->assertSuccessful();
+
+        $this->assertSame([Statement::STATUS_ACCEPTED, Statement::STATUS_ALTERNATIVE], [$named->fresh()->status, $absent->fresh()->status]);
+    }
 }
