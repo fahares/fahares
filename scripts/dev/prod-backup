@@ -18,6 +18,9 @@
 # To restore, with the user's OK: ssh fahares-server, then zstd -dc <path> into mariadb in the database container.
 set -euo pipefail
 
+# Everything is in one block, which bash reads whole before it runs: the script may wait long for the lock, and a branch
+# switched in the meantime would give it the rest of another file.
+{
 DIR="${FAHARES_STATE_DIR:-$HOME/.fahares}"
 LOCK="$DIR/prod.lock"
 HOLDER="$DIR/prod.holder"
@@ -124,3 +127,5 @@ IFS=$'\t' read -r word began file bytes md5 <<<"$(tail -n 1 <<<"$out")"
 printf '%s\t%s\t%s\t%s\t%s\n' "$began" "$file" "$bytes" "$md5" "$session" >> "$LIST"
 echo "$(numfmt --to=iec "$bytes"), md5 $md5"
 echo "BACKUP-OK $file"
+exit 0
+}
