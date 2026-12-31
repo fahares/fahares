@@ -23,7 +23,8 @@ use Illuminate\Support\Facades\DB;
  * A copy is left alone, and named, where it is no longer as it was read: a reviewer has decided on it meanwhile, the
  * person is not among its sayings any more, or its «بی‌کا» is gone. Without --apply nothing is written.
  *
- * The file: manuscript_id, group (same_person, role, collection, autograph, single, read, leave), person_id, tab-separated with a heading line.
+ * The file: manuscript_id, group (same_person, role, collection, autograph, single, read, leave, said,
+ * not_a_scribe; person_id is empty for the last three), person_id, tab-separated with a heading line.
  */
 class StatementsJudgeListCommand extends Command
 {
@@ -40,14 +41,22 @@ class StatementsJudgeListCommand extends Command
         'single' => 'فنخا کاتب را نام برده و فهرست کتابخانه «بی‌کا» نوشته: کاتب پذیرفته، «بی‌کا» قول دیگر (تصمیم ۱۰ دی ۱۴۰۵)',
         'read' => 'متن و تصویر منابع خوانده شد: شخص پذیرفته، عبارت‌های دیگر قول دیگر (تصمیم ۱۰ دی ۱۴۰۵)',
         'leave' => 'بی داوری می‌ماند: ترتیب منابع کار می‌کند و عبارت فنخا قول دیگر است (تصمیم ۱۰ دی ۱۴۰۵)',
+        'said' => 'فنخا کاتب را با نام یا نقش گفته و فهرست کتابخانه «بی‌کا» نوشته: گفتۀ فنخا پذیرفته، «بی‌کا» قول دیگر (تصمیم ۱۰ دی ۱۴۰۵)',
+        'not_a_scribe' => 'عبارت فهرست کتابخانه نام کاتب نیست: رد شد (تصمیم ۱۰ دی ۱۴۰۵)',
         'autograph' => 'دست‌خط مؤلف: «کاتب = مؤلف»ِ فنخا پذیرفته، «بی‌کا»ی فهرست کتابخانه قول دیگر (تصمیم ۹ دی ۱۴۰۵)',
     ];
 
     /** the groups where the library's «بی‌کا» stays beside the accepted scribe as another saying */
-    private const KEEPS_ABSENT = ['collection', 'autograph', 'single'];
+    private const KEEPS_ABSENT = ['collection', 'autograph', 'single', 'said'];
 
     /** the group where every other saying of the sources stays beside the accepted scribe */
     private const KEEPS_ALL = 'read';
+
+    /** the group where what is accepted is the one saying that is not «بی‌کا», a name or a role with no person */
+    private const SAID = 'said';
+
+    /** the group where the one saying that is not «بی‌کا» is rejected: it is no scribe's name */
+    private const REJECTS = 'not_a_scribe';
 
     /** the group that is not judged: only its item of the review list is closed, as the user decided */
     private const LEAVE = 'leave';
@@ -72,7 +81,8 @@ class StatementsJudgeListCommand extends Command
         $tally = ['judged' => 0, 'decided already' => 0, 'person not said' => 0, 'no «بی‌کا»' => 0, 'no such copy' => 0, 'left to the order of sources' => 0];
 
         foreach (array_slice(file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES), 1) as $line) {
-            [$copy, $group, $person] = explode("\t", $line);
+            [$copy, $group, $person] = explode("\t", $line) + [2 => ''];
+            $byPerson = ! in_array($group, [self::SAID, self::REJECTS, self::LEAVE], true);
             if (! isset(self::REASONS[$group])) {
                 $this->error("Unknown group «{$group}» for copy {$copy}.");
 
@@ -80,7 +90,7 @@ class StatementsJudgeListCommand extends Command
             }
             $entity = Entity::query()->where('type', Entity::MANUSCRIPT)->where('record_id', (int) $copy)->first();
             $named = Entity::query()->where('type', Entity::PERSON)->where('record_id', (int) $person)->value('id');
-            if (! $entity || ! $named) {
+            if (! $entity || ($byPerson && ! $named)) {
                 $tally['no such copy']++;
                 $this->line("{$copy}: no such copy or person");
 
@@ -88,7 +98,10 @@ class StatementsJudgeListCommand extends Command
             }
             $statements = Statement::query()->where('subject_entity_id', $entity->id)->where('property_id', $property)->get();
             $standing = fn (Statement $s) => $s->attestations()->standing()->exists();
-            $accept = $statements->first(fn (Statement $s) => (int) $s->value_entity_id === (int) $named && $standing($s));
+            $said = $statements->filter(fn (Statement $s) => $s->value_key !== ValueKey::ABSENT && $standing($s));
+            $accept = $byPerson
+                ? $statements->first(fn (Statement $s) => (int) $s->value_entity_id === (int) $named && $standing($s))
+                : ($said->count() === 1 ? $said->first() : null);
             $absent = $statements->first(fn (Statement $s) => $s->value_key === ValueKey::ABSENT && $standing($s));
             $others = $group === self::KEEPS_ALL
                 ? $statements->filter(fn (Statement $s) => $s->id !== $accept?->id && $standing($s))
@@ -119,7 +132,7 @@ class StatementsJudgeListCommand extends Command
             }
             DB::transaction(function () use ($gateway, $refresh, $list, $entity, $accept, $others, $group, $user) {
                 $more = ['reason' => self::REASONS[$group], 'via' => 'panel'];
-                $gateway->judge($accept, Judgement::ACCEPT, $user->id, $more);
+                $gateway->judge($accept, $group === self::REJECTS ? Judgement::REJECT : Judgement::ACCEPT, $user->id, $more);
                 foreach ($others as $other) {
                     $gateway->judge($other, Judgement::ALTERNATIVE, $user->id, $more);
                 }

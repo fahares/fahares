@@ -4,14 +4,14 @@ namespace Tests\Feature;
 
 use Tests\TestCase;
 
-/** The list of works the import of the Iraqi mu'jam entered twice (step 14.934) and the lists of the other imports */
+/** The list of works the import of the Iraqi mu'jam entered twice (steps 14.934 and 14.942) and the lists of the other imports */
 class IraqDuplicatesListTest extends TestCase
 {
     private function pairs(string $source, string $kind = 'merges'): array
     {
-        $file = database_path("data/{$source}_duplicate_works.json");
-
-        return is_file($file) ? json_decode(file_get_contents($file), true, flags: JSON_THROW_ON_ERROR)[$kind] ?? [] : [];
+        // the second reading of the pairs left uncertain (step 14.942) is a list of its own
+        return array_merge(...array_map(fn ($file) => json_decode(file_get_contents($file), true, flags: JSON_THROW_ON_ERROR)[$kind] ?? [],
+            glob(database_path("data/{$source}_duplicate_works*.json"))));
     }
 
     public function test_the_list_is_whole()

@@ -221,6 +221,10 @@ class MergeComparison
             $values = $choice === self::BOTH
                 ? [$spec['columns'][0] => self::merged(self::value($target, $spec), self::value($source, $spec), $spec['kind'])]
                 : array_combine($spec['columns'], array_map(fn ($c) => self::read($source, $c), $spec['columns']));
+            // A union catalogue's running number is a key, not a text to join: the kept copy keeps its own (step 14.942)
+            if ($choice === self::BOTH && isset($values['metadata']['union'], $target->metadata['union'])) {
+                $values['metadata']['union'] = $target->metadata['union'];
+            }
             foreach ($values as $column => $value) {
                 if (! self::same(self::read($target, $column), $value)) {
                     $before[$column] = self::read($target, $column);

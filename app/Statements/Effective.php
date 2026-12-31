@@ -120,7 +120,7 @@ final class Effective
                 $entry === null,
                 $entry?->origin === SourceEntry::ORIGIN_MATCH && $entry->status !== SourceEntry::STATUS_VERIFIED,
                 $entry?->source?->rank ?? Source::KIND_RANKS[Source::KIND_OTHER],
-                $entry?->origin === SourceEntry::ORIGIN_FANKHA_CITATION,
+                in_array($entry?->origin, SourceEntry::CITED_ORIGINS, true),
                 // among entries that rank alike (two of Fankha's after a merge), the one the record was made from
                 $entry !== null && ! $entry->is_primary,
                 $entry?->id ?? 0,
