@@ -20911,3 +20911,4 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`catalogs:link-union-citations`:** ستون‌های اختیاری `method`، `confidence`، `number`، `copy_page`، `entry_text`، `copy_text`. سطری که `method` دارد با `origin = match`، `text_status = auto` و `page_start` آغاز مدخل نوشته می‌شود؛ `shelfmark_page` صفحۀ خود نسخه است. `--undo` تنها سطر بازبینی‌نشدۀ همان روش را برمی‌دارد.
 - **صف بازبینی:** سطرها به صف «نسخه در فهرست چاپی» می‌آیند (در رونوشت محلی ۴٬۹۶۷ به ۶٬۵۴۲). قاعدۀ `SureLinks::sureCopies` ۱٬۵۱۷ تا را مطمئن می‌شمارد، ولی این منبع در `COPY_SOURCES` نیست و افزودنش تصمیم کاربر است.
 - **آزمون:** `LinkUnionCitationsTest::test_a_matched_place_is_a_machine_match_with_the_printed_text`.
+- **اجرا در پروداکشن (۱۰ دی ۱۴۰۵، ۲۱:۲۷ تا ۲۱:۲۸):** همان شمارش. اسکریپت‌ها در `../fahares-sources/iraq/first-hand/prod-14956/`؛ پشتیبان `step14_956_entries_before.json.gz` (۱٬۲۵۱ سطر پیشین منبع و بزرگ‌ترین شناسه، ۱٬۶۴۴٬۶۳۷).
