@@ -20785,6 +20785,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **ستون‌ها:** تاریخ ۳٬۴۴۰، برگ ۳٬۴۵۴، آغاز ۲٬۴۳۳، کاتب ۲۲۵ نسخه. نام کاتب و تاریخ تنها از جمله‌ای گرفته می‌شود که دربارۀ همان متن است؛ وگرنه تاریخ مجموعه می‌آید.
 - **فایل‌ها:** `database/data/catalogue_copies/princeton-volumes.json` و `database/data/catalogue_enrichment/princeton-volumes.jsonl.gz`.
 - **اجرا در تولید (پس از انتشار، با اجازۀ کاربر و پشتیبان):** `catalogs:import-copies database/data/catalogue_copies/princeton-volumes.json`، سپس `catalogs:enrich-copies` با هر پنج فایل `princeton-*.jsonl.gz` با هم. برگشت: همان دستور نخست با `--undo`. زمان ورود روی نسخۀ محلی حدود دو و نیم دقیقه است.
+
 ### گام ۱۴.۹۴۳: `works:link-authors-from-file` و دادۀ نویسندگان معجم عراق
 - **دامنه:** اثرهای `95522` تا `114152` با `author_id` تهی و `author_name` پر: ۶٬۶۱۷ اثر، ۴٬۹۱۱ نوشتۀ متفاوت، ۴٬۶۲۴ گروه (نام و تاریخ). ۶٬۸۸۷ اثر دیگر این بازه نویسنده‌ای در معجم ندارند. ۲۱٬۱۶۱ اثر بیرون از بازه که همین وضع را دارند وارد کار نشدند.
 - **داده:** `database/data/iraq_work_authors.json`: `links` (شخص سایت و اثرهایش) و `people` (نام فارسی، نام عربی چاپ، تاریخ، اثرها). هر اثر با نوشته‌ای که داوری شده می‌آید و اگر آن نوشته عوض شده باشد رها می‌شود. جزء سوم («منسوب به») پیوند را `doubtful` می‌کند (۴۸ اثر).
