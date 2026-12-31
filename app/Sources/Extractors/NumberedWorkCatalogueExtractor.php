@@ -18,8 +18,8 @@ class NumberedWorkCatalogueExtractor implements EntryTextExtractor
     /** «[۲۷]»: the running number of a copy; «[۵۲۹-۵۳۰]» of two. */
     private const RUNNING = '/^[\[(]\s*\d{1,4}\s*(?:[-ـ–—]\s*\d{1,4}\s*)?[\])]?$/u';
 
-    /** «[۲۵] الحدود …», «[۴۷۰-۴۸۸] رساله‌های نخشبی», but not «[۲۴۴] این نسخه …». */
-    private const TITLE = '/^[\[(]\s*\d{1,3}\s*(?:[-ـ–—]\s*\d{1,3}\s*)?[\])]\s*(?!این)[^\d\s]/u';
+    /** «[۲۵] الحدود …», «[۴۷۰-۴۸۸] رساله‌های نخشبی», «[۱۹۴۷] تمهیدات» (vol. 7), but not «[۲۴۴] این نسخه …», «(۱۵۱) - کاغذ فرنگی». */
+    private const TITLE = '/^(?:\[\s*\d{1,4}\s*(?:[-ـ–—]\s*\d{1,4}\s*)?[\])]|\(\s*\d{1,4}\s*(?:[-ـ–—]\s*\d{1,4}\s*)?\](?=.)|\(\s*\d{1,4}\s*(?:[-ـ–—]\s*\d{1,4}\s*)?\)(?=.*[(\[](?:فارسی|عربی)))\s*(?!این|[-ـ–—])[^\d\s]/u';
 
     /** «۳۹۸ این نسخه شماره ۱ دفتری است که …», «۲۴۰ نسخ …», «[۲۴۴] این نسخه …». */
     private const COPY = '/^\[?\s*(\d{1,4})\s*\]?\s*(?:این|نسخ|دفتر|رساله|مجموعه|همین|در این)/u';
@@ -50,11 +50,17 @@ class NumberedWorkCatalogueExtractor implements EntryTextExtractor
         $words = array_filter(array_map([self::class, 'letters'], preg_split('/[^\p{L}]+/u', (string) value($hints['title'] ?? null))), fn ($w) => mb_strlen($w) > 2);
         $score = fn (array $c) => ($part === null || ! $c['parts'] ? 0 : (in_array($part, $c['parts'], true) ? 10 : -5))
             + count(array_filter($words, fn ($w) => str_contains($c['title'], $w)));
-        usort($here, fn ($a, $b) => $score($b) <=> $score($a) ?: abs($a['at'] - $page) <=> abs($b['at'] - $page));
+        // read again, the copy is on the page it was found on
+        $close = $hints['shelfmark_page'] ?? $page;
+        usort($here, fn ($a, $b) => $score($b) <=> $score($a) ?: abs($a['at'] - $close) <=> abs($b['at'] - $close));
         $copy = $here[0];
         // looked for away from its page: the treatise's number or the title must agree
         if (! empty($hints['strict_part']) && $score($copy) <= 0) {
             return null;
+        }
+        // no «شمارۀ ۳ دفتر» under it: the account is of the whole volume
+        if ($part !== null && ! $copy['parts']) {
+            $copy['work'] = self::treatise($lines, $copy['work'], $part);
         }
         $last = $lines[end($copy['copy'])]['page'];
 
@@ -66,6 +72,26 @@ class NumberedWorkCatalogueExtractor implements EntryTextExtractor
             'shelfmark_page' => $copy['at'],
             'entry_number' => null,
         ];
+    }
+
+    /** The treatise of a number out of the long account of a whole volume, «[۱۹۵۵-۱۹۷۲] رساله‌های …» with its «۱ ـ …», «۲ ـ …» (vols 4, 7). */
+    private static function treatise(array $lines, array $work, int $part): array
+    {
+        if (array_sum(array_map(fn ($i) => mb_strlen($lines[$i]['text']), $work)) < 6000) {
+            return $work;
+        }
+        $items = [];
+        foreach ($work as $k => $i) {
+            // the treatises go on by ones; a list inside one of them begins again
+            if ($k && preg_match('/^(\d{1,2})\s*[-ـ–—:]+\s*\D/u', $lines[$i]['digits'], $m) && (int) $m[1] === count($items) + 1) {
+                $items[] = $k;
+            }
+        }
+        if (count($items) < 3 || ! isset($items[$part - 1])) {
+            return $work;
+        }
+
+        return [$work[0], ...array_slice($work, $items[$part - 1], isset($items[$part]) ? $items[$part] - $items[$part - 1] : null)];
     }
 
     /**
@@ -107,7 +133,8 @@ class NumberedWorkCatalogueExtractor implements EntryTextExtractor
         $title = null;
         $work = [];
         foreach ($marks as $k => [$i, $number, $from]) {
-            $next = $marks[$k + 1][0] ?? $count;
+            // the last copy of a volume ends before its index, whose lines may look like another
+            for ($next = $marks[$k + 1][0] ?? $count; $number !== null && $lines[$next - 1]['page'] > $lines[$i]['page'] + 4; $next--);
             if ($number === null) {
                 [$title, $work] = [$i, range($i, $next - 1)];
 

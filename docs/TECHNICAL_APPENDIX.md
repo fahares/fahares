@@ -20917,6 +20917,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`catalogs:link-union-citations`:** ستون‌های اختیاری `method`، `confidence`، `number`، `copy_page`، `entry_text`، `copy_text`. سطری که `method` دارد با `origin = match`، `text_status = auto` و `page_start` آغاز مدخل نوشته می‌شود؛ `shelfmark_page` صفحۀ خود نسخه است. `--undo` تنها سطر بازبینی‌نشدۀ همان روش را برمی‌دارد.
 - **صف بازبینی:** سطرها به صف «نسخه در فهرست چاپی» می‌آیند (در رونوشت محلی ۴٬۹۶۷ به ۶٬۵۴۲). قاعدۀ `SureLinks::sureCopies` ۱٬۵۱۷ تا را مطمئن می‌شمارد، ولی این منبع در `COPY_SOURCES` نیست و افزودنش تصمیم کاربر است.
 - **آزمون:** `LinkUnionCitationsTest::test_a_matched_place_is_a_machine_match_with_the_printed_text`.
+
 ### گام ۱۴.۹۵۸: OCR پنجاه‌ویک جلد پرارجاع
 | فهرست | جلد | صفحه | ارجاع |
 | :--- | :--- | ---: | ---: |
@@ -20942,3 +20943,46 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **رقم‌های ۲ و ۳:** در چاپ سیاه منزوی و در ریزچاپ دانشگاه تهران (ج ۱، ۴، ۷، ۱۴ و ۱۵) به هم می‌مانند. تاریخ، برگ و اندازه در این جلدها ممکن است بی نشان `[؟]` نادرست باشد.
   - **رقم‌ها** در دلیل المخطوطات با نویسۀ عربی («٤٦٠») نوشته شده‌اند.
 - **برگه‌هایی که در تصویرهای سایت نیستند:** ۴۰ شمارۀ صفحه در ۶ جلد (`_night/image-gaps-round3-1405-10-10.txt`)، از جمله اردکان ج ۱، ص ۱۴۵ تا ۱۶۰.
+
+### گام ۱۴.۹۵۹: خواننده‌های `bracket_headed` و `varied`
+- **`BracketHeadedCatalogueExtractor`** (فرزند خوانندۀ مرعشی): سرِ مدخل «(۱۵۹)»، «﴿۱۶۶﴾»، «[N]» یا «(۱۳۷ ـ ۱۳۸)». شماره‌ها در هر کتابخانه از نو آغاز می‌شوند، پس چند رشتۀ افزایشی پذیرفته است و صفحه و عنوان تعیین می‌کند. برای بروجردی، فاضل خوانساری، دانشگاه اصفهان، صدر بازار، اردکان، معمارباشی، روضاتی، عکسی مرعشی، گلپایگان، سه کتابخانۀ اصفهان و خاتم‌الانبیاء بابل.
+- **`VariedCatalogueExtractor`:** `format()` شیوۀ چاپ جلد را از شمار سطرهای نشانه می‌شناسد: `row`، `special`، `section`، `library`، `entitled`، `abridged`، `shelved`، `leading`، `exhibited` (یک مدخل برای هر نسخه) و `dashed`، `shown`، `ended`، `below` (اثر و زیر آن نسخه‌ها). خواننده‌های مجلس، سپهسالار و نشریه نیز ج ۲۴ و ۲۷، ج ۱ و ج ۱ خود را به آن می‌سپارند.
+- **پایان جلد:** `LinedCatalogueExtractor::lists()` آغاز نمایه‌ها را می‌یابد (صفحه‌هایی که بیشتر سطرهایشان به شمارۀ صفحه ختم می‌شود، غلط‌نامه و جدول) و `finish()` در «یادداشتها»، «استدراک» و «صفحه اول کتاب ـ …» هم می‌ایستد.
+- **`NumberedWorkCatalogueExtractor`:** شمارۀ اثر چهاررقمی، جدا کردن رساله از شرح بیش از ۶٬۰۰۰ نویسه، و ماندن بر صفحۀ یافته‌شده در بازخوانی.
+- **فایل‌های بار:** `../fahares-sources/ocr-claude/load/` (۴۹ جلد با md5). `sources:take-texts` برای همه با `--by-title` است، جز نشریه، مینوی و چهار کتابخانۀ مشهد که شماره‌هایشان از نو آغاز می‌شود و عنوان تنها به نسخۀ نادرست می‌رساند.
+
+| منبع | متن گرفته در تمرین |
+|---|---|
+| `catalogue-fc87bea439f2` (borujerdi) | ۸۷۶ |
+| `catalogue-c55fd6cf6ef1` (fazel-khansari) | ۱٬۰۰۲ |
+| `catalogue-f0fe05d4ca84` (isfahan-univ) | ۵۶۶ |
+| `catalogue-50ed622d9559` (sadr-bazar) | ۸۲۲ |
+| `catalogue-f6c46c30eab7` (ardakan) | ۵۶۳ |
+| `catalogue-c0239bdf8fce` (memarbashi) | ۱۵۷ |
+| `catalogue-54ef008d33d5` (rowzati) | ۲۲۷ |
+| `catalogue-56242973f0ee` (marashi-akasi) | ۹۵۳ |
+| `catalogue-b6c5efe4811b` (golpayegan) | ۴۳۹ |
+| `catalogue-76caa4780724` (isfahan-three) | ۳۶۶ |
+| `catalogue-7da93f513bb5` (khatam-babol) | ۴۴۱ |
+| `catalogue-c9846fb18444` (shahcheragh) | ۱٬۶۲۱ |
+| `catalogue-b2a058869779` (melli-fars) | ۱٬۰۴۳ |
+| `catalogue-f84ee318004c` (muze-melli) | ۱۵۴ |
+| `catalogue-8c0430acd8f4` (tarbiat) | ۲۵۶ |
+| `catalogue-453325e3aca1` (nurbakhsh) | ۵۹۰ |
+| `catalogue-508df9df7cd6` (jalili) | ۶۴۵ |
+| `catalogue-dd830ac80bff` (ostadi-1500) | ۳۷۷ |
+| `catalogue-a22177a37451` (mashhad-4lib) | ۳۳۳ |
+| `catalogue-0c672e372d8f` (imam-asr) | ۴۹۶ |
+| `catalogue-42a263db2f70` (darolhadith) | ۵۱۶ |
+| `catalogue-a52de603bcba` (mohaghegh) | ۱۹۷ |
+| `catalogue-dc029f3a22c5` (minovi) | ۳۹۰ |
+| `catalogue-1f3ad1a2f1e5` (goharshad) | ۱٬۷۱۶ |
+| `catalogue-0305e021af80` (qazvin) | ۶۶۳ |
+| `catalogue-0ebf22c6bcd9` (sepahsalar) | ۷۱۰ |
+| `catalogue-e745d8f70fe2` (tehran-univ-1) | ۷۰۷ |
+| `catalogue-459301b5ba0f` (tehran-univ-2) | ۱٬۴۷۰ |
+| `catalogue-37ef5a7d7428` (nashriyye) | ۱۷۲ |
+| `catalogue-af2952129bfd` (majlis) | ۲٬۸۰۹ |
+
+- **آزمون:** `VariedPrintsCatalogueTest` و `NumberedWorkCatalogueTest::test_a_treatise_out_of_the_long_account_of_a_volume`.
+- **بی متن مانده‌ها:** اهدایی ۱۵۰۰ نسخه (۱۰۹ نسخه؛ شماره‌های «ض 2xxxx» در چاپ نیست)، مینوی (۱۳۲؛ تنها شماره‌گذاری بخش سوم خوانده می‌شود)، چهار کتابخانۀ مشهد (۷۳؛ بیشتر بی شماره یا نامعلوم)، موزۀ ملی (۳۶) و اردکان ج ۱ (۳۱؛ تصویر صفحه‌های ۱۴۵ تا ۱۶۰ نیست).

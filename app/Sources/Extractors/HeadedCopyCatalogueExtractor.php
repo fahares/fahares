@@ -132,6 +132,9 @@ class HeadedCopyCatalogueExtractor extends LinedCatalogueExtractor
     protected static function copies(array $lines): array
     {
         [$marks, $parts] = static::heads($lines);
+        // numbers alone on their lines stand in the indexes of the volume too
+        $end = self::lists($lines);
+        $marks = array_values(array_filter($marks, fn ($m) => $m[0] < $end));
         $copies = self::volumes($lines);
         foreach ($marks as $k => [$i, $number]) {
             $to = $marks[$k + 1][0] ?? self::finish($lines, $i + 1);
