@@ -53,6 +53,21 @@ class VerifySureLinksTest extends TestCase
         $this->assertFalse($this->copy(['match_method' => 'shelfmark_only', 'folios' => 165, 'year' => 1245, 'rival' => 1]));
     }
 
+    /** Step 14.961: where the printed heading is kept, it must be the copy's work, not one written on it in the same volume. */
+    public function test_a_printed_heading_must_be_the_copys_work(): void
+    {
+        $row = ['shelfmark' => '2044', 'year' => 1024, 'primary_title' => 'حاشية مختصر المعانی', 'author' => 'خطایی، عثمان بن عبدالله',
+            'heading' => "(491) الحاشية على «مختصر المعاني»\nلنظام الدين عثمان الخطائي", 'copy_text' => 'نسخة تاريخها ١١ صفر سنة ١٠٢٤ ، رقم ٢٠٤٤.'];
+        $this->assertTrue($this->copy($row));
+        $this->assertFalse($this->copy(['heading' => "(492) الحاشية على «الحاشية على المختصر»\nوهذه الحاشية على حاشية الخطائي"] + $row));
+        $this->assertFalse($this->copy(['primary_title' => 'آداب البحث', 'heading' => '(977) شرح « آداب البحث »'] + $row));
+        // with no fact of the copy, the author must be named; an unknown author asks for nothing
+        $bare = ['year' => null, 'copy_text' => 'نسخة ضمن مجموعة رقم ٢٠٤٤.'] + $row;
+        $this->assertTrue($this->copy($bare));
+        $this->assertFalse($this->copy(['heading' => '(491) الحاشية على «مختصر المعاني»'] + $bare));
+        $this->assertTrue($this->copy(['author' => null, 'heading' => '(491) الحاشية على «مختصر المعاني»'] + $bare));
+    }
+
     public function test_a_work_needs_its_title_and_author(): void
     {
         $this->assertTrue($this->work([]));
