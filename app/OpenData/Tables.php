@@ -144,7 +144,7 @@ final class Tables
             'row' => function (object $r): array {
                 $meta = self::json($r->metadata) ?: [];
                 $online = null;
-                foreach (['vhmml', 'fihrist', 'islamicworks', 'princeton'] as $catalogue) {
+                foreach (['vhmml', 'fihrist', 'islamicworks', 'princeton', 'nlai'] as $catalogue) {
                     if (is_array($meta[$catalogue] ?? null) && empty($meta[$catalogue]['added'])) {
                         $online = [$catalogue, $meta[$catalogue]];
                         break;

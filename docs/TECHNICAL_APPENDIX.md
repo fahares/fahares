@@ -20854,3 +20854,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 | صفحه‌هایی که PHP اجرا کرد | ۸۱۴ | ۲۸۰ |
 
 - **آزمون:** `WebServerConfigTest`.
+### گام ۱۴.۹۴۵: `nlai-turkey-*` (حافظۀ ملی، ترکیه، مرحلۀ ۱)
+- **داده:** `database/data/catalogue_copies/nlai-turkey-{other,istanbul,suleymaniye}.json.gz` (۲٬۹۹۰، ۵٬۴۰۳ و ۳٬۵۹۷ نسخه) و `database/data/catalogue_enrichment/nlai-turkey.jsonl.gz` (یادداشت‌ها و جای کتابت ۸٬۸۴۸ نسخه). سازنده: `../fahares-sources/nlai-hafeze-melli/scripts/turkey_build_import.py`؛ جفت‌های خوانده‌شده در `match/pairs-to-read.txt` و شمارۀ ردشده‌ها در `REJECT` همان اسکریپت.
+- **منبع:** کد `nlai-hafeze`، نوع `union_catalogue`، نمایش `fallback` (پیش‌فرض نوع). بی جلد و صفحه است؛ `source_entries.url` نشانی رکورد است. `metadata.nlai` شناسۀ رکورد، نام کتابخانه و شماره و عنوان به نوشتۀ فایل، روش تطبیق (`match`)، فهرست مأخذ (`cited`) و رکوردهای یکی‌شده (`also`) را دارد.
+- **کد:** `ImportCatalogueCopiesCommand`: کاتالوگ `nlai`، فایل gz، و گزینۀ `several_works` در داده (نسخه‌های خود کاتالوگ زیر یک شماره با `record` شناخته می‌شوند؛ ۱۸۶ شماره چند اثر دارد). `EnrichCatalogueCopiesCommand`: کاتالوگ `nlai`، و از چند نسخۀ هم‌شماره آن که رکورد را دارد. `Tables` (دادۀ باز) و `Manuscript::ONLINE_CATALOGUES` نیز.
+- **اندازه:** فایل نمی‌گوید کدام اندازه از برگ است و کدام از نوشته. از دو اندازه بزرگ‌تر در `dimensions` رفت و کوچک‌تر یادداشت شد. اندازۀ تنها در فهرست دانشگاه استانبول و قونیه بیشتر اندازۀ نوشته است و فقط یادداشت شد. میلی‌مترها سانتی‌متر شد.
+- **تاریخ:** «سده» به «قرن» و «محتمل» به «احتمالاً» برگشت تا تردید و بازه خوانده شود؛ سال میلادی با برچسب «ق.» فقط در یادداشت آمد.
+- **تمرین (پایگاه جدای `fahares_nlai`، برگرفته از `fahares_prod`):** ورود حدود ۱۲ دقیقه و یادداشت‌ها نیم دقیقه، بی موتور جست‌وجو. اجرای دوم همه را «unchanged» گزارش کرد. ۵۰ صفحۀ تصادفی نسخه، ۱۰ صفحۀ عربی، و صفحه‌های منبع و کتابخانه پاسخ ۲۰۰ داد. `--undo` فایل `other` در ۹۹ ثانیه همه را برداشت. پس از تمرین، ۱۶ نسخه کنار رفت و تاریخ چند نسخه اصلاح شد؛ فایل `other` با دادۀ تازه دوباره وارد شد و دو فایل دیگر با آن فقط `--dry-run` شد.
+- **در سایت بود:** `FY 294` (ژیل بلاس) رکورد و استناد تازه می‌گیرد. `Ayasofya 3670` به نام اثر دیگری در سایت است و ساخته نمی‌شود (فرمان آن را گزارش می‌کند).
+- **اجرا در تولید (با تأیید کاربر، پس از پشتیبان)، به همین ترتیب با `scripts/dev/prod-run`:** `catalogs:import-copies` برای `other`، `istanbul` و `suleymaniye`؛ سپس `catalogs:enrich-copies database/data/catalogue_enrichment/nlai-turkey.jsonl.gz`. بازگشت: نخست `enrich-copies … --undo`، سپس `import-copies … --undo` به ترتیب وارونه.

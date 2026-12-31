@@ -88,6 +88,8 @@ class Manuscript extends Model
         // Princeton's open dataset is CC0, and the library asks to be named (step 14.891)
         'princeton' => ['name' => 'Princeton University Library', 'licence' => ['label' => 'CC0 1.0', 'url' => 'https://creativecommons.org/publicdomain/zero/1.0/deed.fa',
             'credit' => 'فرادادۀ این نسخه از Princeton University Library، با مجوز']],
+        // the National Library of Iran's «حافظۀ ملی» (step 14.945): its data name no licence, and it gives no romanization
+        'nlai' => ['name' => 'حافظۀ ملی', 'licence' => null],
     ];
 
     /**
