@@ -51,7 +51,8 @@ class EnrichCatalogueCopiesCommand extends Command
 
     public const CATALOGUES = ['vhmml', 'fihrist', 'princeton'];
 
-    private const LANGS = ['fa', 'ar', 'en'];
+    /** «ota» is Ottoman Turkish, in Arabic letters and so right to left; «tr» is the modern spelling (step 14.931) */
+    private const LANGS = ['fa', 'ar', 'en', 'ota'];
 
     /** @var array<string, int> */
     private array $counts = [];
