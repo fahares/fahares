@@ -543,6 +543,52 @@ class ImportCatalogueCopiesTest extends TestCase
         $this->assertNull(\App\Models\Source::where('code', $code)->first());
     }
 
+    /**
+     * «حافظۀ ملی» (step 14.945) gives the texts of one volume the volume's bare number: each is made, a run again finds each
+     * by its record, and the notes go to the text of the record. A gzipped file is read; another catalogue's copy of
+     * another work under the number is left alone, and its own copy of the same work takes the record.
+     */
+    public function test_the_texts_of_one_volume_under_its_bare_number_are_told_apart_by_their_record()
+    {
+        $id = uniqid();
+        $second = Work::create(['primary_title' => "سراج آزمون {$id}", 'clean_title' => "سراج آزمون {$id}", 'slug' => "nlai-second-{$id}"]);
+        $library = Library::create(['slug' => "nlai-{$id}", 'name' => 'کتابخانۀ آزمون نورعثمانیه', 'city' => 'استانبول', 'country' => 'ترکیه', 'manuscripts_count' => 0]);
+        $old = fn (string $mark, Work $work) => Manuscript::create(['work_id' => $work->id, 'library_id' => $library->id, 'library' => $library->name, 'city' => $library->city, 'shelfmark' => $mark]);
+        $another = $old('300', $second);
+        $same = $old('400', $this->riaz);
+        $copy = fn (string $mark, string $record, Work $work) => ['shelfmark' => $mark, 'source_kind' => 'online', 'source_url' => "http://opac.nlai.ir/opac-prod/bibliographic/{$record}",
+            'source_text' => 'حافظۀ ملی، کتابخانۀ ملی ایران، به نقل از «فهرست آزمون»، ج 2', 'work' => ['slug' => $work->slug],
+            'nlai' => ['record' => $record, 'url' => "http://opac.nlai.ir/opac-prod/bibliographic/{$record}", 'heading' => 'ریاض']];
+        $gz = $this->file . '.gz';
+        File::put($gz, gzencode(json_encode(['catalogue' => 'nlai', 'several_works' => true, 'source' => ['code' => "nlai-{$id}", 'kind' => 'union_catalogue', 'title' => 'حافظۀ ملی', 'short_name' => 'حافظۀ ملی'],
+            'libraries' => [['library' => $library->only(['slug', 'name', 'city', 'country']), 'copies' => [
+                $copy('200', "1{$id}", $this->riaz), $copy('200', "2{$id}", $second), $copy('300', "3{$id}", $this->riaz), $copy('400', "4{$id}", $this->riaz)]]]], JSON_UNESCAPED_UNICODE)));
+
+        $this->artisan('catalogs:import-copies', ['file' => $gz])->assertSuccessful()
+            ->expectsOutputToContain("another work has the shelfmark: {$library->slug}|300 (#{$another->id})")
+            ->expectsOutputToContain('2 copies made (0 under new works), 1 unchanged, 1 given their entry in the source, 1 given their record.');
+        $made = Manuscript::where('library_id', $library->id)->where('shelfmark', '200')->orderBy('id')->get();
+        $this->assertSame([$this->riaz->id, $second->id], $made->pluck('work_id')->all());
+        $this->assertTrue($same->refresh()->metadata['nlai']['added']);
+        // second-hand, as Fankha and Dena: the source gathers other catalogues
+        $this->assertSame('fallback', \App\Models\Source::where('code', "nlai-{$id}")->value('visibility'));
+        $this->artisan('catalogs:import-copies', ['file' => $gz])->assertSuccessful()->expectsOutputToContain('0 copies made (0 under new works), 3 unchanged.');
+
+        $notes = $this->file . '.notes.gz';
+        File::put($notes, gzencode(json_encode(['catalogue' => 'nlai', 'library' => $library->slug, 'shelfmark' => '200', 'record' => "2{$id}",
+            'notes' => [['type' => 'endowment', 'text' => 'وقف سلطان محمود', 'lang' => 'fa']], 'fields' => ['copy_place' => 'ادرنه']], JSON_UNESCAPED_UNICODE)));
+        $this->artisan('catalogs:enrich-copies', ['file' => [$notes]])->assertSuccessful();
+        File::delete($notes);
+        $this->assertSame([null, 'ادرنه'], $made->map(fn ($m) => $m->refresh()->copy_place)->all());
+        $this->followingRedirects()->get(route('manuscripts.show', $made[1]->id))->assertOk()->assertSee('وقف سلطان محمود')->assertSee('به نقل از «فهرست آزمون»، ج ۲');
+
+        $this->artisan('catalogs:import-copies', ['file' => $gz, '--undo' => true])->assertSuccessful();
+        File::delete($gz);
+        $this->assertEqualsCanonicalizing([$another->id, $same->id], Manuscript::where('library_id', $library->id)->pluck('id')->all());
+        $this->assertNull($same->refresh()->metadata['nlai'] ?? null);
+        $this->assertNull(\App\Models\Source::where('code', "nlai-{$id}")->first());
+    }
+
     /** A text with copies in several libraries of one file is one work, in the first run and in a later one (step 14.807). */
     public function test_a_file_of_many_libraries_puts_one_text_under_one_work()
     {

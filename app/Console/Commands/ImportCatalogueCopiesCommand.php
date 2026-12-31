@@ -53,6 +53,10 @@ use Illuminate\Support\Facades\File;
  * again. Undo takes back a person this file made while nothing else names him. A copy a library had before takes, with
  * its entry, the catalogue's record marked «added» (step 14.820): the page shows the verses a Qur'an holds, while the copy
  * stays the one another catalogue made, for its credit, for the exports and for undo, which only takes the record off.
+ *
+ * A catalogue that gives the texts of one volume the volume's bare number says so (several_works; «حافظۀ ملی», step
+ * 14.945): the copies it made under a shelfmark are told apart by their record, so each text is made, and a run again
+ * finds each by its record. A file may be gzipped.
  */
 class ImportCatalogueCopiesCommand extends Command
 {
@@ -66,8 +70,8 @@ class ImportCatalogueCopiesCommand extends Command
     private const VOLUME_COLUMNS = ['title', 'volume_number', 'facsimile_code', 'page_first', 'page_last', 'pages_count', 'publisher',
         'publication_year', 'manuscripts_range', 'edition_label'];
 
-    /** The catalogues on the web whose records a copy keeps in its metadata, under their code (steps 14.498, 14.545, 14.807, 14.891). */
-    public const CATALOGUES = ['fihrist', 'vhmml', 'islamicworks', 'princeton'];
+    /** The catalogues on the web whose records a copy keeps in its metadata, under their code (steps 14.498, 14.545, 14.807, 14.891, 14.945). */
+    public const CATALOGUES = ['fihrist', 'vhmml', 'islamicworks', 'princeton', 'nlai'];
 
     /** The catalogue of the data, the source of the relations it makes between copies. */
     private string $catalogueOf = 'fihrist';
@@ -96,7 +100,8 @@ class ImportCatalogueCopiesCommand extends Command
 
             return self::FAILURE;
         }
-        $data = json_decode(File::get($path), true, 512, JSON_THROW_ON_ERROR);
+        $json = File::get($path);
+        $data = json_decode(str_ends_with($path, '.gz') ? gzdecode($json) : $json, true, 512, JSON_THROW_ON_ERROR);
         $data['catalogue'] ??= 'fihrist';
         $this->catalogueOf = $data['catalogue'];
         if (! in_array($data['catalogue'], self::CATALOGUES, true)) {
@@ -324,6 +329,9 @@ class ImportCatalogueCopiesCommand extends Command
             $counts = ['create' => 0, 'unchanged' => 0, 'new_work' => 0, 'works' => 0, 'settled' => 0, 'linked' => 0, 'recorded' => 0, 'conflict' => 0];
             foreach ($data['copies'] as $copy) {
                 $have = $creator->duplicates($library->id, $copy['shelfmark']);
+                if (! empty($data['several_works'])) {
+                    $have = $this->ofRecord($have, $copy, $data['catalogue']);
+                }
                 // in a library that has copies from elsewhere, the number may be another book's (a library that numbers its
                 // Qur'ans apart): that copy is not this one, and takes no entry, unless the data says it is (same_copy; step 14.807)
                 if (isset($data['libraries_file']) && empty($copy['same_copy']) && $have->isNotEmpty() && ($workId = $this->workId($copy['work']))
@@ -469,6 +477,18 @@ class ImportCatalogueCopiesCommand extends Command
         }
 
         return $added;
+    }
+
+    /**
+     * Of the copies under a shelfmark, the one an earlier run made of this very record; else those the catalogue did not
+     * make: another text of the same volume, made from another record of the catalogue, is not this copy (step 14.945).
+     */
+    private function ofRecord(\Illuminate\Support\Collection $have, array $copy, string $catalogue): \Illuminate\Support\Collection
+    {
+        $mine = $have->filter(fn ($m) => ($m->metadata[$catalogue]['record'] ?? null) === $copy[$catalogue]['record']);
+
+        return $mine->isNotEmpty() ? $mine->values()
+            : $have->reject(fn ($m) => isset($m->metadata[$catalogue]) && empty($m->metadata[$catalogue]['added']))->values();
     }
 
     /** Whether the copy has no entry yet in the source of that code (made or still to be made). */
