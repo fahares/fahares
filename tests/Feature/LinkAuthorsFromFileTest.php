@@ -155,4 +155,16 @@ class LinkAuthorsFromFileTest extends TestCase
         $this->assertCount(3, array_filter($sent, fn ($s) => $s[0] === 'Work' && $s[2] === $known->id));
         $this->assertNotInstanceOf(HeldIndexEngine::class, app(EngineManager::class)->engine());
     }
+
+    public function test_the_data_file_names_every_work_once_and_dates_every_new_person(): void
+    {
+        $data = json_decode(file_get_contents(base_path('database/data/iraq_work_authors.json')), true, flags: JSON_THROW_ON_ERROR);
+        $works = collect([...$data['links'], ...$data['people']])->flatMap(fn ($r) => $r['works']);
+        $this->assertSame($works->count(), $works->pluck(0)->unique()->count());
+        $this->assertSame([], $works->filter(fn ($w) => $w[0] < 95522 || $w[0] > 114152 || trim($w[1]) === '')->values()->all());
+        $this->assertSame([], collect($data['people'])->filter(fn ($p) => trim($p['name']) === '' || trim($p['life']) === '' || empty($p['century'])
+            || (isset($p['birth'], $p['death']) && $p['birth'] >= $p['death']) || preg_match('/[كيىة\d]/u', $p['name']))->pluck('name')->all());
+        $this->assertSame([], collect($data['people'])->map(fn ($p) => $p['name'] . '|' . $p['life'])->duplicates()->values()->all());
+        $this->assertSame([], collect($data['links'])->pluck('person_id')->duplicates()->values()->all());
+    }
 }
