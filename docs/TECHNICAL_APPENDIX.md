@@ -20752,3 +20752,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - `recountWorks` شمار را روی نمونه‌ای تازه از `Work` می‌نویسد، ولی `mergeWork` و بازگشت آن همان `$target` پیشین را `searchable()` می‌کردند و سند کهنه روی سند درست می‌نشست. اکنون `Work::whereKey(…)->searchable()` است. `PersonMerger` این نقص را ندارد.
 - **آزمون:** `AzharDuplicatesTest::test_the_index_gets_the_new_count_of_copies` (بدون اصلاح رد می‌شود).
 - **سنجش در تولید (فقط خواندنی):** از ۱٬۲۵۴ اثر ماندنی در `entity_redirects` از ۲۹ دسامبر ۲۰۲۶ به بعد، ۱٬۰۲۴ اثر در `works_index` شمار کهنه داشت.
+
+### گام ۱۴.۹۴۰: پیوندهای حدسی الازهر (`fahares:settle-azhar-guesses`)
+- **داده:** `database/data/azhar_guessed_links.json` با شمارۀ مدخل: `confirm` (۳۸۲ پیوند، ۱٬۶۱۱ نسخه)، `moves` (۲۶ پیوند، ۹۰ نسخه؛ `sure` نبودن یعنی ⓘ می‌ماند)، `works` (۱۲ اثر، ۱۵ نسخه). سازنده: `../fahares-sources/azhar/tools/guess_data.py` از `guess/verdicts.json` و تصمیم‌های دستی درون همان فایل.
+- **گزینه‌ها:** `--apply --user=<شناسۀ داور>`، `--data`، `--backup`، `--revert=<پشتیبان>`. بی `--apply` تنها می‌شمارد.
+- **نوشتن:** جابه‌جایی با `RecordMerger::moveManuscript` و لاگ `verify` هر نسخه؛ اثر تازه با `RecordCreator::createWork` (`corpus_fix` و `azhar_entry` در لاگ، تا اجرای دوباره همان اثر را بیابد)؛ تأییدها با یک `SourceEntry::bulkVerify` در پایان.
+- **دست نمی‌زند به:** اثری که عنوانش عوض شده، نسخه‌ای که زیر اثر دیگری رفته، پیوندی که داوری شده و نسخه‌ای که داور اثرش را تعیین کرده (`ReviewedLock`). اثر ادغام‌شده از `entity_redirects` دنبال می‌شود (105625 اکنون 90821 است).
+- **تمرین:** پایگاه کوچکی از `fahares_iraq` با ۳۹۷ اثر و ۷٬۹۰۰ نسخه. ۱٬۶۶۷ تأیید، ۱۰۵ جابه‌جایی و ۱۲ اثر در ۱۳ ثانیه؛ اجرای دوم هیچ؛ پس از بازگشت اثرها، نسخه‌ها و مدخل‌ها همان‌اند (جز `people.works_count` که در پایگاه کوچک از نو شمرده می‌شود). ۱۶ نسخه در آن کپی زیر اثر دیگری بود؛ در تولید چنین موردی نیست.
+- **آزمون:** `SettleAzharGuessesTest`.
+
