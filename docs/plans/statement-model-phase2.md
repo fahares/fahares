@@ -977,8 +977,8 @@ before, 0 gone».
 
 ### گام ۹: برچیدن
 
-ردیف‌های کاتب در `ProtectedColumns`، ادعاهای `scribe_name` در `claims` (پس از آنکه گواهی شده‌اند)، و ستون
-`has_other_scribes` اگر تصمیم بر برداشتنش باشد. ستون‌های `scribe_id`، `scribe_name` و `is_bika` **می‌مانند**: نما هستند.
+طرح این گام در [statement-model-phase2-step9.md](statement-model-phase2-step9.md) است (هفت زیرگام؛ هنوز تأیید نشده). ستون‌های
+`scribe_id`، `scribe_name` و `is_bika` **می‌مانند**: نما هستند.
 
 ### گام ۱۰: جمع‌بندی
 
