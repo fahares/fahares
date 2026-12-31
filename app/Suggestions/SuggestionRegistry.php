@@ -998,7 +998,7 @@ class SuggestionRegistry
             };
         }
         // Fankha's own entry is fankha_page; the page Fankha cites has no image to compare with
-        if (! $entry || $entry->is_primary || $entry->role !== SourceEntry::ROLE_ENTRY || $entry->origin === SourceEntry::ORIGIN_FANKHA_CITATION) {
+        if (! $entry || $entry->is_primary || $entry->role !== SourceEntry::ROLE_ENTRY || in_array($entry->origin, SourceEntry::CITED_ORIGINS, true)) {
             return null;
         }
 

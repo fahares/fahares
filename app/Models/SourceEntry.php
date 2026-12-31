@@ -42,6 +42,12 @@ class SourceEntry extends Model
     /** A library catalogue page Fankha cites, «[ف: 30-576]». */
     public const ORIGIN_FANKHA_CITATION = 'fankha_citation';
 
+    /** A library catalogue page another union catalogue cites for its copy (معجم المخطوطات العراقیة, step 14.936). */
+    public const ORIGIN_UNION_CITATION = 'union_citation';
+
+    /** The places known only from a union catalogue's citation of them. */
+    public const CITED_ORIGINS = [self::ORIGIN_FANKHA_CITATION, self::ORIGIN_UNION_CITATION];
+
     /** A work's bibliography as Fankha gives it, «الذریعه 101/25». */
     public const ORIGIN_BIBLIOGRAPHY = 'bibliography';
 
@@ -536,7 +542,7 @@ class SourceEntry extends Model
     /** «فنخا (استدراک)»: the source, and the entry's role when it is not an entry. */
     public function sourceLabel(): string
     {
-        $name = $this->origin === self::ORIGIN_FANKHA_CITATION ? ($this->sourceVolume?->shown_title ?: $this->shownSourceName()) : $this->shownSourceName();
+        $name = in_array($this->origin, self::CITED_ORIGINS, true) ? ($this->sourceVolume?->shown_title ?: $this->shownSourceName()) : $this->shownSourceName();
 
         return $this->role === self::ROLE_ENTRY ? $name : __(':name (:role)', ['name' => $name, 'role' => $this->roleLabel()]);
     }
