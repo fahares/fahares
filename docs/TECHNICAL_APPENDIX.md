@@ -20784,3 +20784,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تطبیق:** قاعده‌های `fihrist/match_works.py`، با سه افزوده: نام کوچک ناهمخوان پیوند را رد می‌کند؛ آغاز متن با سهم ۰٫۷ از هفت‌حرفی‌های کمیاب همراه با عنوان یا پدیدآور پذیرفته می‌شود؛ متنی که شرح یا ترجمه‌اش نوشته شده («مثنوی معنوی. شرح») خود اثر به شمار نمی‌آید. نتیجه: `title_author` ۱۱٬۹۷۳، `opening` ۳۰۸، `words_author` ۲۱۳، `quran` ۲۲، `title_only` ۲۳۰ (پذیرفته نشد)، بی‌تطبیق ۴٬۱۸۷.
 - **تکراری درون منبع:** ۳۱۳ نسخه دوبار آمده است، بیشتر یک‌بار از «معجم» و یک‌بار از فهرست فارسی همان کتابخانه؛ ۳۲۱ رکورد اضافه. فهرستش در `work/turkey-same-copy.tsv`.
 - **خطاهای خود فایل:** نام مأخذ «سالار جنگ» در ۷۷ رکورد قاضی‌زاده محمد افندی؛ اندازه‌های نورعثمانیه به میلی‌متر با یکای «س م»؛ ۵۶ رکورد بی شماره.
+### گام ۱۴.۹۴۱: فایل ورود مجموعه‌های پرینستون (`princeton-volumes`)
+- **زنجیره:** `volume_entries.py`، `volume_sheets.py`، `volume_decide.py`، `volume_same.py`، سپس `authors.py`، `plan.py`، `build_import.py volumes 14.941`، `anonymous.py` و `enrich.py`، همه در `../fahares-sources/princeton/tools/`. دور دوم داوری در `volumes/changes.txt` و پیوند مؤلفان در `volumes/author_changes.tsv` است.
+- **شناسۀ رکورد:** `metadata.princeton.record` در این فایل «شمارۀ رکورد مجموعه/شمارۀ متن» است و شمارۀ قفسه «Garrett no. X/n».
+- **متن‌های تکراری با رکورد دیگر:** 211Y/2، 295Y/16 و 3334Y/3 کنار رفت. 211Y/1 (شرح زیج سنجق‌دار) «Garrett no. 211Y/1 (fol. 1b–21b)» نام گرفت، چون نسخۀ «211Y/1» سایت متن دیگری از همان مجموعه است.
+- **سنجش پیوندها:** ۱۵۰ پیوند با قرعه و ۹۹ پیوندی که در یک سوی آن شرح یا حاشیه آمده، خوانده شد؛ چهار مورد مشکوک با آغاز متن سنجیده شد و درست بود.
+- **ستون‌ها:** تاریخ ۳٬۴۴۰، برگ ۳٬۴۵۴، آغاز ۲٬۴۳۳، کاتب ۲۲۵ نسخه. نام کاتب و تاریخ تنها از جمله‌ای گرفته می‌شود که دربارۀ همان متن است؛ وگرنه تاریخ مجموعه می‌آید.
+- **فایل‌ها:** `database/data/catalogue_copies/princeton-volumes.json` و `database/data/catalogue_enrichment/princeton-volumes.jsonl.gz`.
+- **اجرا در تولید (پس از انتشار، با اجازۀ کاربر و پشتیبان):** `catalogs:import-copies database/data/catalogue_copies/princeton-volumes.json`، سپس `catalogs:enrich-copies` با هر پنج فایل `princeton-*.jsonl.gz` با هم. برگشت: همان دستور نخست با `--undo`. زمان ورود روی نسخۀ محلی حدود دو و نیم دقیقه است.
