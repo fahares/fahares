@@ -20671,6 +20671,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزموده نشد:** نمایۀ جست‌وجو (تمرین با `SCOUT_DRIVER=null`) و آن ۱۳ جفت.
 - **پس از انتشار (با اجازۀ کاربر و پشتیبان):** `scripts/dev/prod-run azhar-catalogue -- 'php artisan fahares:merge-azhar-duplicates'` برای گزارش، سپس با `--apply`، و جدا با `--older --apply`. فایل پشتیبان فرمان را بی‌درنگ از کانتینر بیرون بیاورید.
 - **آزمون:** `AzharDuplicatesTest`.
+- **اجرا در تولید (۱۰ دی ۱۴۰۵، پس از انتشار batch714):** پشتیبان کامل `~/backups/before_step14_929_merge_20261231_0259.sql.gz` روی سرور. گزارش بی `--apply`: ۹۰۴ و ۱۲، هیچ مورد ردشده. اجرا: ۹۰۴ ادغام (۱٬۴۵۵ نسخه، ۲۵ پیوند مؤلف، ۱۲ قول) و با `--older` ۱۲ ادغام (۳۲ نسخه). فایل‌های بازگشت: `../fahares-sources/backups/step13/step14_929_merge_azhar_20261231_0333/` (`az929_main.jsonl`، `az929_older.jsonl`)؛ برگرداندن با `--revert=<فایل>`، نخست `older`. `fahares:reviewed-drift` چیزی نیافت.
+- **نمایۀ جست‌وجو:** بلافاصله پس از اجرا ۵ اثر حذف‌شده هنوز در `works_index` بود و ۳ نسخه از ۴۰۰ به اثر پیشین اشاره می‌کرد؛ چند دقیقه بعد هر دو صفر شد (صف Meilisearch). پس نمایه را اندکی پس از پایان ادغام بسنجید.
 
 ### گام ۱۴.۹۳۱: `princeton-ottoman`
 - **ساختن:** همان زنجیرۀ `arabic2` در `../fahares-sources/princeton/ottoman/` (`README.md`). تازه‌ها: `author_changes.tsv` (مؤلف LC به شخص سایت با دست؛ برنده)، `records.tsv` (رکوردی که اثرش از گروهش جداست: دو نسخۀ «واردات» قائمی)، `tools/openings_site.py` (آغاز آثار تازه در برابر آغاز همۀ نسخه‌ها و آثار سایت، هفت‌حرفی‌های کم‌بسامد).
