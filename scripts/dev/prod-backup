@@ -1,0 +1,125 @@
+#!/usr/bin/env bash
+# A full backup of the production database before a data run, one at a time for every session (step 14.949).
+# On 10 Dey 1405 two sessions dumped the database at once, beside a data run, and the site did not answer for minutes.
+#
+#   scripts/dev/prod-backup <session-name> <label>          e.g. prod-backup iraq-authors step14_943_iraq_authors
+#   scripts/dev/prod-backup --fresh <session-name> <label>  always a new dump, never an earlier one
+#   scripts/dev/prod-backup --list                          the last backups taken with it
+#
+# It waits for the lock of `prod-run`, so no run or deploy goes on beside it, and for any other dump on the host (the
+# nightly one, or one started by hand). The dump runs at low priority on the host and stays there, in ~/backups: a full
+# dump is not copied to this machine.
+# A backup taken in the last PROD_BACKUP_MAX_AGE minutes (default 30) serves again when nothing has gone through
+# `prod-run` and no deploy has come since it began: then its path is printed and no dump is made. What visitors and
+# reviewers wrote on the site in between is not in it; --fresh where that matters.
+# The last line is «BACKUP-OK <path on the host>»; anything else means there is no backup, and the run must not start.
+# It takes a few minutes, and longer when it waits: run it in the background.
+# To restore, with the user's OK: ssh fahares-server, then zstd -dc <path> into mariadb in the database container.
+set -euo pipefail
+
+DIR="${FAHARES_STATE_DIR:-$HOME/.fahares}"
+LOCK="$DIR/prod.lock"
+HOLDER="$DIR/prod.holder"
+RUNS="$DIR/prod-runs.log"
+LIST="$DIR/prod-backups.tsv"
+HOST="${FAHARES_DB_HOST:-fahares-server}"
+MAX_AGE="${PROD_BACKUP_MAX_AGE:-30}"
+[[ "$MAX_AGE" =~ ^[0-9]+$ ]] || { echo "PROD_BACKUP_MAX_AGE must be a number of minutes" >&2; exit 2; }
+
+mkdir -p "$DIR"
+touch "$LIST" "$RUNS"
+
+usage() { echo "usage: prod-backup [--fresh] <session-name> <label> | --list" >&2; exit 2; }
+
+if [[ "${1:-}" == "--list" ]]; then
+    # began (seconds), file, bytes, md5, session
+    tail -n 15 "$LIST" | while IFS=$'\t' read -r began file bytes md5 session; do
+        printf '%s  %s  %s  md5 %s  %s\n' "$(date -d "@$began" '+%F %H:%M')" "$file" "$(numfmt --to=iec "$bytes")" "$md5" "$session"
+    done
+    exit 0
+fi
+fresh=0
+if [[ "${1:-}" == "--fresh" ]]; then
+    fresh=1
+    shift
+fi
+[[ $# -eq 2 ]] || usage
+session="$1"
+label="$2"
+[[ "$label" =~ ^[A-Za-z0-9_.-]+$ ]] || { echo "the label may hold only Latin letters, digits, «_», «.» and «-»" >&2; exit 2; }
+
+exec 9>>"$LOCK"
+if ! flock -n 9; then
+    echo "waiting for the production lock (held by $(head -c 200 "$HOLDER" 2>/dev/null | head -n 1))…" >&2
+    flock 9
+fi
+# A holder still written down while the lock is free is a run that was cut off: it may have written, and is not in the log.
+if [[ -s "$HOLDER" ]]; then
+    echo "note: the last production run was cut off, so an earlier backup is not used: $(head -c 160 "$HOLDER" | head -n 1)" >&2
+    fresh=1
+fi
+trap ': > "$HOLDER"' EXIT
+printf '%s  %s  %s\n' "$session" "$(date '+%F %H:%M:%S')" "prod-backup $label" > "$HOLDER"
+
+if (( ! fresh )) && [[ -s "$LIST" ]]; then
+    IFS=$'\t' read -r began file bytes md5 by < <(tail -n 1 "$LIST")
+    since="$(date -d "@$began" '+%F %H:%M:%S')"
+    # a run's line begins with its start; the lines of a longer command follow it
+    runs="$(awk -F'\t' -v s="$since" '/^20[0-9][0-9]-[0-9][0-9]-[0-9][0-9] [0-9:]+\t/ && $1 >= s { n++ } END { print n + 0 }' "$RUNS")"
+    if (( $(date +%s) - began <= MAX_AGE * 60 && runs == 0 )); then
+        # still whole on the host, and the app's container (a deploy, with its migrations) is older than it
+        if ssh -n -o BatchMode=yes -o ConnectTimeout=20 "$HOST" "
+            [ \"\$(stat -c %s '$file' 2>/dev/null)\" = '$bytes' ] || exit 1
+            app=\$(docker ps --format '{{.Names}} {{.Image}}' | awk '\$2 ~ /fahares\\/fahares/ { print \$1; exit }')
+            [ -n \"\$app\" ] && [ \"\$(date -d \"\$(docker inspect -f '{{.State.StartedAt}}' \"\$app\")\" +%s)\" -lt '$began' ]"; then
+            echo "the backup of $by, begun $since, still holds: no run and no deploy since"
+            echo "md5 $md5"
+            echo "BACKUP-OK $file"
+            exit 0
+        fi
+    fi
+fi
+
+out="$(ssh -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=30 "$HOST" "bash -s -- '$label'" <<'REMOTE'
+set -euo pipefail
+label="$1"
+mkdir -p ~/backups
+exec 8>>~/backups/.prod-backup.lock
+flock 8
+for (( i = 0; i < 180; i++ )); do
+    pgrep -x mariadb-dump >/dev/null || break
+    (( i )) || echo "waiting for another dump on the host…" >&2
+    sleep 10
+done
+! pgrep -x mariadb-dump >/dev/null || { echo "another dump has been running for half an hour" >&2; exit 1; }
+# the host also runs other sites' databases: the container is known by its database name
+db=""
+for c in $(docker ps --format '{{.Names}}'); do
+    env="$(docker inspect -f '{{range .Config.Env}}{{println .}}{{end}}' "$c")"
+    if grep -qx 'MARIADB_DATABASE=default' <<<"$env"; then db="$db $c"; fi
+done
+db="$(xargs <<<"$db")"
+[ "$(wc -w <<<"$db")" = 1 ] || { echo "expected one database container, found: «$db»" >&2; exit 1; }
+free=$(( $(df --output=avail -B1 ~/backups | tail -n 1) / 1073741824 ))
+[ "$free" -ge 15 ] || { echo "only ${free} GB free on the host" >&2; exit 1; }
+
+file="$HOME/backups/before_${label}_$(TZ=Asia/Tehran date +%Y%m%d_%H%M%S).sql.zst"
+trap 'rm -f "$file.part"' EXIT
+began="$(date +%s)"
+docker exec "$db" sh -c 'exec nice -n 15 mariadb-dump -uroot -p"$MARIADB_ROOT_PASSWORD" --single-transaction --quick --routines \
+    --default-character-set=utf8mb4 --ignore-table-data=default.cache --ignore-table-data=default.sessions \
+    --ignore-table-data=default.jobs default' | nice -n 15 ionice -c3 zstd -q -3 -T1 > "$file.part"
+last="$(nice -n 15 zstd -dc "$file.part" | tail -n 1)"
+[[ "$last" == "-- Dump completed"* ]] || { echo "the dump is not whole" >&2; exit 1; }
+md5="$(nice -n 15 md5sum "$file.part" | cut -d' ' -f1)"
+mv "$file.part" "$file"
+echo "took $(( $(date +%s) - began )) s" >&2
+printf 'DONE\t%s\t%s\t%s\t%s\n' "$began" "$file" "$(stat -c %s "$file")" "$md5"
+REMOTE
+)" || { echo "BACKUP FAILED: do not start the run" >&2; exit 1; }
+
+IFS=$'\t' read -r word began file bytes md5 <<<"$(tail -n 1 <<<"$out")"
+[[ "$word" == DONE && -n "$md5" ]] || { echo "BACKUP FAILED: do not start the run" >&2; exit 1; }
+printf '%s\t%s\t%s\t%s\t%s\n' "$began" "$file" "$bytes" "$md5" "$session" >> "$LIST"
+echo "$(numfmt --to=iec "$bytes"), md5 $md5"
+echo "BACKUP-OK $file"
