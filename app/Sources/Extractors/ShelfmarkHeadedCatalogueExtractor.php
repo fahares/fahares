@@ -66,13 +66,13 @@ class ShelfmarkHeadedCatalogueExtractor implements EntryTextExtractor
         if (! $pages || ! preg_match('/(\d+)(?:\s*\/\s*(\d+))?/', Format::digits($shelfmark), $m)) {
             return null;
         }
-        // vols 24 and 27 (step 14.959)
-        if (in_array(VariedCatalogueExtractor::format($pages), ['below', 'leading'], true)) {
-            return app(VariedCatalogueExtractor::class)->extract($pages, $shelfmark, $page, $hints);
-        }
         $key = md5(implode(',', array_keys($pages)) . '|' . array_sum(array_map('strlen', $pages)));
         // vols 17 and 19 give the register number as vol. 21 does, but head the entry with the shelfmark
         $early = self::$early[$key] ??= EarlyMajlisCatalogueExtractor::format($pages) ?? '';
+        // vols 24 and 27 (step 14.959); vol. 3 has «۱۰۶۲», «این نسخه …» too, and is told by its leaves
+        if ($early === '' && in_array(VariedCatalogueExtractor::format($pages), ['below', 'leading'], true)) {
+            return app(VariedCatalogueExtractor::class)->extract($pages, $shelfmark, $page, $hints);
+        }
         if ($early !== '' && ($early !== 'registered' || ! (self::$marked[$key] ??= (bool) MarkedShelfmarkCatalogueExtractor::format($pages)))) {
             return app(EarlyMajlisCatalogueExtractor::class)->extract($pages, $shelfmark, $page, $hints);
         }

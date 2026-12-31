@@ -20980,3 +20980,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 
 - **آزمون:** `VariedPrintsCatalogueTest` و `NumberedWorkCatalogueTest::test_a_treatise_out_of_the_long_account_of_a_volume`.
 - **بی متن مانده‌ها:** اهدایی ۱۵۰۰ نسخه (۱۰۹ نسخه؛ شماره‌های «ض 2xxxx» در چاپ نیست)، مینوی (۱۳۲؛ تنها شماره‌گذاری بخش سوم خوانده می‌شود)، چهار کتابخانۀ مشهد (۷۳؛ بیشتر بی شماره یا نامعلوم)، موزۀ ملی (۳۶) و اردکان ج ۱ (۳۱؛ تصویر صفحه‌های ۱۴۵ تا ۱۶۰ نیست).
+
+### گام ۱۴.۹۶۰: ترتیب شناخت شیوۀ چاپ در `ShelfmarkHeadedCatalogueExtractor`
+- `EarlyMajlisCatalogueExtractor::format()` پیش از `VariedCatalogueExtractor::format()` پرسیده می‌شود. ج ۳ بیش از ۲۰۰ بار «شماره» و زیر آن «این نسخه …» دارد (الگوی `below`)، ولی با `leaves` شناخته می‌شود.
+- **درس برای تمرین:** پیش از سنجش «منابع موجود تغییر نکردند»، شمار جلدهای دارای صفحه در `fahares_prod` با پروداکشن برابر شود؛ اینجا ۶۸ جلد گام ۱۴.۹۳۷ در کپی نبود.
+- **پشتیبان:** `~/backups/before_step14_959_ocr_texts_20261231_214419.sql.zst` روی میزبان.
+- **آزمون:** `VariedPrintsCatalogueTest::test_majlis_vol_24_gives_the_copy_below_its_work_and_vol_3_is_still_told_by_its_leaves`.

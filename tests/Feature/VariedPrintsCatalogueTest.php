@@ -116,4 +116,20 @@ class VariedPrintsCatalogueTest extends TestCase
         $this->assertStringStartsWith('کتاب دوم 7', $this->read($pages, '90عکسی و 7عکسی', 2, format: 'bracket_headed')[0]);
         $this->assertNull($this->read($pages, '13', 2, format: 'bracket_headed'));
     }
+
+    public function test_majlis_vol_24_gives_the_copy_below_its_work_and_vol_3_is_still_told_by_its_leaves(): void
+    {
+        $below = [
+            1 => $this->many(1, 205, fn ($n) => "کتابی دیگر (فقه - عربی)\nاز ناشناس\n$n\nاین نسخه به خط نسخ است."),
+            2 => "جامع المقال (درایه - عربی)\nاز طریحی\n۷۱۶\nاین نسخه به خط نسخ بسطامی است.",
+        ];
+        $this->assertFormat('below', $below);
+        $this->assertSame(["جامع المقال (درایه - عربی)\nاز طریحی", "۷۱۶\nاین نسخه به خط نسخ بسطامی است."], $this->read($below, '716', 2, format: 'shelfmark_headings'));
+
+        $leaves = [
+            1 => $this->many(800, 1010, fn ($n) => "دیوان دیگر\nاز شاعری دیگر\n$n\nاین نسخه بخط نسخ .\nشمارۀ برگها ۱۰۰ . شمارۀ دفتر 13$n"),
+            2 => "برهان جامع\nتألیف سرابی\n۱۰۱۲\nاین نسخه بخط نستعلیق .\nشمارۀ برگها ۱۳۷ . شمارۀ دفتر ۱۴۰۶۲",
+        ];
+        $this->assertSame(["برهان جامع\nتألیف سرابی", "۱۰۱۲\nاین نسخه بخط نستعلیق .\nشمارۀ برگها ۱۳۷ . شمارۀ دفتر ۱۴۰۶۲"], $this->read($leaves, '1012', 2, format: 'shelfmark_headings'));
+    }
 }
