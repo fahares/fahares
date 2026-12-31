@@ -19667,7 +19667,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 
 ### گام ۱۴.۷۷۹: `manuscript_scribes` و `work_authors` دادۀ باز از `manuscript_people` و `work_people`
 
-### گام ۱۴.۷۷۹: `manuscript_scribes` دادۀ باز از `manuscript_people`
 - **`Tables::link(..., where: [...])`:** آرایۀ شرط به `DB::table($table)->select($select)->where($where)` می‌رود. آرایۀ خالی شرطی نمی‌افزاید.
 - **ستون‌ها:** `manuscript_id, person_id, name, position, note, certainty, hedge_raw`. کلید `id` جدول زنده است (همه بالای `ContributorRelations::LEGACY_ID_OFFSET`، ۱۰٬۰۰۰٬۰۰۰)، ولی منتشر نمی‌شود.
 - **پرس‌وجوی مقایسه روی `fahares_prod`:** برای هر نسخه، `GROUP_CONCAT(person_id|name|position|note ORDER BY position, id)` در دو جدول. نتیجه: ۹۶٬۳۲۴ یکسان، ۱٬۱۸۴ ناهمسان، ۶٬۶۷۶ فقط در زنده، ۹۱ فقط در کهنه. ۱۰۰ ردیف کهنه همتای `id + 10000000` ندارد و ۱٬۱۱۷ همتا تغییر کرده است. قطعیت کاتبان زنده: ۳۲۷ `probable`، ۳۳ `doubtful`، باقی تهی.
@@ -20837,9 +20836,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **کد:** `ImportCatalogueCopiesCommand`: کاتالوگ `nlai`، فایل gz، و گزینۀ `several_works` در داده (نسخه‌های خود کاتالوگ زیر یک شماره با `record` شناخته می‌شوند؛ ۱۸۶ شماره چند اثر دارد). `EnrichCatalogueCopiesCommand`: کاتالوگ `nlai`، و از چند نسخۀ هم‌شماره آن که رکورد را دارد. `Tables` (دادۀ باز) و `Manuscript::ONLINE_CATALOGUES` نیز.
 - **اندازه:** فایل نمی‌گوید کدام اندازه از برگ است و کدام از نوشته. از دو اندازه بزرگ‌تر در `dimensions` رفت و کوچک‌تر یادداشت شد. اندازۀ تنها در فهرست دانشگاه استانبول و قونیه بیشتر اندازۀ نوشته است و فقط یادداشت شد. میلی‌مترها سانتی‌متر شد.
 - **تاریخ:** «سده» به «قرن» و «محتمل» به «احتمالاً» برگشت تا تردید و بازه خوانده شود؛ سال میلادی با برچسب «ق.» فقط در یادداشت آمد.
-- **تمرین (پایگاه جدای `fahares_nlai`، برگرفته از `fahares_prod`):** ورود حدود ۱۲ دقیقه و یادداشت‌ها نیم دقیقه، بی موتور جست‌وجو. اجرای دوم همه را «unchanged» گزارش کرد. ۵۰ صفحۀ تصادفی نسخه، ۱۰ صفحۀ عربی، و صفحه‌های منبع و کتابخانه پاسخ ۲۰۰ داد. `--undo` فایل `other` در ۹۹ ثانیه همه را برداشت. پس از تمرین، ۱۶ نسخه کنار رفت و تاریخ چند نسخه اصلاح شد؛ فایل `other` با دادۀ تازه دوباره وارد شد و دو فایل دیگر با آن فقط `--dry-run` شد.
+- **تمرین (پایگاه جدای `fahares_nlai`، برگرفته از `fahares_prod`):** ورود حدود ۱۲ دقیقه و یادداشت‌ها نیم دقیقه، بی موتور جست‌وجو. اجرای دوم همه را «unchanged» گزارش کرد. ۵۰ صفحۀ تصادفی نسخه، ۱۰ صفحۀ عربی، و صفحه‌های منبع و کتابخانه پاسخ ۲۰۰ داد. پس از آن ۱۶ نسخه کنار رفت و تاریخ چند نسخه اصلاح شد.
+- **تمرین کامل با دادۀ نهایی (پشتیبان بامداد ۱۰ دی):** ورود ۱۶۸، ۴۱۳ و ۱۹۹ ثانیه و یادداشت‌ها ۲۴ ثانیه. تکرار، `checksum` هیچ جدولی را عوض نکرد. بازگشت حدود ۱۰ دقیقه برد و جدول‌های داده را به آغاز رساند، جز `updated_at` چند سطر و سطرهای `audit_logs`، `entities`، `attestations` و `statements` که رفتار پیشین فرمان است. ۱٬۷۶۰ اثر مقصد در سایت (فقط خواندنی) با همان شناسه و عنوان بود.
 - **در سایت بود:** `FY 294` (ژیل بلاس) رکورد و استناد تازه می‌گیرد. `Ayasofya 3670` به نام اثر دیگری در سایت است و ساخته نمی‌شود (فرمان آن را گزارش می‌کند).
-- **اجرا در تولید (با تأیید کاربر، پس از پشتیبان)، به همین ترتیب با `scripts/dev/prod-run`:** `catalogs:import-copies` برای `other`، `istanbul` و `suleymaniye`؛ سپس `catalogs:enrich-copies database/data/catalogue_enrichment/nlai-turkey.jsonl.gz`. بازگشت: نخست `enrich-copies … --undo`، سپس `import-copies … --undo` به ترتیب وارونه.
+- **ترتیب اجرا با `scripts/dev/prod-run`:** `catalogs:import-copies` برای `other`، `istanbul` و `suleymaniye`؛ سپس `catalogs:enrich-copies database/data/catalogue_enrichment/nlai-turkey.jsonl.gz`. بازگشت: نخست `enrich-copies … --undo`، سپس `import-copies … --undo` به ترتیب وارونه.
+- **اجرا در تولید (۱۰ دی ۱۴۰۵، ۱۸:۴۸ تا ۲۰:۲۶ تهران):** حدود ۹۸ دقیقه با موتور جست‌وجو، در برابر ۱۳ دقیقۀ تمرین. پشتیبان روی میزبان: `~/backups/before_step14_945_turkey_20261231_1837.sql.gz` (md5 `33135b727a9bbbb5af9c7a50b4fa04cc`). اتصال ssh در میانۀ کار قطع شد و `prod-run` کد ۲۵۵ ثبت کرد، ولی اجرا روی سرور تا پایان رفت. پس از قطع اتصال، پیش از تکرار باید شمارهای پایگاه را دید. سنجش: ۱۱٬۹۸۹ نسخه با رکورد در ۶۴ کتابخانه زیر ۱٬۷۶۰ اثر، ۵۳ کتابخانۀ تازه، ۱۷٬۰۳۳ یادداشت، شمارندۀ نادرست و نسخۀ تکراری صفر، ۱۱٬۹۸۹ سند در نمایه، و `reviewed-drift` بی مورد.
 
 ### گام ۱۴.۹۴۷: `Admin\SubjectController` و `RecordCreator::recountTerms`
 - `recount()`، `merge()` و `update()` (با تغییر `parent_id`) و بازگشت ادغام در `AuditLogController`، `RecordCreator::recountTerms('subjects', …)` را صدا می‌زنند: آثار یکتای موضوع و زیرموضوع‌ها، و تازه کردن مادرها. در ادغام، شمارش پس از حذف موضوع مبدأ است تا مادر پیشین آن هم درست شود.
@@ -20899,10 +20900,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **زنجیره:** در `../fahares-sources/princeton/`: `volume_entries.py partial`، `partial/verdicts/make.py` (رأی‌ها)، `volume_decide.py`، `authors.py`، `plan.py`، `partial_marks.py`، `build_import.py partial 14.953`، `anonymous.py` و `enrich.py`.
 - **شمارۀ قفسه:** شماره‌گذاری «X/n» از پس آخرین شمارۀ همان مجموعه در سایت ادامه می‌یابد، پس شمارۀ متن در نشانی لزوماً ترتیب متن در مجموعه نیست (`partial/shelfmarks.tsv`). هیچ‌یک در سایت نبود.
 - **اصلاح‌ها:** `partial/origin.tsv` جملۀ درست تاریخ چهار متن را می‌دهد و `partial/corrections.tsv` تاریخ و کاتب را. در 4301Y «Text 1» کتابخانه همان متن دوم یادداشت است، چون برگ عنوان شمرده نشده است.
-- **پیوندهای برداشته‌شده:** 63، 66 و 80 (یک تا سه برگ از کتابی بیش از پنجاه برگ) کنار رفت؛ 265 (قصیدۀ دعبل در ۳۱ برگ) و 449 (الموضوعات قاری، دو تحریر بزرگ و کوچک) اثر تازه و نامطمئن شد.
-- **ستون‌ها:** تاریخ ۲۸۹، برگ ۲۸۶، اندازه ۲۸۱، کاتب ۳، آغاز ۲.
+- **پیوندهای برداشته‌شده:** 63، 66 و 80 (یک تا سه برگ از کتابی بیش از پنجاه برگ) کنار رفت؛ 265 (قصیدۀ دعبل در ۳۱ برگ) و 449 (الموضوعات قاری، دو تحریر بزرگ و کوچک) نامطمئن شد.
+- **داوری دوم نامطمئن‌ها:** `partial/judged-again.tsv` (رأی و دلیل هر ۳۵ متن). پیوندها: 51→26278، 70→125000، 71→118413، 149→52490، 156→24080، 182→88828، 210→64081، 211→64127، 212→39038، 365→37419، 376→129542، 449→85567، 461→32269، 466→10822؛ و بیرون از فهرست 72→8715 و 231→38347. دلیل بسیاری از آن‌ها یادداشت فهرست مجموعه (505) است، مثلاً «Panj risālah / Ṣāʼin al-Dīn». کنارمانده‌ها در `HELD` از `verdicts/make.py` و در `partial/uncertain.tsv` است؛ شمارۀ قفسه‌شان نگه داشته شده، پس در شماره‌های سایت جای خالی دیده می‌شود.
+- **تاریخ متن‌ها:** تاریخ ۱۲ متن از یادداشت فهرست مجموعه («Dated …») گرفته شد، نه از تاریخ کل مجموعه.
+- **ستون‌ها:** تاریخ ۲۷۱، برگ ۲۶۸، اندازه ۲۶۴، کاتب ۳، آغاز ۲.
 - **فایل‌ها:** `database/data/catalogue_copies/princeton-partial.json` و `database/data/catalogue_enrichment/princeton-partial.jsonl.gz`.
-- **اجرا در تولید (پس از انتشار، با اجازۀ کاربر و پشتیبان):** `catalogs:import-copies database/data/catalogue_copies/princeton-partial.json`، سپس `catalogs:enrich-copies` با هر شش فایل `princeton-*.jsonl.gz` با هم. برگشت: همان دستور نخست با `--undo`. پیش از اجرا وجود ۵۹ اثر و ۲۷ شخص مقصد دوباره سنجیده شود.
+- **اجرا در تولید (۱۰ دی ۱۴۰۵، ۲۱:۱۷ تا ۲۱:۲۰، با اجازۀ کاربر، `prod-run`):** `catalogs:import-copies` با `princeton-partial.json`: ۲۷۱ ساخته شد؛ `catalogs:enrich-copies` با هر شش فایل `princeton-*.jsonl.gz` با هم: ۲۱۶ یادداشت، ۳۳ جلد، ۳۲ تصویر، ۳ مصور. تکرار هر دو بی‌تغییر بود. فایل‌ها همراه اجرا فرستاده شد، پس پس از انتشار اجرای دوباره لازم نیست. برگشت: دستور نخست با `--undo`.
+- **فایل قدیم:** کامیت `432f946d` (۲۸۹ نسخه، پیش از داوری دوم) زودتر به `main` رسید و نباید اجرا شود؛ فایل درست در کامیت `3cc12477` است.
+- **پشتیبان:** `before_step14_953_princeton_20261231_211429.sql.zst` در `~/backups` میزبان.
+- **وارسی:** ۲۷۱ شمارۀ قفسه در ۲۶۸ اثر؛ شمار نسخه‌ها در پایگاه و `works_index` یکی؛ `reviewed-drift` بی مورد (دستی اجرا شد، چون `prod-run` آن را برای دستوری که واژۀ `artisan` ندارد اجرا نمی‌کند)؛ ۱۱ صفحۀ نمونه پاسخ ۲۰۰ داد و شمارۀ نسخه را نشان داد.
 
 ### گام ۱۴.۹۵۶: `union_copies_turathuna_step14_956.tsv.gz`
 - **داده:** ۱٬۵۷۵ سطر، ساختۀ `../fahares-sources/iraq/first-hand/amir/` (`match.py`، `settle.py` با تصمیم‌های خوانده‌شده، `build.py`). منبع `catalogue-cddd31891851`؛ شمارۀ جلد نخستین شمارۀ دفتر است.
@@ -20986,3 +20992,4 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **درس برای تمرین:** پیش از سنجش «منابع موجود تغییر نکردند»، شمار جلدهای دارای صفحه در `fahares_prod` با پروداکشن برابر شود؛ اینجا ۶۸ جلد گام ۱۴.۹۳۷ در کپی نبود.
 - **پشتیبان:** `~/backups/before_step14_959_ocr_texts_20261231_214419.sql.zst` روی میزبان.
 - **آزمون:** `VariedPrintsCatalogueTest::test_majlis_vol_24_gives_the_copy_below_its_work_and_vol_3_is_still_told_by_its_leaves`.
+- **اجرا در پروداکشن (۱۰ دی ۱۴۰۵، ۲۱:۲۷ تا ۲۱:۲۸):** همان شمارش. اسکریپت‌ها در `../fahares-sources/iraq/first-hand/prod-14956/`؛ پشتیبان `step14_956_entries_before.json.gz` (۱٬۲۵۱ سطر پیشین منبع و بزرگ‌ترین شناسه، ۱٬۶۴۴٬۶۳۷).
