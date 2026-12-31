@@ -166,6 +166,33 @@ class AzharDuplicatesTest extends TestCase
         $this->assertSame([1, 1], [$twin->manuscripts()->count(), $text->fresh()->manuscripts_count]);
     }
 
+    public function test_the_index_gets_the_new_count_of_copies()
+    {
+        $keep = $this->work('شرح المنار', '40');
+        $twin = $this->work('شرح منار الأنوار', '41');
+        $engine = new class extends \Laravel\Scout\Engines\NullEngine
+        {
+            public array $counts = [];
+
+            public function update($models)
+            {
+                foreach ($models as $model) {
+                    if ($model instanceof Work) {
+                        $this->counts[$model->id] = $model->manuscripts_count;
+                    }
+                }
+            }
+        };
+        app(\Laravel\Scout\EngineManager::class)->extend('azd-spy', fn () => $engine);
+        config(['scout.driver' => 'azd-spy']);
+
+        $this->merge([$this->pair($keep, $twin)], ['--apply' => true]);
+        $this->assertSame(2, $engine->counts[$keep->id]);
+
+        $this->artisan('fahares:merge-azhar-duplicates', ['--revert' => $this->backup])->assertSuccessful();
+        $this->assertSame([1, 1], [$engine->counts[$keep->id], $engine->counts[$twin->id]]);
+    }
+
     public function test_the_princeton_list_is_whole()
     {
         $data = json_decode(file_get_contents(database_path('data/princeton_duplicate_works.json')), true);

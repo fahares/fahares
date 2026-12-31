@@ -149,11 +149,11 @@ abstract class LinedCatalogueExtractor implements EntryTextExtractor
         return $run;
     }
 
-    /** Where the last copy ends: the lists that follow it, «فهرست الفبائی …», or pages the volume lacks. */
+    /** Where the last copy ends: the lists that follow it, «فهرست الفبائی …», «حرف الف», or pages the volume lacks. */
     protected static function finish(array $lines, int $from): int
     {
         for ($i = $from; $i < count($lines); $i++) {
-            if (preg_match('/^\W*(?:پایان\W*$|نمایه|فهرست\s*(?:الفبا|اسما|نسخه|نام|اعلام|کتاب|مجموع|عنوان|مندرجات))/u', $lines[$i]['digits']) || $lines[$i]['page'] - $lines[max($i - 1, $from)]['page'] > 1) {
+            if (preg_match('/^\W*(?:پایان\W*$|نمایه|نام\s*کتاب\s*شمار|حرو?ف\s*(?:[آا]|الف)\W*$|فهرست\s*(?:الفبا|اسما|نسخه|نام|اعلام|کتاب|مجموع|عنوان|مندرجات))/u', $lines[$i]['digits']) || $lines[$i]['page'] - $lines[max($i - 1, $from)]['page'] > 1) {
                 return $i;
             }
         }

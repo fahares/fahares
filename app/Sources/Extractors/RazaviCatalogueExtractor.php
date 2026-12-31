@@ -8,7 +8,7 @@ use App\Console\Commands\MatchCatalogEditionCommand as Format;
  * The catalogue of the Astan-e Quds-e Razavi library (step 14.869). A copy is an entry with a running number:
  *
  * - vols 7 to 26: «۹۸» alone on its line, the title under it, then the shelfmark, «(۳۷۹۰)», «(ض ۱۷۵۹۷)», «ض (۱۲۰۵۹)»,
- *   «(عربی)     (۴۹۲۵)», or «۶۴۸۱» without brackets (vol. 11); the description of the copy comes last.
+ *   «(عربی)     (۴۹۲۵)», «عربی (۱۲۰۵۷)» (vol. 10), or «۶۴۸۱» without brackets (vol. 11); the description of the copy comes last.
  * - vols 4 and 6: «۴۴۲ جام گیتی نما», and the shelfmark ends the entry, «… وقفی نائینی « ۴۰۴ »», «(۷۳۹۰)»; two copies
  *   entered together end in «« ۲۱۸ » و « ۲۱۹ »».
  *
@@ -20,7 +20,15 @@ class RazaviCatalogueExtractor extends LinedCatalogueExtractor
     private const RUNNING = '/^\*?\s*(\d{1,4})\s*[.*]?$/u';
 
     /** A bracket is sometimes missing in the print, «۱۴۱۳۳)»; «(۸۸۰۸ ض ۸۷۸۲)» and «۸۸۸۸ (ض ۶۸۷۸)» have two numbers. */
-    private const SHELFMARK = '/^(?:\([^()\d]{2,40}\)\s*)?(?=.*[()«»])(ض\s*)?[(«]?\s*(?:([ضص])\s*\.?\s*)?[(«]?\s*(\d{2,6})\s*(?:(ض)\s*(?:\d{2,6}\s*)?|\(ض\s*\d{2,6}\s*)?[)»]*\s*(?:ض|مکرر|مکرّر|[(«][^()\d]{2,40}[)»])?\s*[.،]?\s*(?:(?<=[)»])\d)?$/u';
+    private const SHELFMARK = '/^(?:(?:\([^()\d]{2,40}\)|(?:عربی|فارسی|ترکی|فرانسوی|اردو|انگلیسی)(?:\s*و\s*(?:عربی|فارسی|ترکی))?)\s*)?(?=.*[()«»])(ض\s*)?[(«]?\s*(?:([ضص])\s*\.?\s*)?[(«]?\s*(\d{2,6})\s*(?:گ\s*)?(?:(ض)\s*(?:\d{2,6}\s*)?|\(ض\s*\d{2,6}\s*)?[)»]*\s*(?:ض|گ|مکرر|مکرّر|عربی|فارسی|ترکی|[(«][^()\d]{2,40}[)»])?\s*[.،]?\s*(?:(?<=[)»])\d)?$/u';
+
+    /** Vol. 1 has them of one digit too, and «ضمیمۀ ۲۷۱», «۲۷۷ (ضمیمۀ ۲۷۶)»: known by the language in brackets below them, «(عربی)». */
+    private const UNBRACKETED = '/^(?:ضمیم[هۀة]\s*)?(\d{1,6})(?:\s*[(]?\s*ضمیم[هۀة].{0,12})?$/u';
+
+    private const LANGUAGE = '/^\(\s*(?:عربی|فارسی|ترکی|اردو)[^()]{0,25}\)$/u';
+
+    /** Two copies entered together, «(۲۰۰۱۸ و ۲۰۰۱۹)» (vol. 18). */
+    private const PAIR = '/^\(\s*(\d{3,6})\s*و\s*(\d{3,6})\s*\)$/u';
 
     private const HEADING = '/^\*?\s*(\d{1,4})(?:\s*(?:' . self::DASH . '|و)\s*\d{1,4})*\s+(?!' . self::DASH . ')[\p{L}(«]/u';
 
@@ -85,7 +93,13 @@ class RazaviCatalogueExtractor extends LinedCatalogueExtractor
         $headed = count(array_filter($lines, fn ($l) => preg_match(self::SHELFMARK, $l['digits'])));
         $alone = count(array_filter($lines, fn ($l) => preg_match('/^\d{4,5}$/', $l['digits'])));
 
-        return max($headed, $alone) > 100 || max($headed, $alone) * 20 > count($lines) ? self::headed($lines, $alone > $headed * 2) : self::closed($lines);
+        return max($headed, $alone) > 100 || $headed > 40 && self::numbered($lines) > 30 || max($headed, $alone) * 20 > count($lines) ? self::headed($lines, $alone > $headed * 2) : self::closed($lines);
+    }
+
+    /** How many shelfmarks have a running number two lines above, with the title between (vol. 10 has few copies). */
+    private static function numbered(array $lines): int
+    {
+        return count(array_filter($lines, fn ($l, $i) => $i > 1 && preg_match(self::SHELFMARK, $l['digits']) && preg_match(self::RUNNING, $lines[$i - 2]['digits']), ARRAY_FILTER_USE_BOTH));
     }
 
     /** Vols 7 to 26: running number, title, shelfmark. */
@@ -95,7 +109,13 @@ class RazaviCatalogueExtractor extends LinedCatalogueExtractor
         foreach ($lines as $i => $line) {
             $found = preg_match(self::SHELFMARK, $line['digits'], $m) ? [(int) $m[3], ($m[1] ?? '') !== '' || ($m[2] ?? '') !== '' || ($m[4] ?? '') !== '']
                 : (preg_match('/^(ض\s*)?(\d{2,6})(\s*ض)?$/u', $line['digits'], $m) && ($bare || strlen($m[2]) > 2) ? [(int) $m[2], $m[1] !== '' || isset($m[3])] : null);
-            $open = ! $bare && $found && ! preg_match('/[()«»]/u', $line['digits']);
+            $sure = $i > 0 && preg_match(self::UNBRACKETED, $line['digits'], $m) && preg_match(self::LANGUAGE, $lines[$i + 1]['digits'] ?? '') && preg_match('/\p{L}/u', $lines[$i - 1]['digits']);
+            if ($sure) {
+                $found = [(int) $m[1], false];
+            } elseif (preg_match(self::PAIR, $line['digits'], $m)) {
+                $found = [(int) $m[1], false, (int) $m[2]];
+            }
+            $open = ! $sure && ! $bare && $found && ! preg_match('/[()«»]/u', $line['digits']);
             if (! $found) {
                 continue;
             }
@@ -116,7 +136,7 @@ class RazaviCatalogueExtractor extends LinedCatalogueExtractor
                     continue;
                 }
             }
-            $marks[] = ['from' => $from ?? $i - 1, 'number' => $from === null ? null : (int) $m[1], 'shelfmark' => $i, 'mark' => $found[0], 'private' => $found[1]];
+            $marks[] = ['from' => $from ?? $i - 1, 'number' => $from === null ? null : (int) $m[1], 'shelfmark' => $i, 'mark' => $found[0], 'private' => $found[1], 'pair' => $found[2] ?? null];
         }
         $copies = [];
         foreach ($marks as $k => $mark) {
@@ -132,6 +152,9 @@ class RazaviCatalogueExtractor extends LinedCatalogueExtractor
                 'body' => [...$title, ...($from > $mark['shelfmark'] + 1 ? range($mark['shelfmark'] + 1, $from - 1) : [])],
                 'copy' => [$mark['shelfmark'], ...($to > $from ? range($from, $to - 1) : [])],
             ];
+            if ($mark['pair']) {
+                $copies[$mark['pair']][] = end($copies[$mark['mark']]);
+            }
         }
 
         return $copies;
