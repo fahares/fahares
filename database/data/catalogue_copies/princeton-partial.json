@@ -691,40 +691,6 @@
      }
     },
     {
-     "shelfmark": "Garrett no. 687Y/4",
-     "copy_date_raw": "سدۀ 19م",
-     "range": "30پ تا 30پ",
-     "dimensions": "14.4×21.1سم",
-     "source_kind": "online",
-     "source_url": "https://catalog.princeton.edu/catalog/9977721233506421",
-     "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
-     "work": {
-      "title": "اوراد الشیخ محیی الدین بن عربی",
-      "author_name": "ابن عربی، محمد بن علی",
-      "author_slug": "ebn-e-arabi-mohammad-ebn-e-ali-1340",
-      "language": "عربی",
-      "key": "princeton:اوراد شیخ محیی دین بن عربی|عربی",
-      "reuse_key": true,
-      "method": "reviewed"
-     },
-     "princeton": {
-      "record": "9977721233506421/5",
-      "url": "https://catalog.princeton.edu/catalog/9977721233506421",
-      "shelfmark": "Garrett no. 687Y",
-      "title": "Awrād Shaykh Muḥyī al-Dīn ibn ʻArabī / Ibn al-ʻArabī",
-      "author": "Ibn al-ʻArabī",
-      "language": "ara",
-      "date": "[18--]",
-      "date_code": "s18uu",
-      "extent": "leaves 30b-30b : paper ; 211 x 144 mm",
-      "genres": [
-       "Manuscripts, Arabic 19th century."
-      ],
-      "volume": "9977721233506421",
-      "work_key": "اوراد شیخ محیی دین بن عربی|عربی"
-     }
-    },
-    {
      "shelfmark": "Garrett no. 903Y/2",
      "copy_date_raw": "رجب 716ق",
      "range": "1پ تا 43ر",
@@ -756,39 +722,6 @@
        "Islamic bookbinding"
       ],
       "volume": "9952982403506421"
-     }
-    },
-    {
-     "shelfmark": "Garrett no. 911Y/2",
-     "copy_date_raw": "سدۀ 16 تا 19م",
-     "range": "107ر تا 107ر",
-     "source_kind": "online",
-     "source_url": "https://catalog.princeton.edu/catalog/9977729323506421",
-     "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
-     "work": {
-      "title": "قصیدة",
-      "author_name": "غزالی، محمد بن محمد",
-      "author_slug": "qazzali-mohammad-ebn-e-mohammad-621",
-      "language": "عربی",
-      "key": "princeton:قصیده|غزالی",
-      "reuse_key": true,
-      "method": "reviewed"
-     },
-     "princeton": {
-      "record": "9977729323506421/7",
-      "url": "https://catalog.princeton.edu/catalog/9977729323506421",
-      "shelfmark": "Garrett no. 911Y",
-      "title": "Qaṣīdah / Ghazzālī",
-      "author": "Ghazzālī",
-      "language": "ara",
-      "date": "[1563-1848]",
-      "date_code": "m15631848",
-      "extent": "leaves 107a-107a ",
-      "genres": [
-       "Manuscripts, Arabic th century."
-      ],
-      "volume": "9977729323506421",
-      "work_key": "قصیده|غزالی"
      }
     },
     {
@@ -1109,34 +1042,6 @@
       "date": "[18--]",
       "date_code": "s18uu",
       "extent": "leaves 52b-55b : paper ; 155 x 105 mm",
-      "genres": [
-       "Manuscripts, Arabic 19th century."
-      ],
-      "volume": "9977731503506421"
-     }
-    },
-    {
-     "shelfmark": "Garrett no. 953Y/7",
-     "copy_date_raw": "سدۀ 19م",
-     "range": "57پ تا 59ر",
-     "dimensions": "10.5×15.5سم",
-     "source_kind": "online",
-     "source_url": "https://catalog.princeton.edu/catalog/9977731503506421",
-     "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
-     "work": {
-      "title": "رسالة فی حرف الفاء",
-      "language": "عربی",
-      "method": "reviewed"
-     },
-     "princeton": {
-      "record": "9977731503506421/8",
-      "url": "https://catalog.princeton.edu/catalog/9977731503506421",
-      "shelfmark": "Garrett no. 953Y",
-      "title": "Risālah fī ḥarf al-fāʼ",
-      "language": "ara",
-      "date": "[18--]",
-      "date_code": "s18uu",
-      "extent": "leaves 57b-59a : paper ; 155 x 105 mm",
       "genres": [
        "Manuscripts, Arabic 19th century."
       ],
@@ -2808,35 +2713,6 @@
      }
     },
     {
-     "shelfmark": "Garrett no. 5367Y/8",
-     "copy_date_raw": "سدۀ 17م",
-     "range": "61پ تا 66پ",
-     "dimensions": "14×19.7سم",
-     "source_kind": "online",
-     "source_url": "https://catalog.princeton.edu/catalog/9977750873506421",
-     "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
-     "work": {
-      "title": "شروط الصلوة منظومه",
-      "language": "ترکی",
-      "method": "reviewed"
-     },
-     "princeton": {
-      "record": "9977750873506421/7",
-      "url": "https://catalog.princeton.edu/catalog/9977750873506421",
-      "shelfmark": "Garrett no. 5367Y",
-      "title": "Kitab-ı şürut us-salât-i manzum",
-      "language": "ota",
-      "date": "[16--]",
-      "date_code": "s16uu",
-      "extent": "leaves 61b-66b : paper ; 197 x 140 mm",
-      "genres": [
-       "Manuscripts, Arabic 17th century.",
-       "Manuscripts, Turkish 17th century."
-      ],
-      "volume": "9977750873506421"
-     }
-    },
-    {
      "shelfmark": "Garrett no. 5367Y/9",
      "copy_date_raw": "سدۀ 17م",
      "range": "66پ تا 80پ",
@@ -2920,34 +2796,6 @@
      }
     },
     {
-     "shelfmark": "Garrett no. 5867Y/5",
-     "copy_date_raw": "سدۀ 18م",
-     "range": "67ر تا 67ر",
-     "dimensions": "15.5×21سم",
-     "source_kind": "online",
-     "source_url": "https://catalog.princeton.edu/catalog/9977742073506421",
-     "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
-     "work": {
-      "title": "اسلوب مطالعة درس",
-      "language": "عربی",
-      "method": "reviewed"
-     },
-     "princeton": {
-      "record": "9977742073506421/3",
-      "url": "https://catalog.princeton.edu/catalog/9977742073506421",
-      "shelfmark": "Garrett no. 5867Y",
-      "title": "Uslūb muṭālaʻat dars",
-      "language": "ara",
-      "date": "[17--]",
-      "date_code": "s17uu",
-      "extent": "leaves 67a-67a : paper ; 210 x 155 mm",
-      "genres": [
-       "Manuscripts, Arabic 18th century."
-      ],
-      "volume": "9977742073506421"
-     }
-    },
-    {
      "shelfmark": "Garrett no. 5867Y/6",
      "copy_date_raw": "سدۀ 18م",
      "range": "67پ تا 68ر",
@@ -2978,34 +2826,6 @@
       ],
       "volume": "9977742073506421",
       "work_key": "رساله لطیفه|افندی قیصراوی وحدی"
-     }
-    },
-    {
-     "shelfmark": "Garrett no. 5867Y/7",
-     "copy_date_raw": "سدۀ 18م",
-     "range": "68ر تا 68پ",
-     "dimensions": "15.5×21سم",
-     "source_kind": "online",
-     "source_url": "https://catalog.princeton.edu/catalog/9977742073506421",
-     "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
-     "work": {
-      "title": "هو حسبی ونعم الوکیل",
-      "language": "عربی",
-      "method": "reviewed"
-     },
-     "princeton": {
-      "record": "9977742073506421/5",
-      "url": "https://catalog.princeton.edu/catalog/9977742073506421",
-      "shelfmark": "Garrett no. 5867Y",
-      "title": "Huwa ḥubbī wa-niʻma al-wakīl",
-      "language": "ara",
-      "date": "[17--]",
-      "date_code": "s17uu",
-      "extent": "leaves 68a-68b : paper ; 210 x 155 mm",
-      "genres": [
-       "Manuscripts, Arabic 18th century."
-      ],
-      "volume": "9977742073506421"
      }
     },
     {
@@ -3281,7 +3101,7 @@
     },
     {
      "shelfmark": "New Series no. 120/5",
-     "copy_date_raw": "حدود 1804م",
+     "copy_date_raw": "1219ق",
      "range": "134ر تا 134ر",
      "dimensions": "16.1×23سم",
      "source_kind": "online",
@@ -3310,7 +3130,7 @@
     },
     {
      "shelfmark": "New Series no. 131/3",
-     "copy_date_raw": "1829 تا 1857م",
+     "copy_date_raw": "1244ق",
      "range": "13ر تا 28ر",
      "dimensions": "15.1×21.1سم",
      "source_kind": "online",
@@ -3339,7 +3159,7 @@
     },
     {
      "shelfmark": "New Series no. 131/4",
-     "copy_date_raw": "1829 تا 1857م",
+     "copy_date_raw": "1273ق",
      "range": "44پ تا 45پ",
      "dimensions": "15.1×21.1سم",
      "source_kind": "online",
@@ -3495,12 +3315,7 @@
      "source_url": "https://catalog.princeton.edu/catalog/9952216533506421",
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
-      "title": "الموضوعات",
-      "author_name": "قاری هروی، علی بن سلطان محمد",
-      "author_slug": "qari-heravi-ali-ebn-e-soltan-mohammad-3712",
-      "language": "عربی",
-      "key": "princeton:موضوعات|سلطان قاری هروی",
-      "reuse_key": true,
+      "slug": "موضوعات-صغیر-85567",
       "method": "reviewed"
      },
      "princeton": {
@@ -3517,8 +3332,7 @@
       "genres": [
        "Manuscripts, Arabic 18th century."
       ],
-      "volume": "9952216533506421",
-      "work_key": "موضوعات|سلطان قاری هروی"
+      "volume": "9952216533506421"
      }
     },
     {
@@ -3590,8 +3404,7 @@
      "source_url": "https://catalog.princeton.edu/catalog/9964390043506421",
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
-      "title": "مختصر در معرفت اسطرلاب",
-      "language": "فارسی",
+      "slug": "bist-bab-dar-marefat-e-ostorlab-v6-649",
       "method": "reviewed"
      },
      "princeton": {
@@ -3599,7 +3412,7 @@
       "url": "https://catalog.princeton.edu/catalog/9964390043506421",
       "shelfmark": "New Series no. 243",
       "title": "Mukhtaṣar dar maʻrifat-i asṭurlāb",
-      "language": "per",
+      "language": "ara",
       "date": "[1558-16--?]",
       "date_code": "q15581669",
       "extent": "leaves 40b-51a : paper ; 208 x 126 mm. bound to 209 x 128 mm.",
@@ -3854,12 +3667,7 @@
      "source_url": "https://catalog.princeton.edu/catalog/9964346883506421",
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
-      "title": "رسالة متعلقة باحوال الشیخ محیی الدین العربی",
-      "author_name": "ابن کمال پاشا، احمد بن سلیمان",
-      "author_slug": "ebn-e-kamal-pasa-ahmad-e-bn-e-soleyman-264",
-      "language": "عربی",
-      "key": "princeton:رساله متعلقه باحوال شیخ محیی دین عربی|سلیمان پاشا کمال",
-      "reuse_key": true,
+      "slug": "فتوی-فی-حق-ابن-عربی-129542",
       "method": "reviewed"
      },
      "princeton": {
@@ -3876,8 +3684,7 @@
        "Manuscripts, Arabic 16th century.",
        "Manuscripts, Persian 18th century."
       ],
-      "volume": "9964346883506421",
-      "work_key": "رساله متعلقه باحوال شیخ محیی دین عربی|سلیمان پاشا کمال"
+      "volume": "9964346883506421"
      }
     },
     {
@@ -4133,7 +3940,7 @@
     },
     {
      "shelfmark": "New Series no. 308/6",
-     "copy_date_raw": "1813-1814م",
+     "copy_date_raw": "1229ق",
      "range": "63پ تا 94ر",
      "dimensions": "10.6×17.8سم",
      "source_kind": "online",
@@ -4254,7 +4061,7 @@
     },
     {
      "shelfmark": "New Series no. 326/3",
-     "copy_date_raw": "1497-1498م",
+     "copy_date_raw": "ربیع الثانی 904ق",
      "range": "35پ تا 59ر",
      "dimensions": "11.8×17.5سم",
      "source_kind": "online",
@@ -4825,7 +4632,7 @@
     },
     {
      "shelfmark": "New Series no. 418/3",
-     "copy_date_raw": "سدۀ 16 تا 19م",
+     "copy_date_raw": "1201ق",
      "range": "80پ تا 125پ",
      "dimensions": "11.5×17.5سم",
      "source_kind": "online",
@@ -4854,7 +4661,7 @@
     },
     {
      "shelfmark": "New Series no. 418/4",
-     "copy_date_raw": "سدۀ 16 تا 19م",
+     "copy_date_raw": "7 محرم 1244ق",
      "range": "128ر تا 159پ",
      "dimensions": "11.5×17.5سم",
      "source_kind": "online",
@@ -4883,7 +4690,7 @@
     },
     {
      "shelfmark": "New Series no. 492/3",
-     "copy_date_raw": "1664 تا 1667م",
+     "copy_date_raw": "محرم 1075ق",
      "range": "82ر تا 124پ",
      "dimensions": "13.1×18.1سم",
      "source_kind": "online",
@@ -4976,19 +4783,14 @@
     },
     {
      "shelfmark": "New Series no. 509/7",
-     "copy_date_raw": "سدۀ 19م",
+     "copy_date_raw": "جمادی الثانی 1230ق",
      "range": "210پ تا 234پ",
      "dimensions": "12.2×17.5سم",
      "source_kind": "online",
      "source_url": "https://catalog.princeton.edu/catalog/9964035543506421",
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
-      "title": "رد الیهود",
-      "author_name": "بحرالعلوم، محمد مهدی بن مرتضی",
-      "author_slug": "bar-ol-olum-moammad-mahdi-ye-bn-e-morteza-1771",
-      "language": "فارسی",
-      "key": "princeton:رد یهود|بحرالعلوم مرتضی مهدی",
-      "reuse_key": true,
+      "slug": "radd-ol-yahud-v16-931",
       "method": "reviewed"
      },
      "princeton": {
@@ -4997,7 +4799,7 @@
       "shelfmark": "New Series no. 509",
       "title": "Radd al-Yahūd: fuṣūl min asfār al-Yahūdīyah / Muḥammad Mahdī Ṭabāṭabāʼī",
       "author": "Baḥr al-ʻUlūm, Muḥammad Mahdī ibn Murtaḍá",
-      "language": "per",
+      "language": "ara",
       "date": "[18--?]",
       "date_code": "q18001899",
       "extent": "leaves 210b-234b : paper ; 175 x 122 mm. bound to 175 x 123 mm.",
@@ -5005,8 +4807,7 @@
        "Manuscripts, Arabic 19th century.",
        "Manuscripts, Persian 19th century."
       ],
-      "volume": "9964035543506421",
-      "work_key": "رد یهود|بحرالعلوم مرتضی مهدی"
+      "volume": "9964035543506421"
      }
     },
     {
@@ -5040,7 +4841,7 @@
     },
     {
      "shelfmark": "New Series no. 509/9",
-     "copy_date_raw": "سدۀ 19م",
+     "copy_date_raw": "12 شوال 1212ق",
      "range": "290پ تا 301پ",
      "dimensions": "12.2×17.5سم",
      "source_kind": "online",
@@ -5101,37 +4902,6 @@
        "Manuscripts, Persian 17th century."
       ],
       "volume": "9964015623506421"
-     }
-    },
-    {
-     "shelfmark": "New Series no. 530/8",
-     "copy_date_raw": "1838-1839م",
-     "range": "89پ تا 90ر",
-     "lines": 15,
-     "dimensions": "15.3×21.4سم",
-     "paper": "فرنگی آهار مهره",
-     "script_names": "نسخ",
-     "source_kind": "online",
-     "source_url": "https://catalog.princeton.edu/catalog/9963943673506421",
-     "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
-     "work": {
-      "title": "فی الحدیث «الحمام یوم ویوم لا یکثر اللحم»",
-      "language": "عربی",
-      "method": "reviewed"
-     },
-     "princeton": {
-      "record": "9963943673506421/6",
-      "url": "https://catalog.princeton.edu/catalog/9963943673506421",
-      "shelfmark": "New Series no. 530",
-      "title": "Fī al-ḥadīth \"al-ḥummām yawm wa-yawm lā yukthiru al-luḥam\"",
-      "language": "ara",
-      "date": "[1838-1839?]",
-      "date_code": "q18381839",
-      "extent": "leaves 89b-90a : paper ; 214 x 153 (142 x 88) mm bound to 214 x 158 mm",
-      "genres": [
-       "Manuscripts, Arabic 19th century."
-      ],
-      "volume": "9963943673506421"
      }
     },
     {
@@ -5226,35 +4996,6 @@
      }
     },
     {
-     "shelfmark": "New Series no. 628/6",
-     "copy_date_raw": "سدۀ 19م",
-     "range": "97پ تا 113ر",
-     "dimensions": "15.3×21.3سم",
-     "source_kind": "online",
-     "source_url": "https://catalog.princeton.edu/catalog/9963924293506421",
-     "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
-     "work": {
-      "title": "ترجمۀ قصیدۀ تائیۀ دعبل خزاعی",
-      "language": "فارسی",
-      "method": "reviewed"
-     },
-     "princeton": {
-      "record": "9963924293506421/6",
-      "url": "https://catalog.princeton.edu/catalog/9963924293506421",
-      "shelfmark": "New Series no. 628",
-      "title": "Tarjamah-i qaṣīdah-i Tāʾīyah-i Diʻbil Khuzāʻī",
-      "language": "per",
-      "date": "[18--]",
-      "date_code": "s18uu",
-      "extent": "leaves 97b-113a : paper ; 213 x 153 mm. bound to 217 x 156 mm.",
-      "genres": [
-       "Manuscripts, Arabic 19th century.",
-       "Manuscripts, Persian 19th century."
-      ],
-      "volume": "9963924293506421"
-     }
-    },
-    {
      "shelfmark": "New Series no. 628/7",
      "copy_date_raw": "سدۀ 19م",
      "range": "166پ تا 167ر",
@@ -5263,12 +5004,7 @@
      "source_url": "https://catalog.princeton.edu/catalog/9963924293506421",
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
-      "title": "قصیدة ابی فراس فی التشنیع",
-      "author_name": "ابوفراس حمدانی، حارث بن سعید",
-      "author_slug": "abu-feras-e-hamdani-hares-ebn-e-said-41654",
-      "language": "عربی",
-      "key": "princeton:قصیده ابی فراس فی تشنیع|ابوفراس حارث حمدانی سعید",
-      "reuse_key": true,
+      "slug": "as-safiya-v18-1897",
       "method": "reviewed"
      },
      "princeton": {
@@ -5284,8 +5020,7 @@
        "Manuscripts, Arabic 19th century.",
        "Manuscripts, Persian 19th century."
       ],
-      "volume": "9963924293506421",
-      "work_key": "قصیده ابی فراس فی تشنیع|ابوفراس حارث حمدانی سعید"
+      "volume": "9963924293506421"
      }
     },
     {
@@ -5413,12 +5148,7 @@
      "source_url": "https://catalog.princeton.edu/catalog/9963901083506421",
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
-      "title": "حاشیة علی تحقیق حسن وقبح الافعال",
-      "author_name": "محقق خوانساری، حسین بن محمد",
-      "author_slug": "mohaqqeq-e-xansari-hoseyn-ebn-e-mohammad-2043",
-      "language": "عربی",
-      "key": "princeton:حاشیه علی تحقیق حسن وقبح افعال|خوانساری محقق",
-      "reuse_key": true,
+      "slug": "al-usn-wa-l-qub-v13-41",
       "method": "reviewed"
      },
      "princeton": {
@@ -5436,13 +5166,12 @@
        "Manuscripts, Arabic 19th century.",
        "Manuscripts, Persian 19th century."
       ],
-      "volume": "9963901083506421",
-      "work_key": "حاشیه علی تحقیق حسن وقبح افعال|خوانساری محقق"
+      "volume": "9963901083506421"
      }
     },
     {
      "shelfmark": "New Series no. 660/7",
-     "copy_date_raw": "1809 تا 1817م",
+     "copy_date_raw": "1229ق",
      "range": "129ر تا 129ر",
      "dimensions": "14.4×21.1سم",
      "source_kind": "online",
@@ -5471,7 +5200,7 @@
     },
     {
      "shelfmark": "New Series no. 660/8",
-     "copy_date_raw": "1809 تا 1817م",
+     "copy_date_raw": "1228ق",
      "range": "129پ تا 130ر",
      "dimensions": "14.4×21.1سم",
      "source_kind": "online",
@@ -5728,34 +5457,6 @@
      }
     },
     {
-     "shelfmark": "New Series no. 852/6",
-     "copy_date_raw": "حدود 1874م",
-     "range": "23ر تا 23پ",
-     "dimensions": "16×21.7سم",
-     "source_kind": "online",
-     "source_url": "https://catalog.princeton.edu/catalog/9963830443506421",
-     "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
-     "work": {
-      "title": "فی بیان اوقاف النبی",
-      "language": "عربی",
-      "method": "reviewed"
-     },
-     "princeton": {
-      "record": "9963830443506421/5",
-      "url": "https://catalog.princeton.edu/catalog/9963830443506421",
-      "shelfmark": "New Series no. 852",
-      "title": "Fī bayān awqāf al-Nabī",
-      "language": "ara",
-      "date": "[1874?]",
-      "date_code": "s1874",
-      "extent": "leaves 23a-23b : paper ; 217 x 160 mm. bound to 217 x 164 mm.",
-      "genres": [
-       "Manuscripts, Arabic 19th century"
-      ],
-      "volume": "9963830443506421"
-     }
-    },
-    {
      "shelfmark": "New Series no. 852/7",
      "copy_date_raw": "حدود 1874م",
      "range": "23پ تا 25ر",
@@ -5992,36 +5693,6 @@
      }
     },
     {
-     "shelfmark": "New Series no. 860/4",
-     "copy_date_raw": "سدۀ 19م",
-     "range": "96پ تا 103پ",
-     "dimensions": "15.5×21.6سم",
-     "source_kind": "online",
-     "source_url": "https://catalog.princeton.edu/catalog/9963810833506421",
-     "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
-     "work": {
-      "title": "دعاء جبرائیل",
-      "language": "عربی",
-      "method": "reviewed"
-     },
-     "princeton": {
-      "record": "9963810833506421/7",
-      "url": "https://catalog.princeton.edu/catalog/9963810833506421",
-      "shelfmark": "New Series no. 860",
-      "title": "Duʻāʾ Jibrāʾīl",
-      "language": "ara",
-      "date": "[18--?]",
-      "date_code": "q18001899",
-      "extent": "leaves 96b-103b : paper ; 216 x 155 mm. bound to 217 x 160 mm.",
-      "genres": [
-       "Manuscripts, Arabic 19th century.",
-       "Manuscripts, Turkish 19th century.",
-       "Manuscripts, Persian 19th century."
-      ],
-      "volume": "9963810833506421"
-     }
-    },
-    {
      "shelfmark": "New Series no. 908/3",
      "copy_date_raw": "1860 تا 1879م",
      "range": "9ر تا 9پ",
@@ -6096,8 +5767,7 @@
      "source_url": "https://catalog.princeton.edu/catalog/9963764353506421",
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
-      "title": "کبرای منظوم در علم منطق",
-      "language": "فارسی",
+      "slug": "kobra-ye-manzum-v25-1557",
       "method": "reviewed"
      },
      "princeton": {
@@ -6105,7 +5775,7 @@
       "url": "https://catalog.princeton.edu/catalog/9963764353506421",
       "shelfmark": "New Series no. 1042",
       "title": "Hādhā Kitāb al-Kubrá al-manẓūmah fī ʻilm al-mantiq",
-      "language": "per",
+      "language": "ara",
       "date": "[18--?]",
       "date_code": "q18001899",
       "extent": "leaves 1b-14a : paper ; 176 x 106 mm. bound to 176 x 112 mm.",
@@ -6201,41 +5871,6 @@
        "Manuscripts, Turkish 19th century."
       ],
       "volume": "9963756773506421"
-     }
-    },
-    {
-     "shelfmark": "New Series no. 1072/8",
-     "copy_date_raw": "سدۀ 19م",
-     "range": "72پ تا 120ر",
-     "dimensions": "13.6×19.2سم",
-     "source_kind": "online",
-     "source_url": "https://catalog.princeton.edu/catalog/9963756773506421",
-     "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
-     "work": {
-      "title": "شرح ورد ستار",
-      "author_name": "فوادی",
-      "author_slug": "foadi-13218",
-      "language": "ترکی",
-      "key": "princeton:شرح ورد ستار|فوادی",
-      "reuse_key": true,
-      "method": "reviewed"
-     },
-     "princeton": {
-      "record": "9963756773506421/11",
-      "url": "https://catalog.princeton.edu/catalog/9963756773506421",
-      "shelfmark": "New Series no. 1072",
-      "title": "Şerh-i Vird-i Settar / Şeyh Ömer el-Fuadî el-Halvetî",
-      "author": "Ömer Fuadı̂",
-      "language": "ota",
-      "date": "[18--?]",
-      "date_code": "q18001899",
-      "extent": "leaves 72b-120a : paper ; 192 x 136 mm. bound to 192 x 138 mm.",
-      "genres": [
-       "Manuscripts, Arabic 19th century.",
-       "Manuscripts, Turkish 19th century."
-      ],
-      "volume": "9963756773506421",
-      "work_key": "شرح ورد ستار|فوادی"
      }
     },
     {
@@ -6403,11 +6038,7 @@
      "source_url": "https://catalog.princeton.edu/catalog/9963715803506421",
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
-      "title": "آداب البدایات والتوسط والنهایات",
-      "author_name": "یساری، محمد",
-      "language": "عربی",
-      "key": "princeton:اداب بدایات والتوسط والنهایات|یساری",
-      "reuse_key": true,
+      "slug": "البدایة-والتوسط-والنهایة-125000",
       "method": "reviewed"
      },
      "princeton": {
@@ -6423,8 +6054,7 @@
       "genres": [
        "Manuscripts, Arabic 17th century."
       ],
-      "volume": "9963715803506421",
-      "work_key": "اداب بدایات والتوسط والنهایات|یساری"
+      "volume": "9963715803506421"
      }
     },
     {
@@ -6436,11 +6066,7 @@
      "source_url": "https://catalog.princeton.edu/catalog/9963715803506421",
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
-      "title": "الفلاح فی النصیحة والانتصاح",
-      "author_name": "یساری، محمد",
-      "language": "عربی",
-      "key": "princeton:فلاح فی نصیحه والانتصاح|یساری",
-      "reuse_key": true,
+      "slug": "الفلاح-فی-النصیحة-والاتضاح-فی-مقام-السلوک-والتوحید-118413",
       "method": "reviewed"
      },
      "princeton": {
@@ -6456,8 +6082,7 @@
       "genres": [
        "Manuscripts, Arabic 17th century."
       ],
-      "volume": "9963715803506421",
-      "work_key": "فلاح فی نصیحه والانتصاح|یساری"
+      "volume": "9963715803506421"
      }
     },
     {
@@ -6469,8 +6094,7 @@
      "source_url": "https://catalog.princeton.edu/catalog/9963715803506421",
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
-      "title": "کیفیة السلوک الی رب العزة تعالی",
-      "language": "عربی",
+      "slug": "al-anwar-fima-yufta-li-saib-il-xalwa-min-al-asrar-v5-327",
       "method": "reviewed"
      },
      "princeton": {
@@ -6515,76 +6139,6 @@
      }
     },
     {
-     "shelfmark": "New Series no. 1313/5",
-     "copy_date_raw": "1636-1637م",
-     "range": "96پ تا 100ر",
-     "dimensions": "9.9×16.7سم",
-     "source_kind": "online",
-     "source_url": "https://catalog.princeton.edu/catalog/9963636593506421",
-     "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
-     "work": {
-      "title": "رسالة فی الاثبات",
-      "author_name": "خیام، عمر بن ابراهیم",
-      "author_slug": "xayyam-omar-ebn-e-ebrahim-19182",
-      "language": "فارسی",
-      "key": "princeton:اثبات|ابراهیم خیام عمر",
-      "reuse_key": true,
-      "method": "reviewed"
-     },
-     "princeton": {
-      "record": "9963636593506421/6",
-      "url": "https://catalog.princeton.edu/catalog/9963636593506421",
-      "shelfmark": "New Series no. 1313",
-      "title": "Risālah fī al-ithbāt / Khayyām al-Nīshābūrī",
-      "author": "Omar Khayyam",
-      "language": "per",
-      "date": "[1636-1637]",
-      "date_code": "q16361637",
-      "extent": "leaves 96b-100a : paper ; 167 x 99 mm. bound to 173 x 105 mm.",
-      "genres": [
-       "Manuscripts, Arabic 17th century.",
-       "Manuscripts, Persian 17th century."
-      ],
-      "volume": "9963636593506421",
-      "work_key": "اثبات|ابراهیم خیام عمر"
-     }
-    },
-    {
-     "shelfmark": "New Series no. 1313/6",
-     "copy_date_raw": "1636-1637م",
-     "range": "107پ تا 112ر",
-     "dimensions": "9.9×16.7سم",
-     "source_kind": "online",
-     "source_url": "https://catalog.princeton.edu/catalog/9963636593506421",
-     "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
-     "work": {
-      "title": "شرح بیت از خواجه حافظ",
-      "author_name": "دوانی، محمد بن اسعد",
-      "author_slug": "davvani-mohammad-ebn-e-asad-1416",
-      "language": "فارسی",
-      "key": "princeton:شرح بیت از خواجه حافظ|اسعد دوانی",
-      "reuse_key": true,
-      "method": "reviewed"
-     },
-     "princeton": {
-      "record": "9963636593506421/9",
-      "url": "https://catalog.princeton.edu/catalog/9963636593506421",
-      "shelfmark": "New Series no. 1313",
-      "title": "Sharḥ bayt az Khvājah Ḥāfiẓ / Dawwānī",
-      "author": "Dawwānī, Muḥammad ibn Asʻad",
-      "language": "per",
-      "date": "[1636-1637]",
-      "date_code": "q16361637",
-      "extent": "leaves 107b-112a : paper ; 167 x 99 mm. bound to 173 x 105 mm.",
-      "genres": [
-       "Manuscripts, Arabic 17th century.",
-       "Manuscripts, Persian 17th century."
-      ],
-      "volume": "9963636593506421",
-      "work_key": "شرح بیت از خواجه حافظ|اسعد دوانی"
-     }
-    },
-    {
      "shelfmark": "New Series no. 1313/7",
      "copy_date_raw": "1636-1637م",
      "range": "112پ تا 117ر",
@@ -6593,12 +6147,7 @@
      "source_url": "https://catalog.princeton.edu/catalog/9963636593506421",
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
-      "title": "تبیین معنی بیتی از ابیات گلشن راز",
-      "author_name": "دوانی، محمد بن اسعد",
-      "author_slug": "davvani-mohammad-ebn-e-asad-1416",
-      "language": "فارسی",
-      "key": "princeton:تبیین معنی بیتی از ابیات گلشن راز|اسعد دوانی",
-      "reuse_key": true,
+      "slug": "s-e-beyt-e-tafakkor-raftan-az-batel-suy-e-haqq-v19-329",
       "method": "reviewed"
      },
      "princeton": {
@@ -6607,7 +6156,7 @@
       "shelfmark": "New Series no. 1313",
       "title": "Tabyīn-i maʻná baytī az abyāt-i Gulshān-i rāz / Dawwānī",
       "author": "Dawwānī, Muḥammad ibn Asʻad",
-      "language": "per",
+      "language": "ara",
       "date": "[1636-1637]",
       "date_code": "q16361637",
       "extent": "leaves 112b-117a : paper ; 167 x 99 mm. bound to 173 x 105 mm.",
@@ -6615,8 +6164,7 @@
        "Manuscripts, Arabic 17th century.",
        "Manuscripts, Persian 17th century."
       ],
-      "volume": "9963636593506421",
-      "work_key": "تبیین معنی بیتی از ابیات گلشن راز|اسعد دوانی"
+      "volume": "9963636593506421"
      }
     },
     {
@@ -6646,41 +6194,6 @@
        "Manuscripts, Persian 17th century."
       ],
       "volume": "9963636593506421"
-     }
-    },
-    {
-     "shelfmark": "New Series no. 1313/9",
-     "copy_date_raw": "1636-1637م",
-     "range": "139پ تا 156ر",
-     "dimensions": "9.9×16.7سم",
-     "source_kind": "online",
-     "source_url": "https://catalog.princeton.edu/catalog/9963636593506421",
-     "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
-     "work": {
-      "title": "رسالۀ فارسیه فی معرفة الواجب",
-      "author_name": "فخر رازی، محمد بن عمر",
-      "author_slug": "faxr-e-razi-mohammad-ebn-e-omar-658",
-      "language": "فارسی",
-      "key": "princeton:رساله فارسیه فی معرفه واجب|رازی عمر فخر",
-      "reuse_key": true,
-      "method": "reviewed"
-     },
-     "princeton": {
-      "record": "9963636593506421/13",
-      "url": "https://catalog.princeton.edu/catalog/9963636593506421",
-      "shelfmark": "New Series no. 1313",
-      "title": "Risālah Fārisīyah fī maʻrifat al-wājib / al-Imām al-Rāzī",
-      "author": "Rāzī, Fakhr al-Dīn Muḥammad ibn ʻUmar",
-      "language": "per",
-      "date": "[1636-1637]",
-      "date_code": "q16361637",
-      "extent": "leaves 139b-156a : paper ; 167 x 99 mm. bound to 173 x 105 mm.",
-      "genres": [
-       "Manuscripts, Arabic 17th century.",
-       "Manuscripts, Persian 17th century."
-      ],
-      "volume": "9963636593506421",
-      "work_key": "رساله فارسیه فی معرفه واجب|رازی عمر فخر"
      }
     },
     {
@@ -6922,69 +6435,6 @@
        "Manuscripts, Persian 15th century."
       ],
       "volume": "9963611373506421"
-     }
-    },
-    {
-     "shelfmark": "New Series no. 1550/4",
-     "copy_date_raw": "1846 تا 1855م",
-     "range": "49پ تا 80ر",
-     "dimensions": "10.7×15.5سم",
-     "source_kind": "online",
-     "source_url": "https://catalog.princeton.edu/catalog/9963610163506421",
-     "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
-     "work": {
-      "title": "قصیدۀ مدارس آیات دعبل خزاعی",
-      "author_name": "دعبل خزاعی",
-      "author_slug": "dabel-xozai-54936",
-      "language": "عربی",
-      "key": "princeton:قصیده مدارس ایات دعبل خزاعی|خزاعی دعبل",
-      "reuse_key": true,
-      "method": "reviewed"
-     },
-     "princeton": {
-      "record": "9963610163506421/2",
-      "url": "https://catalog.princeton.edu/catalog/9963610163506421",
-      "shelfmark": "New Series no. 1550",
-      "title": "Qaṣīdah-i madāris-i āyāt-i Diʻbil Khuzāʻī",
-      "language": "ara",
-      "date": "[1846-1855]",
-      "date_code": "q18461855",
-      "extent": "leaves 49b-80a : paper ; 155 x 107 mm. bound to 158 x 109 mm.",
-      "genres": [
-       "Manuscripts, Arabic 19th century.",
-       "Manuscripts, Persian 19th century."
-      ],
-      "volume": "9963610163506421",
-      "work_key": "قصیده مدارس ایات دعبل خزاعی|خزاعی دعبل"
-     }
-    },
-    {
-     "shelfmark": "New Series no. 1550/5",
-     "copy_date_raw": "1846 تا 1855م",
-     "range": "130پ تا 149پ",
-     "dimensions": "10.7×15.5سم",
-     "source_kind": "online",
-     "source_url": "https://catalog.princeton.edu/catalog/9963610163506421",
-     "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
-     "work": {
-      "title": "در معرفت بعضی از قواعد ضروریۀ تجویدیه",
-      "language": "فارسی",
-      "method": "reviewed"
-     },
-     "princeton": {
-      "record": "9963610163506421/7",
-      "url": "https://catalog.princeton.edu/catalog/9963610163506421",
-      "shelfmark": "New Series no. 1550",
-      "title": "Dar maʻrifat-i baʻz̤ī az qavāʻid-i z̤arūrīyah-i tajvīdīyah",
-      "language": "per",
-      "date": "[1846-1855]",
-      "date_code": "q18461855",
-      "extent": "leaves 130b-149b : paper ; 155 x 107 mm. bound to 158 x 109 mm.",
-      "genres": [
-       "Manuscripts, Arabic 19th century.",
-       "Manuscripts, Persian 19th century."
-      ],
-      "volume": "9963610163506421"
      }
     },
     {
@@ -7789,8 +7239,7 @@
      "source_url": "https://catalog.princeton.edu/catalog/9962131633506421",
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
-      "title": "استغفارة الشیخ العلمی",
-      "language": "عربی",
+      "slug": "استغفارة-88828",
       "method": "reviewed"
      },
      "princeton": {
@@ -7875,11 +7324,7 @@
      "source_url": "https://catalog.princeton.edu/catalog/9962110433506421",
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
-      "title": "رسالة فی الافعال الاختیاریة",
-      "author_name": "قاضی نعمة الله",
-      "language": "عربی",
-      "key": "princeton:افعال اختیاریه|نعمهالله",
-      "reuse_key": true,
+      "slug": "xalq-ul-afal-v14-18",
       "method": "reviewed"
      },
      "princeton": {
@@ -7896,8 +7341,7 @@
        "Manuscripts, Arabic 17th century.",
        "Manuscripts, Persian 17th century."
       ],
-      "volume": "9962110433506421",
-      "work_key": "افعال اختیاریه|نعمهالله"
+      "volume": "9962110433506421"
      }
     },
     {
@@ -8187,41 +7631,6 @@
      }
     },
     {
-     "shelfmark": "New Series no. 1993/16",
-     "copy_date_raw": "سدۀ 17م",
-     "range": "100ر تا 109ر",
-     "dimensions": "14.3×23.5سم",
-     "source_kind": "online",
-     "source_url": "https://catalog.princeton.edu/catalog/9962110433506421",
-     "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
-     "work": {
-      "title": "در شرح بعضی از رباعیات",
-      "author_name": "نقشبندی، خواجه محمد باقی",
-      "author_slug": "naqsbandi-xaje-mohammad-baqi-43974",
-      "language": "فارسی",
-      "key": "princeton:در شرح بعضی از رباعیات|باقی نقشبندی",
-      "reuse_key": true,
-      "method": "reviewed"
-     },
-     "princeton": {
-      "record": "9962110433506421/17",
-      "url": "https://catalog.princeton.edu/catalog/9962110433506421",
-      "shelfmark": "New Series no. 1993",
-      "title": "Dar sharḥ-i baʻz̤ī az rubāʻīyāt / al-Shaykh Muḥammad al-Bāqī al-Naqshabandī",
-      "author": "Bāqī billāh",
-      "language": "per",
-      "date": "[16--?]",
-      "date_code": "q16001699",
-      "extent": "leaves 100a-109a : paper ; 235 x 143 mm. bound to 236 x 150 mm.",
-      "genres": [
-       "Manuscripts, Arabic 17th century.",
-       "Manuscripts, Persian 17th century."
-      ],
-      "volume": "9962110433506421",
-      "work_key": "در شرح بعضی از رباعیات|باقی نقشبندی"
-     }
-    },
-    {
      "shelfmark": "New Series no. 1993/17",
      "copy_date_raw": "سدۀ 17م",
      "range": "119ر تا 120ر",
@@ -8420,8 +7829,7 @@
      "source_url": "https://catalog.princeton.edu/catalog/9962100693506421",
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
-      "title": "عقل و عشق",
-      "language": "فارسی",
+      "slug": "monazerat-e-xams-v31-1554",
       "method": "reviewed"
      },
      "princeton": {
@@ -8449,8 +7857,7 @@
      "source_url": "https://catalog.princeton.edu/catalog/9962100693506421",
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
-      "title": "صورت مناظرۀ بزم و رزم",
-      "language": "فارسی",
+      "slug": "monazere-ye-bazm-va-razm-v31-1600",
       "method": "reviewed"
      },
      "princeton": {
@@ -8478,8 +7885,7 @@
      "source_url": "https://catalog.princeton.edu/catalog/9962100693506421",
      "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
      "work": {
-      "title": "شرح حدیث عماء",
-      "language": "فارسی",
+      "slug": "s-e-hadis-e-ama-v19-1020",
       "method": "reviewed"
      },
      "princeton": {
@@ -8647,39 +8053,6 @@
        "Manuscripts, Arabic 17th century"
       ],
       "volume": "9961960973506421"
-     }
-    },
-    {
-     "shelfmark": "New Series no. 2179/3",
-     "copy_date_raw": "سدۀ 19م",
-     "range": "10پ تا 10پ",
-     "dimensions": "16×21.8سم",
-     "source_kind": "online",
-     "source_url": "https://catalog.princeton.edu/catalog/9961959653506421",
-     "source_text": "Princeton University Library Catalog، کتابخانۀ دانشگاه پرینستون",
-     "work": {
-      "title": "الزایرجة",
-      "author_name": "ترکی، عبدالرحمن",
-      "language": "عربی",
-      "key": "princeton:زایرجه|ترکی عبدالرحمن",
-      "reuse_key": true,
-      "method": "reviewed"
-     },
-     "princeton": {
-      "record": "9961959653506421/4",
-      "url": "https://catalog.princeton.edu/catalog/9961959653506421",
-      "shelfmark": "New Series no. 2179",
-      "title": "Hādhihi al-Zāyirjah / Shaykh ʻAbd al-Raḥmān al-Turkī",
-      "author": "Turkī, ʻAbd al-Raḥmān",
-      "language": "ara",
-      "date": "[18--?]",
-      "date_code": "q18001899",
-      "extent": "leaves 10b-10b : paper ; 218 x 160 mm.",
-      "genres": [
-       "Manuscripts 19th century."
-      ],
-      "volume": "9961959653506421",
-      "work_key": "زایرجه|ترکی عبدالرحمن"
      }
     },
     {
