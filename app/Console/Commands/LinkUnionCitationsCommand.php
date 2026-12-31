@@ -164,19 +164,20 @@ class LinkUnionCitationsCommand extends Command
         $wanted = array_flip($keys);
         $found = [];
         $byNumber = [];
-        DB::table('source_entries as e')->join('manuscripts as m', 'm.id', '=', 'e.citable_id')->where('e.source_id', $union->id)
-            ->where('e.citable_type', Manuscript::class)->select('e.id', 'e.volume_number', 'e.entry_number', 'm.id as copy', 'm.metadata')
-            ->chunkById(5000, function ($rows) use (&$found, &$byNumber, $wanted) {
-                foreach ($rows as $r) {
-                    $key = json_decode((string) $r->metadata, true)['union']['key'] ?? null;
-                    if ($key !== null && isset($wanted[$key])) {
-                        $found[$key] = (int) $r->copy;
-                    }
-                    if ($r->entry_number) {
-                        $byNumber["{$r->volume_number}.{$r->entry_number}"][(int) $r->copy] = true;
-                    }
+        // volume by volume, on the index of the source's places: one ordered read of all its entries is slow
+        foreach (DB::table('source_entries')->where('source_id', $union->id)->distinct()->pluck('volume_number') as $volume) {
+            $rows = DB::table('source_entries as e')->join('manuscripts as m', 'm.id', '=', 'e.citable_id')->where('e.source_id', $union->id)
+                ->where('e.volume_number', $volume)->where('e.citable_type', Manuscript::class)->get(['e.entry_number', 'm.id as copy', 'm.metadata']);
+            foreach ($rows as $r) {
+                $key = json_decode((string) $r->metadata, true)['union']['key'] ?? null;
+                if ($key !== null && isset($wanted[$key])) {
+                    $found[$key] = (int) $r->copy;
                 }
-            }, 'e.id', 'id');
+                if ($r->entry_number) {
+                    $byNumber["{$volume}.{$r->entry_number}"][(int) $r->copy] = true;
+                }
+            }
+        }
         // a copy merged into another: its entry says its number, the kept record's metadata another's
         foreach (array_diff_key($wanted, $found) as $key => $_) {
             if (count($byNumber[$key] ?? []) === 1) {
