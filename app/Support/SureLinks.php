@@ -147,7 +147,8 @@ class SureLinks
     /**
      * The printed entry («(12) title», then its text) is of the copy's work and not of one written on it, which a volume
      * often holds beside it: its title has no more words like «commentary» than the work's. With no fact of the copy
-     * itself in the text, the entry must also name the work's author, if he is known.
+     * itself in the text, the entry must also name the work's author, if he is known (the lines on the copy do not count:
+     * they name the authors of what is bound with it).
      */
     private static function sameWork(object $row, int $facts): bool
     {
@@ -157,7 +158,7 @@ class SureLinks
         }
         $name = array_filter(self::words($row->author ?? null), fn ($w) => mb_strlen($w) > 2 && ! in_array($w, self::COMMON, true));
 
-        return $facts || ! $name || array_intersect($name, self::words($row->heading . ' ' . $row->copy_text));
+        return $facts || ! $name || array_intersect($name, self::words($row->heading));
     }
 
     /** The entry's heading is the work's title, of two words or more, and its text names the author, with the year of death or, by a trusted method, two parts of the name. */

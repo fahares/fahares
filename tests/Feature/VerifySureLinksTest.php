@@ -65,6 +65,7 @@ class VerifySureLinksTest extends TestCase
         $bare = ['year' => null, 'copy_text' => 'نسخة ضمن مجموعة رقم ٢٠٤٤.'] + $row;
         $this->assertTrue($this->copy($bare));
         $this->assertFalse($this->copy(['heading' => '(491) الحاشية على «مختصر المعاني»'] + $bare));
+        $this->assertFalse($this->copy(['heading' => '(491) الحاشية على «مختصر المعاني»', 'copy_text' => 'نسخة بعدها رسالة للخطائي ، رقم ٢٠٤٤.'] + $bare));
         $this->assertTrue($this->copy(['author' => null, 'heading' => '(491) الحاشية على «مختصر المعاني»'] + $bare));
     }
 
