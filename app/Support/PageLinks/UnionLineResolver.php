@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\DB;
  *  - exact-alone: one copy of that exact number, neither page nor title agreeing.
  * A hand check of 50 of each (step 14.548) found the first four right (the heading a line is read under is sometimes an
  * earlier entry's, so a disagreeing title alone is no error of exact+page); exact-alone and base+page mostly another work.
+ *  - page+title: a line with no number of the site's, the one copy of its library on its catalogue page with its title.
  * Else «exact:several», «number:none», «no-library» or «unresolved». Every index is loaded once a run: two plain
  * queries over manuscripts and source_entries, as in HoldingResolver.
  */
@@ -61,6 +62,9 @@ class UnionLineResolver
 
     /** @var array<int, list<array{0: int, 1: int, 2: int}>> by copy: Fankha citation's volume, first and last page */
     private array $cited = [];
+
+    /** @var array<string, array<string, array<int, int>>> by libraries: copy ids by «volume:page» of the Fankha citation */
+    private array $byPage = [];
 
     /** @var array<int, list<string>> the titles of each work looked at */
     private array $titles = [];
@@ -113,6 +117,14 @@ class UnionLineResolver
         if (! $libraries) {
             return [null, 'no-library'];
         }
+        // a line with no number of the site's (Monzavi's Razavi copies by their section, «رضوی ۴۹ ریاضی», step 14.962): its
+        // catalogue page and the title
+        if ($line['shelfmark'] === '') {
+            $named = $line['page'] === null || $heading === null ? [] : array_values(array_filter($this->onPage($libraries, $line),
+                fn ($id) => $this->agrees($this->workOf[$id] ?? 0, $heading)));
+
+            return count($named) === 1 ? [$named[0], 'page+title'] : [null, 'no-number'];
+        }
         // a line that prints the number as the site writes it (LibraryLines), not right to left as Dena does
         $shelf = ($line['site_order'] ?? false) ? preg_replace('/\s+/u', '', $line['shelfmark']) : UnionLines::shelfmark($line['shelfmark']);
         $main = UnionLines::main($line['shelfmark']);
@@ -161,6 +173,30 @@ class UnionLineResolver
             count($exact) > 1 => [null, 'exact:several'],
             default => [null, 'unresolved'],
         };
+    }
+
+    /**
+     * The copies of the libraries that Fankha cites at the line's volume and page of the catalogue.
+     *
+     * @param  list<int>  $libraries
+     * @return list<int>
+     */
+    private function onPage(array $libraries, array $line): array
+    {
+        $key = implode(',', $libraries);
+        if (! isset($this->byPage[$key])) {
+            $this->byPage[$key] = [];
+            foreach (DB::table('manuscripts')->whereIn('library_id', $libraries)->orderBy('id')->pluck('id') as $id) {
+                foreach ($this->cited[$id] ?? [] as [$v, $a, $b]) {
+                    // an address of many pages is no place of one copy
+                    for ($p = $a; $p <= min($b, $a + 3); $p++) {
+                        $this->byPage[$key]["{$v}:{$p}"][$id] = (int) $id;
+                    }
+                }
+            }
+        }
+
+        return $line['volume'] === null ? [] : array_values($this->byPage[$key]["{$line['volume']}:{$line['page']}"] ?? []);
     }
 
     /** Whether one of the work's titles is the heading's, or one of its names around «=» («آتشکده = فرهنگ ادویه»). */

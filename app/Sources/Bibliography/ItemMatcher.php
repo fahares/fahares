@@ -45,6 +45,9 @@ class ItemMatcher
                 continue;
             }
             $score = max(array_map(fn ($t) => self::titleScore($t, self::norm($item['title'])), $titles));
+            foreach (self::otherNames($item) as $name) {
+                $score = max($score, ...array_map(fn ($t) => self::titleScore($t, $name), $titles));
+            }
             // the heading with the words after it: Fankha's «تحفة الاخوان فی تقویة الایمان» is printed
             // «( تحفة الاخوان ) في تقوية الايمان»
             $full = max(array_map(fn ($t) => self::fullTitleScore($t, $item), $titles));
@@ -236,6 +239,24 @@ class ItemMatcher
     private static function threshold(string $title): float
     {
         return mb_strlen($title) <= 10 ? 0.88 : 0.8;
+    }
+
+    /**
+     * The other names a heading gives the work: Monzavi's «سلوك‌الملوك = تفسیر سورۀ فاتحه» (step 14.962), read from the
+     * entry's first line; none where the line holds more than names.
+     *
+     * @return list<string>
+     */
+    private static function otherNames(array $item): array
+    {
+        $line = strtok(ltrim((string) $item['text']), "\n") ?: '';
+        if (! str_contains($line, '=') || mb_strlen($line) > 150) {
+            return [];
+        }
+        $names = array_map(fn ($n) => self::norm(preg_replace('/[\s.\x{2026}]+$/u', '', $n)), array_slice(explode('=', $line), 1));
+
+        // «= رساله در...» names nothing
+        return array_values(array_filter($names, fn ($n) => mb_strlen($n) >= 4 && ! preg_match('/^رساله(?: ای)?(?: در)?$/u', $n)));
     }
 
     /** The work's title against the entry's heading followed by as many of the entry's next words as it lacks. */

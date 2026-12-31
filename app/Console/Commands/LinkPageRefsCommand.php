@@ -50,7 +50,8 @@ class LinkPageRefsCommand extends Command
         // step 14.34: all that link one copy; of about 160 read by hand all but two looked right, «page-not-number» mostly a
         // misprinted number (Monzavi's 10177 for 10172) or an old one on the same catalogue page
         // step 14.548: Dena's copy lines (UnionLineResolver), the four methods 50 of 50 right in a hand check
-        'holdings' => ['line:exact+page', 'shelf:exact+title', 'shelf:exact+squashed', 'line:exact+title', 'line:base+page+title', 'line:base+title', 'related+both', 'work+both', 'work+page', 'work+shelfmark', 'work+page-not-number', 'title+both', 'title+page', 'title+shelfmark', 'title+page-not-number'],
+        // step 14.962: Monzavi's lines, with «page+title» for a Razavi copy known by its section and «exact+squashed»
+        'holdings' => ['line:page+title', 'line:exact+squashed', 'line:exact+page', 'shelf:exact+title', 'shelf:exact+squashed', 'line:exact+title', 'line:base+page+title', 'line:base+title', 'related+both', 'work+both', 'work+page', 'work+shelfmark', 'work+page-not-number', 'title+both', 'title+page', 'title+shelfmark', 'title+page-not-number'],
         // step 14.523: the life of the citing entry's subject in the part of the earlier printing
         'earlier' => ['name'],
     ];
@@ -195,6 +196,11 @@ class LinkPageRefsCommand extends Command
         if (($config['reader'] ?? null) === 'library_lines') {
             return $this->libraryLines($source, $config['libraries'] ?? []);
         }
+        if (($config['reader'] ?? null) === 'numbered_lines') {
+            $lines = \App\Support\PageLinks\NumberedLines::class;
+
+            return $this->libraryLines($source, $lines::keyed($config['libraries'] ?? []), $lines);
+        }
         if (($config['reader'] ?? null) === 'cited_shelfmarks') {
             return $this->citedShelfmarks($source, $config);
         }
@@ -257,22 +263,32 @@ class LinkPageRefsCommand extends Command
 
     /**
      * A bibliography's copy lines by city and library (the Hadith manuscripts' catalogue, step 14.721, LibraryLines): each
-     * links its copy as Dena's lines do (UnionLineResolver), under the title of the entry the page holds it in.
+     * links its copy as Dena's lines do (UnionLineResolver), under the title of the entry the page holds it in. Monzavi's
+     * lines (step 14.962, NumberedLines) stand under a heading that may give the work more names, «توبه = رسالۀ …».
      */
-    private function libraryLines(Source $source, array $libraries): array
+    private function libraryLines(Source $source, array $libraries, string $reader = \App\Support\PageLinks\LibraryLines::class): array
     {
         $resolver = new \App\Support\PageLinks\UnionLineResolver;
         $links = [];
         $count = [];
-        $this->pages($source, function (PageText $text) use ($resolver, $libraries, &$links, &$count) {
-            foreach (\App\Support\PageLinks\LibraryLines::in((string) $text->page->text, $libraries) as $line) {
+        $this->pages($source, function (PageText $text) use ($resolver, $libraries, $reader, &$links, &$count) {
+            foreach ($reader::in((string) $text->page->text, $libraries) as $line) {
                 if ($line['library'] === null) {
                     $count['line:unknown-library'] = ($count['line:unknown-library'] ?? 0) + 1;
 
                     continue;
                 }
                 $holder = $text->holder($line['offset']);
-                [$id, $method] = $resolver->resolve($line, $holder?->title);
+                $heading = $holder?->title;
+                if ($heading !== null && $reader === \App\Support\PageLinks\NumberedLines::class) {
+                    $first = strtok((string) $holder->text, "\n");
+                    $heading = str_contains($first, '=') && mb_strlen($first) <= 150 ? preg_replace('/\s*=\s*/u', ' = ', $first) : $heading;
+                }
+                [$id, $method] = $resolver->resolve($line, $heading);
+                // the print's words run together («قواعدالقرآن»), or the site's title goes on («دیوان نشاط اصفهانی»)
+                if ($method === 'exact-alone' && $reader === \App\Support\PageLinks\NumberedLines::class && $holder && self::squashedAgree($id, $holder->title)) {
+                    $method = 'exact+squashed';
+                }
                 $method = "line:{$method}";
                 $count[$method] = ($count[$method] ?? 0) + 1;
                 if ($id) {
@@ -282,6 +298,10 @@ class LinkPageRefsCommand extends Command
                 }
             }
         });
+
+        // two lines at one copy by its page alone: the site has one of several the catalogue page tells of
+        $paged = array_count_values(array_map(fn ($l) => $l['target'][1], array_filter($links, fn ($l) => $l['method'] === 'line:page+title')));
+        $links = array_values(array_filter($links, fn ($l) => $l['method'] !== 'line:page+title' || $paged[$l['target'][1]] === 1));
 
         return [$links, $count];
     }
