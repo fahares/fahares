@@ -20895,6 +20895,23 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرا در تولید (۱۰ دی ۱۴۰۵، با تأیید کاربر، `prod-run`):** اجرای نخست چیزی ننوشت، چون #۱۲۸۹ همان روز در #۱۳۲۸ ادغام شده بود و اجرای آزمایشی ۱۰۸ به‌جای ۱۰۹ داد. اجرای دوم: «would set 108, skipped 0» و سپس «set 108, skipped 0»، و `reviewed-drift` بی مورد. ستون‌های لوگو پیش از اجرا همه خالی بود (سطر `BEFORE` در `run.log`).
 - **وارسی در fahares.net:** صفحه و تصویر ۷۱ کتابخانه پاسخ ۲۰۰ داد. ۳۷ صفحۀ دیگر به سقف درخواست (۴۲۹) خورد و فایل لوگوی هر ۳۷ با نسخۀ محلی بایت‌به‌بایت یکی بود.
 
+### گام ۱۴.۹۵۳: فایل ورود متن‌های بی رکورد پرینستون (`princeton-partial`)
+- **زنجیره:** در `../fahares-sources/princeton/`: `volume_entries.py partial`، `partial/verdicts/make.py` (رأی‌ها)، `volume_decide.py`، `authors.py`، `plan.py`، `partial_marks.py`، `build_import.py partial 14.953`، `anonymous.py` و `enrich.py`.
+- **شمارۀ قفسه:** شماره‌گذاری «X/n» از پس آخرین شمارۀ همان مجموعه در سایت ادامه می‌یابد، پس شمارۀ متن در نشانی لزوماً ترتیب متن در مجموعه نیست (`partial/shelfmarks.tsv`). هیچ‌یک در سایت نبود.
+- **اصلاح‌ها:** `partial/origin.tsv` جملۀ درست تاریخ چهار متن را می‌دهد و `partial/corrections.tsv` تاریخ و کاتب را. در 4301Y «Text 1» کتابخانه همان متن دوم یادداشت است، چون برگ عنوان شمرده نشده است.
+- **پیوندهای برداشته‌شده:** 63، 66 و 80 (یک تا سه برگ از کتابی بیش از پنجاه برگ) کنار رفت؛ 265 (قصیدۀ دعبل در ۳۱ برگ) و 449 (الموضوعات قاری، دو تحریر بزرگ و کوچک) اثر تازه و نامطمئن شد.
+- **ستون‌ها:** تاریخ ۲۸۹، برگ ۲۸۶، اندازه ۲۸۱، کاتب ۳، آغاز ۲.
+- **فایل‌ها:** `database/data/catalogue_copies/princeton-partial.json` و `database/data/catalogue_enrichment/princeton-partial.jsonl.gz`.
+- **اجرا در تولید (پس از انتشار، با اجازۀ کاربر و پشتیبان):** `catalogs:import-copies database/data/catalogue_copies/princeton-partial.json`، سپس `catalogs:enrich-copies` با هر شش فایل `princeton-*.jsonl.gz` با هم. برگشت: همان دستور نخست با `--undo`. پیش از اجرا وجود ۵۹ اثر و ۲۷ شخص مقصد دوباره سنجیده شود.
+
+### گام ۱۴.۹۵۶: `union_copies_turathuna_step14_956.tsv.gz`
+- **داده:** ۱٬۵۷۵ سطر، ساختۀ `../fahares-sources/iraq/first-hand/amir/` (`match.py`، `settle.py` با تصمیم‌های خوانده‌شده، `build.py`). منبع `catalogue-cddd31891851`؛ شمارۀ جلد نخستین شمارۀ دفتر است.
+- **رده‌ها:** عنوان با سال یا برگ یا کاتب ۱٬۱۳۵؛ عنوان و مؤلف ۲۵۷؛ عنوان و شماره ۱۳۲؛ نام دیگر همان اثر با دو شاهد (خوانده‌شده) ۲۹؛ یک عدد ناهمخوان ولی همان نسخه (خوانده‌شده) ۲۲. جایی که یک بند چاپی به چند نسخه می‌رسید تنها بهترین ماند.
+- **کنار رفته:** ۲٬۵۰۳ نسخه فقط در شماره یکی بودند؛ بیشترشان (۲٬۰۱۷) شماره را از «معجم المخطوطات النجفية» دارند که شماره‌گذاری دیگری است.
+- **`catalogs:link-union-citations`:** ستون‌های اختیاری `method`، `confidence`، `number`، `copy_page`، `entry_text`، `copy_text`. سطری که `method` دارد با `origin = match`، `text_status = auto` و `page_start` آغاز مدخل نوشته می‌شود؛ `shelfmark_page` صفحۀ خود نسخه است. `--undo` تنها سطر بازبینی‌نشدۀ همان روش را برمی‌دارد.
+- **صف بازبینی:** سطرها به صف «نسخه در فهرست چاپی» می‌آیند (در رونوشت محلی ۴٬۹۶۷ به ۶٬۵۴۲). قاعدۀ `SureLinks::sureCopies` ۱٬۵۱۷ تا را مطمئن می‌شمارد، ولی این منبع در `COPY_SOURCES` نیست و افزودنش تصمیم کاربر است.
+- **آزمون:** `LinkUnionCitationsTest::test_a_matched_place_is_a_machine_match_with_the_printed_text`.
+
 ### گام ۱۴.۹۵۸: OCR پنجاه‌ویک جلد پرارجاع
 | فهرست | جلد | صفحه | ارجاع |
 | :--- | :--- | ---: | ---: |
@@ -20920,19 +20937,46 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - **رقم‌های ۲ و ۳:** در چاپ سیاه منزوی و در ریزچاپ دانشگاه تهران (ج ۱، ۴، ۷، ۱۴ و ۱۵) به هم می‌مانند. تاریخ، برگ و اندازه در این جلدها ممکن است بی نشان `[؟]` نادرست باشد.
   - **رقم‌ها** در دلیل المخطوطات با نویسۀ عربی («٤٦٠») نوشته شده‌اند.
 - **برگه‌هایی که در تصویرهای سایت نیستند:** ۴۰ شمارۀ صفحه در ۶ جلد (`_night/image-gaps-round3-1405-10-10.txt`)، از جمله اردکان ج ۱، ص ۱۴۵ تا ۱۶۰.
-### گام ۱۴.۹۵۳: فایل ورود متن‌های بی رکورد پرینستون (`princeton-partial`)
-- **زنجیره:** در `../fahares-sources/princeton/`: `volume_entries.py partial`، `partial/verdicts/make.py` (رأی‌ها)، `volume_decide.py`، `authors.py`، `plan.py`، `partial_marks.py`، `build_import.py partial 14.953`، `anonymous.py` و `enrich.py`.
-- **شمارۀ قفسه:** شماره‌گذاری «X/n» از پس آخرین شمارۀ همان مجموعه در سایت ادامه می‌یابد، پس شمارۀ متن در نشانی لزوماً ترتیب متن در مجموعه نیست (`partial/shelfmarks.tsv`). هیچ‌یک در سایت نبود.
-- **اصلاح‌ها:** `partial/origin.tsv` جملۀ درست تاریخ چهار متن را می‌دهد و `partial/corrections.tsv` تاریخ و کاتب را. در 4301Y «Text 1» کتابخانه همان متن دوم یادداشت است، چون برگ عنوان شمرده نشده است.
-- **پیوندهای برداشته‌شده:** 63، 66 و 80 (یک تا سه برگ از کتابی بیش از پنجاه برگ) کنار رفت؛ 265 (قصیدۀ دعبل در ۳۱ برگ) و 449 (الموضوعات قاری، دو تحریر بزرگ و کوچک) اثر تازه و نامطمئن شد.
-- **ستون‌ها:** تاریخ ۲۸۹، برگ ۲۸۶، اندازه ۲۸۱، کاتب ۳، آغاز ۲.
-- **فایل‌ها:** `database/data/catalogue_copies/princeton-partial.json` و `database/data/catalogue_enrichment/princeton-partial.jsonl.gz`.
-- **اجرا در تولید (پس از انتشار، با اجازۀ کاربر و پشتیبان):** `catalogs:import-copies database/data/catalogue_copies/princeton-partial.json`، سپس `catalogs:enrich-copies` با هر شش فایل `princeton-*.jsonl.gz` با هم. برگشت: همان دستور نخست با `--undo`. پیش از اجرا وجود ۵۹ اثر و ۲۷ شخص مقصد دوباره سنجیده شود.
 
-### گام ۱۴.۹۵۶: `union_copies_turathuna_step14_956.tsv.gz`
-- **داده:** ۱٬۵۷۵ سطر، ساختۀ `../fahares-sources/iraq/first-hand/amir/` (`match.py`، `settle.py` با تصمیم‌های خوانده‌شده، `build.py`). منبع `catalogue-cddd31891851`؛ شمارۀ جلد نخستین شمارۀ دفتر است.
-- **رده‌ها:** عنوان با سال یا برگ یا کاتب ۱٬۱۳۵؛ عنوان و مؤلف ۲۵۷؛ عنوان و شماره ۱۳۲؛ نام دیگر همان اثر با دو شاهد (خوانده‌شده) ۲۹؛ یک عدد ناهمخوان ولی همان نسخه (خوانده‌شده) ۲۲. جایی که یک بند چاپی به چند نسخه می‌رسید تنها بهترین ماند.
-- **کنار رفته:** ۲٬۵۰۳ نسخه فقط در شماره یکی بودند؛ بیشترشان (۲٬۰۱۷) شماره را از «معجم المخطوطات النجفية» دارند که شماره‌گذاری دیگری است.
-- **`catalogs:link-union-citations`:** ستون‌های اختیاری `method`، `confidence`، `number`، `copy_page`، `entry_text`، `copy_text`. سطری که `method` دارد با `origin = match`، `text_status = auto` و `page_start` آغاز مدخل نوشته می‌شود؛ `shelfmark_page` صفحۀ خود نسخه است. `--undo` تنها سطر بازبینی‌نشدۀ همان روش را برمی‌دارد.
-- **صف بازبینی:** سطرها به صف «نسخه در فهرست چاپی» می‌آیند (در رونوشت محلی ۴٬۹۶۷ به ۶٬۵۴۲). قاعدۀ `SureLinks::sureCopies` ۱٬۵۱۷ تا را مطمئن می‌شمارد، ولی این منبع در `COPY_SOURCES` نیست و افزودنش تصمیم کاربر است.
-- **آزمون:** `LinkUnionCitationsTest::test_a_matched_place_is_a_machine_match_with_the_printed_text`.
+### گام ۱۴.۹۵۹: خواننده‌های `bracket_headed` و `varied`
+- **`BracketHeadedCatalogueExtractor`** (فرزند خوانندۀ مرعشی): سرِ مدخل «(۱۵۹)»، «﴿۱۶۶﴾»، «[N]» یا «(۱۳۷ ـ ۱۳۸)». شماره‌ها در هر کتابخانه از نو آغاز می‌شوند، پس چند رشتۀ افزایشی پذیرفته است و صفحه و عنوان تعیین می‌کند. برای بروجردی، فاضل خوانساری، دانشگاه اصفهان، صدر بازار، اردکان، معمارباشی، روضاتی، عکسی مرعشی، گلپایگان، سه کتابخانۀ اصفهان و خاتم‌الانبیاء بابل.
+- **`VariedCatalogueExtractor`:** `format()` شیوۀ چاپ جلد را از شمار سطرهای نشانه می‌شناسد: `row`، `special`، `section`، `library`، `entitled`، `abridged`، `shelved`، `leading`، `exhibited` (یک مدخل برای هر نسخه) و `dashed`، `shown`، `ended`، `below` (اثر و زیر آن نسخه‌ها). خواننده‌های مجلس، سپهسالار و نشریه نیز ج ۲۴ و ۲۷، ج ۱ و ج ۱ خود را به آن می‌سپارند.
+- **پایان جلد:** `LinedCatalogueExtractor::lists()` آغاز نمایه‌ها را می‌یابد (صفحه‌هایی که بیشتر سطرهایشان به شمارۀ صفحه ختم می‌شود، غلط‌نامه و جدول) و `finish()` در «یادداشتها»، «استدراک» و «صفحه اول کتاب ـ …» هم می‌ایستد.
+- **`NumberedWorkCatalogueExtractor`:** شمارۀ اثر چهاررقمی، جدا کردن رساله از شرح بیش از ۶٬۰۰۰ نویسه، و ماندن بر صفحۀ یافته‌شده در بازخوانی.
+- **فایل‌های بار:** `../fahares-sources/ocr-claude/load/` (۴۹ جلد با md5). `sources:take-texts` برای همه با `--by-title` است، جز نشریه، مینوی و چهار کتابخانۀ مشهد که شماره‌هایشان از نو آغاز می‌شود و عنوان تنها به نسخۀ نادرست می‌رساند.
+
+| منبع | متن گرفته در تمرین |
+|---|---|
+| `catalogue-fc87bea439f2` (borujerdi) | ۸۷۶ |
+| `catalogue-c55fd6cf6ef1` (fazel-khansari) | ۱٬۰۰۲ |
+| `catalogue-f0fe05d4ca84` (isfahan-univ) | ۵۶۶ |
+| `catalogue-50ed622d9559` (sadr-bazar) | ۸۲۲ |
+| `catalogue-f6c46c30eab7` (ardakan) | ۵۶۳ |
+| `catalogue-c0239bdf8fce` (memarbashi) | ۱۵۷ |
+| `catalogue-54ef008d33d5` (rowzati) | ۲۲۷ |
+| `catalogue-56242973f0ee` (marashi-akasi) | ۹۵۳ |
+| `catalogue-b6c5efe4811b` (golpayegan) | ۴۳۹ |
+| `catalogue-76caa4780724` (isfahan-three) | ۳۶۶ |
+| `catalogue-7da93f513bb5` (khatam-babol) | ۴۴۱ |
+| `catalogue-c9846fb18444` (shahcheragh) | ۱٬۶۲۱ |
+| `catalogue-b2a058869779` (melli-fars) | ۱٬۰۴۳ |
+| `catalogue-f84ee318004c` (muze-melli) | ۱۵۴ |
+| `catalogue-8c0430acd8f4` (tarbiat) | ۲۵۶ |
+| `catalogue-453325e3aca1` (nurbakhsh) | ۵۹۰ |
+| `catalogue-508df9df7cd6` (jalili) | ۶۴۵ |
+| `catalogue-dd830ac80bff` (ostadi-1500) | ۳۷۷ |
+| `catalogue-a22177a37451` (mashhad-4lib) | ۳۳۳ |
+| `catalogue-0c672e372d8f` (imam-asr) | ۴۹۶ |
+| `catalogue-42a263db2f70` (darolhadith) | ۵۱۶ |
+| `catalogue-a52de603bcba` (mohaghegh) | ۱۹۷ |
+| `catalogue-dc029f3a22c5` (minovi) | ۳۹۰ |
+| `catalogue-1f3ad1a2f1e5` (goharshad) | ۱٬۷۱۶ |
+| `catalogue-0305e021af80` (qazvin) | ۶۶۳ |
+| `catalogue-0ebf22c6bcd9` (sepahsalar) | ۷۱۰ |
+| `catalogue-e745d8f70fe2` (tehran-univ-1) | ۷۰۷ |
+| `catalogue-459301b5ba0f` (tehran-univ-2) | ۱٬۴۷۰ |
+| `catalogue-37ef5a7d7428` (nashriyye) | ۱۷۲ |
+| `catalogue-af2952129bfd` (majlis) | ۲٬۸۰۹ |
+
+- **آزمون:** `VariedPrintsCatalogueTest` و `NumberedWorkCatalogueTest::test_a_treatise_out_of_the_long_account_of_a_volume`.
+- **بی متن مانده‌ها:** اهدایی ۱۵۰۰ نسخه (۱۰۹ نسخه؛ شماره‌های «ض 2xxxx» در چاپ نیست)، مینوی (۱۳۲؛ تنها شماره‌گذاری بخش سوم خوانده می‌شود)، چهار کتابخانۀ مشهد (۷۳؛ بیشتر بی شماره یا نامعلوم)، موزۀ ملی (۳۶) و اردکان ج ۱ (۳۱؛ تصویر صفحه‌های ۱۴۵ تا ۱۶۰ نیست).
