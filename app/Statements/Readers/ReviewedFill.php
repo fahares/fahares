@@ -188,10 +188,10 @@ final class ReviewedFill
         }
     }
 
-    /** @return array{suggestions: int, attested: int, judged: int, same_as_record: int, says_nothing: int, without_entry: int, refused: array<int, string>} */
+    /** @return array{suggestions: int, attested: int, judged: int, same_as_record: int, taken_back: int, says_nothing: int, without_entry: int, refused: array<int, string>} */
     public function alternatives(bool $dry = false): array
     {
-        $tally = ['suggestions' => 0, 'attested' => 0, 'judged' => 0, 'same_as_record' => 0, 'says_nothing' => 0, 'without_entry' => 0, 'refused' => []];
+        $tally = ['suggestions' => 0, 'attested' => 0, 'judged' => 0, 'same_as_record' => 0, 'taken_back' => 0, 'says_nothing' => 0, 'without_entry' => 0, 'refused' => []];
         $property = Property::byKey('scribe')->id;
         $suggestions = DB::table('field_suggestions')->where('suggestable_type', Manuscript::class)->where('field_name', 'scribe_name')
             ->where('status', 'approved')->where('standing', 'alternative')->where('resolution', 'like', '%"origin":"%merge"%')
@@ -250,6 +250,19 @@ final class ReviewedFill
                     // the same scribe as the record's own is no other opinion: nothing to decide
                     if ($statement && Attestation::query()->standing()->where('statement_id', $statement->id)->where('id', '!=', $attestation->id)->exists()) {
                         $tally['same_as_record']++;
+                        // decided as another opinion before the two wordings were known for one scribe (the two records'
+                        // persons were merged afterwards): that decision is taken back (the user's decision of 10 Dey 1405,
+                        // step 14.951), or the record's own wording would count as new support against it for ever
+                        $stale = Judgement::query()->where('statement_id', $statement->id)->where('suggestion_id', $suggestion->id)
+                            ->where('verdict', Judgement::ALTERNATIVE)
+                            ->whereNotIn('id', Judgement::query()->whereNotNull('undoes_id')->select('undoes_id'))->get();
+                        foreach ($stale as $judgement) {
+                            $this->gateway->takeBack($judgement, $entity, null, 'همان کاتبِ رکورد است، با عبارتی دیگر');
+                            $tally['taken_back']++;
+                        }
+                        if ($stale->isNotEmpty()) {
+                            $this->rebuild->of($entity->fresh());
+                        }
                     } elseif ($statement && $statement->status !== Statement::STATUS_ALTERNATIVE) {
                         $this->gateway->judge($statement, Judgement::ALTERNATIVE, $suggestion->reviewed_by, ['suggestion_id' => $suggestion->id,
                             'decided_at' => $suggestion->reviewed_at ?? $suggestion->created_at]);

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\EntityRedirect;
 use App\Models\Subject;
+use App\Suggestions\RecordCreator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -99,6 +100,12 @@ class SubjectController extends Controller
             'description' => $validated['description'] ?? null,
         ]);
 
+        // moved under another parent: the one it left and the one it joined count its works too
+        if ($oldValues['parent_id'] !== $subject->fresh()->parent_id) {
+            $this->recountWorks([$subject->id, $oldValues['parent_id']]);
+            $subject->refresh();
+        }
+
         AuditLog::create([
             'user_id' => auth()->id(),
             'auditable_type' => Subject::class,
@@ -171,11 +178,14 @@ class SubjectController extends Controller
             // 2. Reassign children of source
             Subject::where('parent_id', $source->id)->update(['parent_id' => $target->id]);
 
-            // 3. Recount works for target
-            $targetWorksCount = DB::table('subject_work')->where('subject_id', $target->id)->count();
-            $target->update(['works_count' => $targetWorksCount]);
+            // 3. Record permanent redirect from source to target, and delete source subject
+            EntityRedirect::recordRedirect('subjects', $source->id, $target->id);
+            $source->delete();
 
-            // 4. Audit Log with snapshot and IDs
+            // 4. Recount: the target, its parent, and the parent the source leaves (step 14.947)
+            $this->recountWorks([$target->id, $source->parent_id]);
+
+            // 5. Audit Log with snapshot and IDs
             AuditLog::create([
                 'user_id' => auth()->id(),
                 'auditable_type' => Subject::class,
@@ -191,16 +201,10 @@ class SubjectController extends Controller
                 ],
                 'new_values' => [
                     'target_id' => $target->id,
-                    'new_works_count' => $targetWorksCount,
+                    'new_works_count' => $target->fresh()->works_count,
                 ],
                 'ip_address' => $request->ip(),
             ]);
-
-            // 5. Record permanent redirect from source to target
-            EntityRedirect::recordRedirect('subjects', $source->id, $target->id);
-
-            // 6. Delete source subject
-            $source->delete();
         });
 
         return redirect()->route('admin.subjects.index')
@@ -209,13 +213,15 @@ class SubjectController extends Controller
 
     public function recount()
     {
-        $subjects = Subject::all();
-        foreach ($subjects as $subject) {
-            $count = DB::table('subject_work')->where('subject_id', $subject->id)->count();
-            $subject->update(['works_count' => $count]);
-        }
+        $this->recountWorks(Subject::pluck('id')->all());
 
         return redirect()->route('admin.subjects.index')
             ->with('success', 'شمارش آثار برای تمامی شاخه‌های موضوعی با موفقیت به‌روزرسانی شد.');
+    }
+
+    /** A parent counts the works of its sub-subjects too, each work once: the one count the merges and forms use */
+    private function recountWorks(array $ids): void
+    {
+        RecordCreator::recountTerms('subjects', 'subject_work', 'subject_id', array_filter($ids));
     }
 }
