@@ -170,6 +170,37 @@ class StatementReviewedFillTest extends TestCase
         $this->assertSame([0, 0], [$again['attested'], $again['judged']]);
     }
 
+    public function test_another_opinion_that_turns_out_to_be_the_records_own_scribe_is_taken_back(): void
+    {
+        $copy = $this->copy(['scribe_name' => 'حسن بن حسین']);
+        $this->entry($copy, false);
+        (new RecordFill())->scribes([$copy->id]);
+        DB::table('field_suggestions')->insert(['suggestable_type' => Manuscript::class, 'suggestable_id' => $copy->id, 'kind' => 'field',
+            'field_name' => 'scribe_name', 'current_value' => 'حسن بن حسین', 'suggested_value' => 'علی بن احمد', 'status' => 'approved',
+            'standing' => 'alternative', 'resolution' => json_encode(['applied' => false, 'origin' => 'merge', 'merged_id' => 1]),
+            'created_at' => now(), 'updated_at' => now()]);
+        (new ReviewedFill())->alternatives();
+        $merged = Attestation::query()->where('method', ReviewedFill::MERGED)->sole();
+
+        // another source of the record comes to say the same scribe (as when the two records' persons were merged)
+        $other = \App\Models\SourceEntry::create(['citable_type' => Manuscript::class, 'citable_id' => $copy->id,
+            'source_id' => \App\Models\Source::create(['code' => 'rf-' . uniqid(), 'kind' => \App\Models\Source::KIND_LIBRARY_CATALOGUE,
+                'rank' => \App\Models\Source::KIND_RANKS[\App\Models\Source::KIND_LIBRARY_CATALOGUE], 'title' => 'منبع آزمایشی'])->id,
+            'origin' => \App\Models\SourceEntry::ORIGIN_MANUAL, 'role' => \App\Models\SourceEntry::ROLE_ENTRY, 'is_primary' => false]);
+        (new \App\Statements\Gateway())->attest('scribe', Attestation::KIND_SOURCE, 'rule', \App\Statements\Value::name('علی بن احمد'),
+            entry: $other, more: ['raw_text' => 'علی بن احمد']);
+        (new \App\Statements\Rebuild())->of(\App\Models\Entity::for($copy));
+        $this->assertTrue((bool) \App\Models\Judgement::query()->where('statement_id', $merged->fresh()->statement_id)->value('needs_review'));
+
+        $tally = (new ReviewedFill())->alternatives();
+
+        $this->assertSame([1, 1], [$tally['same_as_record'], $tally['taken_back']]);
+        $this->assertSame(Statement::STATUS_CANDIDATE, Statement::query()->find($merged->fresh()->statement_id)->status);
+        $this->assertSame(0, \App\Models\Judgement::query()->where('needs_review', true)->whereNotIn('id',
+            \App\Models\Judgement::query()->whereNotNull('undoes_id')->select('undoes_id'))->count());
+        $this->assertSame(0, (new ReviewedFill())->alternatives()['taken_back']);
+    }
+
     public function test_a_decision_that_keeps_the_person_and_changes_the_wording_shows_the_new_wording(): void
     {
         $reviewer = User::factory()->create();
