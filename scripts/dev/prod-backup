@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # A full backup of the production database before a data run, one at a time for every session (step 14.949).
-# On 10 Dey 1405 two sessions dumped the database at once, beside a data run, and the site did not answer for minutes.
+# On 10 Dey 1405 two sessions dumped the database at once, beside a data run, and the host's CPU was full while a wave of
+# requests came in (step 14.948). The wave stopped the site; the dumps left it less room.
 #
 #   scripts/dev/prod-backup <session-name> <label>          e.g. prod-backup iraq-authors step14_943_iraq_authors
 #   scripts/dev/prod-backup --fresh <session-name> <label>  always a new dump, never an earlier one
