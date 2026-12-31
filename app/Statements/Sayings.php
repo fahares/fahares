@@ -93,25 +93,60 @@ final class Sayings
      * @param  Collection<int, Attestation>  $said  the standing attestations of the statements asked of
      * @param  Collection<int, SourceEntry>  $entries  the record's, by id
      * @param  Collection<int, SourceEntry>  $cited
-     * @return list<array{label: string, url: ?string, via: ?string, second_hand: bool, primary: bool}>
+     * @return list<array{label: string, url: ?string, via: ?string, second_hand: bool, primary: bool, wording: ?string}>
      */
     private static function sources(Collection $said, Collection $entries, Collection $cited, Model $record): array
     {
-        $own = $said->where('kind', Attestation::KIND_SOURCE)->pluck('source_entry_id')->filter()->unique()
+        $bySource = $said->where('kind', Attestation::KIND_SOURCE)->filter(fn (Attestation $a) => $a->source_entry_id !== null);
+        $own = $bySource->pluck('source_entry_id')->unique()
             ->map(fn (int $id) => $entries[$id])->sortBy(fn (SourceEntry $e) => [$e->source?->rank ?? PHP_INT_MAX, $e->id])->values();
+        $wordings = self::wordings($bySource);
         $firstHand = $own->reject(fn (SourceEntry $e) => $e->isSecondHand());
+        $row = fn (SourceEntry $e) => ['wording' => isset($wordings[$e->id]) ? implode('، ', $wordings[$e->id]) : null] + self::row($e, $record);
         if ($firstHand->isNotEmpty()) {
-            return $firstHand->map(fn (SourceEntry $e) => self::row($e, $record))->all();
+            // a second-hand source that agrees is not listed (the user's decision of 29 Azar 1405), but one that words
+            // the name otherwise than every first-hand source is: its wording has to be within the reader's reach
+            $spoken = $firstHand->flatMap(fn (SourceEntry $e) => array_map(NameForm::key(...), $wordings[$e->id] ?? []))->flip();
+            $otherwise = $own->filter(fn (SourceEntry $e) => $e->isSecondHand() && isset($wordings[$e->id])
+                && array_filter($wordings[$e->id], fn (string $w) => ! isset($spoken[NameForm::key($w)])) !== []);
+
+            return $firstHand->map($row)->concat($otherwise->map(fn (SourceEntry $e) => ['second_hand' => true] + $row($e)))->values()->all();
         }
         $union = $own->first();
         if (! $union) {
             return [];
         }
+        // two entries of a union catalogue that word the name differently (two records of one copy that were merged)
+        $worded = $own->filter(fn (SourceEntry $e) => isset($wordings[$e->id]))->map(fn (SourceEntry $e) => ['second_hand' => true] + $row($e));
         if ($record instanceof Manuscript && $cited->isNotEmpty()) {
-            return $cited->values()->map(fn (SourceEntry $e) => ['via' => $union->shownSourceName(), 'second_hand' => true] + self::row($e, $record))->all();
+            return $cited->values()->map(fn (SourceEntry $e) => ['via' => $union->shownSourceName(), 'second_hand' => true, 'wording' => null] + self::row($e, $record))
+                ->concat($worded)->values()->all();
         }
 
-        return [['second_hand' => true] + self::row($union, $record)];
+        return $worded->isNotEmpty() ? $worded->values()->all() : [['second_hand' => true, 'wording' => null] + self::row($union, $record)];
+    }
+
+    /**
+     * The wording of each source, where the sources of one statement do not word its value alike (step 14.955): what a
+     * source wrote is kept with its attestation, and a reader has to be able to see it («محمد جعفر حاجی رمضان» and
+     * «محمد جواد بن حاجی رمضان» for one scribe). A difference of spacing or of «ابن» and «بن» is none.
+     *
+     * @param  Collection<int, Attestation>  $bySource
+     * @return array<int, list<string>> by source entry
+     */
+    private static function wordings(Collection $bySource): array
+    {
+        $wordings = [];
+        foreach ($bySource->filter(fn (Attestation $a) => filled($a->value_text))->groupBy('statement_id') as $ofOne) {
+            if ($ofOne->map(fn (Attestation $a) => NameForm::key((string) $a->value_text))->unique()->count() < 2) {
+                continue;
+            }
+            foreach ($ofOne as $attestation) {
+                $wordings[$attestation->source_entry_id][] = (string) $attestation->value_text;
+            }
+        }
+
+        return array_map(fn (array $list) => array_values(array_unique($list)), $wordings);
     }
 
     /** @return array{label: string, url: ?string, via: ?string, second_hand: bool, primary: bool} */

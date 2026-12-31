@@ -7,8 +7,11 @@
     $sayings = \App\Statements\Sayings::of($record, $property);
     $sources = $sayings['sources'] ?? [];
     $told = $sayings && ($sayings['others'] || $sayings['judged'] || count($sources) > 1
-        || collect($sources)->contains(fn ($s) => $s['via'] || ! $s['primary']));
-    $cite = fn (array $s) => ($s['url'] ? '<a href="' . e($s['url']) . '" class="hover:text-cinnabar hover:underline">' . e($s['label']) . '</a>' : e($s['label']));
+        || collect($sources)->contains(fn ($s) => $s['via'] || ! $s['primary'] || filled($s['wording'] ?? null)));
+    $link = fn (array $s) => ($s['url'] ? '<a href="' . e($s['url']) . '" class="hover:text-cinnabar hover:underline">' . e($s['label']) . '</a>' : e($s['label']));
+    // what the source itself wrote, where the sources do not word the value alike (step 14.955)
+    $cite = fn (array $s) => filled($s['wording'] ?? null)
+        ? __(':source: «:wording»', ['source' => $link($s), 'wording' => '<span class="text-ink/80">' . e($s['wording']) . '</span>']) : $link($s);
     $line = fn (array $list) => collect($list)->map(fn ($s) => $s['via'] ? __(':source (به نقل :via)', ['source' => $cite($s), 'via' => e($s['via'])]) : $cite($s))->implode(' · ');
 @endphp
 @if($told)
