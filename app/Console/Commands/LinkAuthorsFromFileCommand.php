@@ -15,7 +15,6 @@ use App\Suggestions\RecordRemover;
 use App\Suggestions\ReviewedRecordLocked;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
-use Laravel\Scout\EngineManager;
 
 /**
  * Works whose author is only a name are tied to the person a judged data file names, or to a person the file describes
@@ -325,19 +324,7 @@ class LinkAuthorsFromFileCommand extends Command
     /** Runs $work with the search index held back: each record goes there once, at the end, as the database has it */
     private function held(callable $work): int
     {
-        $held = new HeldIndexEngine;
-        $driver = config('scout.driver');
-        app(EngineManager::class)->forgetEngines();
-        app(EngineManager::class)->extend('authors-held', fn () => $held);
-        config(['scout.driver' => 'authors-held']);
-        try {
-            return $work();
-        } finally {
-            config(['scout.driver' => $driver]);
-            app(EngineManager::class)->forgetEngines();
-            $this->line("  search index: {$held->count()} records");
-            $held->release();
-        }
+        return HeldIndexEngine::during($work, fn (int $n) => $this->line("  search index: {$n} records"));
     }
 
     private function report(): void
