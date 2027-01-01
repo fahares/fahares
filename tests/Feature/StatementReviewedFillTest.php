@@ -182,6 +182,36 @@ class StatementReviewedFillTest extends TestCase
         $this->assertSame([0, 0, 0], [$again['named'], $again['attested'], $again['judged']]);
     }
 
+    public function test_the_authors_hand_of_a_merged_record_is_a_saying_of_its_entry(): void
+    {
+        // step 14.985: the record that stayed says «بی‌کا», the removed one was the author's hand with no scribe's name
+        $copy = $this->copy(['is_bika' => true, 'is_autograph' => true]);
+        $merged = $this->entry($copy, false);
+        $author = \App\Models\Person::create(['name' => 'مستوفی، محمد بن محمود', 'normalized_name' => 'مستوفی، محمد بن محمود', 'slug' => 'rf-' . uniqid()]);
+        Work::query()->whereKey($copy->work_id)->update(['author_id' => $author->id]);
+        (new RecordFill())->scribes([$copy->id]);
+        DB::table('manuscript_people')->insert(['manuscript_id' => $copy->id, 'person_id' => $author->id, 'role' => 'scribe', 'position' => 1]);
+
+        // the author's row alone, with no merge that brought it, is not read
+        $this->assertSame(0, (new ReviewedFill())->autographs()['copies']);
+
+        DB::table('audit_logs')->insert(['auditable_type' => Manuscript::class, 'auditable_id' => $copy->id, 'action' => 'merge',
+            'old_values' => json_encode(['source_id' => 1, 'source_snapshot' => ['attributes' => ['scribe_id' => $author->id, 'is_autograph' => 1]]]),
+            'new_values' => json_encode(['target_id' => $copy->id]), 'created_at' => now()]);
+        $this->assertSame([1, 1], array_slice(array_values((new ReviewedFill())->autographs(true)), 0, 2));
+        $this->assertSame(0, Attestation::query()->where('method', ReviewedFill::MERGED)->count());
+
+        $tally = (new ReviewedFill())->autographs();
+        $this->assertSame([1, 1, []], [$tally['copies'], $tally['attested'], $tally['refused']]);
+        $attestation = Attestation::query()->where('method', ReviewedFill::MERGED)->sole();
+        $this->assertSame([$merged->id, Entity::for($author)->id], [$attestation->source_entry_id, $attestation->value_entity_id]);
+        $this->assertSame('author', DB::table('attestation_qualifiers')->where('attestation_id', $attestation->id)->where('qualifier', 'named_as')->value('value_term'));
+        // nothing is decided by the reader, and the record's own reader leaves the saying alone
+        $this->assertSame(0, \App\Models\Judgement::query()->count());
+        $this->assertSame(0, (new RecordFill())->scribes([$copy->id])['retracted']);
+        $this->assertSame(0, (new ReviewedFill())->autographs()['attested']);
+    }
+
     public function test_the_scribe_of_a_merged_record_is_its_entrys_saying_kept_as_another_opinion(): void
     {
         $reviewer = User::factory()->create();

@@ -189,6 +189,62 @@ final class ReviewedFill
     }
 
     /**
+     * A merged record that was the author's own hand and named no scribe left no «قول دیگر» behind: only its flag and
+     * the author's row came to the record that stayed, which says «بی‌کا» itself. Its saying, «the scribe is the
+     * author», is attested on its entry (step 14.985); which of the two holds is the reviewer's to decide.
+     *
+     * @return array{copies: int, attested: int, refused: array<int, string>}
+     */
+    public function autographs(bool $dry = false): array
+    {
+        $tally = ['copies' => 0, 'attested' => 0, 'refused' => []];
+        $property = Property::byKey('scribe')->id;
+        $copies = Manuscript::query()->join('works', 'works.id', '=', 'manuscripts.work_id')
+            ->where('manuscripts.is_autograph', true)->whereNull('manuscripts.scribe_id')->whereNotNull('works.author_id')
+            ->whereExists(fn ($q) => $q->from('manuscript_people as mp')->whereColumn('mp.manuscript_id', 'manuscripts.id')
+                ->where('mp.role', 'scribe')->whereColumn('mp.person_id', 'works.author_id'))
+            ->orderBy('manuscripts.id')->get(['manuscripts.*', 'works.author_id as author_id']);
+
+        foreach ($copies as $copy) {
+            // only what a merge brought: the removed record's snapshot names the author as its scribe
+            $merged = DB::table('audit_logs')->where('auditable_type', Manuscript::class)->where('auditable_id', $copy->id)
+                ->where('action', 'merge')->pluck('old_values')
+                ->contains(fn ($old) => (int) (json_decode((string) $old, true)['source_snapshot']['attributes']['scribe_id'] ?? 0) === (int) $copy->author_id);
+            $author = \App\Models\Person::query()->find($copy->author_id);
+            if (! $merged || ! $author) {
+                continue;
+            }
+            $tally['copies']++;
+            $entity = Entity::for($copy);
+            $named = Entity::for($author)->id;
+            if (Attestation::query()->standing()->where('property_id', $property)->where('method', self::MERGED)->where('value_entity_id', $named)
+                ->whereIn('statement_id', Statement::query()->where('subject_entity_id', $entity->id)->select('id'))->exists()) {
+                continue;
+            }
+            $tally['attested']++;
+            if ($dry) {
+                continue;
+            }
+            $entries = SourceEntry::query()->where('citable_type', Manuscript::class)->where('citable_id', $copy->id)
+                ->where('origin', SourceEntry::ORIGIN_FANKHA)->where('is_primary', 0)->get();
+            $entry = $entries->count() === 1 ? $entries->first() : null;
+            try {
+                DB::transaction(function () use ($entry, $entity, $author, $named) {
+                    $this->gateway->attest('scribe', Attestation::KIND_SOURCE, self::MERGED, Value::name($author->name, $named),
+                        entry: $entry, subject: $entry ? null : $entity, qualifiers: ['named_as' => ['value_term' => 'author']],
+                        more: $entry ? [] : ['citation_raw' => 'merged record']);
+                    $this->rebuild->of($entity);
+                });
+            } catch (Refused $e) {
+                $tally['attested']--;
+                $tally['refused'][$copy->id] = $e->getMessage();
+            }
+        }
+
+        return $tally;
+    }
+
+    /**
      * The person of a merged record's scribe: a scribe's row of the copy that names a person the copy's own column does
      * not. Where the copy has one such row and one kept scribe, it is his; otherwise the one whose name is the wording.
      */
