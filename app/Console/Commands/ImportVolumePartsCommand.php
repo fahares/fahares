@@ -135,6 +135,7 @@ class ImportVolumePartsCommand extends Command
             $this->writeEditors(array_values($volumes), $catalogers);
             $this->writeParts($volumes, $libraries, $catalogers);
             CatalogVolumePart::assign(EntryColumns::cited()->whereIn('ce.source_volume_id', array_values($volumes))->pluck('manuscripts.id'));
+            \App\Sources\FirstHandCatalogers::assign(array_values($volumes));
             // a copy moved to a volume without parts is of the volume's cataloger
             $plain = array_values(array_diff(array_values($volumes), DB::table('catalog_volume_parts')->whereIn('catalog_volume_id', array_values($volumes))->pluck('catalog_volume_id')->all()));
             foreach (CatalogVolumePart::primaryCatalogers($plain) as $volume => $cataloger) {
@@ -663,6 +664,7 @@ class ImportVolumePartsCommand extends Command
             \App\Sources\SourceMerger::restoreColumns('catalog_volume_parts', $backup['parts'] ?? []);
             DB::table('catalog_volume_cataloger')->whereIn('catalog_volume_id', $volumes)->delete();
             DB::table('catalog_volume_cataloger')->insert($backup['catalog_volume_cataloger']);
+            \App\Sources\FirstHandCatalogers::assign($volumes);
             if ($made = DB::table('sources')->where('code', $backup['made_source'] ?? '')->first()) {
                 $ids = DB::table('source_volumes')->where('source_id', $made->id)->pluck('id')->all();
                 DB::table('catalog_volume_parts')->whereIn('catalog_volume_id', $ids)->delete();
