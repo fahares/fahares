@@ -98,12 +98,13 @@ def bottom_trim(half):
     return half[:cut]
 
 
-def edge_band(profile):
+def edge_band(profile, grey=0.015):
     """How many lines to drop at one edge (profile runs from the edge inward): a near-black band (mean below 60, the
     scanner bed) that starts within the outer tenth, after a white margin, and is at least 1% of the length thick
     without a break, plus at most 1.5% of grey lines (235 or less) after it. A thin rule (the line under a running
     header) is no band, and neither is a photograph of a manuscript, which is never that dark across a whole line;
-    the grey lines are capped so that text close to the band is never taken with it (step 14.143)."""
+    the grey lines are capped so that text close to the band is never taken with it (step 14.143), and none are taken on
+    grey paper (grey=0), where every line is 235 or less and the cap itself cut the first letters of the lines."""
     n = len(profile)
     i = 0
     while i < n // 10 and profile[i] > 200:
@@ -113,17 +114,18 @@ def edge_band(profile):
         j += 1
     if j - i < max(8, n // 100):
         return 0
-    stop = j + int(n * 0.015)
+    stop = j + int(n * grey)
     while j < stop and profile[j] <= 235:
         j += 1
     return j
 
 
-def trim_edges(page):
-    """--trim-edges (step 14.138): drop dark scanner bands on the four sides of a whole leaf (edge_band)."""
+def trim_edges(page, grey=0.015):
+    """--trim-edges (step 14.138): drop dark scanner bands on the four sides of a whole leaf (edge_band). With
+    --keep-foot, which says the paper is grey, only the black band goes."""
     rows, cols = page.mean(axis=1), page.mean(axis=0)
-    top, bottom = edge_band(rows), edge_band(rows[::-1])
-    left, right = edge_band(cols), edge_band(cols[::-1])
+    top, bottom = edge_band(rows, grey), edge_band(rows[::-1], grey)
+    left, right = edge_band(cols, grey), edge_band(cols[::-1], grey)
     return page[top:page.shape[0] - bottom, left:page.shape[1] - right]
 
 
@@ -182,7 +184,7 @@ def render(job):
             page = pad_trim(np.asarray(Image.open(base + '.pgm').convert('L')))
             Image.fromarray(np.ascontiguousarray(page)).save(base + '.pgm')
         if edges and not side:
-            page = trim_edges(np.asarray(Image.open(base + '.pgm').convert('L')))
+            page = trim_edges(np.asarray(Image.open(base + '.pgm').convert('L')), 0 if foot else 0.015)
             Image.fromarray(np.ascontiguousarray(page)).save(base + '.pgm')
         if side:
             spread = np.asarray(Image.open(base + '.pgm').convert('L'))
@@ -215,7 +217,7 @@ def main():
     parser.add_argument('--trim-edges', action='store_true', help='drop dark scanner bands at the edges of whole leaves')
     parser.add_argument('--pad-trim', action='store_true', help='drop the white padding and thin frame around a scan placed on a larger PDF page')
     parser.add_argument('--mupdf', action='store_true', help='render with PyMuPDF instead of pdftoppm (step 14.192: about 7 times less CPU on 300 dpi JPEG scans)')
-    parser.add_argument('--keep-foot', action='store_true', help='do not trim the foot of a half page (spreads on grey paper)')
+    parser.add_argument('--keep-foot', action='store_true', help='the paper is grey: do not trim the foot of a half page, and with --trim-edges drop only the black band')
     parser.add_argument('--photo', action='store_true', help='photographs of open spreads (step 14.519): the dark around the book is the table and fingers, not a scanner bed, so the halves are not trimmed')
     parser.add_argument('--crop', help='X0,Y0,X1,Y1: keep this box of every page, as fractions of its width and height (typeset pages with wide white margins, step 14.267); the box comes out --width wide')
     parser.add_argument('--out', default=os.path.join(REPO, 'storage', 'app', 'public', 'catalogs'))
