@@ -228,6 +228,47 @@ final class Gateway
         return $found;
     }
 
+    /**
+     * The entities whose stored choice among several statements of one property is no longer what the rules give now
+     * (step 14.975): the order of sources changed under them without a word to the model (entries confirmed or
+     * rejected in one statement, a source's kind set anew, a rule of Effective changed by a release). They are marked
+     * to be built again; the nightly sweep calls this. Only an entity with two statements or more of a property is
+     * read: with one there is no choice to go stale.
+     *
+     * @return list<int> the entities' ids
+     */
+    public function staleChoices(?string $type = Entity::MANUSCRIPT): array
+    {
+        $stale = [];
+        $pairs = DB::table('statements')->join('entities', 'entities.id', '=', 'statements.subject_entity_id')
+            ->whereNull('entities.merged_into_id')->when($type, fn ($q) => $q->where('entities.type', $type))
+            ->groupBy('statements.subject_entity_id', 'statements.property_id')->havingRaw('count(*) > 1')
+            ->orderBy('statements.subject_entity_id')->get(['statements.subject_entity_id as entity', 'statements.property_id as property']);
+        foreach ($pairs->chunk(500) as $chunk) {
+            $statements = Statement::query()->whereIn('subject_entity_id', $chunk->pluck('entity')->unique())
+                ->whereIn('property_id', $chunk->pluck('property')->unique())->orderBy('id')->get()
+                ->groupBy(fn (Statement $s) => "{$s->subject_entity_id}.{$s->property_id}");
+            foreach ($chunk as $pair) {
+                $of = $statements->get("{$pair->entity}.{$pair->property}");
+                if (! $of || isset($stale[$pair->entity])) {
+                    continue;
+                }
+                $stored = $of->whereNotNull('basis')->sortBy([['position', 'asc'], ['id', 'asc']])
+                    ->map(fn (Statement $s) => "{$s->id}:{$s->basis}")->values()->all();
+                $now = array_map(fn (array $row) => "{$row['statement']->id}:{$row['basis']}", Effective::among($of));
+                if ($stored !== $now) {
+                    $stale[$pair->entity] = true;
+                }
+            }
+        }
+        $ids = array_keys($stale);
+        foreach (array_chunk($ids, 1000) as $some) {
+            Entity::query()->whereIn('id', $some)->increment('statements_version');
+        }
+
+        return $ids;
+    }
+
     public function unmerge(Entity $entity): void
     {
         if (! $entity->merged_into_id) {

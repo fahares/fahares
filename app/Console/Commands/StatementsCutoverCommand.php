@@ -17,7 +17,9 @@ use Illuminate\Support\Facades\DB;
  * The cutover of a property (backlog item 206, step 14.930; docs/plans/statement-model-phase2.md, «دستور کار چرخش»):
  * once the property is live, the records whose columns differ from the statements are laid out from the statements,
  * and the search documents of the copies with another saying are written again. Only those records: a record with no
- * difference already holds what the model gives.
+ * difference already holds what the model gives. Which records differ is not taken from the shadow log as it stands
+ * (step 14.975): the copies whose stored choice among their sayings is stale are built again first, and then every
+ * copy is compared, since the nightly compare reads only what changed and a stale choice hides a difference.
  *
  * Without --apply nothing is written: it says what stands in the way and how many records would change. It refuses
  * while the property is in shadow, since the switch is the user's (STATEMENTS_LIVE) and comes after a backup.
@@ -63,6 +65,9 @@ class StatementsCutoverCommand extends Command
             return self::SUCCESS;
         }
 
+        if ($this->option('limit') === null) {
+            $differing = $this->compareAll($property, $refresh);
+        }
         $limit = $this->option('limit') === null ? PHP_INT_MAX : (int) $this->option('limit');
         $done = $changed = 0;
         $started = microtime(true);
@@ -81,5 +86,31 @@ class StatementsCutoverCommand extends Command
         $this->info("{$done} records laid out, {$changed} changed; " . count($others) . ' search documents written. Next: statements:nightly, which must find no difference left.');
 
         return self::SUCCESS;
+    }
+
+    /**
+     * Every copy compared anew, after the ones with a stale choice were built again: the records that differ now.
+     *
+     * @return \Illuminate\Support\Collection<int, int> entity ids
+     */
+    private function compareAll(string $property, Refresh $refresh): \Illuminate\Support\Collection
+    {
+        $stale = (new \App\Statements\Gateway())->staleChoices();
+        foreach (array_chunk($stale, 200) as $ids) {
+            Entity::query()->whereIn('id', $ids)->get()->each(fn (Entity $entity) => $refresh->entity($entity));
+        }
+        $this->line(count($stale) . ' copies with a stale choice among their sayings built again.');
+        $log = new ShadowLog();
+        $compared = $new = 0;
+        Entity::query()->where('type', Entity::MANUSCRIPT)->whereNull('merged_into_id')
+            ->whereIn('record_id', DB::table('manuscripts')->select('id'))->orderBy('id')
+            ->chunkById(1000, function ($chunk) use ($log, &$compared, &$new) {
+                $one = $log->compare($chunk);
+                $compared += $one['compared'];
+                $new += count($one['new']);
+            });
+        $this->line("{$compared} copies compared: {$new} differ that were not in the shadow log.");
+
+        return ShadowLog::open()->where('property', $property)->distinct()->orderBy('entity_id')->pluck('entity_id');
     }
 }
