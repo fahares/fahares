@@ -627,7 +627,7 @@ class LinkPageRefsTest extends TestCase
 
     public function test_a_source_without_forms_is_refused()
     {
-        Source::create(['code' => 'kashf', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 30, 'title' => 'کشف الظنون']);
-        $this->artisan('sources:link-page-refs', ['source' => 'kashf'])->assertFailed();
+        Source::create(['code' => 'hadiyya', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 30, 'title' => 'هدیة العارفین']);
+        $this->artisan('sources:link-page-refs', ['source' => 'hadiyya'])->assertFailed();
     }
 }
