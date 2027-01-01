@@ -460,6 +460,12 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/manuscripts', [\App\Http\Controllers\Admin\ManuscriptController::class, 'index'])->name('manuscripts.index');
     Route::get('/review-queues', [AdminDashboardController::class, 'queues'])->name('review-queues');
     // A work without a copy, made from the panel (backlog item 161, step 14.381)
+    // Turkish records of «حافظۀ ملی» whose work, library or shelfmark a reviewer settles (step 14.973, backlog item 167)
+    Route::middleware('can:manuscripts.create')->controller(\App\Http\Controllers\Admin\NlaiCopyReviewController::class)->group(function () {
+        Route::get('/nlai-copies', 'index')->name('nlai-copies.index');
+        Route::post('/nlai-copies/{review}/decide', 'decide')->name('nlai-copies.decide');
+        Route::post('/nlai-copies/{review}/status', 'status')->name('nlai-copies.status');
+    });
     Route::middleware('can:manuscripts.create')->controller(\App\Http\Controllers\Admin\WorkController::class)->group(function () {
         Route::get('/works/create', 'create')->name('works.create');
         Route::post('/works', 'store')->name('works.store');

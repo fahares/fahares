@@ -55,12 +55,17 @@ class PageText
         return $this->plain ??= PrintedPage::withoutMarks($this->page->text);
     }
 
+    /** @return list<array{0: int, 1: SourceItem}> where each entry that starts on the page begins */
+    public function starts(): array
+    {
+        return $this->starts ??= PrintedPage::entryStarts($this->page->text, $this->items, (int) $this->page->page);
+    }
+
     /** The entry holding a place of the page: the last that starts before it, or the one running on from the page before. */
     public function holder(int $at): ?SourceItem
     {
-        $this->starts ??= PrintedPage::entryStarts($this->page->text, $this->items, (int) $this->page->page);
         $holder = $this->items->last(fn (SourceItem $i) => $i->page_start < $this->page->page);
-        foreach ($this->starts as [$start, $item]) {
+        foreach ($this->starts() as [$start, $item]) {
             if ($start <= $at) {
                 $holder = $item;
             }

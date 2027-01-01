@@ -167,4 +167,50 @@ class LinkDenaLinesTest extends TestCase
         $named->delete();
         $this->assertStringContainsString('<a href="' . route('works.show', $into) . '"', $this->get('/fa/sources/dena/5/page/2')->assertOk()->getContent());
     }
+
+    /** Step 14.972: where the entries are kept, an entry's title links its work, but for one a work is tied to */
+    public function test_an_entrys_title_links_its_work()
+    {
+        $source = Source::create(['code' => 'hadith-mss', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 50, 'title' => 'فهرستگان حدیث', 'short_name' => 'فهرستگان']);
+        $volume = SourceVolume::create(['source_id' => $source->id, 'volume_number' => 8, 'facsimile_code' => 'hadith-8']);
+        $library = Library::create(['city' => 'قم', 'name' => 'مرعشی', 'slug' => 'l-' . uniqid()]);
+        $person = fn (string $name) => \App\Models\Person::create(['name' => $name, 'normalized_name' => $name, 'slug' => 'p-' . uniqid()])->id;
+        $work = fn (string $title, ?int $by = null) => Work::create(['primary_title' => $title, 'clean_title' => $title, 'author_id' => $by, 'slug' => 'w-' . uniqid(), 'volume_number' => 1, 'page_start' => 1]);
+        $copy = fn (string $shelfmark, Work $w) => Manuscript::create(['work_id' => $w->id, 'library_id' => $library->id, 'shelfmark' => $shelfmark, 'volume_number' => 1, 'page_start' => 1, 'sequence_number' => 1]);
+        $kashshi = $work('رجال کشی');
+        $copy('12', $kashshi);
+        // a copy of another man's work of the title
+        $copy('13', $work('ذخیرة الحساب', $person('قوشچی، علاءالدین')));
+        $named = $work('کشف الیقین', $person('تبریزی، صدرالدین بن محب علی'));
+        $tied = $work('زاد المعاد الکبیر');
+        $copy('15', $tied);
+        $texts = [
+            "1. اختیار معرفة الرجال (رجال کشی)\n(عربی)\nاز: مؤلف ناشناخته\nنسخه‌ها:\n1/20571 - قم، مرعشی: 12، نسخ [فهرست مرعشی: 25/1].",
+            "2. ذخیرة الحساب\n(فارسی)\nاز: حسین بن عزالدین عشاقی\nنسخه‌ها:\n20572 - قم، مرعشی: 13، نسخ [فهرست مرعشی: 26/1].",
+            "3. کشف الیقین\n(فارسی)\nاز: صدر الدین بن محب علی تبریزی (قرن 11 ق)\nشرحی است.",
+            "4. زاد المعاد الکبیر\n(فارسی)\nنسخه‌ها:\n20573 - قم، مرعشی: 15، نسخ [فهرست مرعشی: 27/1].",
+        ];
+        DB::table('source_pages')->insert(['source_volume_id' => $volume->id, 'page' => 10, 'text' => implode("\n\n", $texts)]);
+        foreach (['اختیار معرفة الرجال رجال کشی', 'ذخیرة الحساب', 'کشف الیقین', 'زاد المعاد الکبیر'] as $n => $title) {
+            $items[] = \App\Models\SourceItem::create(['source_id' => $source->id, 'source_volume_id' => $volume->id, 'volume_number' => 8, 'item_key' => (string) ($n + 1), 'position' => $n + 1,
+                'entry_number' => $n + 1, 'kind' => 'entry', 'page_start' => 10, 'page_end' => 10, 'title' => $title, 'title_normalized' => $title, 'text' => $texts[$n]]);
+        }
+        SourceEntry::create(['citable_type' => Work::class, 'citable_id' => $tied->id, 'source_id' => $source->id, 'source_volume_id' => $volume->id, 'source_item_id' => $items[3]->id,
+            'volume_number' => 8, 'page_start' => 10, 'origin' => SourceEntry::ORIGIN_MATCH]);
+
+        $this->artisan('sources:link-page-refs', ['source' => 'hadith-mss', '--all' => true])->assertSuccessful();
+        $this->assertSame(3, DB::table('source_page_links')->where('kind', 'holding')->count());
+        $this->assertSame([['اختیار معرفة الرجال (رجال کشی)', $kashshi->id, 'heading:copies+title'], ['کشف الیقین', $named->id, 'heading:title+author']],
+            DB::table('source_page_links')->where('kind', 'heading')->orderBy('offset')->get()->map(fn ($l) => [$l->span, $l->target_id, $l->method])->all());
+        $html = $this->get('/fa/sources/hadith-mss/8/page/10')->assertOk()->getContent();
+        foreach ([$kashshi, $named, $tied] as $w) {
+            $this->assertStringContainsString('<a href="' . route('works.show', $w) . '"', $html);
+        }
+        $this->assertDoesNotMatchRegularExpression('/[\x{E020}-\x{E022}]/u', $html);
+
+        // the entry tied to the work since: one link, not one in the other
+        SourceEntry::create(['citable_type' => Work::class, 'citable_id' => $named->id, 'source_id' => $source->id, 'source_volume_id' => $volume->id, 'source_item_id' => $items[2]->id,
+            'volume_number' => 8, 'page_start' => 10, 'origin' => SourceEntry::ORIGIN_MATCH]);
+        $this->assertDoesNotMatchRegularExpression('/<a [^>]*data-work-link[^>]*>[^<]*<a /u', $this->get('/fa/sources/hadith-mss/8/page/10')->assertOk()->getContent());
+    }
 }

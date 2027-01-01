@@ -21118,6 +21118,15 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **نمایش:** `PrintedPage::linked()` مقصد `Work` را می‌شناسد؛ اثری که پس از اجرا در اثر دیگری ادغام شده باشد با `entity_redirects` به مقصدش می‌رود.
 - **اجرا:** برای هر ده جلد `sources:link-page-refs dena --volume=N`؛ جلد به جلد، چون هر اجرا حدود یک گیگابایت حافظه می‌گیرد. اسکریپت‌ها: `../fahares-sources/ocr-claude/load-job-14.969/`.
 - **آزمون:** `LinkDenaLinesTest`.
+- **اجرا در پروداکشن (۱۱ دی ۱۴۰۵، ۰۸:۵۴ تا ۰۹:۰۳):** ۵۹٬۶۹۳ پیوند `heading` و ۲۷۳٬۵۳۱ پیوند `holding`؛ مقصد همۀ سرعنوان‌ها هست. پشتیبان: `~/backups/before_before_step14_969_20270101_085055.sql.zst` روی میزبان.
+
+### گام ۱۴.۹۷۰: `nlai-turkey-stage3`، نسخۀ دوم
+- **داده:** همان دو فایل گام ۱۴.۹۶۶ با محتوای تازه: ۳٬۷۵۵ نسخه، ۵۸ کتابخانه، ۱۶۴ شخص؛ ۲٬۸۰۰ سطر یادداشت، ۵٬۰۸۷ یادداشت، ۹۹ جای کتابت. نسخۀ کامیت `4c1e54bd` هرگز نباید وارد شود.
+- **ابزار (`../fahares-sources/nlai-hafeze-melli/scripts/`):** `turkey_second_lib.py` و `turkey_second_look.py` (جست‌وجو در برون‌داد فقط‌خواندنی سایت، `stage3/second/site/`)، `turkey_second_cases.py`، `turkey_second_rest.py` (گروه‌های «تازۀ مطمئن» با آغاز یا انجام ≥ ۰٫۶ یا عنوان یکسان)، `turkey_second_diff.py`، `turkey_second_check.py`.
+- **رأی‌ها:** `stage3/second/o*.tsv` و `y*.tsv`، خوانش مستقل `v*.tsv`، تصمیم نهایی `final.tsv` (بر همه مقدم). `turkey_stage3_verdicts.py` آن‌ها را در `stage3/verdicts.tsv` می‌گذارد و رأی «U» را با نامزدها و دلیل در `stage3/unresolved.tsv`. رکورد عنوان عام (`general`) از این داوری بیرون است.
+- **حد سنجه:** نشانۀ قوی ۴ از ۷ خطای نمونه را می‌گیرد. در ۷۰ گروه بی‌نشانۀ نمونه ۳ اثر موجود بود (حدود ۴٪)؛ این گروه‌ها در بقیۀ داده یک‌به‌یک دوباره خوانده نشده‌اند.
+- **تمرین (`fahares_nlai`):** آزمایشی ۱۳۵ ثانیه، ورود ۳۹۳، یادداشت ۱۷؛ در تکرار هیچ `checksum`ی عوض نشد؛ نمایه ۷٬۱۲۱ رکورد. وجود هر ۳۸۱ اثر و ۲۸۹ شخص در تولید سنجیده شد. فرمان‌ها و بازگشت مانند گام ۱۴.۹۶۶ است.
+- **تولید (۱۱ دی ۱۴۰۵):** پشتیبان `~/backups/before_before_step14_970_20270101_103133.sql.zst` (روی میزبان). ارتباط ssh در میانۀ ورود قطع شد (`prod-run` کد ۲۵۵ داد و قفل آزاد شد)، ولی فرمان در کانتینر ادامه یافت و خودش با یادداشت‌ها تمام شد. در چنین حالتی پیش از اجرای دوباره `prod-run --status` و `pgrep` را ببینید. اجرای آزمایشی نسخه‌های کتابخانۀ تازه را جدا می‌شمارد: ۳٬۷۴۴ + ۱۱.
 
 ### گام ۱۴.۹۷۱: منبع `tabatabai-amir-najaf`
 - **داده:** `database/data/catalog_facsimiles_iraq_amir.json` (۴ جلد، کتابخانۀ `iq-najaf-amir-al-muminin`، `publication_year = مخطوط`، فهرست‌نگار `محقق-طباطبائی`) و `database/data/union_citations_iraq_amir_step14_971.tsv.gz` (۲٬۷۴۶ سطر، یک نسخه در سایت نیست: کلید `4.14070`). سازنده: `../fahares-sources/iraq/first-hand/build_amir_hand.py`.
@@ -21127,6 +21136,36 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرا در تولید، پس از انتشار و پشتیبان:** نخست `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_iraq_amir.json` و سپس `catalogs:link-union-citations --data=database/data/union_citations_iraq_amir_step14_971.tsv.gz` (۳ ثانیه؛ هر دو `--dry-run` دارند). بازگشت پیوندها: دومی با `--undo`.
 - **انتظار:** ۲٬۷۴۵ مدخل، ۲٬۷۶۸ نسخۀ این کتابخانه به نام طباطبائی. از ۱۱۷ تطبیق منتظر «تراثنا» ۱۱۶ نسخه این‌گونه نام می‌گیرد؛ یکی (`13.54712`) در میان ۴۶ است. آن تطبیق‌ها برای صفحۀ چاپی در صف بازبینی می‌مانند.
 - **آزمون:** `SetCatalogFacsimilesTest::test_an_unprinted_catalogue_of_a_library_is_made_once_without_images`.
+
+### گام ۱۴.۹۷۲: پیوند سرعنوان مدخل‌ها (`entryHeadings`، `EntryHeading`)
+- **پیکربندی:** `'headings' => 'entries'` در `config/page_links.php` برای `monzavi`، `monzavi-nuskhe` و `hadith-mss`. دستور: `sources:link-page-refs <کد> --only=headings`، پس از `holdings`. مدخلی که `source_entries` آن را به اثری وصل کرده کنار می‌ماند، چون سرعنوانش پیوند دارد.
+- **چرا پیوند صفحه و نه `source_entries`:** هر ردیف `match` تازه به صف بازبینی می‌رود؛ پیوند صفحه آن صف را پر نمی‌کند و با اجرای دوباره تازه می‌شود.
+
+| روش | فهرستواره | نسخه‌های خطی فارسی | حدیث | ذخیره |
+|---|---|---|---|---|
+| `copies+title` | ۱٬۴۳۷ | ۲٬۲۵۵ | ۲٬۶۱۳ | بله |
+| `title+author` | ۵۷۲ | ۱۵۹ | ۲۲۲ | بله |
+| `other-title` | ۰ | ۶۷۷ | ۵۶۶ | نه |
+| `copies` | ۰ | ۱۰۴ | ۱۰۳ | نه |
+| `several` | ۲۴ | ۶۵ | ۳۶ | نه |
+| `other-author` | ۴ | ۱۶ | ۲۰ | نه |
+| `none` | ۳۶٬۶۲۶ | ۵٬۰۴۵ | ۲٬۶۴۲ | نه |
+
+- **`title+author`:** کلید عنوان یکسان، دست‌کم دو جزء از نام نویسنده در سطر پس از عنوان (`ItemMatcher::authorHits`) و نام خود او (`ownNameIn`)، و تنها یک اثر. واژه‌های عنوان از سطر برداشته می‌شوند، چون «ترجمۀ الیاقوت» نام یاقوت حموی شمرده می‌شد.
+- **`other-author`:** تنها وقتی سطر مردی را با پدرش نام می‌برد («بن» یا «فرزند») و هیچ جزئی از نام نویسندۀ اثر در آن نیست («حساب» عشاقی، نه قوشچی).
+- **«(یکی نیستند)»:** مدخلی که منزوی خودش چند اثر هم‌نام می‌داند پیوند نمی‌گیرد.
+- **نمایش:** `PrintedPage::cut()` مدخلی را که با پیوند آغاز می‌شود از نشانۀ آن پیوند می‌برد، و `unlinked()` پیوند درون سرعنوانی را که بعداً به اثری وصل شده برمی‌دارد.
+- **سرعت:** `pages()` مدخل‌های هر صفحه را یک‌بار دسته می‌کند؛ اجرای فهرستواره (۴۶٬۷۰۲ مدخل) از بیش از ۱۱۰ ثانیه به ۲۴ ثانیه رسید.
+- **اجرا:** `../fahares-sources/ocr-claude/load-job-14.972/`. **آزمون:** `LinkDenaLinesTest`.
+
+### گام ۱۴.۹۷۳: صف `nlai_copy`
+- **جدول:** همان `manuscript_reviews`، بی migration؛ `type = nlai_copy`، `key = nlai:<کوچک‌ترین رکورد>`، `manuscript_id` خالی. `suggestion` همۀ دادۀ نسخه‌ها، نامزدها و کتابخانه‌ها را دارد و `decision.copies` رأی هر رکورد را (`manuscript_id` و `work_id`، یا `left_out`). پرسش تا همۀ نسخه‌هایش رأی نگیرند باز است.
+- **سه گونه (`kind`):** `work` (کدام اثر)، `library` (۱۶ رکورد «کتابخانۀ قونیه»؛ اثر هر یک روشن است)، `shelfmark` (Ayasofya 3670).
+- **اجرای رأی:** `App\Suggestions\NlaiCopyDecision` نسخه را با `ManuscriptCreator` می‌سازد و مانند ورود، `metadata.nlai`، مدخل منبع `nlai-hafeze` و یادداشت‌ها (`typed_by = catalogue`) را می‌افزاید. `metadata.enriched` نمی‌نویسد تا `catalogs:enrich-copies` این نسخه‌ها را از آنِ خود نداند. رکورد تکراری رد می‌شود و هم‌شمارۀ زیر همان اثر تأیید دوباره می‌خواهد. «بازگشت به صف» نسخه‌های کنارگذاشته و بازگردانده‌شده از لاگ ممیزی را برمی‌گرداند.
+- **دسترسی:** `manuscripts.create`؛ نشانی `/admin/nlai-copies`.
+- **داده:** `database/data/review_queues/nlai-turkey-questions.json.gz`. سازنده: `turkey_build_import.py <review_queues> <پوشۀ موقت> review` با `turkey_questions.py` (پیشنهادها در `ADVICE`). از ۶۰۱ رکورد یکی با رکورد دیگر یک نسخه بود.
+- **اجرا در تولید، پس از انتشار:** `reviews:queue-nlai-copies` (آزمایشی) و سپس `--apply`. انتظار: ۴۴۹ پرسش، ۶۰۰ نسخه. اجرای دوباره چیزی نمی‌افزاید. فایل به شناسۀ اثرهای تولید تکیه دارد؛ وجود همه در ۱۱ دی سنجیده شد.
+- **آزمون:** `NlaiCopyReviewTest`.
 
 ### گام ۱۴.۹۷۴: المجمع العلمي و «نشریه» برای نسخه‌های عراق
 - **داده:** `catalog_facsimiles_iraq_majma.json` (سال، ناشر و فهرست‌نگار سه جلد، از صفحۀ عنوان)، ۱۴ بخش تازه در `volume_parts_nashriyeh.json` (کلید `iraq-…`) و `union_citations_iraq_step14_974.tsv.gz` (۲٬۵۲۴ سطر؛ ۱۴ کلید در سایت نیست، ۱۳ تای آن `.p1`). سازنده: `../fahares-sources/iraq/first-hand/build_rest.py`؛ مانده‌ها در `rest-left.tsv`.

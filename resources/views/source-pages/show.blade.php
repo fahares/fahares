@@ -204,7 +204,7 @@
                             @else
                                 <div class="book-sheet__headline">
                                     @if($workUrl && ! $title)
-                                        <a href="{{ $workUrl }}" class="book-sheet__heading book-sheet__heading--work" title="{{ $work->citable->shown_title }}" data-entry-heading data-work-link>{{ \App\Support\PrintedPage::text($lines[0]) }}</a>
+                                        <a href="{{ $workUrl }}" class="book-sheet__heading book-sheet__heading--work" title="{{ $work->citable->shown_title }}" data-entry-heading data-work-link>{{ \App\Support\PrintedPage::text(\App\Support\PrintedPage::unlinked($lines[0])) }}</a>
                                     @else
                                         <span class="book-sheet__heading" data-entry-heading>{{ \App\Support\PrintedPage::text($lines[0]) }}</span>
                                     @endif
