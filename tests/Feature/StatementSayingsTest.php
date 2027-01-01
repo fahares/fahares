@@ -218,4 +218,45 @@ class StatementSayingsTest extends TestCase
         $this->assertCount(1, $sayings['sources']);
         $this->assertNull($sayings['sources'][0]['wording']);
     }
+
+    public function test_the_words_of_a_source_stay_under_a_name_a_reviewer_shortened(): void
+    {
+        // step 14.977: the name is what names the scribe; the rest of what the catalogue wrote stays as its wording
+        $copy = $this->copy();
+        $long = $this->says($this->entry($copy, 'فهرست کتابخانه'), Value::name('پدر مرحوم حاج محمد رمضانی واقف هزاران جلد نسخه'));
+        $short = $this->gateway->attest('scribe', Attestation::KIND_REVIEWER, 'manual', Value::name('پدر حاج محمد رمضانی'), subject: Entity::for($copy));
+        (new Rebuild())->of(Entity::for($copy));
+        $this->gateway->judge(Statement::findOrFail($short->fresh()->statement_id), Judgement::ACCEPT, null);
+
+        $sayings = $this->sayings($copy);
+
+        $this->assertTrue($sayings['judged']);
+        $this->assertSame([], $sayings['others']);
+        $this->assertSame(['پدر مرحوم حاج محمد رمضانی واقف هزاران جلد نسخه'], array_column($sayings['written'], 'wording'));
+        $this->assertStringContainsString('فهرست کتابخانه', $sayings['written'][0]['label']);
+        $html = \Illuminate\Support\Facades\Blade::render('<x-statement.sayings :record="$copy" property="scribe" />', ['copy' => $copy]);
+        $this->assertStringContainsString('در مأخذ:', $html);
+        $this->assertStringContainsString('«<span class="text-ink/80">پدر مرحوم حاج محمد رمضانی واقف هزاران جلد نسخه</span>»', $html);
+        $this->assertStringNotContainsString('قول دیگر', $html);
+
+        // a saying the reviewer rejected is not the source's wording of this scribe: it is not shown
+        $this->gateway->judge(Statement::findOrFail($long->fresh()->statement_id), Judgement::REJECT, null);
+        $this->assertSame([], $this->sayings($copy)['written']);
+    }
+
+    public function test_a_source_shows_its_wording_where_a_reviewer_wrote_the_persons_name_otherwise(): void
+    {
+        $copy = $this->copy();
+        $person = \App\Models\Person::create(['name' => 'محمد بن درویش فتح علی نوری', 'normalized_name' => 'محمد بن درویش فتح علی نوری', 'slug' => 'sy-' . uniqid()]);
+        $named = Entity::for($person)->id;
+        $said = $this->says($this->entry($copy, 'فنخای آزمایشی', union: true), Value::name('فتح علی نوری', $named));
+        $this->gateway->attest('scribe', Attestation::KIND_REVIEWER, 'manual', Value::name('محمد بن درویش فتح علی نوری', $named), subject: Entity::for($copy));
+        (new Rebuild())->of(Entity::for($copy));
+        $this->gateway->judge(Statement::findOrFail($said->fresh()->statement_id), Judgement::ACCEPT, null);
+
+        $sayings = $this->sayings($copy);
+
+        $this->assertSame(['فتح علی نوری'], array_column($sayings['sources'], 'wording'));
+        $this->assertSame([], $sayings['written']);
+    }
 }
