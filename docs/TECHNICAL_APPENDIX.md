@@ -21136,3 +21136,24 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرا در تولید، پس از انتشار و پشتیبان:** نخست `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_iraq_amir.json` و سپس `catalogs:link-union-citations --data=database/data/union_citations_iraq_amir_step14_971.tsv.gz` (۳ ثانیه؛ هر دو `--dry-run` دارند). بازگشت پیوندها: دومی با `--undo`.
 - **انتظار:** ۲٬۷۴۵ مدخل، ۲٬۷۶۸ نسخۀ این کتابخانه به نام طباطبائی. از ۱۱۷ تطبیق منتظر «تراثنا» ۱۱۶ نسخه این‌گونه نام می‌گیرد؛ یکی (`13.54712`) در میان ۴۶ است. آن تطبیق‌ها برای صفحۀ چاپی در صف بازبینی می‌مانند.
 - **آزمون:** `SetCatalogFacsimilesTest::test_an_unprinted_catalogue_of_a_library_is_made_once_without_images`.
+
+### گام ۱۴.۹۷۲: پیوند سرعنوان مدخل‌ها (`entryHeadings`، `EntryHeading`)
+- **پیکربندی:** `'headings' => 'entries'` در `config/page_links.php` برای `monzavi`، `monzavi-nuskhe` و `hadith-mss`. دستور: `sources:link-page-refs <کد> --only=headings`، پس از `holdings`. مدخلی که `source_entries` آن را به اثری وصل کرده کنار می‌ماند، چون سرعنوانش پیوند دارد.
+- **چرا پیوند صفحه و نه `source_entries`:** هر ردیف `match` تازه به صف بازبینی می‌رود؛ پیوند صفحه آن صف را پر نمی‌کند و با اجرای دوباره تازه می‌شود.
+
+| روش | فهرستواره | نسخه‌های خطی فارسی | حدیث | ذخیره |
+|---|---|---|---|---|
+| `copies+title` | ۱٬۴۳۷ | ۲٬۲۵۵ | ۲٬۶۱۳ | بله |
+| `title+author` | ۵۷۲ | ۱۵۹ | ۲۲۲ | بله |
+| `other-title` | ۰ | ۶۷۷ | ۵۶۶ | نه |
+| `copies` | ۰ | ۱۰۴ | ۱۰۳ | نه |
+| `several` | ۲۴ | ۶۵ | ۳۶ | نه |
+| `other-author` | ۴ | ۱۶ | ۲۰ | نه |
+| `none` | ۳۶٬۶۲۶ | ۵٬۰۴۵ | ۲٬۶۴۲ | نه |
+
+- **`title+author`:** کلید عنوان یکسان، دست‌کم دو جزء از نام نویسنده در سطر پس از عنوان (`ItemMatcher::authorHits`) و نام خود او (`ownNameIn`)، و تنها یک اثر. واژه‌های عنوان از سطر برداشته می‌شوند، چون «ترجمۀ الیاقوت» نام یاقوت حموی شمرده می‌شد.
+- **`other-author`:** تنها وقتی سطر مردی را با پدرش نام می‌برد («بن» یا «فرزند») و هیچ جزئی از نام نویسندۀ اثر در آن نیست («حساب» عشاقی، نه قوشچی).
+- **«(یکی نیستند)»:** مدخلی که منزوی خودش چند اثر هم‌نام می‌داند پیوند نمی‌گیرد.
+- **نمایش:** `PrintedPage::cut()` مدخلی را که با پیوند آغاز می‌شود از نشانۀ آن پیوند می‌برد، و `unlinked()` پیوند درون سرعنوانی را که بعداً به اثری وصل شده برمی‌دارد.
+- **سرعت:** `pages()` مدخل‌های هر صفحه را یک‌بار دسته می‌کند؛ اجرای فهرستواره (۴۶٬۷۰۲ مدخل) از بیش از ۱۱۰ ثانیه به ۲۴ ثانیه رسید.
+- **اجرا:** `../fahares-sources/ocr-claude/load-job-14.972/`. **آزمون:** `LinkDenaLinesTest`.
