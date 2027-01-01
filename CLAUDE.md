@@ -196,8 +196,9 @@ A push to `main` deploys to production (Coolify) and runs the migrations, so pus
   command that writes `manuscripts`, `works` or `people` reads `ProtectedColumns` and leaves those columns alone;
   `RecordMerger`, `PersonMerger` and `ContributorRelations::set` refuse on their own (`ReviewedLock`) unless a user is
   signed in or the command carries out the user's own decision inside `ReviewedLock::asReviewer()`.
-  `ReviewedColumnsGuardTest` fails on a new command that does neither. After an artisan run `prod-run` runs
-  `fahares:reviewed-drift` (read-only); a value it lists is put back only with the user's approval.
+  `ReviewedColumnsGuardTest` fails on a new command that does neither. After a run that may write data (artisan, or
+  a script, php, python or database client, step 14.968) `prod-run` runs `fahares:reviewed-drift` (read-only); a value it lists is
+  put back only with the user's approval.
 - Run heavy read-only queries (statistics, counts over big joins) on the local copy `fahares_prod`, refreshed from the
   latest daily backup with `scripts/dev/refresh-prod-copy`. One that must run on production runs outside a transaction
   and without a temporary table. Stopping its ssh or tinker does not stop the statement in MariaDB, which keeps its row

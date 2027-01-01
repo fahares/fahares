@@ -21062,3 +21062,29 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرا در تولید:** نخست `catalogs:import-volume-parts --data=database/data/volume_parts_turathuna.json` (۲۵ بخش تازه؛ آغاز دفتر ۷۷ ص ۲۹۸ است، نه ۲۲۹ فهرست مندرجات) و سپس `catalogs:link-first-hand-catalogers --data=database/data/volume_catalogers_iraq_step14_967.json` (هر دو `--dry-run` دارند). بازگشت: دومی با `--undo`، سپس اولی با `--revert=<پشتیبان>`.
 - **پس از این:** `catalogs:link-union-citations`، `catalogs:import-volume-parts` و `VolumeEditor` پنل خودشان `assign` را صدا می‌زنند. شمار ذخیره‌شدۀ فهرست‌نگار پس از تأیید تک‌تک تطبیق‌ها تازه نمی‌شود؛ اجرای دوبارۀ همین فرمان آن را تازه می‌کند.
 - **آزمون:** `FirstHandCatalogersTest`.
+### گام ۱۴.۹۶۵: دنا ج ۵ (`dena`)
+- **متن:** `../fahares-sources/ocr-claude/dena/v05` (گام ۱۴.۸۲۵). `python3 -I scripts/sources/dena_ocr_pages.py OCR_DIR OUT` آن را به `../fahares-sources/dena/v05.jsonl.gz` می‌نویسد: «●» به «•»، رقم‌ها فارسی، و «[ف: ۳ -۱۱۹۸]» به «[ف: ۳ - ۱۱۹۸]».
+- **صفحه‌های نبوده:** ۱۱۳۷ تا ۱۱۹۲ در PDF نیست، و ۱۲۴۴، ۱۲۴۵ و ۱۲۹۵ در PDF خراب و سفید است.
+- **`UnionLines`:**
+  - «/» بی فاصله میان دو رقم یعنی شماره به ترتیب چاپ است؛ در لایۀ متن جلدهای دیگر («۳ / ۴۰») وارونه و همیشه با فاصله است.
+  - نام کتابخانه می‌تواند یک پرانتز داشته باشد (۶۶۹ سطر).
+  - «ف -» پیش از جلد و صفحه پذیرفته می‌شود: «[سنا: ف - ۱ - ۳۹۵]» ۳۱۰ بار در ج ۵ و ۵۸ بار در ج ۴. پیوندهای ج ۴ با این تغییرها از ۲۸٬۹۲۳ به ۲۹٬۳۱۲ رسید.
+- **`UnionLineResolver::ALIASES`:** ۱۱ نام کامل‌تر از ج ۵. سطرهای بی کتابخانه از ۳۳۰ به ۱۵ رسید.
+
+| روش | سطر | ثبت می‌شود |
+|---|---|---|
+| شماره و صفحۀ فهرست | ۱۸٬۴۱۶ | بله |
+| شماره و عنوان | ۲٬۶۰۸ | بله |
+| شمارۀ پایه، صفحه و عنوان | ۲٬۰۱۹ | بله |
+| شمارۀ پایه و عنوان | ۱٬۳۳۴ | بله |
+| شمارۀ پایه و عنوان، بی شماره | ۴۳ | نه |
+| بی نتیجه و نامطمئن | ۴٬۷۶۹ | نه |
+
+- **ارجاع «[ف: …]» در متن صفحه:** ۸۵٪ خوانده می‌شود (ج ۶: ۹۱٪). «[سنا: ف - ۱ - ۳۹۵]» در نمایش صفحه هنوز پیوند ندارد.
+- **اجرا:** `sources:import-pages dena v05.jsonl.gz --volume=5`، سپس `sources:link-page-refs dena --volume=5` و `--volume=4`، و `sources:index-citations dena --volume=5`.
+- **آزمون:** `LinkDenaLinesTest`.
+- **اجرا در پروداکشن (۱۱ دی ۱۴۰۵، ۰۶:۳۴ تا ۰۶:۳۶):** ۱٬۲۳۲ صفحه؛ ج ۵ ۲۴٬۳۷۱ پیوند و ج ۴ ۲۹٬۳۰۱ (پیشین ۲۸٬۹۲۳). پشتیبان: `~/backups/before_step14_965_20270101_063038.sql.zst` روی میزبان. اسکریپت‌ها: `../fahares-sources/ocr-claude/load-job-14.965/`.
+
+### گام ۱۴.۹۶۸: شرط `reviewed-drift` در `scripts/dev/prod-run`
+- **قاعده:** `WRITES_PATTERN` به‌جای واژۀ `artisan`: `artisan`، یا `php`، `bash`، `sh` (پسوند `.sh` هم)، `python`، `mariadb` و `mysql` به‌صورت واژۀ جدا. دستوری که خودش `reviewed-drift` است دوباره وارسی نمی‌شود و `PROD_RUN_DRIFT=off` مانند پیش است.
+- **آزمون:** با `ssh` ساختگی در `PATH` و `FAHARES_STATE_DIR` جدا، ۱۳ حالت؛ و قاعده روی همۀ دستورهای `~/.fahares/prod-runs.log`.
