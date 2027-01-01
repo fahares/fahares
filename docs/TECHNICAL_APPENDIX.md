@@ -21232,4 +21232,4 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 ### گام ۱۴.۹۸۳: `SourceEntry::scopeFirstHand`
 - **کد:** `firstHand` همان مدخل‌های `firstHandCatalogued` است، بی شرط `cataloger_id`؛ `CatalogVolumePart::recount` از آن می‌شمارد. `catalogs:link-first-hand-catalogers --undo` بخشِ مدخل‌های بی‌فهرست‌نگار را هم پاک می‌کند.
 - **آزمون:** `FirstHandCatalogersTest::test_a_part_whose_cataloger_is_not_named_counts_its_copies`.
-- **اجرا در تولید، پس از انتشار و با اجازۀ کاربر:** `catalogs:link-union-citations --data=database/data/union_citations_iraq_step14_974.tsv.gz`؛ مدخلی نمی‌افزاید («0 written») و بخش‌های همان جلدها را از نو می‌شمارد.
+- **اجرای پروداکشن (۱۱ دی ۱۴۰۵):** `catalogs:link-union-citations --data=database/data/union_citations_iraq_step14_974.tsv.gz`؛ «0 written, 2510 there already»، از ۲۵۶ بخش تنها همین یکی تغییر کرد (۰ → ۱۰) و از ۱۲۷ فهرست‌نگار هیچ‌کدام؛ `reviewed-drift` پاک. پشتیبان: `backups/step13/step14_983_parts_before.json.gz`.
