@@ -44,12 +44,16 @@ class VolumeEditor
                 }
             }
             $stats = CatalogVolumePart::assign(array_keys($before));
+            // the copies Fankha does not cite, by their own entries (step 14.967)
+            $firstHand = FirstHandCatalogers::assign([$volume->id]);
             $parts = DB::table('catalog_volume_parts')->where('catalog_volume_id', $volume->id)->pluck('id')->all();
             CatalogVolumePart::recount($parts);
             DB::table('catalog_volumes')->where('id', $volume->id)->update(['manuscripts_count' => count($before)]);
             Cataloger::recount(array_unique(array_merge($people, $this->people($volume->id))));
 
             $result = $this->compare($before, $this->state($volume->id), $stats) + ['outside_before' => $was['outside']];
+            $result['changed'] += $firstHand;
+            $result['cataloger'] += $firstHand;
         };
 
         if (! $dry) {

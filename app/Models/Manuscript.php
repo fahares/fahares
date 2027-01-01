@@ -534,6 +534,12 @@ class Manuscript extends Model
         return $this->morphOne(\App\Models\SourceEntry::class, 'citable')->where('legacy_type', 'fankha_citation');
     }
 
+    /** The entry that says who catalogued a copy Fankha does not cite: its own place in a library catalogue (step 14.967). */
+    public function firstHandEntry(): \Illuminate\Database\Eloquent\Relations\MorphOne
+    {
+        return $this->morphOne(\App\Models\SourceEntry::class, 'citable')->firstHandCatalogued()->orderBy('id');
+    }
+
     /** Fankha's citation of the copy's catalogue place, from its entry (step 14.399); eager load citedEntry for a list. */
     public function getCatalogCitationAttribute(): ?string
     {

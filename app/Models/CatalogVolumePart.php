@@ -180,7 +180,9 @@ class CatalogVolumePart extends Model
     public static function recount(array $ids): void
     {
         foreach (array_unique($ids) as $id) {
-            DB::table('catalog_volume_parts')->where('id', $id)->update(['manuscripts_count' => \App\Support\EntryColumns::cited()->where('ce.catalog_volume_part_id', $id)->count()]);
+            // and the copies Fankha does not cite, by their own entries (step 14.967)
+            $firstHand = SourceEntry::firstHandCatalogued()->where('catalog_volume_part_id', $id)->distinct()->count('citable_id');
+            DB::table('catalog_volume_parts')->where('id', $id)->update(['manuscripts_count' => \App\Support\EntryColumns::cited()->where('ce.catalog_volume_part_id', $id)->count() + $firstHand]);
         }
     }
 }
