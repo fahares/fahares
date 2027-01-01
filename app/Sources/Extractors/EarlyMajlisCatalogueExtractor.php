@@ -13,8 +13,9 @@ use App\Console\Commands\MatchCatalogEditionCommand as Format;
  * - vols 5, 6 and 18: at the end of the title, «حاشیۀ شرح تجرید ۱۷۳۸», or in the line below it;
  * - vols 39 and 51: «۱۰۳ || مجموعه», and the copy ends in «(ثبت ۲۱۱۸۲۶)».
  *
- * Or the work comes first, and under its account the copies, each with its number, «۸۳۴» (vol. 3), «[۶۲]», of a treatise
- * «[۴/۶۱]» (vol. 7), «۲۸۳» (vol. 21), its description and the register number that closes it.
+ * Or the work comes first, and under its account the copies, each with its number, «[۶۲]», of a treatise «[۴/۶۱]»
+ * (vol. 7), «۲۸۳» (vol. 21), its description and the register number that closes it. Vol. 3 is the other way round: the
+ * number «۸۳۴», the copy to its register number, and then the work (step 14.987).
  */
 class EarlyMajlisCatalogueExtractor extends LinedCatalogueExtractor
 {
@@ -99,8 +100,12 @@ class EarlyMajlisCatalogueExtractor extends LinedCatalogueExtractor
         [$body, $description] = [$copy['body'], $copy['copy']];
         if ($mark['part'] !== null && $copy['part'] === null && ! ($copy['group'] && $score($copy))) {
             $item = null;
-            foreach ([$body, $description, $copy['tail'] ?? []] as $place) {
+            foreach ([$body, $description] as $place) {
                 $item ??= $place ? self::treatise($lines, $place[0], end($place) + 1, $mark['part'], $hints) : null;
+            }
+            if (isset($copy['reach'])) {
+                // vol. 3 numbers the poems of a poet, not those of the copy: the one of this title
+                $item = self::titled($lines, [$body, $description], $hints, $item ? self::score($hints, $lines[$item[0]]['digits']) : 0) ?? $item;
             }
             if ($item) {
                 $body = range($item[0], $item[1] - 1);
@@ -109,7 +114,8 @@ class EarlyMajlisCatalogueExtractor extends LinedCatalogueExtractor
             }
         }
         $all = [...$body, ...$description];
-        [$start, $end] = [$lines[$body[0] ?? $all[0]]['page'], $lines[end($all)]['page']];
+        isset($copy['reach']) && sort($all); // vol. 3: the copy stands above its work
+        [$start, $end] = [$lines[$all[0]]['page'], $lines[end($all)]['page']];
 
         return [
             'entry_text' => self::join($lines, $body ?: $description),
@@ -126,6 +132,24 @@ class EarlyMajlisCatalogueExtractor extends LinedCatalogueExtractor
         $format = self::format(array_column($lines, 'digits'));
 
         return isset(self::HEADS[$format]) ? self::headed($lines, $format) : (isset(self::NUMBERS[$format]) ? self::following($lines, $format) : []);
+    }
+
+    /** The numbered item that says most of the title's words, and more than $least, of any number: from, to. */
+    private static function titled(array $lines, array $places, array $hints, int $least): ?array
+    {
+        foreach (array_filter($places) as $place) {
+            [$best, $most] = [null, $least];
+            for ($n = 1; $n <= 30; $n++) {
+                $item = self::treatise($lines, $place[0], end($place) + 1, $n, $hints);
+                $score = $item ? self::score($hints, $lines[$item[0]]['digits']) : 0;
+                [$best, $most] = $score > $most ? [$item, $score] : [$best, $most];
+            }
+            if ($best) {
+                return $best;
+            }
+        }
+
+        return null;
     }
 
     /** The prints where the number heads the account. */
@@ -214,7 +238,7 @@ class EarlyMajlisCatalogueExtractor extends LinedCatalogueExtractor
         return $copies;
     }
 
-    /** The prints where the copies follow the account of their work. */
+    /** The prints where the copies follow the account of their work, and vol. 3, where they stand above it. */
     private static function following(array $lines, string $format): array
     {
         $marks = [];
@@ -224,7 +248,7 @@ class EarlyMajlisCatalogueExtractor extends LinedCatalogueExtractor
                 $marks[] = [$i, (int) $number, $part === '' ? null : (int) $part, (bool) preg_match('/\p{L}/u', $line['digits'])];
             }
         }
-        $copies = $work = [];
+        $copies = $work = $tails = [];
         $done = null;
         foreach ($marks as $k => [$i, $number, $part, $titled]) {
             $next = $marks[$k + 1][0] ?? count($lines);
@@ -239,7 +263,7 @@ class EarlyMajlisCatalogueExtractor extends LinedCatalogueExtractor
             }
             if ($titled) {
                 $work = []; // «مرقع ۴۲» (vol. 21)
-            } elseif ($done === null || $i > $done) {
+            } elseif ($i > ($done ?? 0)) {
                 $from = $done ?? max(0, $i - 20);
                 for ($far = $format === 'registered' ? 40 : 14; $lines[$i]['page'] - $lines[$from]['page'] > $far; $from++);
                 // a work whose copy was not found stands before this one: the last title is its own
@@ -250,14 +274,31 @@ class EarlyMajlisCatalogueExtractor extends LinedCatalogueExtractor
             $done = $to;
             $copies[$number][] = ['at' => $i, 'body' => $work, 'copy' => range($i, $to - 1), 'part' => $part, 'group' => false,
                 'first' => $lines[$work[0] ?? $i]['page'], 'last' => $lines[$to - 1]['page']];
-            if ($format === 'leaves' && $next - $to > 3 && $next < count($lines)) {
-                // the treatises of a collected volume of vol. 3 are described after it, one by one
-                $copies[$number][array_key_last($copies[$number])] += ['tail' => range($to, $next - 1), 'reach' => $lines[$next - 1]['page']];
+            if ($format === 'leaves') {
+                for ($end = $k + 1 < count($marks) ? $next : self::finish($lines, $to); $titled && $lines[$end - 1]['page'] > $lines[$i]['page'] + 12; $end--);
+                $tails[] = [$number, array_key_last($copies[$number]), $to < $end ? range($to, $end - 1) : [], $titled];
             }
             if ($part !== null && $format === 'bracketed') {
                 // the first pages of vol. 7 write the volume before its treatise, the others after it
                 $copies[$part][] = ['part' => $number] + end($copies[$number]);
             }
+        }
+        // vol. 3 prints the copy first and its work after it, the copies of one work one after another above its account
+        $account = [];
+        foreach (array_reverse($tails) as [$number, $k, $tail, $titled]) {
+            $copy = &$copies[$number][$k];
+            if ($titled) {
+                // «شمارۀ ۸۱۶ مجموعه» among the additions at the end: the treatises the first part left out
+                [$copy['body'], $copy['copy']] = [[], [...$copy['copy'], ...$tail]];
+                $copy['reach'] = $lines[end($copy['copy'])]['page'];
+                unset($copy);
+
+                continue;
+            }
+            $account = count($tail) > 1 ? $tail : $account;
+            $copy['body'] = $account;
+            $copy['reach'] = $account ? $lines[end($account)]['page'] : $copy['last'];
+            unset($copy);
         }
 
         return $copies;
