@@ -4,6 +4,7 @@ namespace App\Suggestions;
 
 use App\Http\Controllers\Admin\PersonController;
 use App\Http\Controllers\Admin\SuggestionController;
+use App\Http\Controllers\Admin\WorkController;
 use App\Models\AuditLog;
 use App\Models\FieldSuggestion;
 use App\Models\Manuscript;
@@ -54,6 +55,8 @@ class ReviewDesk
         'reopen' => [SuggestionController::class, 'reopen', 'suggestions.review', true],
         'direct-edit' => [SuggestionController::class, 'directEdit', 'suggestions.direct_edit', false],
         'merge-people' => [PersonController::class, 'merge', 'people.merge', false],
+        // a work the site lacks, made as the panel's «اثر تازه» form makes it (step 14.981)
+        'create-work' => [WorkController::class, 'store', 'manuscripts.create', false],
     ];
 
     /** One write at a time: two reviewers' runs do not cross */
@@ -359,6 +362,12 @@ class ReviewDesk
         $errors = array_values(array_filter([(string) $session->get('error')]));
         if ($bag = $session->get('errors')) {
             $errors = array_merge($errors, $bag->getBag('default')->all());
+        }
+        // the panel's «is it one of these?» before it makes a record: nothing was made, and the run says why
+        foreach (['duplicates' => 'works of this title already on the site', 'namesakes' => 'people of this name already on the site'] as $key => $what) {
+            if ($ids = (array) $session->get($key)) {
+                $errors[] = "Not made: {$what}: #" . implode(', #', $ids) . '. Check them; if the record is really new, run again with confirm_duplicate: true.';
+            }
         }
 
         return [$messages, $errors];
