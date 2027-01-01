@@ -21234,6 +21234,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:** `FirstHandCatalogersTest::test_a_part_whose_cataloger_is_not_named_counts_its_copies`.
 - **اجرای پروداکشن (۱۱ دی ۱۴۰۵):** `catalogs:link-union-citations --data=database/data/union_citations_iraq_step14_974.tsv.gz`؛ «0 written, 2510 there already»، از ۲۵۶ بخش تنها همین یکی تغییر کرد (۰ → ۱۰) و از ۱۲۷ فهرست‌نگار هیچ‌کدام؛ `reviewed-drift` پاک. پشتیبان: `backups/step13/step14_983_parts_before.json.gz`.
 
+### گام ۱۴.۹۸۶: جلد ۱۹ دانشگاه تهران (`tehran-univ`، منبع `catalogue-0158c1b6a580`)
+- **داده:** تصویر در `storage/app/public/catalogs/tehran-univ/v19` (۸۱۲ صفحه، ۴۵ مگابایت)؛ متن خوانده در `../fahares-sources/ocr-claude/tehran-univ/v19`. ردیف جلد با `create` در `database/data/catalog_facsimiles.json`، با فهرست‌نگار تازه.
+- **کد:** `extract_edition_pages.py --faint` (`faint_gutter`): جوهر آن است که ۳۵ درجه از کاغذ پیرامونش (میانۀ موضعی) تیره‌تر باشد. آستانۀ ثابت ۹۰ حرف‌های کم‌رنگ را نمی‌دید و پهن‌ترین نوار خلوت از میان سطرها می‌گذشت. صفحه‌هایی که حرفشان به لبۀ برش می‌رسید از ۸۸ به ۱۴ رسید؛ هر ۱۴ دیده شد و بریدگی ندارد.
+- **ابزارها (`tehran-univ/v19-import/`):** `units.py` (نسخه و رساله، با `FORCE` برای مجموعه‌هایی که شماره‌گذاری‌شان بی‌نظم است)، `cands.py`، `judge/` و `codic/`، `merge.py`، `second.py` (جست‌وجوی دوم «تازه»ها با عنوان بی «ال» و آغاز)، `fixes.py` (تصمیم‌های دستی، اقلام چاپی، موضوع و زبان آثار تازه)، `build_import.py`، `build_front.py`، `late.py`.
+- **سنجش:** ۴۵ پیوند قطعی تصادفی از آن‌ها که نسخه‌شان در سایت نبود با عنوان، مؤلف و آغاز سنجیده شد و نادرستی دیده نشد. ۲۸ کاتب و تاریخ تصادفی با متن چاپ خواند. از ۴۴۵ نسخۀ سایت ۱۲ تا مدخل نگرفت: هشت تا روی صفحه‌های نایافته است، دو تا بخشی از جنگ ۱۰۲۳۱، ۱۰۱۱۲/۸ («الضمان») در متن این چاپ نیست، و ۱۰۳۹۶ در سایت اثر نسخۀ ۱۰۳۹۷ را دارد.
+- **نسخه‌های مفقود به گفتۀ فهرست:** ۱۰۳۷۹، ۱۰۳۹۴ و ۱۰۳۹۶ (یادداشت «شرح نسخه»).
+- **ترتیب اجرا در تولید:** مانند گام ۱۴.۹۷۹، پس از انتشار این شاخه. پرس‌وجوی فقط‌خواندنی ۱۲ دی: پس از فهرست مرجع هیچ اثری در تولید ساخته نشده و نسخه‌های این شماره‌ها همان است؛ اگر اجرا دیرتر شد، `late.py` دوباره اجرا شود.
+
 ### گام ۱۴.۹۸۸: هشت فهرست عراقی (`tibb-iraq`، `lugha-iraq`، `hisab-iraq`، `umariyya-iraq`، `sarkis-hikma`، `abbasiyya-basra`، `hakim-photos`، `bahr-ulum-najaf`)
 - **داده:** `catalog_facsimiles_iraq_museum.json` (۹ جلد؛ سه جلد بی `facsimile_code`)، `union_citations_iraq_step14_988.tsv.gz` (۴٬۶۶۹ سطر)، `citation_forms_iraq_museum_step14_988.php` («كشف 2/1942» به `kashf` و «ذه كشف» به `idah`). سازنده: `../fahares-sources/iraq/first-hand/museum/build.py`؛ فهرست اصلاح‌ها در `FIX` همان فایل است.
 - **شمار پیوندها:** `abbasiyya-basra` ۱٬۲۰۸، `hakim-photos` ۷۸۴ (۳۷۳ و ۴۱۱)، `tibb-iraq` ۷۲۵، `sarkis-hikma` ۵۵۲، `lugha-iraq` ۴۹۵، `bahr-ulum-najaf` ۴۵۱، `hisab-iraq` ۲۹۲، `umariyya-iraq` ۱۰۹. ۵۳ سطر سرکیس نسخه‌ای ندارد (رکوردهای ادغام‌شده).
