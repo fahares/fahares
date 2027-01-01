@@ -1,0 +1,355 @@
+{
+ "volumes": [
+  {
+   "library_slug": "iq-baghdad-qadiriyya",
+   "volume_number": 1,
+   "facsimile_code": "qadiriyya-baghdad",
+   "page_first": 1,
+   "page_last": 322,
+   "publication_year": "۱۹۷۴",
+   "publisher": "مطبعة الإرشاد، بغداد",
+   "create": {
+    "title": "الآثار الخطیة فی المکتبة القادریة - جلد 1"
+   },
+   "source": {
+    "code": "qadiriyya-baghdad",
+    "short_name": "الآثار الخطیة، قادریه",
+    "language": "ar",
+    "publication_place": "بغداد",
+    "description": "فهرست نسخه‌های خطی کتابخانۀ قادریه در جامع شیخ عبدالقادر گیلانی در بغداد، در پنج جلد (۱۹۷۴–۱۹۸۰): ۱. قرآن و علوم قرآن و حدیث؛ ۲. فقه، اصول و کلام؛ ۳. تصوف، منطق و علوم زبان؛ ۴. ادب، تاریخ، علوم و اسناد؛ ۵. مجموعه‌ها."
+   },
+   "catalogers": [
+    {
+     "slug": "عماد-عبدالسلام-رؤوف",
+     "name": "عماد عبدالسلام رؤوف",
+     "name_ar": "عماد عبد السلام رؤوف",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "iraq/first-hand/files/telegram/1148169509_2217_الأثار_الخطية_في_المكتبة_القادرية_ج1.pdf"
+     ],
+     "leaf_maps": [
+      "iraq/first-hand/qs/q1.map.json"
+     ],
+     "step": "14.978",
+     "note": "برگ = صفحه؛ شمارۀ همۀ برگ‌ها سنجیده شد"
+    }
+   }
+  },
+  {
+   "library_slug": "iq-baghdad-qadiriyya",
+   "volume_number": 2,
+   "facsimile_code": "qadiriyya-baghdad",
+   "page_first": 1,
+   "page_last": 561,
+   "publication_year": "۱۹۷۷",
+   "publisher": "دار الرسالة للطباعة، بغداد",
+   "create": {
+    "title": "الآثار الخطیة فی المکتبة القادریة - جلد 2"
+   },
+   "source": {
+    "code": "qadiriyya-baghdad",
+    "short_name": "الآثار الخطیة، قادریه",
+    "language": "ar",
+    "publication_place": "بغداد",
+    "description": "فهرست نسخه‌های خطی کتابخانۀ قادریه در جامع شیخ عبدالقادر گیلانی در بغداد، در پنج جلد (۱۹۷۴–۱۹۸۰): ۱. قرآن و علوم قرآن و حدیث؛ ۲. فقه، اصول و کلام؛ ۳. تصوف، منطق و علوم زبان؛ ۴. ادب، تاریخ، علوم و اسناد؛ ۵. مجموعه‌ها."
+   },
+   "catalogers": [
+    {
+     "slug": "عماد-عبدالسلام-رؤوف",
+     "name": "عماد عبدالسلام رؤوف",
+     "name_ar": "عماد عبد السلام رؤوف",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "iraq/first-hand/files/telegram/1148169509_2218_الأثار_الخطية_في_المكتبة_القادرية_ج2.pdf"
+     ],
+     "leaf_maps": [
+      "iraq/first-hand/qs/q2.map.json"
+     ],
+     "step": "14.978",
+     "note": "برگ = صفحه؛ شمارۀ همۀ برگ‌ها سنجیده شد"
+    }
+   }
+  },
+  {
+   "library_slug": "iq-baghdad-qadiriyya",
+   "volume_number": 3,
+   "facsimile_code": "qadiriyya-baghdad",
+   "page_first": 1,
+   "page_last": 464,
+   "publication_year": "۱۹۷۸",
+   "publisher": "مطبعة المعارف، بغداد",
+   "create": {
+    "title": "الآثار الخطیة فی المکتبة القادریة - جلد 3"
+   },
+   "source": {
+    "code": "qadiriyya-baghdad",
+    "short_name": "الآثار الخطیة، قادریه",
+    "language": "ar",
+    "publication_place": "بغداد",
+    "description": "فهرست نسخه‌های خطی کتابخانۀ قادریه در جامع شیخ عبدالقادر گیلانی در بغداد، در پنج جلد (۱۹۷۴–۱۹۸۰): ۱. قرآن و علوم قرآن و حدیث؛ ۲. فقه، اصول و کلام؛ ۳. تصوف، منطق و علوم زبان؛ ۴. ادب، تاریخ، علوم و اسناد؛ ۵. مجموعه‌ها."
+   },
+   "catalogers": [
+    {
+     "slug": "عماد-عبدالسلام-رؤوف",
+     "name": "عماد عبدالسلام رؤوف",
+     "name_ar": "عماد عبد السلام رؤوف",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "iraq/first-hand/files/telegram/1148169509_2219_الأثار_الخطية_في_المكتبة_القادرية_ج3.pdf"
+     ],
+     "leaf_maps": [
+      "iraq/first-hand/qs/q3.map.json"
+     ],
+     "step": "14.978",
+     "note": "برگ = صفحه؛ شمارۀ همۀ برگ‌ها سنجیده شد؛ ص ۲ و ۶ (سفید) در اسکن نیست و ص ۳ تا ۵ یک برگ جلوتر است"
+    }
+   }
+  },
+  {
+   "library_slug": "iq-baghdad-qadiriyya",
+   "volume_number": 4,
+   "facsimile_code": "qadiriyya-baghdad",
+   "page_first": 1,
+   "page_last": 448,
+   "publication_year": "۱۹۸۰",
+   "publisher": "مطبعة المعارف، بغداد",
+   "create": {
+    "title": "الآثار الخطیة فی المکتبة القادریة - جلد 4"
+   },
+   "source": {
+    "code": "qadiriyya-baghdad",
+    "short_name": "الآثار الخطیة، قادریه",
+    "language": "ar",
+    "publication_place": "بغداد",
+    "description": "فهرست نسخه‌های خطی کتابخانۀ قادریه در جامع شیخ عبدالقادر گیلانی در بغداد، در پنج جلد (۱۹۷۴–۱۹۸۰): ۱. قرآن و علوم قرآن و حدیث؛ ۲. فقه، اصول و کلام؛ ۳. تصوف، منطق و علوم زبان؛ ۴. ادب، تاریخ، علوم و اسناد؛ ۵. مجموعه‌ها."
+   },
+   "catalogers": [
+    {
+     "slug": "عماد-عبدالسلام-رؤوف",
+     "name": "عماد عبدالسلام رؤوف",
+     "name_ar": "عماد عبد السلام رؤوف",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "iraq/first-hand/files/telegram/1148169509_2220_الأثار_الخطية_في_المكتبة_القادرية_ج4.pdf"
+     ],
+     "leaf_maps": [
+      "iraq/first-hand/qs/q4.map.json"
+     ],
+     "step": "14.978",
+     "note": "برگ = صفحه؛ شمارۀ همۀ برگ‌ها سنجیده شد؛ ص ۲ و ۶ (سفید) در اسکن نیست و ص ۳ تا ۵ یک برگ جلوتر است"
+    }
+   }
+  },
+  {
+   "library_slug": "iq-baghdad-qadiriyya",
+   "volume_number": 5,
+   "facsimile_code": "qadiriyya-baghdad",
+   "page_first": 1,
+   "page_last": 494,
+   "publication_year": "۱۹۸۰",
+   "publisher": "مطبعة المعارف، بغداد",
+   "create": {
+    "title": "الآثار الخطیة فی المکتبة القادریة - جلد 5"
+   },
+   "source": {
+    "code": "qadiriyya-baghdad",
+    "short_name": "الآثار الخطیة، قادریه",
+    "language": "ar",
+    "publication_place": "بغداد",
+    "description": "فهرست نسخه‌های خطی کتابخانۀ قادریه در جامع شیخ عبدالقادر گیلانی در بغداد، در پنج جلد (۱۹۷۴–۱۹۸۰): ۱. قرآن و علوم قرآن و حدیث؛ ۲. فقه، اصول و کلام؛ ۳. تصوف، منطق و علوم زبان؛ ۴. ادب، تاریخ، علوم و اسناد؛ ۵. مجموعه‌ها."
+   },
+   "catalogers": [
+    {
+     "slug": "عماد-عبدالسلام-رؤوف",
+     "name": "عماد عبدالسلام رؤوف",
+     "name_ar": "عماد عبد السلام رؤوف",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "iraq/first-hand/files/telegram/1148169509_2221_الأثار_الخطية_في_المكتبة_القادرية_ج5.pdf"
+     ],
+     "leaf_maps": [
+      "iraq/first-hand/qs/q5.map.json"
+     ],
+     "step": "14.978",
+     "note": "برگ = صفحه؛ شمارۀ همۀ برگ‌ها سنجیده شد"
+    }
+   }
+  },
+  {
+   "library_slug": "iq-sulaymaniyah-central-awqaf",
+   "volume_number": 1,
+   "facsimile_code": "awqaf-sulaymaniya",
+   "page_first": 1,
+   "page_last": 592,
+   "publication_year": "۱۹۸۲",
+   "publisher": "مطبعة بغداد، بغداد",
+   "create": {
+    "title": "فهرس مخطوطات مکتبة الأوقاف المرکزیة فی السلیمانیة - جلد 1"
+   },
+   "source": {
+    "code": "awqaf-sulaymaniya",
+    "short_name": "اوقاف مرکزی سلیمانیه",
+    "language": "ar",
+    "publication_place": "بغداد",
+    "description": "فهرست نسخه‌های خطی کتابخانۀ مرکزی اوقاف سلیمانیه: ۱. کتابخانۀ بابانیان؛ ۲. بیاره، طویله و خورمال؛ ۳. خزانه‌های ملا عبدالسلام، ملا جلال و محوی؛ ۴. خزانه‌های پراکنده (۱۹۸۲–۱۹۸۵). ۵. خزانه‌های پراکنده (۱۹۹۰)، که تصویرش در دست نیست."
+   },
+   "catalogers": [
+    {
+     "slug": "محمود-احمد-محمد",
+     "name": "محمود احمد محمد",
+     "name_ar": "محمود أحمد محمد",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "iraq/first-hand/files/telegram/1148169509_6717_فهرس_مخطوطات_مكتبة_الاوقاف_المركزية_في_السليمانية_ج_1.pdf"
+     ],
+     "leaf_maps": [
+      "iraq/first-hand/qs/s1.map.json"
+     ],
+     "step": "14.978",
+     "note": "برگ = صفحه؛ شمارۀ همۀ برگ‌ها سنجیده شد"
+    }
+   }
+  },
+  {
+   "library_slug": "iq-sulaymaniyah-central-awqaf",
+   "volume_number": 2,
+   "facsimile_code": "awqaf-sulaymaniya",
+   "page_first": 1,
+   "page_last": 508,
+   "publication_year": "۱۹۸۳",
+   "publisher": "مطبعة بغداد، بغداد",
+   "create": {
+    "title": "فهرس مخطوطات مکتبة الأوقاف المرکزیة فی السلیمانیة - جلد 2"
+   },
+   "source": {
+    "code": "awqaf-sulaymaniya",
+    "short_name": "اوقاف مرکزی سلیمانیه",
+    "language": "ar",
+    "publication_place": "بغداد",
+    "description": "فهرست نسخه‌های خطی کتابخانۀ مرکزی اوقاف سلیمانیه: ۱. کتابخانۀ بابانیان؛ ۲. بیاره، طویله و خورمال؛ ۳. خزانه‌های ملا عبدالسلام، ملا جلال و محوی؛ ۴. خزانه‌های پراکنده (۱۹۸۲–۱۹۸۵). ۵. خزانه‌های پراکنده (۱۹۹۰)، که تصویرش در دست نیست."
+   },
+   "catalogers": [
+    {
+     "slug": "محمود-احمد-محمد",
+     "name": "محمود احمد محمد",
+     "name_ar": "محمود أحمد محمد",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "iraq/first-hand/files/telegram/1148169509_6718_فهرس_مخطوطات_مكتبة_الاوقاف_المركزية_في_السليمانية_ج_2.pdf"
+     ],
+     "leaf_maps": [
+      "iraq/first-hand/qs/s2.map.json"
+     ],
+     "step": "14.978",
+     "note": "برگ = صفحه؛ شمارۀ همۀ برگ‌ها سنجیده شد؛ چهار برگ «ا» تا «د» پس از ص ۵۰۶ شمارۀ صفحه ندارد و کنار گذاشته شد"
+    }
+   }
+  },
+  {
+   "library_slug": "iq-sulaymaniyah-central-awqaf",
+   "volume_number": 3,
+   "facsimile_code": "awqaf-sulaymaniya",
+   "page_first": 1,
+   "page_last": 376,
+   "publication_year": "۱۹۸۴",
+   "publisher": "مطبعة بغداد، بغداد",
+   "create": {
+    "title": "فهرس مخطوطات مکتبة الأوقاف المرکزیة فی السلیمانیة - جلد 3"
+   },
+   "source": {
+    "code": "awqaf-sulaymaniya",
+    "short_name": "اوقاف مرکزی سلیمانیه",
+    "language": "ar",
+    "publication_place": "بغداد",
+    "description": "فهرست نسخه‌های خطی کتابخانۀ مرکزی اوقاف سلیمانیه: ۱. کتابخانۀ بابانیان؛ ۲. بیاره، طویله و خورمال؛ ۳. خزانه‌های ملا عبدالسلام، ملا جلال و محوی؛ ۴. خزانه‌های پراکنده (۱۹۸۲–۱۹۸۵). ۵. خزانه‌های پراکنده (۱۹۹۰)، که تصویرش در دست نیست."
+   },
+   "catalogers": [
+    {
+     "slug": "محمود-احمد-محمد",
+     "name": "محمود احمد محمد",
+     "name_ar": "محمود أحمد محمد",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "iraq/first-hand/files/telegram/1148169509_6719_فهرس_مخطوطات_مكتبة_الاوقاف_المركزية_في_السليمانية_ج_3.pdf"
+     ],
+     "leaf_maps": [
+      "iraq/first-hand/qs/s3.map.json"
+     ],
+     "step": "14.978",
+     "note": "برگ = صفحه؛ شمارۀ همۀ برگ‌ها سنجیده شد"
+    }
+   }
+  },
+  {
+   "library_slug": "iq-sulaymaniyah-central-awqaf",
+   "volume_number": 4,
+   "facsimile_code": "awqaf-sulaymaniya",
+   "page_first": 1,
+   "page_last": 480,
+   "publication_year": "۱۹۸۵",
+   "publisher": "مطبعة بغداد، بغداد",
+   "create": {
+    "title": "فهرس مخطوطات مکتبة الأوقاف المرکزیة فی السلیمانیة - جلد 4"
+   },
+   "source": {
+    "code": "awqaf-sulaymaniya",
+    "short_name": "اوقاف مرکزی سلیمانیه",
+    "language": "ar",
+    "publication_place": "بغداد",
+    "description": "فهرست نسخه‌های خطی کتابخانۀ مرکزی اوقاف سلیمانیه: ۱. کتابخانۀ بابانیان؛ ۲. بیاره، طویله و خورمال؛ ۳. خزانه‌های ملا عبدالسلام، ملا جلال و محوی؛ ۴. خزانه‌های پراکنده (۱۹۸۲–۱۹۸۵). ۵. خزانه‌های پراکنده (۱۹۹۰)، که تصویرش در دست نیست."
+   },
+   "catalogers": [
+    {
+     "slug": "محمود-احمد-محمد",
+     "name": "محمود احمد محمد",
+     "name_ar": "محمود أحمد محمد",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "iraq/first-hand/files/telegram/1148169509_6720_فهرس_مخطوطات_مكتبة_الاوقاف_المركزية_في_السليمانية_ج_4.pdf"
+     ],
+     "leaf_maps": [
+      "iraq/first-hand/qs/s4.map.json"
+     ],
+     "step": "14.978",
+     "note": "برگ = صفحه؛ شمارۀ همۀ برگ‌ها سنجیده شد"
+    }
+   }
+  }
+ ]
+}

@@ -341,4 +341,29 @@ class ReviewDeskActionsTest extends TestCase
         $edit = app(ReviewDesk::class)->run($this->admin, 'direct-edit', null, ['type' => 'work', 'id' => $this->work->id, 'field' => 'no_such_field', 'value' => 'x'], false);
         $this->assertFalse($edit['ok'], json_encode($edit, JSON_UNESCAPED_UNICODE));
     }
+
+    /** A work the site lacks is made as the panel makes it (step 14.981), and a work of the same title stops the run */
+    public function test_a_work_is_made_and_a_namesake_work_is_asked_about(): void
+    {
+        $author = Person::create(['name' => 'ابن حیون آزمایشی', 'normalized_name' => 'ابن حیون ازمایشی', 'slug' => 'rd-author-' . uniqid()]);
+        $title = 'الاقتصار آزمایشی ' . uniqid();
+        $input = ['title' => $title, 'author_id' => $author->id, 'subject_summary' => 'فقه'];
+
+        $rehearsal = app(ReviewDesk::class)->run($this->admin, 'create-work', null, $input, false);
+        $this->assertTrue($rehearsal['ok'], json_encode($rehearsal['errors'], JSON_UNESCAPED_UNICODE));
+        $this->assertNotEmpty(collect($rehearsal['changes'])->filter(fn ($c) => str_starts_with($c['record'], 'Work #')));
+        $this->assertFalse(Work::where('primary_title', $title)->exists());
+
+        $result = app(ReviewDesk::class)->run($this->admin, 'create-work', null, $input, true);
+        $this->assertTrue($result['committed']);
+        $work = Work::where('primary_title', $title)->firstOrFail();
+        $this->assertSame($author->id, (int) $work->author_id);
+
+        $again = app(ReviewDesk::class)->run($this->admin, 'create-work', null, $input, true);
+        $this->assertFalse($again['ok']);
+        $this->assertStringContainsString('#' . $work->id, implode(' ', $again['errors']));
+        $this->assertSame(1, Work::where('primary_title', $title)->count());
+
+        $this->assertTrue(app(ReviewDesk::class)->run($this->admin, 'create-work', null, $input + ['confirm_duplicate' => true], false)['ok']);
+    }
 }

@@ -21166,6 +21166,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **دسترسی:** `manuscripts.create`؛ نشانی `/admin/nlai-copies`.
 - **داده:** `database/data/review_queues/nlai-turkey-questions.json.gz`. سازنده: `turkey_build_import.py <review_queues> <پوشۀ موقت> review` با `turkey_questions.py` (پیشنهادها در `ADVICE`). از ۶۰۱ رکورد یکی با رکورد دیگر یک نسخه بود.
 - **اجرا در تولید، پس از انتشار:** `reviews:queue-nlai-copies` (آزمایشی) و سپس `--apply`. انتظار: ۴۴۹ پرسش، ۶۰۰ نسخه. اجرای دوباره چیزی نمی‌افزاید. فایل به شناسۀ اثرهای تولید تکیه دارد؛ وجود همه در ۱۱ دی سنجیده شد.
+- **تولید (۱۱ دی ۱۴۰۵):** پشتیبان `~/backups/before_before_step14_973_20270101_175612.sql.zst` (روی میزبان)؛ ۴۴۹ پرسش و ۶۰۰ نسخه، همه باز.
 - **آزمون:** `NlaiCopyReviewTest`.
 
 ### گام ۱۴.۹۷۴: المجمع العلمي و «نشریه» برای نسخه‌های عراق
@@ -21193,3 +21194,23 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **فرم‌های ارجاع منزوی:** `database/data/citation_forms_monzavi_nuskhe_step14_982.php`، جلد پیش از صفحه. دو گزینۀ تازه در `CitationForms::READING`: `bare_volumes` (جلدِ نامی که بی شمارۀ جلد می‌آید: «ف. ملک، فارسی : ۵۸» ج ۲، «مجموعه‌ها» ج ۵) و `first_pages` (جلد ۷ رضوی در ثبت سایت از ص ۵۲۹ است، با آنکه ۶۹۰ نسخه پیش از آن دارد). `BibliographyLinks::joinedName` «ف. دانشگاه» را یک نام می‌خواند و نام بی «ف» هم آزموده می‌شود؛ در دیگر منابع هیچ ارجاعی عوض نشد (۴۸۵ نمونه).
 - **سنجش نگاشت:** از سطرهایی که نسخه‌شان پیوند دارد: دانشگاه ۲٬۷۸۳ از ۲٬۹۱۵، مجلس ۱٬۴۸۹ از ۱٬۷۲۲، نشریۀ نسخه‌های خطی ۸۵۵ از ۱٬۲۱۴، سپهسالار ۶۵۷ از ۷۳۷، رضوی ۵۹۱ از ۶۳۴، ملی ۴۶۹ از ۴۹۱. بی پیوند ماند، چون فهرستش در سایت نیست: «مخطوطات»، «بنگال»، «آصفیه»، «عبدالله»، «دکتر بیانی».
 - **آزمون:** `BibliographyHeadingsTest`. **اجرا:** `../fahares-sources/ocr-claude/load-job-14.982/`.
+### گام ۱۴.۹۷۸: منابع `qadiriyya-baghdad` و `awqaf-sulaymaniya`
+- **داده:** `catalog_facsimiles_iraq_qadiriyya.json` (۹ جلد؛ کتابخانه‌های `iq-baghdad-qadiriyya` و `iq-sulaymaniyah-central-awqaf`؛ نسخه‌های `iq-sulaymaniyah-babaniyyin` در ج ۱ همان فهرست است) و `union_citations_iraq_step14_978.tsv.gz` (۴٬۷۰۲ سطر؛ ۳ کلید در سایت نیست). سازنده: `../fahares-sources/iraq/first-hand/qs/build.py`؛ مانده‌ها در `qs/left.tsv`.
+- **نگاشت:** برگ = صفحه. در قادریه ج ۳ و ۴ ص ۲ و ۶ اسکن نشده و ص ۳ تا ۵ برگ ۴ تا ۶ است؛ در سلیمانیه ج ۲ پس از ص ۵۰۶ چهار برگ بی‌شماره است و ص ۵۰۷ برگ ۵۱۱. شمارۀ پای برگ‌ها با `qs/foot.py` و `qs/digits.py` خوانده شد و ۴۶۰ برگ مشکوک و آغاز و پایان جلدها با چشم دیده شد.
+- **سنجش پیوندها:** ۱۸ صفحۀ تصادفی، هر ۲۷ ارجاع درست. در قادریه شمارۀ نسخه با صفحه بالا می‌رود: از ۲٬۳۶۶ ارجاع شماره‌دار ۲۱ تا بیرون از ترتیب بود و درست شد (`qs/check.py`). در سلیمانیه شمارۀ «ت» هر جلد بازۀ خود را دارد: چهار ارجاع «ج ۳» در ج ۴ پیدا شد.
+- **تصویرها:** `extract_edition_pages.py --map … --width 1000 --mupdf --keep-foot`؛ ۴٬۲۴۳ پرونده، ۲۵۵ مگابایت.
+- **اجرا در تولید، پس از انتشار و با اجازۀ کاربر:** `../fahares-sources/iraq/first-hand/prod-14978/run.sh` (پشتیبان ردیف‌ها، تصویرها، `catalogs:set-facsimiles`، `catalogs:link-union-citations`، سنجش). پیش از آن `scripts/dev/prod-backup`. بازگشت پیوندها: همان فرمان با `--undo`.
+- **انتظار:** ۹ جلد ساخته؛ ۴٬۶۹۹ مدخل (سلیمانیه ۵۳۴، ۵۷۵، ۴۲۱، ۷۴۵؛ قادریه ۲۶۵، ۴۷۴، ۵۲۳، ۴۱۸، ۷۴۴).
+
+### گام ۱۴.۹۸۰: جلد ۵ `awqaf-sulaymaniya`
+- **داده:** `catalog_facsimiles_iraq_sulaymaniya5.json` (یک جلد بی `facsimile_code`) و `union_citations_iraq_step14_980.tsv.gz` (۶۰۸ سطر: ج ۵ ۶۰۷، ج ۴ ۱). سازنده: `../fahares-sources/iraq/first-hand/qs/build5.py`، پس از `build.py`.
+- **سنجش:** ۴۱۷ ارجاع شمارۀ مدخل دارند («7/67»: فصل و مدخل)؛ با خواندن شماره‌های وارونه («3/7» به جای ۷/۳) صفحۀ هیچ‌کدام از بازۀ فصل خود بیرون نیست (`qs/check5.py`). ۲۳ ارجاع سرهم («ف: 2005»: ص ۲۰۰) تنها با شمارۀ «ت» ۲۸۰۰ به بالا، یا با ترتیب مدخل، پذیرفته شد. پنج ارجاع کنار ماند.
+- **اجرا در تولید، پس از `prod-14978/run.sh` و با اجازۀ کاربر:** `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_iraq_sulaymaniya5.json`؛ `catalogs:link-union-citations --data=database/data/union_citations_iraq_step14_980.tsv.gz` (بازگشت: `--undo`).
+- **انتظار:** ۱ جلد ساخته، ۶۰۸ مدخل.
+- **اگر فایل جلد پیدا شد:** `facsimile_code` و بازۀ صفحه به همان سطر افزوده شود؛ جلد با کتابخانه و شماره و عنوان پیدا می‌شود.
+
+### گام ۱۴.۹۸۱: `create-work` در `ReviewDesk`
+- `ACTIONS['create-work']` → `Admin\WorkController::store`، مجوز `manuscripts.create`، بی شناسۀ پیشنهاد. ورودی همان `WorkController::rules()`.
+- `flashed()`: کلیدهای `duplicates` و `namesakes` نشست (پرسش «یکی از این‌هاست؟» پنل، که نه `success` است و نه `error`) خطا شمرده می‌شوند، با شناسه‌ها؛ وگرنه اجرا بی ساختن چیزی `ok` می‌داد.
+- شناسۀ اثر تازه در `changes` است (ثبت `create` برای `Work #id`).
+
