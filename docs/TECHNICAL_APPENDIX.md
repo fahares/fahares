@@ -20998,7 +20998,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **[SureLinks](../app/Support/SureLinks.php):** `HEADED_SOURCES` (`catalogue-cddd31891851`) به `COPY_SOURCES` افزوده شد. برای این منبع `sameWork()` هم لازم است: شمار واژه‌های `UPON` (شرح، حاشیه، ترجمه …) در سطر نخست `entry_text` بیش از `works.primary_title` نباشد؛ و اگر سال، برگ یا کاتب در `copy_text` یافت نشد، واژه‌ای از نام مؤلف (بیرون از `COMMON`) در `entry_text` باشد. مؤلف ناشناخته چیزی نمی‌خواهد. قاعدۀ سپهسالار و مسجد اعظم عوض نشد.
 - **نادرست‌ها:** نسخه‌های ۴۲۵۶۸۷ (حاشیۀ خطایی به مدخل حاشیۀ یزدی بر آن)، ۴۰۲۰۱۳ (آداب البحث به مدخل شرح آن) و ۴۴۵۷۵۹ (نماز جمعۀ جیلانی به رسالۀ مجلسی اول). در اجرای پروداکشن با `SourceEntry::review` رد می‌شوند.
 - **تمرین (`fahares_prod`):** ۱٬۴۵۵ از ۱٬۵۷۵؛ اجرای دوم هیچ؛ پس از `catalogs:revert-bulk-verify` شمار و جمع CRC وضع هر ۵۲٬۷۰۸ پیوند ماشینی همان پیشین.
-- **اجرای پروداکشن (آماده):** `../fahares-sources/iraq/first-hand/prod-14961/run.sh`؛ پشتیبان وضع‌ها، سپس شمارش و تنها اگر ۱٬۴۴۰ تا ۱٬۴۷۵ باشد ثبت.
+- **اجرای پروداکشن (۱۱ دی ۱۴۰۵، ۰۵:۵۷):** دستۀ ۵۶۲۰۳۶ (۱٬۴۵۵، به نام کاربر ۱)؛ برگرداندن با `catalogs:revert-bulk-verify 562036 --force`. ردها: لاگ‌های ۵۶۲۰۳۷ تا ۵۶۲۰۳۹ (مدخل‌های ۱٬۶۴۵٬۲۷۱، ۱٬۶۴۵٬۸۳۶ و ۱٬۶۴۵٬۸۹۲). اسکریپت‌ها در `../fahares-sources/iraq/first-hand/prod-14961/`؛ پشتیبان `step14_961_matches_before.json.gz` (وضع ۱۸٬۴۹۴ پیوند ماشینی نسخه‌ها).
 - **آزمون:** `VerifySureLinksTest::test_a_printed_heading_must_be_the_copys_work`.
 
 ### گام ۱۴.۹۶۲: فهرست نسخه‌های خطی فارسی منزوی، ج ۱ تا ۳ (`monzavi-nuskhe`)
