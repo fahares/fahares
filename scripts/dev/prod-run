@@ -18,8 +18,9 @@
 # one is refused like an artisan run (waited out with --wait); PROD_RUN_DB_CHECK=warn only warns, =off skips the check.
 # Nothing is ever killed here: stopping another session's thread (KILL <thread>) is for the user to approve.
 # (backlog item 165, step 14.384)
-# After an artisan run it runs `fahares:reviewed-drift` (read-only), which lists reviewed corrections the records no
-# longer hold (step 14.679); PROD_RUN_DRIFT=off skips it.
+# After a run that may have written data it runs `fahares:reviewed-drift` (read-only), which lists reviewed corrections
+# the records no longer hold (step 14.679); PROD_RUN_DRIFT=off skips it. Such a run is one whose command names artisan,
+# a shell script, php, python or a database client; an upload of files alone (tar, mkdir, mv) is not checked.
 # Read-only checks may still use plain `ssh fahares-app`; anything that writes production data goes through this script.
 set -euo pipefail
 
@@ -30,6 +31,9 @@ LOG="$DIR/prod-runs.log"
 HOST="${FAHARES_PROD_HOST:-fahares-app}"
 # artisan commands that count as a production run; the quick ones (tinker, about, migrate:status) do not
 BUSY_PATTERN='artisan (fahares|sources|catalogs|catalogers|people|works|statements|reviews|merges|audit|text-marks|editorial|import|admin|scout):'
+# commands that may write data, also through a script sent with the run («bash /tmp/x/go.sh»), whose artisan calls are
+# not seen here
+WRITES_PATTERN='artisan|(^|[^[:alnum:]_-])(php[0-9.]*|bash|sh|python[0-9.]*|mariadb|mysql)([^[:alnum:]_-]|$)'
 
 mkdir -p "$DIR"
 touch "$LOG"
@@ -188,9 +192,9 @@ ssh "$HOST" "$command" || status=$?
 # A run that may have written data is followed by the read-only check of reviewed corrections (step 14.679): a batch
 # command must not undo what a reviewer decided, and one that writes with DB::table leaves no log to show it did.
 # PROD_RUN_DRIFT=off skips it.
-if [[ "${PROD_RUN_DRIFT:-on}" != off && "$command" =~ artisan && ! "$command" =~ reviewed-drift ]]; then
+if [[ "${PROD_RUN_DRIFT:-on}" != off && "$command" =~ $WRITES_PATTERN && ! "$command" =~ reviewed-drift ]]; then
     drift=0
-    ssh "$HOST" 'cd /app && php artisan fahares:reviewed-drift' || drift=$?
+    ssh -n "$HOST" 'cd /app && php artisan fahares:reviewed-drift' || drift=$?
     if (( drift == 1 )); then
         echo "warning: reviewed corrections differ from the records (above). Check whether this run changed them;" >&2
         echo "restoring them is a reviewer's decision." >&2

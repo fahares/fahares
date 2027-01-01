@@ -21075,3 +21075,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **ارجاع «[ف: …]» در متن صفحه:** ۸۵٪ خوانده می‌شود (ج ۶: ۹۱٪). «[سنا: ف - ۱ - ۳۹۵]» در نمایش صفحه هنوز پیوند ندارد.
 - **اجرا:** `sources:import-pages dena v05.jsonl.gz --volume=5`، سپس `sources:link-page-refs dena --volume=5` و `--volume=4`، و `sources:index-citations dena --volume=5`.
 - **آزمون:** `LinkDenaLinesTest`.
+
+### گام ۱۴.۹۶۸: شرط `reviewed-drift` در `scripts/dev/prod-run`
+- **قاعده:** `WRITES_PATTERN` به‌جای واژۀ `artisan`: `artisan`، یا `php`، `bash`، `sh` (پسوند `.sh` هم)، `python`، `mariadb` و `mysql` به‌صورت واژۀ جدا. دستوری که خودش `reviewed-drift` است دوباره وارسی نمی‌شود و `PROD_RUN_DRIFT=off` مانند پیش است.
+- **آزمون:** با `ssh` ساختگی در `PATH` و `FAHARES_STATE_DIR` جدا، ۱۳ حالت؛ و قاعده روی همۀ دستورهای `~/.fahares/prod-runs.log`.
