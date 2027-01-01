@@ -35,9 +35,10 @@ class HeadingResolver
      * @param  array<int, int>  $votes  copies linked under the heading, by work
      * @param  string|null  $line  the words after the title, where the author is named in running text, for a catalogue
      *                             that does not print him as the site does (Monzavi, step 14.972)
+     * @param  int|null  $death  the year the book says he died (step 14.982)
      * @return array{0: ?int, 1: string}
      */
-    public function resolve(string $heading, ?string $author, array $votes, ?string $line = null): array
+    public function resolve(string $heading, ?string $author, array $votes, ?string $line = null, ?int $death = null): array
     {
         arsort($votes);
         $titled = array_filter($votes, fn ($work) => $this->titles->agrees($work, $heading), ARRAY_FILTER_USE_KEY);
@@ -71,19 +72,43 @@ class HeadingResolver
             $this->keyed ??= self::byTitle();
             $named = [];
             // the title said again is no author's name: «الیاقوت. جیلانی - ترجمۀ الیاقوت» is not of یاقوت حموی
-            $line = str_replace(array_filter(preg_split('/[\s=]+/u', $heading), fn ($w) => mb_strlen($w) > 3), ' ', $line);
+            $said = array_filter(preg_split('/[\s=()]+/u', $heading), fn ($w) => mb_strlen($w) > 3);
+            // nor «الحافظ الشیرازی», a book on حافظ شیرازی, his ديوان
+            $said = [...$said, ...array_filter(array_map(fn ($w) => preg_replace('/^ال/u', '', $w), $said), fn ($w) => mb_strlen($w) > 3)];
+            $line = str_replace($said, ' ', $line);
             foreach (preg_split('/\s+=\s+/u', $heading) as $name) {
                 foreach ($this->keyed[1][Titles::key($name)] ?? [] as [$work, $person]) {
                     $him = $this->keyed[0][$person] ?? null;
-                    if ($him && ItemMatcher::authorHits($him->name, $line) >= 2 && TieItemsByTitleCommand::ownNameIn($him->name, $line)) {
-                        $named[$work] = true;
+                    if (! $him || ! TieItemsByTitleCommand::ownNameIn($him->name, $line) || ! self::secondNameIn($him->name, $line)) {
+                        continue;
+                    }
+                    $known = (int) $him->death_year_hijri;
+                    $hits = ItemMatcher::authorHits($him->name, $line);
+                    // two parts of his name, or one («طوسی، محمد بن حسن») and the year he died
+                    if ($hits >= 2 || ($hits === 1 && $death && $known && abs($death - $known) <= 1)) {
+                        $named[$work] = ! $death || ! $known || abs($death - $known) <= 5;
                     }
                 }
             }
+            if ($named && ! array_filter($named)) {
+                return [null, 'other-death'];
+            }
+            $named = array_filter($named);
             $works = array_keys($named);
         }
 
         return count($works) === 1 ? [$works[0], 'title+author'] : [null, $works ? 'several' : 'none'];
+    }
+
+    /** «مجلسی، محمد باقر بن محمد تقی» is not «محمد تقي المجلسي»: the second of a name in two words is in the line too. */
+    private static function secondNameIn(string $person, string $line): bool
+    {
+        $own = trim(str_contains($person, '،') ? explode('،', $person, 2)[1] : $person);
+        if (! preg_match('/^(?:(?:میرزا|سید|ملا|شیخ|حاج|امیر)\s+)*محمد\s+(?!بن(?!\p{L}))(\p{L}+)/u', $own, $m)) {
+            return true;
+        }
+
+        return str_contains(self::name($line), self::name($m[1]));
     }
 
     /**
@@ -115,7 +140,7 @@ class HeadingResolver
             }
         });
 
-        return [DB::table('people')->get(['id', 'name'])->keyBy('id')->all(), $keyed];
+        return [DB::table('people')->get(['id', 'name', 'death_year_hijri'])->keyBy('id')->all(), $keyed];
     }
 
     /** @return array<string, list<int>> */

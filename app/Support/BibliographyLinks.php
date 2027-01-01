@@ -433,7 +433,7 @@ class BibliographyLinks
      */
     private static function sourceAfter(string $gap, ?string $current): ?string
     {
-        $pieces = preg_split('/([0-9۰-۹٠-٩؛;،,:.\/\-–]+)/u', preg_replace('/\([^)]*\)/u', ' ', $gap), -1, PREG_SPLIT_DELIM_CAPTURE);
+        $pieces = preg_split('/([0-9۰-۹٠-٩؛;،,:.\/\-–]+)/u', preg_replace('/\([^)]*\)/u', ' ', self::joinedName($gap)), -1, PREG_SPLIT_DELIM_CAPTURE);
         $clean = fn (string $piece) => trim(preg_replace(['/[^\p{L}\p{M}\x{200C}\s]+/u', '/(^|\s)(?:و|ج|ص|ش|رقم)(?=\s|$)/u'], ' ', $piece));
         $name = $before = '';
         for ($i = count($pieces) - 1; $i >= 0; $i -= 2) {
@@ -449,7 +449,9 @@ class BibliographyLinks
             return $current;
         }
 
-        foreach (array_filter([self::normalize($name), $before === '' ? '' : self::normalize("$before $name")]) as $name) {
+        foreach (array_unique(array_filter([self::normalize($name), $before === '' ? '' : self::normalize("$before $name"),
+            // «ف. مجلس» in a book whose form reads «مجلس» alone
+            preg_replace('/^ف (?=\p{L})/u', '', self::normalize($name))])) as $name) {
             foreach (self::sources() as $key => $src) {
                 // a bare author's name after a comma says whose book the name before it is: «گنج بخش، منزوی 2257/3»
                 if ($before !== '' && isset($src['bare_name']) && $name === $src['bare_name']) {
@@ -598,6 +600,11 @@ class BibliographyLinks
         if (! empty(self::sources()[$key]['shelfmarks'])) {
             return null;
         }
+        // the volume a name without one stands for: Monzavi's «ف. ملک، فارسی : ۵۸» is volume 2 of the Malek catalogue,
+        // «ف. ملک، مجموعه‌ها : ۱۲۷» volume 5 (step 14.982)
+        if ($bare = self::sources()[$key]['bare_volumes'] ?? null) {
+            return self::mapOfName(array_map(fn ($v) => [$v], $bare))[0] ?? null;
+        }
         if ($text = self::sources()[$key]['text'] ?? null) {
             // «مشار 591»: a source whose bare columns Fankha took from another printing
             if (($text['bare'] ?? true) === false) {
@@ -637,10 +644,17 @@ class BibliographyLinks
         $gap = preg_replace(['/\(\s*چاپ استانبول\s*\)/u', '/[\s:،,]+$/u'], ['', ''], $gap);
         // a dash between two words parts them as a comma does, «ملك - طهران 1:56» in the Kalam heritage (step 14.625)
         $gap = preg_replace('/(?<=[\p{L}\p{M}])\s+-\s+(?=\p{L})/u', '، ', $gap);
+        $gap = self::joinedName($gap);
         // a comma stays, for a name it parts («مشار، فارسی»); sourceAfter reads the last name
         $last = preg_split('/[0-9۰-۹٠-٩؛;:.\/\-–()]+/u', $gap);
 
         return preg_match('/\p{L}$/u', $gap) ? self::sourceAfter(end($last), null) : null;
+    }
+
+    /** «ف. دانشگاه», Monzavi's short for «فهرست دانشگاه» (step 14.982), as the one name it is: «ف دانشگاه». */
+    private static function joinedName(string $gap): string
+    {
+        return preg_replace('/(?<![\p{L}\p{M}])ف\s*[.،,_ـ]+\s*(?=\p{L})/u', 'ف ', $gap);
     }
 
     private static function pageLink(string $key, int $volume, int $page): ?array

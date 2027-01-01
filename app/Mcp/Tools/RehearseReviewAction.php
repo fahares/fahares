@@ -50,7 +50,7 @@ class RehearseReviewAction extends Tool
     {
         return [
             'action' => $schema->string()->enum(array_keys(ReviewDesk::ACTIONS))->description('The action; see the server\'s instructions for each one\'s input.')->required(),
-            'suggestion_id' => $schema->integer()->description('The suggestion, for every action but raise, direct-edit and merge-people.'),
+            'suggestion_id' => $schema->integer()->description('The suggestion, for every action but raise, create-work, direct-edit and merge-people.'),
             'input' => $schema->object()->description('The fields the panel\'s form would post for this action, e.g. {"applied_value": "…", "revision": 0, "public_note": "…"}.'),
         ];
     }
