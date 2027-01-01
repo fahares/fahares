@@ -28,6 +28,7 @@ return [
      *     («الهیات» of Tehran or of Mashhad) is told apart by the copies of the work.
      */
     'dharia' => [
+        'headings' => ['author' => 'arabic'], // step 14.982
         'copies' => [
             'marks' => ['OB'],
             'skip_words' => ['و', 'في', 'فی', 'من', 'ضمن', 'كما', 'بخط', 'نسخة', 'ناقص', 'كلها', 'كتابته', 'كتابتها', 'تاريخ',
@@ -273,6 +274,7 @@ return [
         'within' => ['min_words' => 2, 'honours' => ['شيخه', 'شيخنا', 'تلميذه', 'ولده', 'جده', 'جدّه', 'جدنا', 'جدّنا', 'سميه', 'سميّه', 'أخيه', 'اخيه', 'أبيه', 'ابيه', 'الشّيخ', 'السيّد', 'الشيخ', 'شيخ', 'السيد', 'سيد', 'المولى', 'مولى', 'مولانا', 'ميرزا', 'الامير', 'امير', 'الحكيم', 'القاضي', 'القاضى', 'الامام', 'الفاضل', 'العلامه', 'العلامة', 'الحاج', 'الاقا', 'اقا', 'السلطان', 'الملا', 'ملا']],
     ]]],
     'mushar-fa' => [
+        'headings' => ['author' => 'persian'], // step 14.982
         'references' => [
             'see' => '/\(?[^\S\n]*رجوع[^\S\n]+شود[^\S\n]+به[^\S\n]*\)?[^\S\n]*(?<title>[^\n()]{2,80}?)[^\S\n]*(?=[.)]|\n|$)/u',
         ],
@@ -294,6 +296,7 @@ return [
     // the names are those of ahl-al-bayt's citation forms (citation_forms_ahl_al_bayt_step14_525.php). A library the site
     // has no catalogue of maps to '' and reads nothing, so that an earlier library in the window is not taken for it.
     'ahl-al-bayt' => [
+        'headings' => ['author' => 'arabic'], // step 14.982
         // its copies, «نسخة … في مكتبة آية الله السيّد المرعشي … رقم ٤٦٣٨ ، ذكرت في فهرسها ١٢ / ٢٠٦» (step 14.528): the
         // number links the copy of the entry's work in that library, which the catalogue page confirms (HoldingResolver)
         'holdings' => [
@@ -363,7 +366,7 @@ return [
         ],
     ],
     // Sarkis's and Zirikli's «روضات الجنات 219», «روضات الجنات 369- 372»: Rawdat's lithograph, as Kahhala's (step 14.724)
-    'sarkis' => ['earlier' => [[
+    'sarkis' => ['headings' => ['author' => 'under'], 'earlier' => [[
             'source' => 'rawdat',
             'printing' => 'lithograph',
             'forms' => [
@@ -402,4 +405,14 @@ return [
             'cues' => null,
         ],
     ],
+    // step 14.982: the titles of the bibliographies' entries to their works, by the author each prints
+    // (App\Support\PageLinks\AuthorLine: after the title in Arabic or in Persian, or the heading the book is under)
+    'kashf' => ['headings' => ['author' => 'arabic']],
+    'idah' => ['headings' => ['author' => 'arabic']],
+    'kashf-hujub' => ['headings' => ['author' => 'arabic']],
+    'kalam-turath' => ['headings' => ['author' => 'arabic']],
+    'zaydiyya' => ['headings' => ['author' => 'arabic']],
+    'mushar-ar' => ['headings' => ['author' => 'persian']],
+    'tazkira' => ['headings' => ['author' => 'persian']],
+    'mushar-authors' => ['headings' => ['author' => 'under']],
 ];

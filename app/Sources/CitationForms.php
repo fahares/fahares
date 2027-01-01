@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Schema;
 class CitationForms
 {
     /** The reading rules a form may hold; the rest of a config entry is how a citation is shown. */
-    public const READING = ['volumes', 'series_volumes', 'pairs_after_name', 'pairs_by_fit', 'volume_first', 'other_edition', 'unit', 'volumes_in', 'line_library', 'volume_map', 'shelfmarks'];
+    public const READING = ['volumes', 'series_volumes', 'pairs_after_name', 'pairs_by_fit', 'volume_first', 'other_edition', 'unit', 'volumes_in', 'line_library', 'volume_map', 'shelfmarks', 'bare_volumes'];
 
     private const CACHE_KEY = 'citation-forms:v2';
 
@@ -72,6 +72,8 @@ class CitationForms
             // a source the site shows nothing of: its citations are read, not linked
             if (! isset($entry['url']) && ! isset($entry['viewer']) && ! isset($entry['text'])) {
                 $entry['plain'] = $f['bounds'];
+                // a volume whose registered pages are only those of its images (Astan Quds' volume 7, step 14.982)
+                $entry['plain']['first_pages'] = array_replace($entry['plain']['first_pages'] ?? [], $f['options']['first_pages'] ?? []);
             }
             $sources[$code] = $entry;
         }

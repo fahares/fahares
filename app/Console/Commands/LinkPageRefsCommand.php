@@ -93,7 +93,7 @@ class LinkPageRefsCommand extends Command
             [$links, $count] = match ($part) {
                 'copies' => $this->copies($source, $config['copies']),
                 'holdings' => $this->holdings($source, $config['holdings']),
-                'headings' => $config['headings'] === 'entries' ? $this->entryHeadings($source) : $this->headings($source),
+                'headings' => $config['headings'] !== true ? $this->entryHeadings($source, $config['headings']) : $this->headings($source),
                 'earlier' => $this->earlier($source, $config['earlier']),
                 default => $this->references($source, $config['references']),
             };
@@ -127,7 +127,7 @@ class LinkPageRefsCommand extends Command
                 $items = SourceItem::whereIn('source_volume_id', $chunk->pluck('source_volume_id')->unique())
                     ->whereIn('kind', [SourceItem::KIND_ENTRY, SourceItem::KIND_SUB_ENTRY])
                     ->where('page_start', '<=', $chunk->max('page'))->where('page_end', '>=', $chunk->min('page'))
-                    ->orderBy('position')->get(['id', 'source_volume_id', 'volume_number', 'page_start', 'page_end', 'title', 'text']);
+                    ->orderBy('position')->get(['id', 'source_volume_id', 'volume_number', 'page_start', 'page_end', 'title', 'text', 'kind', 'parent_id']);
                 // the entries of each page, in their order
                 $byPage = [];
                 [$first, $last] = [(int) $chunk->min('page'), (int) $chunk->max('page')];
@@ -328,8 +328,11 @@ class LinkPageRefsCommand extends Command
      * is tied to links one by the saved links of the copies in it, as Dena's headings do, or by its title and the author
      * named right after it.
      */
-    private function entryHeadings(Source $source): array
+    private function entryHeadings(Source $source, string|array $config): array
     {
+        // step 14.982: a bibliography without copies, its works told by the author it prints (AuthorLine)
+        $style = $config['author'] ?? null;
+        $over = $style === 'under' ? DB::table('source_items')->where('source_id', $source->id)->where('kind', SourceItem::KIND_ENTRY)->pluck('title', 'id') : [];
         $resolver = new \App\Support\PageLinks\HeadingResolver;
         $tied = DB::table('source_entries')->where('source_id', $source->id)->where('citable_type', Work::class)->whereNotNull('source_item_id')
             ->pluck('source_item_id')->flip();
@@ -341,14 +344,17 @@ class LinkPageRefsCommand extends Command
             $works[$l->source_page_id][] = [$l->offset, (int) $l->work_id];
         }
         $votes = $places = [];
-        $this->pages($source, function (PageText $text) use ($works, $tied, &$votes, &$places) {
+        $this->pages($source, function (PageText $text) use ($works, $tied, $style, $over, &$votes, &$places) {
             foreach ($works[$text->page->id] ?? [] as [$offset, $work]) {
                 if ($holder = $text->holder($offset)) {
                     $votes[$holder->id][$work] = ($votes[$holder->id][$work] ?? 0) + 1;
                 }
             }
             foreach ($text->starts() as [$start, $item]) {
-                if (! $tied->has($item->id) && ($heading = \App\Support\PageLinks\EntryHeading::at($text->page->text, $start, $item))) {
+                if ($style === 'under' && $item->kind !== SourceItem::KIND_SUB_ENTRY) {
+                    continue;
+                }
+                if (! $tied->has($item->id) && ($heading = \App\Support\PageLinks\EntryHeading::at($text->page->text, $start, $item, $style, $over[$item->parent_id] ?? null))) {
                     $places[$item->id] = [(object) ['id' => $text->page->id, 'page' => $text->page->page, 'volume_number' => $text->page->volume_number], $heading];
                 }
             }
@@ -356,7 +362,7 @@ class LinkPageRefsCommand extends Command
         $links = [];
         $count = [];
         foreach ($places as $id => [$page, $heading]) {
-            [$work, $method] = $resolver->resolve($heading['title'], null, $votes[$id] ?? [], $heading['line']);
+            [$work, $method] = $resolver->resolve($heading['title'], null, $votes[$id] ?? [], $heading['line'] ?? ($style ? '' : null), $heading['death'] ?? null);
             $method = "heading:{$method}";
             $count[$method] = ($count[$method] ?? 0) + 1;
             if ($work) {
