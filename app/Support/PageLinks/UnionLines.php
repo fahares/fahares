@@ -13,20 +13,24 @@ class UnionLines
 {
     /**
      * The headings and copies of the text, in order. Offsets are in characters of the text as given; a copy's span is
-     * its «(city - library ش: number)».
+     * its «(city - library ش: number)», a heading's its title (at «at»), and the author is the one printed under it.
      *
-     * @return list<array{type: string, offset: int, title?: string, span?: string, city?: string, library?: string, shelfmark?: string, series?: ?string, volume?: ?int, page?: ?int}>
+     * @return list<array{type: string, offset: int, title?: string, span?: string, at?: int, author?: ?string, city?: string, library?: string, shelfmark?: string, series?: ?string, volume?: ?int, page?: ?int}>
      */
     public static function in(string $text): array
     {
-        $pattern = '/(?<h>•[ \t]*(?<title>[^\/\n•]{2,120}?)[ \t]*\/)'
+        $pattern = '/(?<h>•[ \t]*(?<title>[^\/\[•:]{2,250}?)\s*(?:\/|\[\s*[0-9۰-۹]+\s*\]|(?=\n[^\n\/\[،]{2,40}،[^\n\/\[]{2,60}\([^\n]{0,8}[0-9۰-۹])))'
             . '|(?<c>\((?<city>[^()\-\n]{2,30}?)[ \t\n]*-[ \t\n]*(?<lib>[^()\n]{2,60}?(?:\([^()\n]{2,20}\)[^()\n]{0,20}?)?)[ \t\n]+ش[ \t]*:[ \t\n]*(?<shelf>[^)\n]{0,30}?)\))/u';
         preg_match_all($pattern, $text, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE | PREG_UNMATCHED_AS_NULL);
         $out = [];
         foreach ($m as $i => $x) {
             $offset = mb_strlen(substr($text, 0, $x[0][1]));
             if ($x['h'][0] !== null) {
-                $out[] = ['type' => 'heading', 'offset' => $offset, 'title' => trim($x['title'][0])];
+                // the heading may run on a line or two («… = حاشیة\nقوانین / اصول فقه»), or have no subject («• رسائل [4]»)
+                $title = trim($x['title'][0]);
+                $rest = substr($text, $x[0][1] + strlen($x[0][0]), ($m[$i + 1][0][1] ?? strlen($text)) - $x[0][1] - strlen($x[0][0]));
+                $out[] = ['type' => 'heading', 'offset' => $offset, 'title' => preg_replace('/\s+/u', ' ', $title), 'span' => $title,
+                    'at' => mb_strlen(substr($text, 0, $x['title'][1])), 'author' => self::author($x[0][0], $rest)];
 
                 continue;
             }
@@ -48,6 +52,18 @@ class UnionLines
         }
 
         return $out;
+    }
+
+    /** «یزدی حائری، محمد باقر بن مرتضی (۱۲۳۹ - ۱۲۹۸ ق)»: the name on the line under a heading, before its years */
+    private static function author(string $heading, string $rest): ?string
+    {
+        if (! preg_match('/\]\s*$/u', $heading)) {
+            // past «/ کلام / فارسی [1]»; a heading may have neither
+            $rest = preg_replace('/^[^\[\]]{0,120}\[\s*[0-9۰-۹]+\s*\]/u', '', $rest);
+        }
+
+        return preg_match('/^\s*\n\s*([\p{Arabic}\x{200C}\s]{2,40}،[^()\[\]0-9۰-۹\/:]{2,80}?)\s*(?:\(|\n\s*[0-9۰-۹]{1,6}\.|$)/u', $rest, $m) && ! str_starts_with($m[1], 'وابسته')
+            ? preg_replace('/\s+/u', ' ', $m[1]) : null;
     }
 
     /**

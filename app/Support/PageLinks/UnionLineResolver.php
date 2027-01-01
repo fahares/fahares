@@ -74,11 +74,11 @@ class UnionLineResolver
     /** @var array<string, array<string, array<int, int>>> by libraries: copy ids by «volume:page» of the Fankha citation */
     private array $byPage = [];
 
-    /** @var array<int, list<string>> the titles of each work looked at */
-    private array $titles = [];
+    private WorkTitles $titles;
 
     public function __construct()
     {
+        $this->titles = new WorkTitles;
         // the indexes of every copy take about a gigabyte
         \App\Support\MemoryLimit::raiseTo('2048M');
         foreach (DB::table('libraries')->get(['id', 'city', 'name']) as $l) {
@@ -207,30 +207,9 @@ class UnionLineResolver
         return $line['volume'] === null ? [] : array_values($this->byPage[$key]["{$line['volume']}:{$line['page']}"] ?? []);
     }
 
-    /** Whether one of the work's titles is the heading's, or one of its names around «=» («آتشکده = فرهنگ ادویه»). */
     private function agrees(int $work, string $heading): bool
     {
-        if (! $work) {
-            return false;
-        }
-        $this->titles[$work] ??= (function () use ($work) {
-            $w = DB::table('works')->where('id', $work)->first(['primary_title', 'clean_title', 'alternative_titles']);
-            $titles = $w ? [$w->primary_title, $w->clean_title] : [];
-            foreach ((array) json_decode((string) ($w->alternative_titles ?? ''), true) as $alt) {
-                $titles[] = is_array($alt) ? ($alt['title'] ?? null) : $alt;
-            }
-
-            return array_values(array_unique(array_filter($titles, fn ($t) => is_string($t) && trim($t) !== '')));
-        })();
-        foreach (preg_split('/\s+=\s+/u', $heading) as $name) {
-            foreach ($this->titles[$work] as $title) {
-                if (Titles::agree($title, $name)) {
-                    return true;
-                }
-            }
-        }
-
-        return false;
+        return $this->titles->agrees($work, $heading);
     }
 
     /** A «city|name» key without spaces (tight). */

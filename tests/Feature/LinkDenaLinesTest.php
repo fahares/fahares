@@ -124,4 +124,47 @@ class LinkDenaLinesTest extends TestCase
         $this->artisan('sources:link-page-refs', ['source' => 'dena', '--only' => 'holdings'])->assertSuccessful();
         $this->assertSame([$inMajlis->id, $inSena->id, $inAli->id], DB::table('source_page_links')->where('kind', 'holding')->orderBy('offset')->pluck('target_id')->all());
     }
+
+    /** Step 14.969: a heading links the work of the copies under it, or the one of its title and author */
+    public function test_a_heading_links_its_work()
+    {
+        $lines = UnionLines::in("• حاشیة القوانین = حاشیة\nقوانین / اصول فقه / عربی [۱]\nیزدی حائری، محمد باقر بن مرتضی (۱۲۳۹ -\n۱۲۹۸ ق)\n"
+            . "• رسائل\nابوسهل جرجانی، عیسی بن یحیی (۳۶۱ - ۴۰۱ ق)\n۱۳۴۰۰۴. (تهران - ملک ش: ۳) / نسخ\n• رسائل [۴]\nوابسته به: الف، ب\n");
+        $this->assertSame([['حاشیة القوانین = حاشیة قوانین', 'یزدی حائری، محمد باقر بن مرتضی'], ['رسائل', 'ابوسهل جرجانی، عیسی بن یحیی'], ['رسائل', null]],
+            array_map(fn ($l) => [$l['title'], $l['author']], array_values(array_filter($lines, fn ($l) => $l['type'] === 'heading'))));
+
+        $source = Source::create(['code' => 'dena', 'kind' => Source::KIND_UNION_CATALOGUE, 'rank' => 90, 'title' => 'دنا', 'short_name' => 'دنا']);
+        $volume = SourceVolume::create(['source_id' => $source->id, 'volume_number' => 5, 'facsimile_code' => 'dena-5']);
+        $malek = Library::create(['city' => 'تهران', 'name' => 'ملک', 'slug' => 'l-' . uniqid()]);
+        $author = \App\Models\Person::create(['name' => 'یزدی حائری، محمد باقر بن مرتضی', 'normalized_name' => 'یزدی حائری محمد باقر بن مرتضی', 'slug' => 'p-' . uniqid()]);
+        $work = fn (string $title, ?int $by = null) => Work::create(['primary_title' => $title, 'clean_title' => $title, 'author_id' => $by, 'slug' => 'w-' . uniqid(), 'volume_number' => 1, 'page_start' => 1]);
+        $copy = fn (string $shelfmark, Work $w) => Manuscript::create(['work_id' => $w->id, 'library_id' => $malek->id, 'shelfmark' => $shelfmark, 'volume_number' => 1, 'page_start' => 1, 'sequence_number' => 1]);
+        // two works of one title: the copy tells, on the page after the heading's
+        $work('ذریعة النجاة');
+        $second = $work('ذریعة النجاة');
+        $copy('40/3', $second);
+        // no copy on the site, the title and the author
+        $work('ذریعة المعاد');
+        $named = $work('ذریعة المعاد', $author->id);
+        // its copy is of a work of another title
+        $copy('77', $work('شرح دیوان علقمة'));
+        $one = "نک: چیزی دیگر\n• ذریعة\nالنجاة / فقه / فارسی [۱]";
+        $two = "۱۳۱۸۵۳. (تهران - ملک ش: ۴۰/۳) / نسخ / [ف: ۴۵]\n• ذریعة المعاد / فقه / فارسی [۱]\nیزدی حائری، محمد باقر بن مرتضی (۱۲۳۹ - ۱۲۹۸ ق)\n"
+            . "۱۳۱۸۵۵. (تهران - ملک ش: ۹۹۹) / نسخ\n• دیوان علقمه / شعر / عربی [۱]\n۱۳۱۸۵۶. (تهران - ملک ش: ۷۷) / نسخ";
+        foreach ([1 => $one, 2 => $two] as $page => $text) {
+            DB::table('source_pages')->insert(['source_volume_id' => $volume->id, 'page' => $page, 'text' => $text]);
+        }
+
+        $this->artisan('sources:link-page-refs', ['source' => 'dena'])->assertSuccessful();
+        $this->artisan('sources:link-page-refs', ['source' => 'dena', '--only' => 'headings'])->assertSuccessful();
+        $this->assertSame([["ذریعة\nالنجاة", $second->id, 'heading:copies+title'], ['ذریعة المعاد', $named->id, 'heading:title+author']],
+            DB::table('source_page_links')->where('kind', 'heading')->orderBy('id')->get()->map(fn ($l) => [$l->span, $l->target_id, $l->method])->all());
+        $this->assertStringContainsString('<a href="' . route('works.show', $second) . '"', $this->get('/fa/sources/dena/5/page/1')->assertOk()->getContent());
+        $this->assertStringContainsString('<a href="' . route('works.show', $named) . '"', $this->get('/fa/sources/dena/5/page/2')->assertOk()->getContent());
+        // a work merged into another since the run
+        $into = $work('ذخیره');
+        \App\Models\EntityRedirect::recordRedirect('works', $named->id, $into->id);
+        $named->delete();
+        $this->assertStringContainsString('<a href="' . route('works.show', $into) . '"', $this->get('/fa/sources/dena/5/page/2')->assertOk()->getContent());
+    }
 }
