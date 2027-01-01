@@ -146,6 +146,42 @@ class StatementReviewedFillTest extends TestCase
         $this->assertSame([], $this->differences($copy));
     }
 
+    public function test_the_kept_scribe_of_a_merged_record_names_his_person_and_one_read_before_is_said_again(): void
+    {
+        // step 14.984: the copy is «بی‌کا», the merged record named a person, and his row came along
+        $reviewer = User::factory()->create();
+        $copy = $this->copy(['is_bika' => true]);
+        $this->entry($copy, false);
+        $person = \App\Models\Person::create(['name' => 'حسینی کرمانی، شکرالله بن امان', 'normalized_name' => 'حسینی کرمانی، شکرالله بن امان', 'slug' => 'rf-' . uniqid()]);
+        (new RecordFill())->scribes([$copy->id]);
+        $id = DB::table('field_suggestions')->insertGetId(['suggestable_type' => Manuscript::class, 'suggestable_id' => $copy->id, 'kind' => 'field',
+            'field_name' => 'scribe_name', 'current_value' => null, 'suggested_value' => 'شکرالله بن ... حسینی کرمانی', 'status' => 'approved',
+            'standing' => 'alternative', 'resolution' => json_encode(['applied' => false, 'origin' => 'merge', 'merged_id' => 1]),
+            'reviewed_by' => $reviewer->id, 'reviewed_at' => '2026-11-02 09:00:00', 'created_at' => now(), 'updated_at' => now()]);
+
+        // read once before the row was known: a bare name
+        (new ReviewedFill())->alternatives();
+        $bare = Attestation::query()->where('method', ReviewedFill::MERGED)->sole();
+        $this->assertNull($bare->value_entity_id);
+
+        DB::table('manuscript_people')->insert(['manuscript_id' => $copy->id, 'person_id' => $person->id, 'role' => 'scribe', 'position' => 1]);
+        $tally = (new ReviewedFill())->alternatives();
+
+        $this->assertSame([1, 1, 1], [$tally['named'], $tally['attested'], $tally['judged']]);
+        $this->assertNotNull($bare->fresh()->retracted_at);
+        $named = Attestation::query()->standing()->where('method', ReviewedFill::MERGED)->sole();
+        $this->assertSame([Entity::for($person)->id, $id], [$named->value_entity_id, $named->suggestion_id]);
+        $this->assertSame(Statement::STATUS_ALTERNATIVE, Statement::query()->find($named->statement_id)->status);
+        $this->assertSame(0, \App\Models\Judgement::query()->where('needs_review', true)->count());
+        // the copy is his by another saying, whatever becomes of the row
+        config(['statements.live' => ['scribe']]);
+        $this->assertContains($copy->id, \App\Statements\OtherSayings::copies());
+        config(['statements.live' => []]);
+
+        $again = (new ReviewedFill())->alternatives();
+        $this->assertSame([0, 0, 0], [$again['named'], $again['attested'], $again['judged']]);
+    }
+
     public function test_the_scribe_of_a_merged_record_is_its_entrys_saying_kept_as_another_opinion(): void
     {
         $reviewer = User::factory()->create();
