@@ -1,5 +1,5 @@
 {
- "_comment": "Step 13.159 (stage 3 of docs/plans/catalog-volume-parts.md), approved by the user (docs/plans/nashriyeh-parts.md): the parts of «نشریه نسخه‌های خطی کتابخانه مرکزی دانشگاه تهران» from Fankha's table of catalogues, each with the author its description names («زیر نظر X و Y، Z»). Run: php artisan catalogs:import-volume-parts --data=database/data/volume_parts_nashriyeh.json Step 14.6: the daftars 2-12 take the MTIF records of the printing 11395 and their pages. Step 14.53: Fankha's row 229 gives Dehkhoda two runs of pages in daftar 3 («صفحات 1-59 و 388-426»); the first was missing and is the part of key fankha-229-pages-1-59.",
+ "_comment": "Step 13.159 (stage 3 of docs/plans/catalog-volume-parts.md), approved by the user (docs/plans/nashriyeh-parts.md): the parts of «نشریه نسخه‌های خطی کتابخانه مرکزی دانشگاه تهران» from Fankha's table of catalogues, each with the author its description names («زیر نظر X و Y، Z»). Run: php artisan catalogs:import-volume-parts --data=database/data/volume_parts_nashriyeh.json Step 14.6: the daftars 2-12 take the MTIF records of the printing 11395 and their pages. Step 14.53: Fankha's row 229 gives Dehkhoda two runs of pages in daftar 3 («صفحات 1-59 و 388-426»); the first was missing and is the part of key fankha-229-pages-1-59. Step 14.974: the lists of Iraqi libraries in daftars 5, 7 and 11, which Fankha does not cite; the list of Izz al-Din al-Jaza'iri's copies names no author.",
  "source": "catalogue-37ef5a7d7428",
  "series": "نشریه",
  "volume_title": "نشریه نسخه‌های خطی کتابخانه مرکزی دانشگاه تهران - دفتر %d",
@@ -1564,6 +1564,182 @@
   },
   {
    "daftar": 5,
+   "library": "iq-baghdad-dar-al-makhtutat",
+   "title": "کتابخانه موزه عراق (مکتبة المتحف العراقی)",
+   "pages": [
+    406,
+    406
+   ],
+   "catalogers": [
+    {
+     "name": "محمدتقی دانش‌پژوه",
+     "mtif": 37279
+    }
+   ],
+   "key": "iraq-5-baghdad-dar-al-makhtutat"
+  },
+  {
+   "daftar": 5,
+   "library": "iq-baghdad-al-khillani",
+   "title": "مکتبة الخلانی العامة",
+   "pages": [
+    407,
+    408
+   ],
+   "catalogers": [
+    {
+     "name": "محمدتقی دانش‌پژوه",
+     "mtif": 37279
+    }
+   ],
+   "key": "iraq-5-baghdad-al-khillani"
+  },
+  {
+   "daftar": 5,
+   "library": "iq-baghdad-husayn-ali-mahfuz",
+   "title": "کتابخانه دکتر حسین علی محفوظ",
+   "pages": [
+    408,
+    408
+   ],
+   "catalogers": [
+    {
+     "name": "محمدتقی دانش‌پژوه",
+     "mtif": 37279
+    }
+   ],
+   "key": "iraq-5-baghdad-husayn-ali-mahfuz"
+  },
+  {
+   "daftar": 5,
+   "library": "iq-baghdad-tawfiq-wahbi",
+   "title": "کتابخانه توفیق وهبی",
+   "pages": [
+    408,
+    409
+   ],
+   "catalogers": [
+    {
+     "name": "محمدتقی دانش‌پژوه",
+     "mtif": 37279
+    }
+   ],
+   "key": "iraq-5-baghdad-tawfiq-wahbi"
+  },
+  {
+   "daftar": 5,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "مکتبة الامام امیرالمؤمنین العامة",
+   "pages": [
+    409,
+    420
+   ],
+   "catalogers": [
+    {
+     "name": "محمدتقی دانش‌پژوه",
+     "mtif": 37279
+    }
+   ],
+   "key": "iraq-5-najaf-amir-al-muminin"
+  },
+  {
+   "daftar": 5,
+   "library": "iq-najaf-imam-hakim",
+   "title": "کتابخانه آقای حکیم",
+   "pages": [
+    420,
+    428
+   ],
+   "catalogers": [
+    {
+     "name": "محمدتقی دانش‌پژوه",
+     "mtif": 37279
+    }
+   ],
+   "key": "iraq-5-najaf-imam-hakim"
+  },
+  {
+   "daftar": 5,
+   "library": "iq-najaf-burujirdi-school",
+   "title": "کتابخانه مدرسه بروجردی",
+   "pages": [
+    429,
+    431
+   ],
+   "catalogers": [
+    {
+     "name": "محمدتقی دانش‌پژوه",
+     "mtif": 37279
+    }
+   ],
+   "key": "iraq-5-najaf-burujirdi-school"
+  },
+  {
+   "daftar": 5,
+   "library": "iq-najaf-university-of-najaf",
+   "title": "مکتبة جامعة النجف",
+   "pages": [
+    433,
+    433
+   ],
+   "catalogers": [
+    {
+     "name": "محمدتقی دانش‌پژوه",
+     "mtif": 37279
+    }
+   ],
+   "key": "iraq-5-najaf-university-of-najaf"
+  },
+  {
+   "daftar": 5,
+   "library": "iq-karbala-hasan-agha-mir-qazwini",
+   "title": "کتابخانه جعفریه در مدرسه هندی",
+   "pages": [
+    434,
+    438
+   ],
+   "catalogers": [
+    {
+     "name": "محمدتقی دانش‌پژوه",
+     "mtif": 37279
+    }
+   ],
+   "key": "iraq-5-karbala-hasan-agha-mir-qazwini"
+  },
+  {
+   "daftar": 5,
+   "library": "iq-karbala-badkuba-school",
+   "title": "کتابخانه مدرسه بادکوبه",
+   "pages": [
+    438,
+    438
+   ],
+   "catalogers": [
+    {
+     "name": "محمدتقی دانش‌پژوه",
+     "mtif": 37279
+    }
+   ],
+   "key": "iraq-5-karbala-badkuba-school"
+  },
+  {
+   "daftar": 5,
+   "library": "iq-karbala-abd-al-rida-shahrastani",
+   "title": "کتابخانه عبدالرضای شهرستانی",
+   "pages": [
+    438,
+    439
+   ],
+   "catalogers": [
+    {
+     "name": "محمدتقی دانش‌پژوه",
+     "mtif": 37279
+    }
+   ],
+   "key": "iraq-5-karbala-abd-al-rida-shahrastani"
+  },
+  {
+   "daftar": 5,
    "library": "mshhd-mdyr-shanh-chy-176",
    "title": "کتابخانه آقای کاظم مدیر شانه چی",
    "pages": [
@@ -1863,6 +2039,22 @@
   },
   {
    "daftar": 7,
+   "library": "iq-baghdad-qadiriyya",
+   "title": "کتابخانه مزار عبدالقادر گیلانی",
+   "pages": [
+    524,
+    530
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "iraq-7-baghdad-qadiriyya"
+  },
+  {
+   "daftar": 7,
    "library": "tbryz-thkh-alaslam-119",
    "title": "کتابخانه ثقة الاسلام",
    "pages": [
@@ -2007,6 +2199,17 @@
   },
   {
    "daftar": 7,
+   "library": "iq-najaf-izz-al-din-al-jazairi",
+   "title": "نسخه‌های عزالدین جزائری",
+   "pages": [
+    715,
+    719
+   ],
+   "catalogers": [],
+   "key": "iraq-7-najaf-izz-al-din-al-jazairi"
+  },
+  {
+   "daftar": 7,
    "library": "kashan-aaatfy-hsn-43",
    "title": "کتابخانه حسن عاطفی",
    "pages": [
@@ -2131,6 +2334,24 @@
     }
    ],
    "fankha_row": 241
+  },
+  {
+   "daftar": 11,
+   "library": "iq-najaf-husayniyya-shushtariyya",
+   "title": "کتابخانه حسینیه شوشتری‌ها",
+   "pages": [
+    787,
+    879
+   ],
+   "catalogers": [
+    {
+     "name": "اسدالله اسماعیلیان"
+    },
+    {
+     "name": "رضا استادی"
+    }
+   ],
+   "key": "iraq-11-najaf-husayniyya-shushtariyya"
   },
   {
    "daftar": 11,

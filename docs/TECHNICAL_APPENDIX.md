@@ -21127,3 +21127,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرا در تولید، پس از انتشار و پشتیبان:** نخست `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_iraq_amir.json` و سپس `catalogs:link-union-citations --data=database/data/union_citations_iraq_amir_step14_971.tsv.gz` (۳ ثانیه؛ هر دو `--dry-run` دارند). بازگشت پیوندها: دومی با `--undo`.
 - **انتظار:** ۲٬۷۴۵ مدخل، ۲٬۷۶۸ نسخۀ این کتابخانه به نام طباطبائی. از ۱۱۷ تطبیق منتظر «تراثنا» ۱۱۶ نسخه این‌گونه نام می‌گیرد؛ یکی (`13.54712`) در میان ۴۶ است. آن تطبیق‌ها برای صفحۀ چاپی در صف بازبینی می‌مانند.
 - **آزمون:** `SetCatalogFacsimilesTest::test_an_unprinted_catalogue_of_a_library_is_made_once_without_images`.
+
+### گام ۱۴.۹۷۴: المجمع العلمي و «نشریه» برای نسخه‌های عراق
+- **داده:** `catalog_facsimiles_iraq_majma.json` (سال، ناشر و فهرست‌نگار سه جلد، از صفحۀ عنوان)، ۱۴ بخش تازه در `volume_parts_nashriyeh.json` (کلید `iraq-…`) و `union_citations_iraq_step14_974.tsv.gz` (۲٬۵۲۴ سطر؛ ۱۴ کلید در سایت نیست، ۱۳ تای آن `.p1`). سازنده: `../fahares-sources/iraq/first-hand/build_rest.py`؛ مانده‌ها در `rest-left.tsv`.
+- **سنجش:** المجمع: شش صفحۀ تصادفی با چشم، هر ۱۲ نسخه درست. «نشریه»: عنوان یا شمارۀ نسخه در متن همان صفحه برای ۱٬۴۸۸ نسخه و در صفحۀ کناری برای ۲۴؛ در ۳۴ مورد پیدا نشد (بیشتر نسخه‌های بی‌شماره) و صفحه همان است که معجم چاپ کرده.
+- **اجرا در تولید، پس از انتشار و پشتیبان، به همین ترتیب:** `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_iraq_majma.json`؛ `catalogs:import-volume-parts --data=database/data/volume_parts_nashriyeh.json` (۳۰ ثانیه)؛ `catalogs:link-union-citations --data=database/data/union_citations_iraq_step14_974.tsv.gz` (۴۵ ثانیه). بازگشت: سومی با `--undo`، سپس دومی با `--revert=<پشتیبان>`.
+- **انتظار:** ۲٬۵۱۰ مدخل؛ عواد ۹۶۴، اسماعیلیان ۱٬۳۴۷، استادی +۱٬۳۴۷، دانش‌پژوه +۱۷۱، طباطبائی +۱۸.
