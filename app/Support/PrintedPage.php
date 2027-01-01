@@ -183,6 +183,12 @@ class PrintedPage
         }, $text);
     }
 
+    /** A heading without its own link (step 14.972), to stand in the link of a work tied to the entry since. */
+    public static function unlinked(string $text): string
+    {
+        return preg_replace('/\x{E020}heading\0[^\x{E021}]*\x{E021}([^\x{E022}]*)\x{E022}/u', '$1', $text);
+    }
+
     /** The works by the ids a link keeps, a work merged into another since (entity_redirects) as the one it went into. */
     private static function worksOf(Collection $ids): Collection
     {
@@ -1173,7 +1179,9 @@ class PrintedPage
      */
     private static function cut(string $text, Collection $items, int $page): array
     {
-        $starts = self::entryStarts($text, $items, $page);
+        // an entry that opens with a heading's link (step 14.972) starts at the link's mark, not at the words after it
+        $starts = array_map(fn ($s) => [$s[0] - (preg_match('/\x{E020}[^\x{E020}-\x{E022}]*\0[^\x{E020}-\x{E022}]*\x{E021}$/u', mb_substr($text, 0, $s[0]), $m) ? mb_strlen($m[0]) : 0), $s[1]],
+            self::entryStarts($text, $items, $page));
 
         $blocks = [];
         $head = trim(mb_substr($text, 0, $starts[0][0] ?? null));

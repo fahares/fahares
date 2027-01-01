@@ -5,7 +5,7 @@ namespace App\Support\PageLinks;
 /**
  * The copy lines of a bibliography of manuscripts that lists each work's copies by city and library (step 14.721), the
  * Hadith manuscripts' catalogue: «4/12671. قم، مرعشی: 6665، از آخر افتادگی دارد، … [فهرست مرعشی: 231/17].», its
- * number in the entry and in the book, the city, the library as the book names it, the copy's number as the site
+ * number in the entry (none for an only copy, «8193. مشهد، …», step 14.972) and in the book («112/20571 - قم، …» from volume 8 on), the city, the library as the book names it, the copy's number as the site
  * writes it, and at the line's end the library's catalogue with its page and volume. Read as UnionLines reads Dena's
  * lines, for UnionLineResolver; the library is the site's, by config('page_links.<code>.holdings.libraries').
  */
@@ -18,7 +18,7 @@ class LibraryLines
      */
     public static function in(string $text, array $libraries): array
     {
-        $pattern = '/(?<=^|\n)[^\S\n]*[0-9]+[^\S\n]*\/[^\S\n]*[0-9]+[^\S\n]*\.[^\S\n]*'
+        $pattern = '/(?<=^|\n)[^\S\n]*(?:[0-9]+[^\S\n]*\/[^\S\n]*)?[0-9]+[^\S\n]*[.\-][^\S\n]*'
             . '(?<c>(?<city>[^،\n:]{2,30}?)[^\S\n]*،[^\S\n]*(?<lib>[^،\n:]{2,60}?)[^\S\n]*:[^\S\n]*(?<shelf>[^،\n\[]{1,30}?))[^\S\n]*(?=[،\[\n]|$)/u';
         preg_match_all($pattern, $text, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE);
         $out = [];
