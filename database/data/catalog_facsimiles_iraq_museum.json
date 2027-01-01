@@ -1,0 +1,327 @@
+{
+ "volumes": [
+  {
+   "library_slug": "iq-baghdad-dar-al-makhtutat",
+   "volume_number": 1,
+   "facsimile_code": "tibb-iraq",
+   "page_first": 1,
+   "page_last": 504,
+   "publication_year": "۱۹۸۱",
+   "publisher": "دار الرشید للنشر، بغداد",
+   "create": {
+    "title": "مخطوطات الطب والصیدلة والبیطرة فی مکتبة المتحف العراقی"
+   },
+   "source": {
+    "code": "tibb-iraq",
+    "short_name": "پزشکی موزۀ عراق",
+    "language": "ar",
+    "publisher": "دار الرشید للنشر",
+    "publication_place": "بغداد",
+    "description": "فهرست نسخه‌های خطی پزشکی، داروسازی و دامپزشکی کتابخانۀ موزۀ عراق در بغداد، که اکنون در دار المخطوطات است."
+   },
+   "catalogers": [
+    {
+     "slug": "اسامه-ناصر-النقشبندی",
+     "name": "اسامه ناصر النقشبندی",
+     "name_ar": "أسامة ناصر النقشبندي",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram/1148169509_8135_مخطوطات الطب و الصيدلة و البيطرة.pdf"
+     ],
+     "step": "14.988",
+     "note": "برگ = صفحه + ۲ تا ص ۳۰۵، سپس برگ = صفحه؛ ص ۳۰۶ و ۳۰۷ در اسکن نیست"
+    }
+   }
+  },
+  {
+   "library_slug": "iq-baghdad-dar-al-makhtutat",
+   "volume_number": 1,
+   "facsimile_code": "lugha-iraq",
+   "page_first": 1,
+   "page_last": 227,
+   "publication_year": "۱۹۶۹",
+   "publisher": "مدیریة الآثار العامة، بغداد",
+   "create": {
+    "title": "المخطوطات اللغویة فی مکتبة المتحف العراقی"
+   },
+   "source": {
+    "code": "lugha-iraq",
+    "short_name": "زبان موزۀ عراق",
+    "language": "ar",
+    "publisher": "مدیریة الآثار العامة",
+    "publication_place": "بغداد",
+    "description": "فهرست نسخه‌های خطی صرف، نحو، لغت، بلاغت و عروض کتابخانۀ موزۀ عراق در بغداد، که اکنون در دار المخطوطات است."
+   },
+   "catalogers": [
+    {
+     "slug": "اسامه-ناصر-النقشبندی",
+     "name": "اسامه ناصر النقشبندی",
+     "name_ar": "أسامة ناصر النقشبندي",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram/1148169509_7238_المخطوطات_اللغوية_في_المتحف_العراقي.pdf"
+     ],
+     "step": "14.988",
+     "note": "برگ = صفحه + ۶"
+    }
+   }
+  },
+  {
+   "library_slug": "iq-baghdad-dar-al-makhtutat",
+   "volume_number": 1,
+   "page_first": 2,
+   "page_last": 208,
+   "publication_year": "۱۹۸۰",
+   "publisher": "المؤسسة العامة للآثار والتراث، بغداد",
+   "create": {
+    "title": "مخطوطات الحساب والهندسة والجبر فی مکتبة المتحف العراقی"
+   },
+   "source": {
+    "code": "hisab-iraq",
+    "short_name": "ریاضی موزۀ عراق",
+    "language": "ar",
+    "publisher": "المؤسسة العامة للآثار والتراث",
+    "publication_place": "بغداد",
+    "description": "فهرست نسخه‌های خطی حساب، هندسه و جبر کتابخانۀ موزۀ عراق در بغداد، که اکنون در دار المخطوطات است."
+   },
+   "catalogers": [
+    {
+     "slug": "اسامه-ناصر-النقشبندی",
+     "name": "اسامه ناصر النقشبندی",
+     "name_ar": "أسامة ناصر النقشبندي",
+     "role": "cataloger"
+    },
+    {
+     "slug": "ظمیاء-محمد-عباس",
+     "name": "ظمیاء محمد عباس",
+     "name_ar": "ظمياء محمد عباس",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "step": "14.988",
+    "note": "بی‌تصویر، با متن صفحه‌ها",
+    "files": [
+     "telegram/1148169509_5211_مخطوطات_الحساب_والهندسة_والجبر_في_مكتبة_المتحف_العراقي.pdf"
+    ]
+   }
+  },
+  {
+   "library_slug": "iq-baghdad-umariyya",
+   "volume_number": 1,
+   "page_first": 2,
+   "page_last": 126,
+   "publication_year": "۱۹۸۶",
+   "publisher": "عالم الکتب، بیروت",
+   "create": {
+    "title": "مخطوطات الخزانة العمریة فی مکتبة المتحف العراقی - بغداد"
+   },
+   "source": {
+    "code": "umariyya-iraq",
+    "short_name": "خزانۀ عمریه",
+    "language": "ar",
+    "publisher": "عالم الکتب",
+    "publication_place": "بیروت",
+    "description": "فهرست نسخه‌های خطی خزانۀ علی بن عبدالله رفعت عمری موصلی در کتابخانۀ موزۀ عراق، فراهم‌آوردۀ مرکز الخدمات والأبحاث الثقافیة."
+   },
+   "catalogers": [],
+   "metadata": {
+    "step": "14.988",
+    "note": "بی‌تصویر، با متن صفحه‌ها؛ صفحۀ عنوان کسی را به نام فهرست‌نگار نمی‌آورد",
+    "files": [
+     "telegram/1148169509_5189_مخطوطات_الخزانة_العمرية_في_مكتبة_المتحف_العراقي_–_بغداد.pdf"
+    ]
+   }
+  },
+  {
+   "library_slug": "iq-baghdad-yaqub-sarkis",
+   "volume_number": 1,
+   "facsimile_code": "sarkis-hikma",
+   "page_first": 1,
+   "page_last": 224,
+   "publication_year": "۱۹۶۶",
+   "publisher": "مطبعة العانی، بغداد",
+   "create": {
+    "title": "فهرست مخطوطات خزانة یعقوب سرکیس المهداة إلی جامعة الحکمة ببغداد"
+   },
+   "source": {
+    "code": "sarkis-hikma",
+    "short_name": "یعقوب سرکیس",
+    "language": "ar",
+    "publisher": "مطبعة العانی",
+    "publication_place": "بغداد",
+    "description": "فهرست نسخه‌های خطی کتابخانۀ یعقوب سرکیس که به دانشگاه حکمت بغداد اهدا شد."
+   },
+   "catalogers": [
+    {
+     "slug": "کورکیس-عواد",
+     "name": "کورکیس عواد",
+     "name_ar": "كوركيس عواد",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram/1148169509_4952_فهرست مخطوطات خزانة يعقوب سركيس.pdf"
+     ],
+     "step": "14.988",
+     "note": "برگ = صفحه + ۶"
+    }
+   }
+  },
+  {
+   "library_slug": "iq-basra-abbasiyya-bash-ayan",
+   "volume_number": 1,
+   "facsimile_code": "abbasiyya-basra",
+   "page_first": 1,
+   "page_last": 356,
+   "publication_year": "۲۰۰۷",
+   "publisher": "الدار العربیة للموسوعات، بیروت",
+   "create": {
+    "title": "المکتبة العباسیة فی البصرة: تاریخها ومخطوطاتها"
+   },
+   "source": {
+    "code": "abbasiyya-basra",
+    "short_name": "عباسیۀ بصره",
+    "language": "ar",
+    "publisher": "الدار العربیة للموسوعات",
+    "publication_place": "بیروت",
+    "description": "تاریخ و فهرست نسخه‌های خطی کتابخانۀ عباسیۀ خاندان باش اعیان در بصره، فراهم‌آوردۀ احمد برهان‌الدین باش اعیان، عبدالجبار عبدالرحمن و علی الخاقانی؛ فهرست نسخه‌ها (از ص ۷۹) کار علی الخاقانی است."
+   },
+   "catalogers": [
+    {
+     "slug": "علی-الخاقانی",
+     "name": "علی الخاقانی",
+     "name_ar": "علي الخاقاني",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram/1148169509_8662_المكتبة العباسيه في البصرة.pdf"
+     ],
+     "step": "14.988",
+     "note": "برگ = صفحه؛ ص ۲ سفید است و تصویر ندارد"
+    }
+   }
+  },
+  {
+   "library_slug": "iq-najaf-imam-hakim",
+   "volume_number": 1,
+   "facsimile_code": "hakim-photos",
+   "page_first": 1,
+   "page_last": 504,
+   "publication_year": "۱۴۳۴",
+   "publisher": "دار التراث، نجف",
+   "create": {
+    "title": "فهرس المخطوطات المصورة فی مکتبة الإمام الحکیم العامة - جلد 1"
+   },
+   "source": {
+    "code": "hakim-photos",
+    "short_name": "عکسی حکیم",
+    "language": "ar",
+    "publisher": "دار التراث",
+    "publication_place": "نجف",
+    "description": "فهرست نسخه‌های عکسی کتابخانۀ عمومی آیت‌الله حکیم در نجف."
+   },
+   "catalogers": [
+    {
+     "slug": "محمد-مهدی-نجف",
+     "name": "محمد مهدی نجف",
+     "name_ar": "محمد مهدي نجف",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram/1148169509_4311_فهرس_المخطوطات_المصورة_في_مكتبة_الإمام_الحكيم_العامة_ج1.pdf"
+     ],
+     "step": "14.988",
+     "note": "هر برگ دو صفحه"
+    }
+   }
+  },
+  {
+   "library_slug": "iq-najaf-imam-hakim",
+   "volume_number": 2,
+   "facsimile_code": "hakim-photos",
+   "page_first": 3,
+   "page_last": 533,
+   "publication_year": "۱۴۳۴",
+   "publisher": "دار التراث، نجف",
+   "create": {
+    "title": "فهرس المخطوطات المصورة فی مکتبة الإمام الحکیم العامة - جلد 2"
+   },
+   "source": {
+    "code": "hakim-photos",
+    "short_name": "عکسی حکیم",
+    "language": "ar",
+    "publisher": "دار التراث",
+    "publication_place": "نجف",
+    "description": "فهرست نسخه‌های عکسی کتابخانۀ عمومی آیت‌الله حکیم در نجف."
+   },
+   "catalogers": [
+    {
+     "slug": "محمد-مهدی-نجف",
+     "name": "محمد مهدی نجف",
+     "name_ar": "محمد مهدي نجف",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "telegram/1148169509_4312_فهرس_المخطوطات_المصورة_في_مكتبة_الإمام_الحكيم_العامة_ج2.pdf"
+     ],
+     "step": "14.988",
+     "note": "هر برگ دو صفحه"
+    }
+   }
+  },
+  {
+   "library_slug": "iq-najaf-muhammad-sadiq-bahr-al-ulum",
+   "volume_number": 1,
+   "page_first": 2,
+   "page_last": 412,
+   "publication_year": "۱۴۳۱",
+   "publisher": "مؤسسة تراث الشیعة، قم",
+   "create": {
+    "title": "فهرس مکتبة العلامة السید محمد صادق بحرالعلوم"
+   },
+   "source": {
+    "code": "bahr-ulum-najaf",
+    "short_name": "بحرالعلوم نجف",
+    "language": "ar",
+    "publisher": "مؤسسة تراث الشیعة",
+    "publication_place": "قم",
+    "description": "فهرست نسخه‌های خطی کتابخانۀ سید محمدصادق بحرالعلوم در نجف: کتاب‌های او، آنچه به خط خود رونویسی کرده و نوشته‌هایش."
+   },
+   "catalogers": [
+    {
+     "slug": "احمد-علی-مجید-الحلی",
+     "name": "احمد علی مجید الحلی",
+     "name_ar": "أحمد علي مجيد الحلي",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "step": "14.988",
+    "note": "بی‌تصویر، با متن صفحه‌ها",
+    "files": [
+     "telegram/1148169509_5162_فهرس مكتبة بحر العلوم.pdf"
+    ]
+   }
+  }
+ ]
+}

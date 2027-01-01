@@ -71,7 +71,8 @@ class LinkFirstHandCatalogersCommand extends Command
             ->whereIn('v.id', $ids)->pluck('v.id')->all();
         $people = array_merge($people, FirstHandCatalogers::people($volumes));
         if ($this->option('undo')) {
-            SourceEntry::whereIn('origin', SourceEntry::FIRST_HAND_ORIGINS)->whereNull('legacy_type')->whereNotNull('cataloger_id')->toBase()->update(['cataloger_id' => null, 'catalog_volume_part_id' => null]);
+            SourceEntry::whereIn('origin', SourceEntry::FIRST_HAND_ORIGINS)->whereNull('legacy_type')
+                ->where(fn ($q) => $q->whereNotNull('cataloger_id')->orWhereNotNull('catalog_volume_part_id'))->toBase()->update(['cataloger_id' => null, 'catalog_volume_part_id' => null]);
             CatalogVolumePart::recount(DB::table('catalog_volume_parts')->whereIn('catalog_volume_id', $volumes)->pluck('id')->all());
         } else {
             FirstHandCatalogers::assign($volumes);

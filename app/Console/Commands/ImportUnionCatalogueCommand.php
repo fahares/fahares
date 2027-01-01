@@ -17,6 +17,7 @@ use App\Suggestions\RecordCreator;
 use App\Suggestions\RecordRemover;
 use App\Support\Collections;
 use App\Support\CopyExtent;
+use App\Support\MemoryLimit;
 use App\Support\ScriptNameCleaner;
 use Illuminate\Console\Command;
 use Illuminate\Database\QueryException;
@@ -602,8 +603,10 @@ class ImportUnionCatalogueCommand extends Command
         RecordCreator::recountTerms('subjects', 'subject_work', 'subject_id', array_keys($this->terms['subjects']));
         RecordCreator::recountTerms('languages', 'language_work', 'language_id', array_keys($this->terms['languages']));
         if (! $this->option('no-index')) {
+            // a work is indexed with all its copies, and a much-copied one has thousands: 500 works at once took 1.2 GB (step 14.979)
+            MemoryLimit::raiseTo('1G');
             foreach (['works' => Work::class, 'copies' => Manuscript::class, 'people' => Person::class] as $kind => $class) {
-                foreach (array_chunk(array_keys($this->touched[$kind]), 500) as $chunk) {
+                foreach (array_chunk(array_keys($this->touched[$kind]), $kind === 'copies' ? 500 : 100) as $chunk) {
                     $class::whereIn('id', $chunk)->get()->searchable();
                 }
             }

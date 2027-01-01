@@ -168,6 +168,18 @@ class FirstHandCatalogersTest extends TestCase
         $this->get(route('manuscripts.show', $copy))->assertOk()->assertSee('data-cataloger-part', false)->assertSee($this->cataloger->name);
     }
 
+    public function test_a_part_whose_cataloger_is_not_named_counts_its_copies(): void
+    {
+        $part = CatalogVolumePart::create(['catalog_volume_id' => $this->volume, 'library_id' => $this->library->id, 'title' => 'نسخه‌ها', 'page_first' => 30, 'page_last' => 50, 'sort' => 0]);
+        $entry = $this->entry($this->copy());
+        $this->entry($this->copy(), ['status' => 'rejected']);
+        FirstHandCatalogers::assign([$this->volume]);
+
+        $this->assertSame([$part->id, null], [(int) $entry->fresh()->catalog_volume_part_id, $entry->fresh()->cataloger_id]);
+        $this->assertSame(1, (int) $part->fresh()->manuscripts_count);
+        $this->assertSame(0, $this->cataloger->catalogedCitations()->count());
+    }
+
     public function test_the_statistics_count_the_copy_for_its_cataloger(): void
     {
         $this->attach($this->cataloger);

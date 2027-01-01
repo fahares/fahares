@@ -21183,11 +21183,24 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرا در تولید، پس از انتشار و با اجازۀ کاربر:** `../fahares-sources/iraq/first-hand/prod-14978/run.sh` (پشتیبان ردیف‌ها، تصویرها، `catalogs:set-facsimiles`، `catalogs:link-union-citations`، سنجش). پیش از آن `scripts/dev/prod-backup`. بازگشت پیوندها: همان فرمان با `--undo`.
 - **انتظار:** ۹ جلد ساخته؛ ۴٬۶۹۹ مدخل (سلیمانیه ۵۳۴، ۵۷۵، ۴۲۱، ۷۴۵؛ قادریه ۲۶۵، ۴۷۴، ۵۲۳، ۴۱۸، ۷۴۴).
 
+### گام ۱۴.۹۷۹: جلد ۲۱ دانشگاه تهران (`tehran-univ`، منبع `catalogue-0158c1b6a580`)
+- **داده:** `../fahares-sources/tehran-univ/v21.pdf` (خزانه‌ها 2282) و `v21.map.json`؛ تصویر در `storage/app/public/catalogs/tehran-univ/v21` (۷۲ مگابایت)؛ متن خوانده در `../fahares-sources/ocr-claude/tehran-univ/v21`. ردیف جلد با `create` در `database/data/catalog_facsimiles.json`، با فهرست‌نگار تازه.
+- **ابزارها (`tehran-univ/v21-import/`):** `split.py` (نسخه و رساله)، `fields.py` (فیلدها)، `cands.py` (نامزدها)، `judge/` و `codic/` (دستور و پاسخ داوری)، `merge.py` (یکپارچه‌سازی و فهرست‌های مشکوک)، `build_import.py` (دادۀ `catalogs:import-union` و متن صفحه‌ها)، `build_front.py` (صفحۀ عنوان، پیشگفتار و مقدمه)، `late.py` (سنجش «تازه»ها با آثار ساخته‌شدۀ پس از فهرست مرجع).
+- **سنجش:** از ۵۰ پیوند قطعی تصادفی ۴۹ تا درست بود؛ نادرست: «دعای جوشن صغیر» زیر رکورد عام «دعاء جوشن»، که با مورد همانندش اصلاح شد. ۴۰ کاتب و تاریخ تصادفی با متن چاپ خواند. شش صفحۀ پرعدد از بازه‌هایی که خواننده در آن‌ها تردیدی نشان نداده بود، با تصویر سنجیده شد و اختلافی نداشت.
+- **ناهماهنگی خود چاپ:** ۱۱۱۸۳ (وصف ۱۰۹۵ق، انجامه ۱۱۹۵ق) و کاتب ۱۱۱۱۱ (وصف: غلامعلی، انجامه: فتح‌الله پسر غلامعلی). انجامه گرفته شد و سخن فهرست در یادداشت «فهرست‌نگار» ماند.
+- **قاعده‌ها:** اثر تازۀ چندنسخه‌ای یک کلید دارد (دیوان غمگین ۶ نسخه، مسائل پاریسیه ۳). یادداشت مهر و تملک و وقف و ورود مجموعه تنها بر نخستین رساله است، چون صفحۀ رساله‌های دیگر آن را نشان می‌دهد. رساله `folios` ندارد و بازۀ برگ دارد؛ بازۀ چندپاره تنها در متن مدخل مانده است. موضوع هر اثر با جدول `SUBJ` به ۱۲۹ موضوع سایت رفت (واژۀ فهرست در سرعنوان مدخل می‌ماند) و «فارسی و عربی» دو زبان شد.
+- **دو اثر دیرآمده:** «منهج الرشاد» (شکرالله) و «شرح قصیدۀ برده» (غضنفر حسینی) را نشستی دیگر پس از کپی محلی در تولید ساخته بود. پیوندشان در `LATE` است و روی کپی محلی پیدا نمی‌شود.
+- **ترتیب اجرا در تولید:** تصویرها؛ `catalogs:set-facsimiles`؛ `sources:import-pages tehran-univ … --volume=21`؛ `sources:import-front-pages`؛ پشتیبان؛ `catalogs:import-union` خشک، واقعی و دوباره؛ سنجش صفحه‌ها.
+- **اجرا در تولید (۱۱ دی ۱۴۰۵):** پشتیبان `before_before_step14_979_20270101_200859.sql.zst` (۸۳۳ مگابایت). خشک و واقعی: ۵۲۶ ساخته، ۶۶۱ پیوند (۱۰۵ حدسی)، ۱٬۲۰۱ نسخه؛ مدخل نسخه‌ها ۱٬۰۹۶ `catalogue/verified` و ۱۰۵ `match/unverified`؛ اجرای دوباره ۱٬۱۸۷ و ۱٬۲۰۱ «unchanged».
+  - **حافظه:** `settle()` پانصد اثر را با همۀ نسخه‌هایشان یک‌جا به نمایه می‌داد؛ آثار پرنسخه از ۵۱۲ مگابایت گذشت (اوج ۱٬۱۸۱). `php -d memory_limit=…` اثری ندارد، چون `bootstrap/app.php` سقف را دوباره ۵۱۲ مگابایت می‌گذارد؛ `--reindex` با پوسته‌ای اجرا شد که پس از بالا آمدن برنامه سقف را ۲ گیگ می‌کند. اکنون دسته‌های آثار و اشخاص صدتایی است و سقف با `MemoryLimit::raiseTo('1G')` بالا می‌رود. تمرین محلی با `--no-index` این مرحله را نمی‌سنجد.
+  - نمایۀ نسخه‌ها در Meilisearch چند دقیقه پس از پایان فرمان کامل می‌شود؛ سنجش زودتر کسری نشان می‌دهد.
+
 ### گام ۱۴.۹۸۰: جلد ۵ `awqaf-sulaymaniya`
 - **داده:** `catalog_facsimiles_iraq_sulaymaniya5.json` (یک جلد بی `facsimile_code`) و `union_citations_iraq_step14_980.tsv.gz` (۶۰۸ سطر: ج ۵ ۶۰۷، ج ۴ ۱). سازنده: `../fahares-sources/iraq/first-hand/qs/build5.py`، پس از `build.py`.
 - **سنجش:** ۴۱۷ ارجاع شمارۀ مدخل دارند («7/67»: فصل و مدخل)؛ با خواندن شماره‌های وارونه («3/7» به جای ۷/۳) صفحۀ هیچ‌کدام از بازۀ فصل خود بیرون نیست (`qs/check5.py`). ۲۳ ارجاع سرهم («ف: 2005»: ص ۲۰۰) تنها با شمارۀ «ت» ۲۸۰۰ به بالا، یا با ترتیب مدخل، پذیرفته شد. پنج ارجاع کنار ماند.
 - **اجرا در تولید، پس از `prod-14978/run.sh` و با اجازۀ کاربر:** `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_iraq_sulaymaniya5.json`؛ `catalogs:link-union-citations --data=database/data/union_citations_iraq_step14_980.tsv.gz` (بازگشت: `--undo`).
 - **انتظار:** ۱ جلد ساخته، ۶۰۸ مدخل.
+- **اجرای پروداکشن (۱۱ دی ۱۴۰۵، گام‌های ۱۴.۹۷۱، ۱۴.۹۷۴، ۱۴.۹۷۸ و ۱۴.۹۸۰ با هم):** `prod-14978/all.sh`؛ پشتیبان کامل `before_before_step14_971_980_20270101_192627.sql.zst` روی میزبان و پشتیبان ردیف‌ها در `backups/step13/` (`step14_974_volume_parts_before.json.gz`، `step14_978_sources_before.json.gz`). همۀ شمارها برابر تمرین؛ `reviewed-drift` پاک. `manuscripts_count` بخش بی‌فهرست‌نگار (جزائری، ۱۰ نسخه) صفر می‌ماند، چون `recount` مدخل بی `cataloger_id` را نمی‌شمارد.
 - **اگر فایل جلد پیدا شد:** `facsimile_code` و بازۀ صفحه به همان سطر افزوده شود؛ جلد با کتابخانه و شماره و عنوان پیدا می‌شود.
 
 ### گام ۱۴.۹۸۱: `create-work` در `ReviewDesk`
@@ -21223,3 +21236,16 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`EarlyMajlisCatalogueExtractor`، قالب `leaves` (جلد ۳):** شرح اثر پس از نسخه است و چند نسخۀ پی‌درپی یک شرح دارند. رسالۀ مجموعه با واژه‌های عنوان برگزیده می‌شود، اگر بند هم‌شماره کمتر به عنوان بخواند. در «تعلیقات» (ص ۵۷۹ به بعد) سرعنوان «شمارۀ ۸۱۶ مجموعه» متن خودش را می‌گیرد. قالب جلدهای دیگر همان است که بود.
 - **`sources:retext --volume=`:** با `--changed`، تنها متن‌های همان جلدها.
 - **آزمون:** `OldPrintsCatalogueTest`، `SourceTextRefreshTest`. **اجرا:** `../fahares-sources/ocr-claude/load-job-14.987/` (دادۀ دستی، `sources:retext` جلد ۳، سپس `sources:take-texts` چهار منبع).
+### گام ۱۴.۹۸۳: `SourceEntry::scopeFirstHand`
+- **کد:** `firstHand` همان مدخل‌های `firstHandCatalogued` است، بی شرط `cataloger_id`؛ `CatalogVolumePart::recount` از آن می‌شمارد. `catalogs:link-first-hand-catalogers --undo` بخشِ مدخل‌های بی‌فهرست‌نگار را هم پاک می‌کند.
+- **آزمون:** `FirstHandCatalogersTest::test_a_part_whose_cataloger_is_not_named_counts_its_copies`.
+- **اجرای پروداکشن (۱۱ دی ۱۴۰۵):** `catalogs:link-union-citations --data=database/data/union_citations_iraq_step14_974.tsv.gz`؛ «0 written, 2510 there already»، از ۲۵۶ بخش تنها همین یکی تغییر کرد (۰ → ۱۰) و از ۱۲۷ فهرست‌نگار هیچ‌کدام؛ `reviewed-drift` پاک. پشتیبان: `backups/step13/step14_983_parts_before.json.gz`.
+
+### گام ۱۴.۹۸۸: هشت فهرست عراقی (`tibb-iraq`، `lugha-iraq`، `hisab-iraq`، `umariyya-iraq`، `sarkis-hikma`، `abbasiyya-basra`، `hakim-photos`، `bahr-ulum-najaf`)
+- **داده:** `catalog_facsimiles_iraq_museum.json` (۹ جلد؛ سه جلد بی `facsimile_code`)، `union_citations_iraq_step14_988.tsv.gz` (۴٬۶۶۹ سطر)، `citation_forms_iraq_museum_step14_988.php` («كشف 2/1942» به `kashf` و «ذه كشف» به `idah`). سازنده: `../fahares-sources/iraq/first-hand/museum/build.py`؛ فهرست اصلاح‌ها در `FIX` همان فایل است.
+- **شمار پیوندها:** `abbasiyya-basra` ۱٬۲۰۸، `hakim-photos` ۷۸۴ (۳۷۳ و ۴۱۱)، `tibb-iraq` ۷۲۵، `sarkis-hikma` ۵۵۲، `lugha-iraq` ۴۹۵، `bahr-ulum-najaf` ۴۵۱، `hisab-iraq` ۲۹۲، `umariyya-iraq` ۱۰۹. ۵۳ سطر سرکیس نسخه‌ای ندارد (رکوردهای ادغام‌شده).
+- **سنجش صفحه‌ها:** شمارۀ چاپی همۀ برگ‌های شش اسکن دیده شد. در پزشکی برگ = صفحه + ۲ تا ص ۳۰۵ و پس از آن برگ = صفحه است؛ ص ۳۰۶ و ۳۰۷ در اسکن نیست (یک ارجاع به ص ۳۰۶ تصویر ندارد). ۱۵ صفحۀ تصادفی از پزشکی، زبان و عباسیه با شمارۀ نسخه‌ها خواند. در سه کتاب متنی ۲۷۰ از ۲۹۲، ۱۰۶ از ۱۰۹ و ۳۰۰ از ۴۵۱ ارجاع با شمارۀ نسخه در همان صفحه یافته شد؛ بیشتر باقی‌ماندۀ بحرالعلوم اجازه‌های درون مجموعه‌هاست.
+- **کد:** در `extract_edition_pages.py`، `--keep-foot` همراه `--trim-edges` تنها نوار سیاه را می‌برد. پیش از آن، تا ۱٫۵٪ سطرهای خاکستری هم بریده می‌شد و در اسکن خاکستری آغاز سطرها از دست می‌رفت (۲۰۷ از ۲۲۷ صفحۀ `lugha-iraq` و ۱۹۷ از ۲۲۴ صفحۀ `sarkis-hikma` کوتاه شده بود؛ هر دو از نو ساخته شد).
+- **پیوند متن صفحه‌ها (`sources:link-coverage`):** ارجاع خوانده‌شدۀ `hisab-iraq` از ۱۱۱ به ۱۳۳ و `umariyya-iraq` از ۱۲۵ به ۱۸۹ رسید. در ۶۴ از ۹۰ ارجاع کشف الظنون واژه‌های مدخل در همان ستون یا ستون کناری دیده شد؛ از ۲۶ تای دیگر هشت تا خوانده شد و با ترتیب الفبایی کشف سازگار بود. «بروكلمان» و «ششن» در سایت جلد ندارند. عنوان‌ها و سطرهای نسخۀ این سه متن هنوز پیوند ندارند.
+- **تمرین روی `fahares_prod`:** ۹ جلد ساخته، اجرای دوم «9 unchanged»؛ ۴٬۶۱۶ پیوند، اجرای دوم «0 written»، `--undo` و بارگذاری دوباره همان شمار.
+- **اجرا در تولید، پس از انتشار و با اجازۀ کاربر:** `../fahares-sources/iraq/first-hand/prod-14988/run.sh` (پشتیبان سطری، تصویرها، پشتیبان کامل، جلدها، پیوندها، متن صفحه‌ها و فرم‌ها، وارسی).
