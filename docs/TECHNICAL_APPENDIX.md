@@ -21130,7 +21130,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 
 ### گام ۱۴.۹۷۱: منبع `tabatabai-amir-najaf`
 - **داده:** `database/data/catalog_facsimiles_iraq_amir.json` (۴ جلد، کتابخانۀ `iq-najaf-amir-al-muminin`، `publication_year = مخطوط`، فهرست‌نگار `محقق-طباطبائی`) و `database/data/union_citations_iraq_amir_step14_971.tsv.gz` (۲٬۷۴۶ سطر، یک نسخه در سایت نیست: کلید `4.14070`). سازنده: `../fahares-sources/iraq/first-hand/build_amir_hand.py`.
-- **جلدها:** کتاب‌شناسی معجم ۴ جلد عربی و ۲ جلد فارسی می‌شمارد، ولی ارجاع‌ها جز ۵ مورد نمی‌گویند کدام. شمارۀ جلد همان است که چاپ شده؛ در جلدهای ۱ و ۲ صفحه‌های هر دو فهرست کنار هم است.
+- **جلدها:** اصل فهرست فیش است (گفتۀ کاربر). کتاب‌شناسی معجم «تصوير مخطوطة» را می‌شناساند و ۴ جلد عربی و ۲ جلد فارسی می‌شمارد، ولی ارجاع‌ها جز ۵ مورد نمی‌گویند کدام. شمارۀ جلد همان است که چاپ شده؛ در جلدهای ۱ و ۲ صفحه‌های هر دو فهرست کنار هم است.
 - **ارجاع بدچاپ:** نامزدها از رقم دوباره، رقم افتاده یا جابه‌جا ساخته می‌شوند و فقط اگر تنها یکی با عنوان‌های صفحه‌های همسایه بخواند پذیرفته می‌شود. همین سنجه در صفحۀ تصادفی ۳٫۵٪ می‌پذیرد. ۷۵ درست شد؛ ۴۶ در `amir-hand-left.tsv`.
 - **`catalogs:set-facsimiles`:** جلد بی‌تصویر یک کتابخانه در اجرای دوم با عنوانش شناخته می‌شود؛ پیش‌تر اجرای دوم خطا می‌داد.
 - **اجرا در تولید، پس از انتشار و پشتیبان:** نخست `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_iraq_amir.json` و سپس `catalogs:link-union-citations --data=database/data/union_citations_iraq_amir_step14_971.tsv.gz` (۳ ثانیه؛ هر دو `--dry-run` دارند). بازگشت پیوندها: دومی با `--undo`.
@@ -21158,3 +21158,18 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سرعت:** `pages()` مدخل‌های هر صفحه را یک‌بار دسته می‌کند؛ اجرای فهرستواره (۴۶٬۷۰۲ مدخل) از بیش از ۱۱۰ ثانیه به ۲۴ ثانیه رسید.
 - **اجرا:** `../fahares-sources/ocr-claude/load-job-14.972/`. **آزمون:** `LinkDenaLinesTest`.
 - **اجرا در پروداکشن (۱۱ دی ۱۴۰۵، ۱۸:۰۷ تا ۱۸:۱۰):** پشتیبان مشترک با نشست دیگر: `~/backups/before_before_step14_973_20270101_175612.sql.zst` روی میزبان؛ میان آن و این اجرا تنها یک استقرار بود و هیچ اجرای داده‌ای.
+
+### گام ۱۴.۹۷۳: صف `nlai_copy`
+- **جدول:** همان `manuscript_reviews`، بی migration؛ `type = nlai_copy`، `key = nlai:<کوچک‌ترین رکورد>`، `manuscript_id` خالی. `suggestion` همۀ دادۀ نسخه‌ها، نامزدها و کتابخانه‌ها را دارد و `decision.copies` رأی هر رکورد را (`manuscript_id` و `work_id`، یا `left_out`). پرسش تا همۀ نسخه‌هایش رأی نگیرند باز است.
+- **سه گونه (`kind`):** `work` (کدام اثر)، `library` (۱۶ رکورد «کتابخانۀ قونیه»؛ اثر هر یک روشن است)، `shelfmark` (Ayasofya 3670).
+- **اجرای رأی:** `App\Suggestions\NlaiCopyDecision` نسخه را با `ManuscriptCreator` می‌سازد و مانند ورود، `metadata.nlai`، مدخل منبع `nlai-hafeze` و یادداشت‌ها (`typed_by = catalogue`) را می‌افزاید. `metadata.enriched` نمی‌نویسد تا `catalogs:enrich-copies` این نسخه‌ها را از آنِ خود نداند. رکورد تکراری رد می‌شود و هم‌شمارۀ زیر همان اثر تأیید دوباره می‌خواهد. «بازگشت به صف» نسخه‌های کنارگذاشته و بازگردانده‌شده از لاگ ممیزی را برمی‌گرداند.
+- **دسترسی:** `manuscripts.create`؛ نشانی `/admin/nlai-copies`.
+- **داده:** `database/data/review_queues/nlai-turkey-questions.json.gz`. سازنده: `turkey_build_import.py <review_queues> <پوشۀ موقت> review` با `turkey_questions.py` (پیشنهادها در `ADVICE`). از ۶۰۱ رکورد یکی با رکورد دیگر یک نسخه بود.
+- **اجرا در تولید، پس از انتشار:** `reviews:queue-nlai-copies` (آزمایشی) و سپس `--apply`. انتظار: ۴۴۹ پرسش، ۶۰۰ نسخه. اجرای دوباره چیزی نمی‌افزاید. فایل به شناسۀ اثرهای تولید تکیه دارد؛ وجود همه در ۱۱ دی سنجیده شد.
+- **آزمون:** `NlaiCopyReviewTest`.
+
+### گام ۱۴.۹۷۴: المجمع العلمي و «نشریه» برای نسخه‌های عراق
+- **داده:** `catalog_facsimiles_iraq_majma.json` (سال، ناشر و فهرست‌نگار سه جلد، از صفحۀ عنوان)، ۱۴ بخش تازه در `volume_parts_nashriyeh.json` (کلید `iraq-…`) و `union_citations_iraq_step14_974.tsv.gz` (۲٬۵۲۴ سطر؛ ۱۴ کلید در سایت نیست، ۱۳ تای آن `.p1`). سازنده: `../fahares-sources/iraq/first-hand/build_rest.py`؛ مانده‌ها در `rest-left.tsv`.
+- **سنجش:** المجمع: شش صفحۀ تصادفی با چشم، هر ۱۲ نسخه درست. «نشریه»: عنوان یا شمارۀ نسخه در متن همان صفحه برای ۱٬۴۸۸ نسخه و در صفحۀ کناری برای ۲۴؛ در ۳۴ مورد پیدا نشد (بیشتر نسخه‌های بی‌شماره) و صفحه همان است که معجم چاپ کرده.
+- **اجرا در تولید، پس از انتشار و پشتیبان، به همین ترتیب:** `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_iraq_majma.json`؛ `catalogs:import-volume-parts --data=database/data/volume_parts_nashriyeh.json` (۳۰ ثانیه)؛ `catalogs:link-union-citations --data=database/data/union_citations_iraq_step14_974.tsv.gz` (۴۵ ثانیه). بازگشت: سومی با `--undo`، سپس دومی با `--revert=<پشتیبان>`.
+- **انتظار:** ۲٬۵۱۰ مدخل؛ عواد ۹۶۴، اسماعیلیان ۱٬۳۴۷، استادی +۱٬۳۴۷، دانش‌پژوه +۱۷۱، طباطبائی +۱۸.

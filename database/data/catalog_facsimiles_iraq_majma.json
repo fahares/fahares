@@ -1,0 +1,58 @@
+{
+ "volumes": [
+  {
+   "library_slug": null,
+   "title": "فهرس مخطوطات مکتبة المجمع العلمی العراقی - جلد 1",
+   "volume_number": 1,
+   "publication_year": "۱۹۷۹",
+   "publisher": "المجمع العلمي العراقي",
+   "catalogers": [
+    {
+     "slug": "میخائیل-عواد",
+     "name": "میخائیل عواد",
+     "name_ar": "ميخائيل عواد",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "step": "14.974"
+   }
+  },
+  {
+   "library_slug": null,
+   "title": "فهرس مخطوطات مکتبة المجمع العلمی العراقی - جلد 2",
+   "volume_number": 2,
+   "publication_year": "۱۹۸۱",
+   "publisher": "المجمع العلمي العراقي",
+   "catalogers": [
+    {
+     "slug": "میخائیل-عواد",
+     "name": "میخائیل عواد",
+     "name_ar": "ميخائيل عواد",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "step": "14.974"
+   }
+  },
+  {
+   "library_slug": null,
+   "title": "فهرس مخطوطات مکتبة المجمع العلمی العراقی - جلد 3",
+   "volume_number": 3,
+   "publication_year": "۱۹۸۳",
+   "publisher": "المجمع العلمي العراقي",
+   "catalogers": [
+    {
+     "slug": "میخائیل-عواد",
+     "name": "میخائیل عواد",
+     "name_ar": "ميخائيل عواد",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "step": "14.974"
+   }
+  }
+ ]
+}
