@@ -21172,3 +21172,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سنجش:** المجمع: شش صفحۀ تصادفی با چشم، هر ۱۲ نسخه درست. «نشریه»: عنوان یا شمارۀ نسخه در متن همان صفحه برای ۱٬۴۸۸ نسخه و در صفحۀ کناری برای ۲۴؛ در ۳۴ مورد پیدا نشد (بیشتر نسخه‌های بی‌شماره) و صفحه همان است که معجم چاپ کرده.
 - **اجرا در تولید، پس از انتشار و پشتیبان، به همین ترتیب:** `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_iraq_majma.json`؛ `catalogs:import-volume-parts --data=database/data/volume_parts_nashriyeh.json` (۳۰ ثانیه)؛ `catalogs:link-union-citations --data=database/data/union_citations_iraq_step14_974.tsv.gz` (۴۵ ثانیه). بازگشت: سومی با `--undo`، سپس دومی با `--revert=<پشتیبان>`.
 - **انتظار:** ۲٬۵۱۰ مدخل؛ عواد ۹۶۴، اسماعیلیان ۱٬۳۴۷، استادی +۱٬۳۴۷، دانش‌پژوه +۱۷۱، طباطبائی +۱۸.
+
+### گام ۱۴.۹۷۸: منابع `qadiriyya-baghdad` و `awqaf-sulaymaniya`
+- **داده:** `catalog_facsimiles_iraq_qadiriyya.json` (۹ جلد؛ کتابخانه‌های `iq-baghdad-qadiriyya` و `iq-sulaymaniyah-central-awqaf`؛ نسخه‌های `iq-sulaymaniyah-babaniyyin` در ج ۱ همان فهرست است) و `union_citations_iraq_step14_978.tsv.gz` (۴٬۷۰۲ سطر؛ ۳ کلید در سایت نیست). سازنده: `../fahares-sources/iraq/first-hand/qs/build.py`؛ مانده‌ها در `qs/left.tsv`.
+- **نگاشت:** برگ = صفحه. در قادریه ج ۳ و ۴ ص ۲ و ۶ اسکن نشده و ص ۳ تا ۵ برگ ۴ تا ۶ است؛ در سلیمانیه ج ۲ پس از ص ۵۰۶ چهار برگ بی‌شماره است و ص ۵۰۷ برگ ۵۱۱. شمارۀ پای برگ‌ها با `qs/foot.py` و `qs/digits.py` خوانده شد و ۴۶۰ برگ مشکوک و آغاز و پایان جلدها با چشم دیده شد.
+- **سنجش پیوندها:** ۱۸ صفحۀ تصادفی، هر ۲۷ ارجاع درست. در قادریه شمارۀ نسخه با صفحه بالا می‌رود: از ۲٬۳۶۶ ارجاع شماره‌دار ۲۱ تا بیرون از ترتیب بود و درست شد (`qs/check.py`). در سلیمانیه شمارۀ «ت» هر جلد بازۀ خود را دارد: چهار ارجاع «ج ۳» در ج ۴ پیدا شد.
+- **تصویرها:** `extract_edition_pages.py --map … --width 1000 --mupdf --keep-foot`؛ ۴٬۲۴۳ پرونده، ۲۵۵ مگابایت.
+- **اجرا در تولید، پس از انتشار و با اجازۀ کاربر:** `../fahares-sources/iraq/first-hand/prod-14978/run.sh` (پشتیبان ردیف‌ها، تصویرها، `catalogs:set-facsimiles`، `catalogs:link-union-citations`، سنجش). پیش از آن `scripts/dev/prod-backup`. بازگشت پیوندها: همان فرمان با `--undo`.
+- **انتظار:** ۹ جلد ساخته؛ ۴٬۶۹۹ مدخل (سلیمانیه ۵۳۴، ۵۷۵، ۴۲۱، ۷۴۵؛ قادریه ۲۶۵، ۴۷۴، ۵۲۳، ۴۱۸، ۷۴۴).
