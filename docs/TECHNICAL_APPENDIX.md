@@ -21197,6 +21197,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سنجش:** ۴۱۷ ارجاع شمارۀ مدخل دارند («7/67»: فصل و مدخل)؛ با خواندن شماره‌های وارونه («3/7» به جای ۷/۳) صفحۀ هیچ‌کدام از بازۀ فصل خود بیرون نیست (`qs/check5.py`). ۲۳ ارجاع سرهم («ف: 2005»: ص ۲۰۰) تنها با شمارۀ «ت» ۲۸۰۰ به بالا، یا با ترتیب مدخل، پذیرفته شد. پنج ارجاع کنار ماند.
 - **اجرا در تولید، پس از `prod-14978/run.sh` و با اجازۀ کاربر:** `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_iraq_sulaymaniya5.json`؛ `catalogs:link-union-citations --data=database/data/union_citations_iraq_step14_980.tsv.gz` (بازگشت: `--undo`).
 - **انتظار:** ۱ جلد ساخته، ۶۰۸ مدخل.
+- **اجرای پروداکشن (۱۱ دی ۱۴۰۵، گام‌های ۱۴.۹۷۱، ۱۴.۹۷۴، ۱۴.۹۷۸ و ۱۴.۹۸۰ با هم):** `prod-14978/all.sh`؛ پشتیبان کامل `before_before_step14_971_980_20270101_192627.sql.zst` روی میزبان و پشتیبان ردیف‌ها در `backups/step13/` (`step14_974_volume_parts_before.json.gz`، `step14_978_sources_before.json.gz`). همۀ شمارها برابر تمرین؛ `reviewed-drift` پاک. `manuscripts_count` بخش بی‌فهرست‌نگار (جزائری، ۱۰ نسخه) صفر می‌ماند، چون `recount` مدخل بی `cataloger_id` را نمی‌شمارد.
 - **اگر فایل جلد پیدا شد:** `facsimile_code` و بازۀ صفحه به همان سطر افزوده شود؛ جلد با کتابخانه و شماره و عنوان پیدا می‌شود.
 
 ### گام ۱۴.۹۸۱: `create-work` در `ReviewDesk`
