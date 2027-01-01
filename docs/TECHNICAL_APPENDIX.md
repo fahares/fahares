@@ -21119,6 +21119,13 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرا:** برای هر ده جلد `sources:link-page-refs dena --volume=N`؛ جلد به جلد، چون هر اجرا حدود یک گیگابایت حافظه می‌گیرد. اسکریپت‌ها: `../fahares-sources/ocr-claude/load-job-14.969/`.
 - **آزمون:** `LinkDenaLinesTest`.
 
+### گام ۱۴.۹۷۰: `nlai-turkey-stage3`، نسخۀ دوم
+- **داده:** همان دو فایل گام ۱۴.۹۶۶ با محتوای تازه: ۳٬۷۵۵ نسخه، ۵۸ کتابخانه، ۱۶۴ شخص؛ ۲٬۸۰۰ سطر یادداشت، ۵٬۰۸۷ یادداشت، ۹۹ جای کتابت. نسخۀ کامیت `4c1e54bd` هرگز نباید وارد شود.
+- **ابزار (`../fahares-sources/nlai-hafeze-melli/scripts/`):** `turkey_second_lib.py` و `turkey_second_look.py` (جست‌وجو در برون‌داد فقط‌خواندنی سایت، `stage3/second/site/`)، `turkey_second_cases.py`، `turkey_second_rest.py` (گروه‌های «تازۀ مطمئن» با آغاز یا انجام ≥ ۰٫۶ یا عنوان یکسان)، `turkey_second_diff.py`، `turkey_second_check.py`.
+- **رأی‌ها:** `stage3/second/o*.tsv` و `y*.tsv`، خوانش مستقل `v*.tsv`، تصمیم نهایی `final.tsv` (بر همه مقدم). `turkey_stage3_verdicts.py` آن‌ها را در `stage3/verdicts.tsv` می‌گذارد و رأی «U» را با نامزدها و دلیل در `stage3/unresolved.tsv`. رکورد عنوان عام (`general`) از این داوری بیرون است.
+- **حد سنجه:** نشانۀ قوی ۴ از ۷ خطای نمونه را می‌گیرد. در ۷۰ گروه بی‌نشانۀ نمونه ۳ اثر موجود بود (حدود ۴٪)؛ این گروه‌ها در بقیۀ داده یک‌به‌یک دوباره خوانده نشده‌اند.
+- **تمرین (`fahares_nlai`):** آزمایشی ۱۳۵ ثانیه، ورود ۳۹۳، یادداشت ۱۷؛ در تکرار هیچ `checksum`ی عوض نشد؛ نمایه ۷٬۱۲۱ رکورد. وجود هر ۳۸۱ اثر و ۲۸۹ شخص در تولید سنجیده شد. فرمان‌ها و بازگشت مانند گام ۱۴.۹۶۶ است.
+
 ### گام ۱۴.۹۷۱: منبع `tabatabai-amir-najaf`
 - **داده:** `database/data/catalog_facsimiles_iraq_amir.json` (۴ جلد، کتابخانۀ `iq-najaf-amir-al-muminin`، `publication_year = مخطوط`، فهرست‌نگار `محقق-طباطبائی`) و `database/data/union_citations_iraq_amir_step14_971.tsv.gz` (۲٬۷۴۶ سطر، یک نسخه در سایت نیست: کلید `4.14070`). سازنده: `../fahares-sources/iraq/first-hand/build_amir_hand.py`.
 - **جلدها:** کتاب‌شناسی معجم ۴ جلد عربی و ۲ جلد فارسی می‌شمارد، ولی ارجاع‌ها جز ۵ مورد نمی‌گویند کدام. شمارۀ جلد همان است که چاپ شده؛ در جلدهای ۱ و ۲ صفحه‌های هر دو فهرست کنار هم است.
