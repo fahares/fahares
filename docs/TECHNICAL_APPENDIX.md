@@ -21125,6 +21125,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **رأی‌ها:** `stage3/second/o*.tsv` و `y*.tsv`، خوانش مستقل `v*.tsv`، تصمیم نهایی `final.tsv` (بر همه مقدم). `turkey_stage3_verdicts.py` آن‌ها را در `stage3/verdicts.tsv` می‌گذارد و رأی «U» را با نامزدها و دلیل در `stage3/unresolved.tsv`. رکورد عنوان عام (`general`) از این داوری بیرون است.
 - **حد سنجه:** نشانۀ قوی ۴ از ۷ خطای نمونه را می‌گیرد. در ۷۰ گروه بی‌نشانۀ نمونه ۳ اثر موجود بود (حدود ۴٪)؛ این گروه‌ها در بقیۀ داده یک‌به‌یک دوباره خوانده نشده‌اند.
 - **تمرین (`fahares_nlai`):** آزمایشی ۱۳۵ ثانیه، ورود ۳۹۳، یادداشت ۱۷؛ در تکرار هیچ `checksum`ی عوض نشد؛ نمایه ۷٬۱۲۱ رکورد. وجود هر ۳۸۱ اثر و ۲۸۹ شخص در تولید سنجیده شد. فرمان‌ها و بازگشت مانند گام ۱۴.۹۶۶ است.
+- **تولید (۱۱ دی ۱۴۰۵):** پشتیبان `~/backups/before_before_step14_970_20270101_103133.sql.zst` (روی میزبان). ارتباط ssh در میانۀ ورود قطع شد (`prod-run` کد ۲۵۵ داد و قفل آزاد شد)، ولی فرمان در کانتینر ادامه یافت و خودش با یادداشت‌ها تمام شد. در چنین حالتی پیش از اجرای دوباره `prod-run --status` و `pgrep` را ببینید. اجرای آزمایشی نسخه‌های کتابخانۀ تازه را جدا می‌شمارد: ۳٬۷۴۴ + ۱۱.
 
 ### گام ۱۴.۹۷۱: منبع `tabatabai-amir-najaf`
 - **داده:** `database/data/catalog_facsimiles_iraq_amir.json` (۴ جلد، کتابخانۀ `iq-najaf-amir-al-muminin`، `publication_year = مخطوط`، فهرست‌نگار `محقق-طباطبائی`) و `database/data/union_citations_iraq_amir_step14_971.tsv.gz` (۲٬۷۴۶ سطر، یک نسخه در سایت نیست: کلید `4.14070`). سازنده: `../fahares-sources/iraq/first-hand/build_amir_hand.py`.
