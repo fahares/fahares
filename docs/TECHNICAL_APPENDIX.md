@@ -21182,3 +21182,10 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تصویرها:** `extract_edition_pages.py --map … --width 1000 --mupdf --keep-foot`؛ ۴٬۲۴۳ پرونده، ۲۵۵ مگابایت.
 - **اجرا در تولید، پس از انتشار و با اجازۀ کاربر:** `../fahares-sources/iraq/first-hand/prod-14978/run.sh` (پشتیبان ردیف‌ها، تصویرها، `catalogs:set-facsimiles`، `catalogs:link-union-citations`، سنجش). پیش از آن `scripts/dev/prod-backup`. بازگشت پیوندها: همان فرمان با `--undo`.
 - **انتظار:** ۹ جلد ساخته؛ ۴٬۶۹۹ مدخل (سلیمانیه ۵۳۴، ۵۷۵، ۴۲۱، ۷۴۵؛ قادریه ۲۶۵، ۴۷۴، ۵۲۳، ۴۱۸، ۷۴۴).
+
+### گام ۱۴.۹۸۰: جلد ۵ `awqaf-sulaymaniya`
+- **داده:** `catalog_facsimiles_iraq_sulaymaniya5.json` (یک جلد بی `facsimile_code`) و `union_citations_iraq_step14_980.tsv.gz` (۶۰۸ سطر: ج ۵ ۶۰۷، ج ۴ ۱). سازنده: `../fahares-sources/iraq/first-hand/qs/build5.py`، پس از `build.py`.
+- **سنجش:** ۴۱۷ ارجاع شمارۀ مدخل دارند («7/67»: فصل و مدخل)؛ با خواندن شماره‌های وارونه («3/7» به جای ۷/۳) صفحۀ هیچ‌کدام از بازۀ فصل خود بیرون نیست (`qs/check5.py`). ۲۳ ارجاع سرهم («ف: 2005»: ص ۲۰۰) تنها با شمارۀ «ت» ۲۸۰۰ به بالا، یا با ترتیب مدخل، پذیرفته شد. پنج ارجاع کنار ماند.
+- **اجرا در تولید، پس از `prod-14978/run.sh` و با اجازۀ کاربر:** `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_iraq_sulaymaniya5.json`؛ `catalogs:link-union-citations --data=database/data/union_citations_iraq_step14_980.tsv.gz` (بازگشت: `--undo`).
+- **انتظار:** ۱ جلد ساخته، ۶۰۸ مدخل.
+- **اگر فایل جلد پیدا شد:** `facsimile_code` و بازۀ صفحه به همان سطر افزوده شود؛ جلد با کتابخانه و شماره و عنوان پیدا می‌شود.
