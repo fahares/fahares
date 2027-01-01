@@ -21085,6 +21085,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرا در تولید:** نخست `catalogs:import-volume-parts --data=database/data/volume_parts_turathuna.json` (۲۵ بخش تازه؛ آغاز دفتر ۷۷ ص ۲۹۸ است، نه ۲۲۹ فهرست مندرجات) و سپس `catalogs:link-first-hand-catalogers --data=database/data/volume_catalogers_iraq_step14_967.json` (هر دو `--dry-run` دارند). بازگشت: دومی با `--undo`، سپس اولی با `--revert=<پشتیبان>`.
 - **پس از این:** `catalogs:link-union-citations`، `catalogs:import-volume-parts` و `VolumeEditor` پنل خودشان `assign` را صدا می‌زنند. شمار ذخیره‌شدۀ فهرست‌نگار پس از تأیید تک‌تک تطبیق‌ها تازه نمی‌شود؛ اجرای دوبارۀ همین فرمان آن را تازه می‌کند.
 - **آزمون:** `FirstHandCatalogersTest`.
+
 ### گام ۱۴.۹۶۸: شرط `reviewed-drift` در `scripts/dev/prod-run`
 - **قاعده:** `WRITES_PATTERN` به‌جای واژۀ `artisan`: `artisan`، یا `php`، `bash`، `sh` (پسوند `.sh` هم)، `python`، `mariadb` و `mysql` به‌صورت واژۀ جدا. دستوری که خودش `reviewed-drift` است دوباره وارسی نمی‌شود و `PROD_RUN_DRIFT=off` مانند پیش است.
 - **آزمون:** با `ssh` ساختگی در `PATH` و `FAHARES_STATE_DIR` جدا، ۱۳ حالت؛ و قاعده روی همۀ دستورهای `~/.fahares/prod-runs.log`.
