@@ -182,8 +182,14 @@ class SourceEntry extends Model
      */
     public function scopeFirstHandCatalogued(Builder $query): Builder
     {
+        return $query->firstHand()->whereNotNull('cataloger_id');
+    }
+
+    /** The same entries whether their cataloger is known or not: a part whose people the print does not name still has its copies. */
+    public function scopeFirstHand(Builder $query): Builder
+    {
         // by origin: a second citation Fankha gives (origin fankha_citation, no legacy_type) may hold a cataloger too
-        return $query->whereIn('origin', self::FIRST_HAND_ORIGINS)->whereNull('legacy_type')->whereNotNull('cataloger_id')->where('citable_type', Manuscript::class)
+        return $query->whereIn('origin', self::FIRST_HAND_ORIGINS)->whereNull('legacy_type')->where('citable_type', Manuscript::class)
             ->where(fn ($q) => $q->where('status', self::STATUS_VERIFIED)
                 ->orWhere(fn ($q) => $q->where('origin', '!=', self::ORIGIN_MATCH)->where('status', '!=', self::STATUS_REJECTED)));
     }

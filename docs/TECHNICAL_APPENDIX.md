@@ -21200,6 +21200,11 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرای پروداکشن (۱۱ دی ۱۴۰۵، گام‌های ۱۴.۹۷۱، ۱۴.۹۷۴، ۱۴.۹۷۸ و ۱۴.۹۸۰ با هم):** `prod-14978/all.sh`؛ پشتیبان کامل `before_before_step14_971_980_20270101_192627.sql.zst` روی میزبان و پشتیبان ردیف‌ها در `backups/step13/` (`step14_974_volume_parts_before.json.gz`، `step14_978_sources_before.json.gz`). همۀ شمارها برابر تمرین؛ `reviewed-drift` پاک. `manuscripts_count` بخش بی‌فهرست‌نگار (جزائری، ۱۰ نسخه) صفر می‌ماند، چون `recount` مدخل بی `cataloger_id` را نمی‌شمارد.
 - **اگر فایل جلد پیدا شد:** `facsimile_code` و بازۀ صفحه به همان سطر افزوده شود؛ جلد با کتابخانه و شماره و عنوان پیدا می‌شود.
 
+### گام ۱۴.۹۸۳: `SourceEntry::scopeFirstHand`
+- **کد:** `firstHand` همان مدخل‌های `firstHandCatalogued` است، بی شرط `cataloger_id`؛ `CatalogVolumePart::recount` از آن می‌شمارد. `catalogs:link-first-hand-catalogers --undo` بخشِ مدخل‌های بی‌فهرست‌نگار را هم پاک می‌کند.
+- **آزمون:** `FirstHandCatalogersTest::test_a_part_whose_cataloger_is_not_named_counts_its_copies`.
+- **اجرا در تولید، پس از انتشار و با اجازۀ کاربر:** `catalogs:link-union-citations --data=database/data/union_citations_iraq_step14_974.tsv.gz`؛ مدخلی نمی‌افزاید («0 written») و بخش‌های همان جلدها را از نو می‌شمارد.
+
 ### گام ۱۴.۹۸۱: `create-work` در `ReviewDesk`
 - `ACTIONS['create-work']` → `Admin\WorkController::store`، مجوز `manuscripts.create`، بی شناسۀ پیشنهاد. ورودی همان `WorkController::rules()`.
 - `flashed()`: کلیدهای `duplicates` و `namesakes` نشست (پرسش «یکی از این‌هاست؟» پنل، که نه `success` است و نه `error`) خطا شمرده می‌شوند، با شناسه‌ها؛ وگرنه اجرا بی ساختن چیزی `ok` می‌داد.
