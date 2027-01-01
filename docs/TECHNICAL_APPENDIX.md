@@ -21157,6 +21157,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **نمایش:** `PrintedPage::cut()` مدخلی را که با پیوند آغاز می‌شود از نشانۀ آن پیوند می‌برد، و `unlinked()` پیوند درون سرعنوانی را که بعداً به اثری وصل شده برمی‌دارد.
 - **سرعت:** `pages()` مدخل‌های هر صفحه را یک‌بار دسته می‌کند؛ اجرای فهرستواره (۴۶٬۷۰۲ مدخل) از بیش از ۱۱۰ ثانیه به ۲۴ ثانیه رسید.
 - **اجرا:** `../fahares-sources/ocr-claude/load-job-14.972/`. **آزمون:** `LinkDenaLinesTest`.
+- **اجرا در پروداکشن (۱۱ دی ۱۴۰۵، ۱۸:۰۷ تا ۱۸:۱۰):** پشتیبان مشترک با نشست دیگر: `~/backups/before_before_step14_973_20270101_175612.sql.zst` روی میزبان؛ میان آن و این اجرا تنها یک استقرار بود و هیچ اجرای داده‌ای.
 
 ### گام ۱۴.۹۷۳: صف `nlai_copy`
 - **جدول:** همان `manuscript_reviews`، بی migration؛ `type = nlai_copy`، `key = nlai:<کوچک‌ترین رکورد>`، `manuscript_id` خالی. `suggestion` همۀ دادۀ نسخه‌ها، نامزدها و کتابخانه‌ها را دارد و `decision.copies` رأی هر رکورد را (`manuscript_id` و `work_id`، یا `left_out`). پرسش تا همۀ نسخه‌هایش رأی نگیرند باز است.
