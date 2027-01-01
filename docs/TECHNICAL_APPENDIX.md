@@ -21189,6 +21189,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرا در تولید، پس از `prod-14978/run.sh` و با اجازۀ کاربر:** `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_iraq_sulaymaniya5.json`؛ `catalogs:link-union-citations --data=database/data/union_citations_iraq_step14_980.tsv.gz` (بازگشت: `--undo`).
 - **انتظار:** ۱ جلد ساخته، ۶۰۸ مدخل.
 - **اگر فایل جلد پیدا شد:** `facsimile_code` و بازۀ صفحه به همان سطر افزوده شود؛ جلد با کتابخانه و شماره و عنوان پیدا می‌شود.
+
 ### گام ۱۴.۹۸۱: `create-work` در `ReviewDesk`
 - `ACTIONS['create-work']` → `Admin\WorkController::store`، مجوز `manuscripts.create`، بی شناسۀ پیشنهاد. ورودی همان `WorkController::rules()`.
 - `flashed()`: کلیدهای `duplicates` و `namesakes` نشست (پرسش «یکی از این‌هاست؟» پنل، که نه `success` است و نه `error`) خطا شمرده می‌شوند، با شناسه‌ها؛ وگرنه اجرا بی ساختن چیزی `ok` می‌داد.
