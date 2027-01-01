@@ -21118,3 +21118,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **نمایش:** `PrintedPage::linked()` مقصد `Work` را می‌شناسد؛ اثری که پس از اجرا در اثر دیگری ادغام شده باشد با `entity_redirects` به مقصدش می‌رود.
 - **اجرا:** برای هر ده جلد `sources:link-page-refs dena --volume=N`؛ جلد به جلد، چون هر اجرا حدود یک گیگابایت حافظه می‌گیرد. اسکریپت‌ها: `../fahares-sources/ocr-claude/load-job-14.969/`.
 - **آزمون:** `LinkDenaLinesTest`.
+
+### گام ۱۴.۹۷۱: منبع `tabatabai-amir-najaf`
+- **داده:** `database/data/catalog_facsimiles_iraq_amir.json` (۴ جلد، کتابخانۀ `iq-najaf-amir-al-muminin`، `publication_year = مخطوط`، فهرست‌نگار `محقق-طباطبائی`) و `database/data/union_citations_iraq_amir_step14_971.tsv.gz` (۲٬۷۴۶ سطر، یک نسخه در سایت نیست: کلید `4.14070`). سازنده: `../fahares-sources/iraq/first-hand/build_amir_hand.py`.
+- **جلدها:** کتاب‌شناسی معجم ۴ جلد عربی و ۲ جلد فارسی می‌شمارد، ولی ارجاع‌ها جز ۵ مورد نمی‌گویند کدام. شمارۀ جلد همان است که چاپ شده؛ در جلدهای ۱ و ۲ صفحه‌های هر دو فهرست کنار هم است.
+- **ارجاع بدچاپ:** نامزدها از رقم دوباره، رقم افتاده یا جابه‌جا ساخته می‌شوند و فقط اگر تنها یکی با عنوان‌های صفحه‌های همسایه بخواند پذیرفته می‌شود. همین سنجه در صفحۀ تصادفی ۳٫۵٪ می‌پذیرد. ۷۵ درست شد؛ ۴۶ در `amir-hand-left.tsv`.
+- **`catalogs:set-facsimiles`:** جلد بی‌تصویر یک کتابخانه در اجرای دوم با عنوانش شناخته می‌شود؛ پیش‌تر اجرای دوم خطا می‌داد.
+- **اجرا در تولید، پس از انتشار و پشتیبان:** نخست `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_iraq_amir.json` و سپس `catalogs:link-union-citations --data=database/data/union_citations_iraq_amir_step14_971.tsv.gz` (۳ ثانیه؛ هر دو `--dry-run` دارند). بازگشت پیوندها: دومی با `--undo`.
+- **انتظار:** ۲٬۷۴۵ مدخل، ۲٬۷۶۸ نسخۀ این کتابخانه به نام طباطبائی. از ۱۱۷ تطبیق منتظر «تراثنا» ۱۱۶ نسخه این‌گونه نام می‌گیرد؛ یکی (`13.54712`) در میان ۴۶ است. آن تطبیق‌ها برای صفحۀ چاپی در صف بازبینی می‌مانند.
+- **آزمون:** `SetCatalogFacsimilesTest::test_an_unprinted_catalogue_of_a_library_is_made_once_without_images`.

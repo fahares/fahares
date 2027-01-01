@@ -235,4 +235,19 @@ class SetCatalogFacsimilesTest extends TestCase
         $this->artisan('catalogs:set-facsimiles', ['--data' => $path])->expectsOutputToContain('1 updated')->assertSuccessful();
         $this->assertSame([$made->id, $code], [$source->volumes()->where('volume_number', 55)->sole()->id, $made->fresh()->facsimile_code]);
     }
+
+    /** Step 14.971: a library's catalogue that was never printed, cited by another source and with no images to show. */
+    public function test_an_unprinted_catalogue_of_a_library_is_made_once_without_images()
+    {
+        $library = Library::create(['name' => 'کتابخانۀ دستنویس', 'city' => 'نجف', 'slug' => 'hand-' . uniqid()]);
+        $code = 'hand-' . uniqid();
+        $path = $this->data(array_map(fn (int $n) => ['library_slug' => $library->slug, 'volume_number' => $n, 'publication_year' => 'مخطوط',
+            'create' => ['title' => "فهرس {$code} - جلد {$n}"], 'source' => ['code' => $code, 'language' => 'ar']], [1, 2]));
+        $this->artisan('catalogs:set-facsimiles', ['--data' => $path])->expectsOutputToContain('2 created')->assertSuccessful();
+        $this->artisan('catalogs:set-facsimiles', ['--data' => $path])->expectsOutputToContain('2 unchanged')->assertSuccessful();
+
+        $source = \App\Models\Source::where('code', $code)->sole();
+        $this->assertSame([1, 2], $source->volumes()->orderBy('volume_number')->pluck('volume_number')->all());
+        $this->assertTrue($source->isUnpublished());
+    }
 }
