@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\DB;
  *  - exact-alone: one copy of that exact number, neither page nor title agreeing.
  * A hand check of 50 of each (step 14.548) found the first four right (the heading a line is read under is sometimes an
  * earlier entry's, so a disagreeing title alone is no error of exact+page); exact-alone and base+page mostly another work.
+ *  - page+title: a line with no number of the site's, the one copy of its library on its catalogue page with its title.
  * Else «exact:several», «number:none», «no-library» or «unresolved». Every index is loaded once a run: two plain
  * queries over manuscripts and source_entries, as in HoldingResolver.
  */
@@ -39,12 +40,20 @@ class UnionLineResolver
         'زهان|مدرسه جعفریه' => ['زهان|مدرسه جعفریه زهان'], 'زنجان|امام جمعه زنجان' => ['زنجان|امام جمعه'], 'قم|مدرسه حجتیه' => ['قم|حجتیه'],
         'قم|طبسی حائری' => ['قم|طبسی'], 'قم|مدرسه فیضیه' => ['قم|فیضیه'], 'قم|مؤسسه امام صادق' => ['قم|امام صادق'],
         'یزد|کاظمینی، میرزا محمد' => ['یزد|کاظمینی'], 'تبریز|قاضی طباطبائی، محمد علی' => ['تبریز|قاضی طباطبائی'],
-        'تبریز|دانشکده ادبیات تبریز' => ['تبریز|ادبیات'], 'خوی|شریف' => ['خوی|ملا علی خوئی (شریف)'], 'مراغه|عمومی مراغه' => ['مراغه|کتابخانۀ عمومی مراغه'],
+        'تبریز|دانشکده ادبیات تبریز' => ['تبریز|ادبیات'], 'خوی|شریف' => ['خوی|ملا علی خوئی (شریف)'], 'مراغه|عمومی مراغه' => ['مراغه|عمومی', 'مراغه|کتابخانۀ عمومی مراغه'],
         'مراغه|مسجد جامع' => ['مراغه|مسجد جامع مراغه'], 'بیرجند|دیانی، شیخ محمد علی' => ['بیرجند|دیانی'], 'ساری|عمومی ساری' => ['ساری|عمومی'],
         'سمنان|عمومی سمنان' => ['سمنان|عمومی'], 'سمنان|میراث فرهنگی' => ['سمنان|میراث فرهنگی سمنان'], 'اهواز|دانشگاه اهواز' => ['اهواز|دانشگاه'],
         'رشت|ملی رشت' => ['رشت|ملی'], 'کرمانشاه|نجومی، سید مرتضی' => ['کرمانشاه|نجومی'], 'کرمانشاه|نجومی، سیدمرتضی' => ['کرمانشاه|نجومی'],
         'دامغان|فتحعلی بیگ' => ['دامغان|صادقیه'], 'قائن|فرهنگ و ارشاد اسلامی قائن' => ['قائن|فرهنگ و ارشاد'],
         'کاشان|فرهنگ و ارشاد اسلامی کاشان' => ['کاشان|فرهنگ و ارشاد'], 'اخوان زنجانی|جلیل' => ['زنجان|اخوان زنجانی-جلیل'],
+        // the fuller names of Dena's vol. 5 (step 14.965)
+        'تهران|مهدوی، اصغر (دکتر)' => ['تهران|مهدوی'], 'تهران|فیاض، علی اکبر (دکتر)' => ['تهران|فیاض'],
+        'بابل|مدرسه خاتم الانبیاء (صدر)' => ['بابل|خاتم الانبیاء'], 'یزد|مدرسی، سید محمد (کتابخانه)' => ['یزد|مدرسی'],
+        'مراغه|عمومی مراغه (کتابخانه)' => ['مراغه|عمومی', 'مراغه|کتابخانۀ عمومی مراغه'], 'ساری|عمومی ساری (کتابخانه)' => ['ساری|عمومی'],
+        'سمنان|عمومی سمنان (کتابخانه)' => ['سمنان|عمومی'], 'مشهد|اصغر زاده (مجموعه)' => ['مشهد|اصغر زاده'],
+        'مشهد|اصغرزاده، سید علی اصغر' => ['مشهد|اصغر زاده'],
+        'اصفهان|علامه روضاتی (کتابخانه)' => ['اصفهان|روضاتی، سید احمد', 'اصفهان|روضاتی، سید محمد علی'],
+        'اصفهان|علامه روضاتی' => ['اصفهان|روضاتی، سید احمد', 'اصفهان|روضاتی، سید محمد علی'],
     ];
 
     /** @var array<string, list<int>> library ids by «city|name» without spaces */
@@ -62,11 +71,14 @@ class UnionLineResolver
     /** @var array<int, list<array{0: int, 1: int, 2: int}>> by copy: Fankha citation's volume, first and last page */
     private array $cited = [];
 
-    /** @var array<int, list<string>> the titles of each work looked at */
-    private array $titles = [];
+    /** @var array<string, array<string, array<int, int>>> by libraries: copy ids by «volume:page» of the Fankha citation */
+    private array $byPage = [];
+
+    private WorkTitles $titles;
 
     public function __construct()
     {
+        $this->titles = new WorkTitles;
         // the indexes of every copy take about a gigabyte
         \App\Support\MemoryLimit::raiseTo('2048M');
         foreach (DB::table('libraries')->get(['id', 'city', 'name']) as $l) {
@@ -112,6 +124,14 @@ class UnionLineResolver
         $libraries = $this->libraries[$key] ?? [];
         if (! $libraries) {
             return [null, 'no-library'];
+        }
+        // a line with no number of the site's (Monzavi's Razavi copies by their section, «رضوی ۴۹ ریاضی», step 14.962): its
+        // catalogue page and the title
+        if ($line['shelfmark'] === '') {
+            $named = $line['page'] === null || $heading === null ? [] : array_values(array_filter($this->onPage($libraries, $line),
+                fn ($id) => $this->agrees($this->workOf[$id] ?? 0, $heading)));
+
+            return count($named) === 1 ? [$named[0], 'page+title'] : [null, 'no-number'];
         }
         // a line that prints the number as the site writes it (LibraryLines), not right to left as Dena does
         $shelf = ($line['site_order'] ?? false) ? preg_replace('/\s+/u', '', $line['shelfmark']) : UnionLines::shelfmark($line['shelfmark']);
@@ -163,30 +183,33 @@ class UnionLineResolver
         };
     }
 
-    /** Whether one of the work's titles is the heading's, or one of its names around «=» («آتشکده = فرهنگ ادویه»). */
-    private function agrees(int $work, string $heading): bool
+    /**
+     * The copies of the libraries that Fankha cites at the line's volume and page of the catalogue.
+     *
+     * @param  list<int>  $libraries
+     * @return list<int>
+     */
+    private function onPage(array $libraries, array $line): array
     {
-        if (! $work) {
-            return false;
-        }
-        $this->titles[$work] ??= (function () use ($work) {
-            $w = DB::table('works')->where('id', $work)->first(['primary_title', 'clean_title', 'alternative_titles']);
-            $titles = $w ? [$w->primary_title, $w->clean_title] : [];
-            foreach ((array) json_decode((string) ($w->alternative_titles ?? ''), true) as $alt) {
-                $titles[] = is_array($alt) ? ($alt['title'] ?? null) : $alt;
-            }
-
-            return array_values(array_unique(array_filter($titles, fn ($t) => is_string($t) && trim($t) !== '')));
-        })();
-        foreach (preg_split('/\s+=\s+/u', $heading) as $name) {
-            foreach ($this->titles[$work] as $title) {
-                if (Titles::agree($title, $name)) {
-                    return true;
+        $key = implode(',', $libraries);
+        if (! isset($this->byPage[$key])) {
+            $this->byPage[$key] = [];
+            foreach (DB::table('manuscripts')->whereIn('library_id', $libraries)->orderBy('id')->pluck('id') as $id) {
+                foreach ($this->cited[$id] ?? [] as [$v, $a, $b]) {
+                    // an address of many pages is no place of one copy
+                    for ($p = $a; $p <= min($b, $a + 3); $p++) {
+                        $this->byPage[$key]["{$v}:{$p}"][$id] = (int) $id;
+                    }
                 }
             }
         }
 
-        return false;
+        return $line['volume'] === null ? [] : array_values($this->byPage[$key]["{$line['volume']}:{$line['page']}"] ?? []);
+    }
+
+    private function agrees(int $work, string $heading): bool
+    {
+        return $this->titles->agrees($work, $heading);
     }
 
     /** A «city|name» key without spaces (tight). */

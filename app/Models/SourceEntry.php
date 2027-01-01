@@ -42,6 +42,12 @@ class SourceEntry extends Model
     /** A library catalogue page Fankha cites, «[ف: 30-576]». */
     public const ORIGIN_FANKHA_CITATION = 'fankha_citation';
 
+    /** A library catalogue page another union catalogue cites for its copy (معجم المخطوطات العراقیة, step 14.936). */
+    public const ORIGIN_UNION_CITATION = 'union_citation';
+
+    /** The places known only from a union catalogue's citation of them. */
+    public const CITED_ORIGINS = [self::ORIGIN_FANKHA_CITATION, self::ORIGIN_UNION_CITATION];
+
     /** A work's bibliography as Fankha gives it, «الذریعه 101/25». */
     public const ORIGIN_BIBLIOGRAPHY = 'bibliography';
 
@@ -55,6 +61,9 @@ class SourceEntry extends Model
      * comes from the page, so its place there is not in doubt and the entry is verified as made.
      */
     public const ORIGIN_CATALOGUE = 'catalogue';
+
+    /** The entries that put a copy at a library catalogue without Fankha (step 14.967): firstHandCatalogued. */
+    public const FIRST_HAND_ORIGINS = [self::ORIGIN_UNION_CITATION, self::ORIGIN_MATCH, self::ORIGIN_CATALOGUE, self::ORIGIN_MANUAL];
 
     public const TEXT_NONE = 'none';
 
@@ -165,6 +174,18 @@ class SourceEntry extends Model
     public function scopeCitations(Builder $query): Builder
     {
         return $query->where('legacy_type', 'fankha_citation')->where('legacy_index', 0);
+    }
+
+    /**
+     * The entries that say who catalogued a copy Fankha does not cite (step 14.967, App\Sources\FirstHandCatalogers):
+     * its own place in a library catalogue, with the cataloger written on it. A machine match counts once it is verified.
+     */
+    public function scopeFirstHandCatalogued(Builder $query): Builder
+    {
+        // by origin: a second citation Fankha gives (origin fankha_citation, no legacy_type) may hold a cataloger too
+        return $query->whereIn('origin', self::FIRST_HAND_ORIGINS)->whereNull('legacy_type')->whereNotNull('cataloger_id')->where('citable_type', Manuscript::class)
+            ->where(fn ($q) => $q->where('status', self::STATUS_VERIFIED)
+                ->orWhere(fn ($q) => $q->where('origin', '!=', self::ORIGIN_MATCH)->where('status', '!=', self::STATUS_REJECTED)));
     }
 
     /** The catalogue volume the entry is in, when it names one (source_volumes and catalog_volumes share ids). */
@@ -536,7 +557,7 @@ class SourceEntry extends Model
     /** «فنخا (استدراک)»: the source, and the entry's role when it is not an entry. */
     public function sourceLabel(): string
     {
-        $name = $this->origin === self::ORIGIN_FANKHA_CITATION ? ($this->sourceVolume?->shown_title ?: $this->shownSourceName()) : $this->shownSourceName();
+        $name = in_array($this->origin, self::CITED_ORIGINS, true) ? ($this->sourceVolume?->shown_title ?: $this->shownSourceName()) : $this->shownSourceName();
 
         return $this->role === self::ROLE_ENTRY ? $name : __(':name (:role)', ['name' => $name, 'role' => $this->roleLabel()]);
     }
@@ -558,7 +579,7 @@ class SourceEntry extends Model
 
         return Num::digits(implode(__('،') . ' ', array_filter([
             $this->sourceLabel(),
-            $this->origin !== self::ORIGIN_FANKHA_CITATION && $this->editionLabel() ? __('چاپ :edition', ['edition' => $this->shownEditionLabel()]) : null,
+            ! in_array($this->origin, self::CITED_ORIGINS, true) && $this->editionLabel() ? __('چاپ :edition', ['edition' => $this->shownEditionLabel()]) : null,
             $this->placeLabel($record instanceof Work),
             $this->itemLabel(),
             $row,
@@ -604,30 +625,54 @@ class SourceEntry extends Model
         return $page && $this->shelfmark_page > $page && $this->shelfmark_page - $page <= 40 ? $this->shelfmark_page : $page;
     }
 
-    /** The detail of the `open-catalog-viewer` event, or null when the volume has no page images. */
-    public function viewer(): ?array
+    /**
+     * Whether viewer() opens a page, without making its detail: for the many entries of a work of which only a few are
+     * shown (step 14.920).
+     */
+    public function hasViewer(): bool
+    {
+        return $this->hasPageImage() && (! isset($this->viewerConfig()['map']) || $this->viewer() !== null);
+    }
+
+    /** The viewer's settings of the entry's source in config/bibliography.php. */
+    private function viewerConfig(): ?array
+    {
+        return config('bibliography.sources.' . ($this->source?->metadata['config'] ?? $this->source?->code) . '.viewer');
+    }
+
+    /** Whether the site has the image of the page the viewer opens. */
+    private function hasPageImage(): bool
     {
         $volume = $this->sourceVolume;
-        $code = $volume?->facsimile_code;
         $page = $this->viewerPage();
-        if (! $code || ! $page || $this->source?->hasPageImages() === false) {
-            return null;
+        if (! $volume?->facsimile_code || ! $page || $this->source?->hasPageImages() === false) {
+            return false;
         }
         // The images are the volume's: a page outside its scanned pages, or an entry that names another volume than
         // the one it hangs on, has no image here (step 14.325: «rasht-hamedan/v01/p1175», «dairat/v1043»).
         if (($volume->page_first && $this->page_start < $volume->page_first) || ($volume->page_last && $page > $volume->page_last)) {
-            return null;
+            return false;
         }
         if ($this->volume_number !== null && $volume->volume_number !== null && (int) $this->volume_number !== (int) $volume->volume_number) {
-            return null;
+            return false;
         }
         // The scan is of another printing than the one these citations count by (step 14.905): Fankha's pages of the
         // Mosul Awqaf vols. 1 and 7 and the Baghdad Awqaf vol. 3 hold other works in the scanned printing.
-        if (in_array($this->origin, (array) ($volume->metadata['facsimile']['other_printing_for'] ?? []), true)) {
+
+        return ! in_array($this->origin, (array) ($volume->metadata['facsimile']['other_printing_for'] ?? []), true);
+    }
+
+    /** The detail of the `open-catalog-viewer` event, or null when the volume has no page images. */
+    public function viewer(): ?array
+    {
+        if (! $this->hasPageImage()) {
             return null;
         }
+        $volume = $this->sourceVolume;
+        $code = $volume->facsimile_code;
+        $page = $this->viewerPage();
         // a cited page that is not the image's (Sezgin's German pages, step 14.527): the source's page map places it
-        $config = config('bibliography.sources.' . ($this->source?->metadata['config'] ?? $this->source?->code) . '.viewer');
+        $config = $this->viewerConfig();
         if (isset($config['map'])) {
             $at = \App\Support\BibliographyLinks::mappedPage($config, (int) $volume->volume_number, $page);
 

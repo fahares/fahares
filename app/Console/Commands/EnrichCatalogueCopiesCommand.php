@@ -21,7 +21,8 @@ use Illuminate\Support\Facades\DB;
  * The catalogue's prose stays in its language: each note says it (`lang`), and the copy's page marks it so. A note
  * written here is typed «catalogue»; a column is filled only while it is empty, and the columns filled are kept in
  * metadata.enriched, so that --undo takes back exactly this command's work. A copy is found by its library and
- * shelfmark, and only when it holds that very record of the catalogue (metadata.vhmml, metadata.fihrist, metadata.princeton). An editor's
+ * shelfmark, and only when it holds that very record of the catalogue (metadata.vhmml, metadata.fihrist, metadata.princeton, metadata.nlai); of several copies under one shelfmark, the one
+ * that holds it (step 14.945). An editor's
  * note is never touched. Running again rewrites the command's own notes of a copy only where the file's differ.
  *
  * A catalogue may come in several files (Princeton's languages), and all of them are given together. A copy enriched
@@ -49,9 +50,10 @@ class EnrichCatalogueCopiesCommand extends Command
     public const FIELDS = ['copy_place' => null, 'paper' => null, 'binding' => null, 'has_catchwords' => false, 'has_marginal_notes' => false,
         'is_illuminated' => false, 'is_illustrated' => false];
 
-    public const CATALOGUES = ['vhmml', 'fihrist', 'princeton'];
+    public const CATALOGUES = ['vhmml', 'fihrist', 'princeton', 'nlai'];
 
-    private const LANGS = ['fa', 'ar', 'en'];
+    /** «ota» is Ottoman Turkish, in Arabic letters and so right to left; «tr» is the modern spelling (step 14.931) */
+    private const LANGS = ['fa', 'ar', 'en', 'ota'];
 
     /** @var array<string, int> */
     private array $counts = [];
@@ -91,7 +93,7 @@ class EnrichCatalogueCopiesCommand extends Command
         foreach (array_chunk($lines, max(1, (int) $this->option('chunk'))) as $batch) {
             $copies = $this->copies($batch);
             foreach ($batch as $line) {
-                $copy = $copies[$line['library'] . '|' . $line['shelfmark']] ?? null;
+                $copy = $copies[self::key($line)] ?? null;
                 if (! is_object($copy)) {
                     $this->counts[$copy ?? 'skipped: no such copy']++;
 
@@ -125,6 +127,11 @@ class EnrichCatalogueCopiesCommand extends Command
         return $left && ! $this->option('take-back') && ! $this->option('undo') ? self::FAILURE : self::SUCCESS;
     }
 
+    private static function key(array $line): string
+    {
+        return "{$line['library']}|{$line['shelfmark']}|{$line['record']}";
+    }
+
     private function holds(array $metadata, array $line): bool
     {
         return (string) ($metadata[$line['catalogue']]['record'] ?? '') === (string) $line['record'];
@@ -142,7 +149,7 @@ class EnrichCatalogueCopiesCommand extends Command
         foreach (array_chunk($lines, max(1, (int) $this->option('chunk'))) as $batch) {
             $copies = $this->copies($batch);
             foreach ($batch as $line) {
-                $copy = $copies[$line['library'] . '|' . $line['shelfmark']] ?? null;
+                $copy = $copies[self::key($line)] ?? null;
                 if (is_object($copy) && $this->holds(json_decode((string) $copy->metadata, true) ?: [], $line)) {
                     $named[(int) $copy->id] = true;
                 }
@@ -217,7 +224,7 @@ class EnrichCatalogueCopiesCommand extends Command
         return $out;
     }
 
-    /** @return array<string, object|string> the batch's copies by «library slug|shelfmark», or why one is missing */
+    /** @return array<string, object|string> the batch's copies by «library slug|shelfmark|record», or why one is missing */
     private function copies(array $batch): array
     {
         $libraries = DB::table('libraries')->whereIn('slug', array_unique(array_column($batch, 'library')))->pluck('id', 'slug');
@@ -225,15 +232,22 @@ class EnrichCatalogueCopiesCommand extends Command
         foreach (collect($batch)->groupBy('library') as $slug => $lines) {
             if (! isset($libraries[$slug])) {
                 foreach ($lines as $line) {
-                    $out[$slug . '|' . $line['shelfmark']] = 'skipped: no such library';
+                    $out[self::key($line)] = 'skipped: no such library';
                 }
 
                 continue;
             }
             $rows = DB::table('manuscripts')->where('library_id', $libraries[$slug])->whereIn('shelfmark', $lines->pluck('shelfmark'))
                 ->get(['id', 'shelfmark', 'collection_id', 'metadata', ...array_keys(self::FIELDS)])->groupBy('shelfmark');
-            foreach ($rows as $shelfmark => $found) {
-                $out[$slug . '|' . $shelfmark] = $found->count() > 1 ? 'skipped: two copies of the shelfmark' : $found->first();
+            foreach ($lines as $line) {
+                $found = $rows[$line['shelfmark']] ?? null;
+                if ($found && $found->count() > 1) {
+                    // the texts of one volume under its bare number (step 14.945)
+                    $holding = $found->filter(fn ($copy) => $this->holds(json_decode((string) $copy->metadata, true) ?: [], $line));
+                    $out[self::key($line)] = $holding->count() === 1 ? $holding->first() : 'skipped: two copies of the shelfmark';
+                } elseif ($found) {
+                    $out[self::key($line)] = $found->first();
+                }
             }
         }
 

@@ -53,7 +53,7 @@ final class Sayings
         $said = $said->filter(fn (Attestation $a) => $a->source_entry_id === null || $entries->has($a->source_entry_id));
         // the catalogues a union catalogue cites for this record, which say nothing of this row themselves
         $speaking = $said->pluck('source_entry_id')->filter()->flip();
-        $cited = $entries->filter(fn (SourceEntry $e) => $e->origin === SourceEntry::ORIGIN_FANKHA_CITATION && ! $e->isSecondHand() && ! isset($speaking[$e->id]));
+        $cited = $entries->filter(fn (SourceEntry $e) => in_array($e->origin, SourceEntry::CITED_ORIGINS, true) && ! $e->isSecondHand() && ! isset($speaking[$e->id]));
 
         $inEffect = $statements->filter(fn (Statement $s) => $s->basis !== null);
         $sources = self::sources($said->whereIn('statement_id', $inEffect->pluck('id')), $entries, $cited, $record);

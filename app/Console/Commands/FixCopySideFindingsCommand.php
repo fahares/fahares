@@ -4,7 +4,9 @@ namespace App\Console\Commands;
 
 use App\Models\AuditLog;
 use App\Models\Manuscript;
+use App\Models\Person;
 use App\Models\SourceEntry;
+use App\Models\Work;
 use App\Statements\Decided;
 use App\Suggestions\ProtectedColumns;
 use App\Support\CopyDateRange;
@@ -22,6 +24,8 @@ use Illuminate\Support\Facades\DB;
  *  - «texts»: an incipit or explicit that holds the catalogue's label, or was missed (step 14.914);
  *  - «fills»: what a copy's record says and the import missed («set»: folios, range, lines, dimensions, scribe_name, copy_date_raw,
  *    copy_place), each only while its field is empty and no reviewer decided it (step 14.914);
+ *  - «authors»: the author of a copy's work, where the import gave the work another's name («author_slug»: the site's
+ *    person of the right one), unless a reviewer decided it (step 14.931);
  *  - «photo_citations»: Fankha citations «[عکسی …: ف: N-P]» of a library's copies that point to its main catalogue.
  *    They go to the same volume of its catalogue of photographic copies, with the cataloguer that volume's other
  *    entries have.
@@ -41,7 +45,7 @@ class FixCopySideFindingsCommand extends Command
     /** The step the audit log names: the file's own, or the first file's. */
     private string $fix = self::FIX;
 
-    private array $counts = ['dates' => 0, 'scribe_names' => 0, 'texts' => 0, 'fills' => 0, 'citations' => 0, 'already' => 0, 'missing' => 0];
+    private array $counts = ['dates' => 0, 'scribe_names' => 0, 'texts' => 0, 'fills' => 0, 'authors' => 0, 'citations' => 0, 'already' => 0, 'missing' => 0];
 
     public function handle(): int
     {
@@ -93,6 +97,7 @@ class FixCopySideFindingsCommand extends Command
         }
 
         $this->fills($data['fills'] ?? [], $apply, $touched);
+        $this->authors($data['authors'] ?? [], $apply, $touched);
 
         foreach ($data['photo_citations'] ?? [] as $rule) {
             $this->photoCitations($rule, $apply, $touched);
@@ -153,6 +158,39 @@ class FixCopySideFindingsCommand extends Command
         if ($scribes) {
             // the statement model reads the scribe a copy's columns name (step 14.897)
             Decided::written($scribes);
+        }
+    }
+
+    /** The author of a copy's work, while the work still has the wrong name and no reviewer decided it. */
+    private function authors(array $rows, bool $apply, array &$touched): void
+    {
+        foreach ($rows as $row) {
+            if (! ($m = $this->copy($row)) || ! $m->work || $this->already($m->work->author_name, $row)) {
+                continue;
+            }
+            $person = isset($row['author_slug']) ? Person::where('slug', $row['author_slug'])->first() : null;
+            if (isset($row['author_slug']) && ! $person) {
+                $this->counts['missing']++;
+                $this->warn("  no person: {$row['author_slug']}");
+                continue;
+            }
+            $new = ['author_name' => $person?->name ?? $row['author_name'], 'author_id' => $person?->id];
+            if (count(ProtectedColumns::for(Work::class, [$m->work_id], reviewedOnly: true)->strip($m->work_id, $new)) < 2) {
+                $this->counts['already']++;
+                $this->warn("  a reviewer decided the author of work #{$m->work_id}");
+                continue;
+            }
+            $this->counts['authors']++;
+            $this->line("  work #{$m->work_id} «{$m->work->primary_title}» author «{$m->work->author_name}» → «{$new['author_name']}»");
+            if ($apply) {
+                DB::transaction(function () use ($m, $new, $row) {
+                    $old = array_intersect_key($m->work->getAttributes(), $new);
+                    $m->work->forceFill($new)->save();
+                    AuditLog::create(['user_id' => null, 'auditable_type' => Work::class, 'auditable_id' => $m->work_id, 'action' => 'corpus_update',
+                        'old_values' => $old, 'new_values' => $new + ['page' => $row['page'], 'corpus_fix' => $this->fix]]);
+                });
+                $touched[] = $m->id;
+            }
         }
     }
 

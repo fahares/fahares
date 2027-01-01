@@ -36,6 +36,8 @@ class Extractors
         'rasht_hamedan' => RashtHamedanCatalogueExtractor::class,
         'closed_shelfmarks' => ClosedShelfmarkCatalogueExtractor::class,
         'headed_copies' => HeadedCopyCatalogueExtractor::class,
+        'bracket_headed' => BracketHeadedCatalogueExtractor::class,
+        'varied' => VariedCatalogueExtractor::class,
         'ashnayi' => AshnayiCatalogueExtractor::class,
     ];
 

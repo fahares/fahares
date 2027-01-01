@@ -135,6 +135,7 @@ class PrintedPage
             \App\Models\Person::class => \App\Models\Person::whereIn('id', $ids(\App\Models\Person::class))->get()->keyBy('id'),
             \App\Models\Library::class => \App\Models\Library::whereIn('id', $ids(\App\Models\Library::class))->get()->keyBy('id'),
             \App\Models\Subject::class => \App\Models\Subject::whereIn('id', $ids(\App\Models\Subject::class))->get()->keyBy('id'),
+            \App\Models\Work::class => self::worksOf($ids(\App\Models\Work::class)),
             Manuscript::class => Manuscript::with(['work', 'libraryRecord'])->whereIn('id', $ids(Manuscript::class))->get()->keyBy('id'),
             \App\Models\SourcePage::class => \App\Models\SourcePage::with('volume.source')->whereIn('id', $ids(\App\Models\SourcePage::class))->get()->keyBy('id'),
         ];
@@ -144,6 +145,8 @@ class PrintedPage
                 $record instanceof SourceItem => [$record->url(), $record->source?->shown_name . "، {$record->placeLabel()}: {$record->title}", 'entry'],
                 $record instanceof \App\Models\Subject => [route('subjects.show', $record), __('موضوع: :name', ['name' => $record->tr('name')]), 'subject'],
                 $record instanceof \App\Models\Library => [route('libraries.show', $record), __('کتابخانۀ :name، :city', ['name' => $record->tr('name'), 'city' => Vocab::term($record->city)]), 'library'],
+                // a union catalogue's heading (Dena, step 14.969)
+                $record instanceof \App\Models\Work => [route('works.show', $record), $record->shown_title, 'work-guess'],
                 $record instanceof Manuscript => [route('manuscripts.show', $record->id), __('نسخۀ :shelfmark', ['shelfmark' => $record->shownShelfmark()]) . ' ' . ($record->libraryRecord?->tr('name') ?? '') . ($record->work ? '، ' . $record->work->title : ''), 'copy'],
                 $record instanceof \App\Models\SourcePage => [$record->url(), Num::digits($record->volume->source->shown_name . '، ' . __('ج') . ' ' . $record->volume->volume_number . '، ' . __('ص') . ' ' . $record->page), 'page'],
                 $record !== null => [route('people.show', $record), $record->tr('name'), 'person-guess'],
@@ -178,6 +181,22 @@ class PrintedPage
 
             return $t ? "\u{E020}{$m[1]}\0{$t[0]}\0{$t[1]} " . __('(پیوند ماشینی)') . "\0{$t[2]}\0m{$n}\u{E021}" : $m[0];
         }, $text);
+    }
+
+    /** The works by the ids a link keeps, a work merged into another since (entity_redirects) as the one it went into. */
+    private static function worksOf(Collection $ids): Collection
+    {
+        $works = \App\Models\Work::whereIn('id', $ids)->get()->keyBy('id');
+        $gone = $ids->diff($works->keys());
+        $into = $gone->isEmpty() ? collect() : \App\Models\EntityRedirect::where('entity_type', 'works')->whereIn('source_id', $gone)->pluck('target_id', 'source_id');
+        $targets = $into->isEmpty() ? collect() : \App\Models\Work::whereIn('id', $into)->get()->keyBy('id');
+        foreach ($into as $from => $to) {
+            if ($targets->has($to)) {
+                $works->put($from, $targets[$to]);
+            }
+        }
+
+        return $works;
     }
 
     /**
@@ -1067,7 +1086,7 @@ class PrintedPage
             return $marks;
         }
         $cited = SourceEntry::with(['source', 'sourceVolume'])->where('citable_type', Manuscript::class)->whereIn('citable_id', $copies)
-            ->where('origin', SourceEntry::ORIGIN_FANKHA_CITATION)->where('status', '!=', SourceEntry::STATUS_REJECTED)
+            ->whereIn('origin', SourceEntry::CITED_ORIGINS)->where('status', '!=', SourceEntry::STATUS_REJECTED)
             ->whereNotNull('page_start')->whereNotNull('citation_text')->get()->groupBy('citable_id');
         $byUrl = $entries->filter(fn (SourceEntry $e) => $e->citable instanceof Manuscript)->keyBy(fn (SourceEntry $e) => route('manuscripts.show', $e->citable));
 

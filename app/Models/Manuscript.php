@@ -88,6 +88,8 @@ class Manuscript extends Model
         // Princeton's open dataset is CC0, and the library asks to be named (step 14.891)
         'princeton' => ['name' => 'Princeton University Library', 'licence' => ['label' => 'CC0 1.0', 'url' => 'https://creativecommons.org/publicdomain/zero/1.0/deed.fa',
             'credit' => 'فرادادۀ این نسخه از Princeton University Library، با مجوز']],
+        // the National Library of Iran's «حافظۀ ملی» (step 14.945): its data name no licence, and it gives no romanization
+        'nlai' => ['name' => 'حافظۀ ملی', 'licence' => null],
     ];
 
     /**
@@ -532,6 +534,12 @@ class Manuscript extends Model
         return $this->morphOne(\App\Models\SourceEntry::class, 'citable')->where('legacy_type', 'fankha_citation');
     }
 
+    /** The entry that says who catalogued a copy Fankha does not cite: its own place in a library catalogue (step 14.967). */
+    public function firstHandEntry(): \Illuminate\Database\Eloquent\Relations\MorphOne
+    {
+        return $this->morphOne(\App\Models\SourceEntry::class, 'citable')->firstHandCatalogued()->orderBy('id');
+    }
+
     /** Fankha's citation of the copy's catalogue place, from its entry (step 14.399); eager load citedEntry for a list. */
     public function getCatalogCitationAttribute(): ?string
     {
@@ -917,10 +925,15 @@ class Manuscript extends Model
     /**
      * What the catalogue says of a photograph's mother («نسخه اصل: …»), up to the first «؛»; not «همان نسخه بالا».
      * Fankha also writes «نسخه اصلی:» (252 photographs), «نسخه‌های اصل:», «نسخ اصل:», a bare «اصل:» opening a line or
-     * a part, and an OCR-cut «سخه اصل:» (step 14.483, backlog item 71).
+     * a part, and an OCR-cut «سخه اصل:» (step 14.483, backlog item 71). The column of the same name holds a
+     * reviewer's correction of it, e.g. a shelfmark the catalogue printed wrongly.
      */
-    public function getOriginalNoteAttribute(): ?string
+    public function getOriginalNoteAttribute(?string $stored = null): ?string
     {
+        // what a reviewer wrote stands above the catalogue's text, which keeps the print's wording (step 14.923)
+        if (filled($stored)) {
+            return $stored;
+        }
         $pattern = '/(?<!\p{L})(?:ن?سخ[هۀ]?(?:\x{200C}?(?:ی|های))?[\s\x{200C}]*اصلی?|اصل\s+نسخه|(?<=^|؛)\s*اصل)\s*:\s*([^؛\[\n]+)/mu';
         if (! preg_match($pattern, (string) $this->fankhaText(), $m)) {
             // the words of another catalogue the copy was made from (catalogs:import-union, step 14.895)

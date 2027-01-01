@@ -543,6 +543,62 @@ class ImportCatalogueCopiesTest extends TestCase
         $this->assertNull(\App\Models\Source::where('code', $code)->first());
     }
 
+    /**
+     * «حافظۀ ملی» (step 14.945) gives the texts of one volume the volume's bare number: each is made, a run again finds each
+     * by its record, and the notes go to the text of the record. A gzipped file is read; another catalogue's copy of
+     * another work under the number is left alone, and its own copy of the same work takes the record.
+     */
+    public function test_the_texts_of_one_volume_under_its_bare_number_are_told_apart_by_their_record()
+    {
+        $id = uniqid();
+        $second = Work::create(['primary_title' => "سراج آزمون {$id}", 'clean_title' => "سراج آزمون {$id}", 'slug' => "nlai-second-{$id}"]);
+        $library = Library::create(['slug' => "nlai-{$id}", 'name' => 'کتابخانۀ آزمون نورعثمانیه', 'city' => 'استانبول', 'country' => 'ترکیه', 'manuscripts_count' => 0]);
+        $old = fn (string $mark, Work $work) => Manuscript::create(['work_id' => $work->id, 'library_id' => $library->id, 'library' => $library->name, 'city' => $library->city, 'shelfmark' => $mark]);
+        $another = $old('300', $second);
+        $same = $old('400', $this->riaz);
+        $copy = fn (string $mark, string $record, Work $work) => ['shelfmark' => $mark, 'source_kind' => 'online', 'source_url' => "http://opac.nlai.ir/opac-prod/bibliographic/{$record}",
+            'source_text' => 'حافظۀ ملی، کتابخانۀ ملی ایران، به نقل از «فهرست آزمون»، ج 2', 'work' => ['slug' => $work->slug],
+            'nlai' => ['record' => $record, 'url' => "http://opac.nlai.ir/opac-prod/bibliographic/{$record}", 'heading' => 'ریاض']];
+        $gz = $this->file . '.gz';
+        File::put($gz, gzencode(json_encode(['catalogue' => 'nlai', 'several_works' => true, 'source' => ['code' => "nlai-{$id}", 'kind' => 'union_catalogue', 'title' => 'حافظۀ ملی', 'short_name' => 'حافظۀ ملی'],
+            'libraries' => [['library' => $library->only(['slug', 'name', 'city', 'country']), 'copies' => [
+                $copy('200', "1{$id}", $this->riaz), $copy('200', "2{$id}", $second), $copy('300', "3{$id}", $this->riaz), $copy('400', "4{$id}", $this->riaz)]]]], JSON_UNESCAPED_UNICODE)));
+
+        $this->artisan('catalogs:import-copies', ['file' => $gz])->assertSuccessful()
+            ->expectsOutputToContain("another work has the shelfmark: {$library->slug}|300 (#{$another->id})")
+            ->expectsOutputToContain('2 copies made (0 under new works), 1 unchanged, 1 given their entry in the source, 1 given their record.');
+        $made = Manuscript::where('library_id', $library->id)->where('shelfmark', '200')->orderBy('id')->get();
+        $this->assertSame([$this->riaz->id, $second->id], $made->pluck('work_id')->all());
+        $this->assertTrue($same->refresh()->metadata['nlai']['added']);
+        // second-hand, as Fankha and Dena: the source gathers other catalogues
+        $this->assertSame('fallback', \App\Models\Source::where('code', "nlai-{$id}")->value('visibility'));
+        $this->artisan('catalogs:import-copies', ['file' => $gz])->assertSuccessful()->expectsOutputToContain('0 copies made (0 under new works), 3 unchanged.');
+
+        $notes = $this->file . '.notes.gz';
+        File::put($notes, gzencode(json_encode(['catalogue' => 'nlai', 'library' => $library->slug, 'shelfmark' => '200', 'record' => "2{$id}",
+            'notes' => [['type' => 'endowment', 'text' => 'وقف سلطان محمود', 'lang' => 'fa']], 'fields' => ['copy_place' => 'ادرنه']], JSON_UNESCAPED_UNICODE)));
+        $this->artisan('catalogs:enrich-copies', ['file' => [$notes]])->assertSuccessful();
+        File::delete($notes);
+        $this->assertSame([null, 'ادرنه'], $made->map(fn ($m) => $m->refresh()->copy_place)->all());
+        $this->followingRedirects()->get(route('manuscripts.show', $made[1]->id))->assertOk()->assertSee('وقف سلطان محمود')->assertSee('به نقل از «فهرست آزمون»، ج ۲');
+
+        // a later file with another text of the volume: taken back alone, it leaves the texts the first file made (step 14.963)
+        $later = $this->file . '.later.gz';
+        File::put($later, gzencode(json_encode(array_replace(json_decode(gzdecode(File::get($gz)), true), ['libraries' => [
+            ['library' => $library->only(['slug', 'name', 'city', 'country']), 'copies' => [$copy('200', "5{$id}", $second)]]]]), JSON_UNESCAPED_UNICODE)));
+        $this->artisan('catalogs:import-copies', ['file' => $later])->assertSuccessful()->expectsOutputToContain('1 copies made (0 under new works), 0 unchanged');
+        $this->artisan('catalogs:import-copies', ['file' => $later, '--undo' => true])->assertSuccessful()->expectsOutputToContain('undo: 1 copies');
+        File::delete($later);
+        $this->assertSame($made->pluck('id')->all(), Manuscript::where('library_id', $library->id)->where('shelfmark', '200')->orderBy('id')->pluck('id')->all());
+        $this->assertTrue($same->refresh()->metadata['nlai']['added']);
+
+        $this->artisan('catalogs:import-copies', ['file' => $gz, '--undo' => true])->assertSuccessful();
+        File::delete($gz);
+        $this->assertEqualsCanonicalizing([$another->id, $same->id], Manuscript::where('library_id', $library->id)->pluck('id')->all());
+        $this->assertNull($same->refresh()->metadata['nlai'] ?? null);
+        $this->assertNull(\App\Models\Source::where('code', "nlai-{$id}")->first());
+    }
+
     /** A text with copies in several libraries of one file is one work, in the first run and in a later one (step 14.807). */
     public function test_a_file_of_many_libraries_puts_one_text_under_one_work()
     {
@@ -633,7 +689,7 @@ class ImportCatalogueCopiesTest extends TestCase
     }
 
     /** Indexing a work reads all its copies, so a work that gets many copies is indexed once, after the last (step 14.830). */
-    public function test_a_work_is_indexed_once_at_the_end()
+    public function test_each_record_is_indexed_once_at_the_end()
     {
         $data = json_decode(File::get($this->file), true);
         foreach (['901', '902', '903'] as $shelfmark) {
@@ -642,25 +698,51 @@ class ImportCatalogueCopiesTest extends TestCase
         File::put($this->file, json_encode($data, JSON_UNESCAPED_UNICODE));
         $engine = new class extends \Laravel\Scout\Engines\NullEngine
         {
-            public array $works = [];
+            /** @var array<int, array{0: string, 1: array<int, int>}> the class and ids of each request, and each work's count of copies */
+            public array $sent = [];
+
+            public array $gone = [];
 
             public function update($models)
             {
-                foreach ($models as $model) {
-                    if ($model instanceof Work) {
-                        $this->works[] = [$model->id, $model->manuscripts_count];
-                    }
-                }
+                $this->sent[] = [class_basename($models->first()), $models->mapWithKeys(fn ($m) => [$m->id => $m->manuscripts_count ?? 0])->all()];
+            }
+
+            public function delete($models)
+            {
+                $this->gone[] = [class_basename($models->first()), $models->mapWithKeys(fn ($m) => [$m->getScoutKey() => 0])->all()];
             }
         };
+        $of = fn (string $class, string $list = 'sent') => array_values(array_map(fn ($r) => $r[1], array_filter($engine->{$list}, fn ($r) => $r[0] === $class)));
         app(\Laravel\Scout\EngineManager::class)->extend('icc-spy', fn () => $engine);
         config(['scout.driver' => 'icc-spy']);
 
-        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful();
+        $this->artisan('catalogs:import-copies', ['file' => $this->file, '--dry-run' => true])->assertSuccessful();
+        $this->assertSame([], $engine->sent);
 
-        $this->assertSame([[$this->riaz->id, 4]], array_values(array_filter($engine->works, fn ($w) => $w[0] === $this->riaz->id)));
-        // the two new works of the file, each with its copy; making a work with its subjects indexes nothing else
-        $this->assertCount(3, array_unique(array_column($engine->works, 0)));
-        $this->assertFalse(\Laravel\Scout\ModelObserver::syncingDisabledFor(Work::class));
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful();
+        // one request for the copies and one for the works: the file's two new works and the one it had, with its four copies
+        $copies = Manuscript::whereHas('library', fn ($q) => $q->where('slug', $data['library']['slug']))->pluck('id')->all();
+        $this->assertCount(1, $of('Manuscript'));
+        $this->assertEqualsCanonicalizing($copies, array_keys($of('Manuscript')[0]));
+        $this->assertCount(1, $of('Work'));
+        $this->assertCount(3, $of('Work')[0]);
+        $this->assertSame(4, $of('Work')[0][$this->riaz->id]);
+        $this->assertSame('icc-spy', config('scout.driver'));
+
+        // run again, as after a run that was killed: what it made before is sent
+        $engine->sent = [];
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful();
+        $this->assertEqualsCanonicalizing($copies, array_keys($of('Manuscript')[0]));
+        $this->assertSame(4, $of('Work')[0][$this->riaz->id]);
+
+        // taken back: the copies and the new works leave the index together, and the work that stays is sent once
+        $engine->sent = [];
+        $this->artisan('catalogs:import-copies', ['file' => $this->file, '--undo' => true])->assertSuccessful();
+        $this->assertSame([], $of('Manuscript'));
+        $this->assertCount(1, $of('Manuscript', 'gone'));
+        $this->assertEqualsCanonicalizing($copies, array_keys($of('Manuscript', 'gone')[0]));
+        $this->assertSame([[$this->riaz->id => 0]], $of('Work'));
+        $this->assertCount(2, $of('Work', 'gone')[0]);
     }
 }

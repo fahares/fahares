@@ -264,7 +264,8 @@ class RecordMerger
         $this->recountSubjects($subjectIds);
         $this->recountLanguages($languageIds);
         Manuscript::whereIn('id', $moved)->searchable();
-        $target->searchable();
+        // read again: the count of copies was written on another instance of the work
+        Work::whereKey($target->id)->searchable();
 
         return [
             'source_snapshot' => $snapshot,
@@ -332,8 +333,8 @@ class RecordMerger
         $this->recountSubjects(DB::table('subject_work')->whereIn('work_id', [$source->id, $target->id])->pluck('subject_id')->all());
         $this->recountLanguages(DB::table('language_work')->whereIn('work_id', [$source->id, $target->id])->pluck('language_id')->all());
         Manuscript::where('work_id', $source->id)->searchable();
-        $source->searchable();
-        $target->searchable();
+        // read again: the count of copies was written on another instance of the work
+        Work::whereKey([$source->id, $target->id])->searchable();
 
         return $source;
     }
@@ -398,7 +399,7 @@ class RecordMerger
     public static function repeatedCitations(int $sourceId, int $targetId): array
     {
         $entries = fn (int $id) => DB::table('source_entries')->where('citable_type', Manuscript::class)->where('citable_id', $id)
-            ->where('origin', SourceEntry::ORIGIN_FANKHA_CITATION)->whereNotNull('citation_text');
+            ->whereIn('origin', SourceEntry::CITED_ORIGINS)->whereNotNull('citation_text');
         $held = $entries($targetId)->get()->groupBy(fn ($row) => RepeatedCitations::key($row->citation_text));
 
         return $entries($sourceId)->orderBy('id')->get()

@@ -23,8 +23,14 @@ class SureLinks
     /** queue => what it verifies */
     public const QUEUES = ['copies' => Manuscript::class, 'works' => Work::class, 'lives' => Person::class];
 
-    /** The catalogues whose copy matches were sampled (Sepahsalar and Masjid-e Aʿzam). */
-    private const COPY_SOURCES = ['sepahsalar-motahhari', 'masjid-azam-ostadi'];
+    /** The catalogues whose copy matches were sampled (Sepahsalar and Masjid-e Aʿzam, and those of HEADED_SOURCES). */
+    private const COPY_SOURCES = ['sepahsalar-motahhari', 'masjid-azam-ostadi', ...self::HEADED_SOURCES];
+
+    /** Of these, the ones whose matches keep the printed entry with its heading, which must be the copy's work (Turathuna, step 14.961). */
+    private const HEADED_SOURCES = ['catalogue-cddd31891851'];
+
+    /** Words that make a book on another book. */
+    private const UPON = ['شرح', 'حاشیه', 'حواشی', 'تعلیقه', 'تعلیقات', 'ترجمه', 'مختصر', 'منتخب', 'تلخیص', 'نظم', 'رد', 'تکمله'];
 
     /** The work methods trusted on the title and the author's name alone, with no year of death in the entry. */
     private const TITLE_METHODS = ['title_author', 'title_author_line', 'cited_number', 'edition_address', 'near_title_author'];
@@ -68,9 +74,12 @@ class SureLinks
     {
         return DB::table('source_entries as e')->join('manuscripts as m', 'm.id', '=', 'e.citable_id')
             ->join('sources as s', 's.id', '=', 'e.source_id')->whereIn('s.code', self::COPY_SOURCES)
+            ->leftJoin('works as w', 'w.id', '=', 'm.work_id')->leftJoin('people as p', 'p.id', '=', 'w.author_id')
             ->whereIn('e.match_method', ['shelfmark_title', 'shelfmark_single_page', 'shelfmark_only', 'ambiguous'])
             ->select('e.id', 'e.match_method', 'm.shelfmark', 'm.scribe_name', 'm.copy_date_hijri_year as year', 'm.folios')
+            ->addSelect('w.primary_title')->selectRaw('COALESCE(p.name, w.author_name) as author')
             ->selectRaw('LEFT(e.copy_text, 900) as copy_text')
+            ->selectRaw('IF(s.code IN (' . implode(',', array_fill(0, count(self::HEADED_SOURCES), '?')) . '), LEFT(e.entry_text, 1500), NULL) as heading', self::HEADED_SOURCES)
             ->selectRaw('EXISTS (SELECT 1 FROM source_entries o WHERE o.citable_type = e.citable_type AND o.citable_id = e.citable_id AND o.source_id = e.source_id'
                 . ' AND o.id != e.id AND o.origin = e.origin AND o.status != ?) as rival', [SourceEntry::STATUS_REJECTED]);
     }
@@ -98,6 +107,7 @@ class SureLinks
      * title needs no more; one whose title differs needs its year, folios or scribe there too, and only a copy with a
      * number of its own: the line of a collection speaks of all its parts. Two facts are enough for any match, a part of
      * a collection too, and one for such a part found on the only page of its number, if no other line claims the copy.
+     * Where the printed heading is kept, it must be the copy's work too (sameWork).
      */
     public static function sureCopies(object $row): bool
     {
@@ -116,12 +126,15 @@ class SureLinks
                 return false;
             }
         }
-        if ($row->match_method === 'shelfmark_title') {
-            return true;
-        }
         $facts += (int) ($row->folios > 12 && in_array((string) $row->folios, $numbers, true));
         $scribe = array_filter(self::words($row->scribe_name), fn ($w) => mb_strlen($w) > 3 && ! in_array($w, self::COMMON, true));
         $facts += (int) (bool) array_intersect($scribe, self::words($row->copy_text));
+        if (($row->heading ?? null) !== null && ! self::sameWork($row, $facts)) {
+            return false;
+        }
+        if ($row->match_method === 'shelfmark_title') {
+            return true;
+        }
 
         $single = $row->match_method === 'shelfmark_single_page';
         if ($single && $facts && ! str_contains((string) $row->shelfmark, '/')) {
@@ -129,6 +142,23 @@ class SureLinks
         }
 
         return ! ($row->rival ?? false) && $facts >= ($single ? 1 : 2);
+    }
+
+    /**
+     * The printed entry («(12) title», then its text) is of the copy's work and not of one written on it, which a volume
+     * often holds beside it: its title has no more words like «commentary» than the work's. With no fact of the copy
+     * itself in the text, the entry must also name the work's author, if he is known (the lines on the copy do not count:
+     * they name the authors of what is bound with it).
+     */
+    private static function sameWork(object $row, int $facts): bool
+    {
+        $upon = fn (?string $title) => count(array_intersect(self::words($title), self::UPON));
+        if ($upon(strtok((string) $row->heading, "\n") ?: '') > $upon($row->primary_title)) {
+            return false;
+        }
+        $name = array_filter(self::words($row->author ?? null), fn ($w) => mb_strlen($w) > 2 && ! in_array($w, self::COMMON, true));
+
+        return $facts || ! $name || array_intersect($name, self::words($row->heading));
     }
 
     /** The entry's heading is the work's title, of two words or more, and its text names the author, with the year of death or, by a trusted method, two parts of the name. */

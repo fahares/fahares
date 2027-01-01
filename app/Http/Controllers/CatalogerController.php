@@ -41,7 +41,9 @@ class CatalogerController extends Controller
             'total_catalogers' => Cataloger::count(),
             'total_volumes' => CatalogVolume::whereNull('edition_of_id')->count(),
             // counted on the copies' citation entries, by their cataloger index (step 14.402): a lookup per copy took seconds
-            'total_manuscripts' => \App\Models\SourceEntry::citations()->whereNotNull('cataloger_id')->count(),
+            // and those Fankha does not cite, by their own entries (step 14.967)
+            'total_manuscripts' => \App\Models\SourceEntry::citations()->whereNotNull('cataloger_id')->count()
+                + \App\Models\SourceEntry::firstHandCatalogued()->distinct()->count('citable_id'),
         ];
 
         return view('catalogers.index', compact('catalogers', 'stats', 'search', 'sort'));
@@ -106,7 +108,7 @@ class CatalogerController extends Controller
 
         // the copies they catalogued: named, of their volumes without parts, and of their parts (Cataloger::catalogedCopies)
         // a page in Fankha's order, found on the entries (step 14.402), then the page's copies
-        $manuscripts = $cataloger->catalogedCitations()->orderBy('fe.volume_number')->orderBy('fe.page_start')->orderBy('c.legacy_id')
+        $manuscripts = $cataloger->catalogedInOrder()
             ->paginate(24, ['c.legacy_id'], 'manuscripts_page');
         $copies = Manuscript::with(['work.author', 'libraryRecord', 'citedEntry',
             // the copy's place in the printed catalogue, shown instead of Fankha's (backlog item 147)

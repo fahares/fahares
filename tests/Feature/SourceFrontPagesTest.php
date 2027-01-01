@@ -6,6 +6,7 @@ use App\Models\Source;
 use App\Models\SourceFrontPage;
 use App\Models\SourceVolume;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Tests\TestCase;
 
 /**
@@ -117,7 +118,16 @@ class SourceFrontPagesTest extends TestCase
             ->assertSee('href="' . url('/fa/sources/golpaygani-test/2/front/1') . '"', false);
 
         // the page's leaf, when the source's images are on the site
-        $this->get('/fa/sources/golpaygani-test/1/front/3')->assertSee('storage/catalogs/golpaygani-test/v01/front/f03.webp', false);
+        $image = storage_path('app/public/catalogs/golpaygani-test/v01/front/f03.webp');
+        File::ensureDirectoryExists(dirname($image));
+        File::put($image, '');
+        try {
+            $this->get('/fa/sources/golpaygani-test/1/front/3')->assertSee('storage/catalogs/golpaygani-test/v01/front/f03.webp', false);
+            // a front page the site has only the text of
+            $this->get('/fa/sources/golpaygani-test/1/front/2')->assertOk()->assertDontSee('/front/f02.webp', false)->assertDontSee('data-page-head', false);
+        } finally {
+            File::deleteDirectory(storage_path('app/public/catalogs/golpaygani-test'));
+        }
         $this->source->update(['metadata' => ['images' => false]]);
         $this->get('/fa/sources/golpaygani-test/1/front/3')->assertDontSee('/front/f03.webp', false)->assertDontSee('data-front-leaf', false);
 

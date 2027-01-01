@@ -49,7 +49,7 @@
     </x-ui.card>
 
     <x-ui.card>
-        <form action="{{ route('admin.sources.update', $source) }}" method="POST" class="space-y-4">
+        <form action="{{ route('admin.sources.update', $source) }}" method="POST" enctype="multipart/form-data" class="space-y-4">
             @csrf
             @method('PUT')
             <x-admin.field label="عنوان" for="title" error="title">
@@ -58,6 +58,20 @@
             <x-admin.field label="نام کوتاه" for="short_name" error="short_name" hint="نامی که در فهرست‌ها و ارجاع‌ها کوتاه‌تر می‌آید.">
                 <input type="text" name="short_name" id="short_name" value="{{ old('short_name', $source->short_name) }}" class="admin-field w-full">
             </x-admin.field>
+            {{-- its cover (step 14.925): the one uploaded here stands above the one kept with the site's files --}}
+            <div class="flex items-start gap-4" data-source-cover-field>
+                <x-source.cover :source="$source" class="w-20 shrink-0" />
+                <div class="min-w-0 flex-1 space-y-2">
+                    <x-admin.field label="تصویر جلد" for="cover" error="cover" hint="PNG، WebP یا JPEG، دست‌کم ۲۰۰ در ۲۵۰ پیکسل و حداکثر ۸ مگابایت. در قفسۀ منابع و صفحۀ منبع می‌آید؛ بهتر است خود جلد باشد، بی حاشیۀ اسکن.">
+                        <input type="file" name="cover" id="cover" accept="image/png,image/webp,image/jpeg" class="admin-field w-full">
+                    </x-admin.field>
+                    @if($source->cover_path)
+                        <label class="inline-flex items-center gap-1.5 text-xs"><input type="checkbox" name="remove_cover" value="1"> تصویر بارگذاری‌شده برداشته شود</label>
+                    @elseif(! $source->coverUrl())
+                        <p class="text-xs text-muted">این منبع هنوز تصویر جلد ندارد.</p>
+                    @endif
+                </div>
+            </div>
             <p class="text-xs font-bold text-ink pt-2">شناسنامۀ چاپی <span class="font-normal text-muted">(در ارجاع صفحه‌های منبع می‌آید؛ آنچه جلدی جدا دارد، از جلد خوانده می‌شود)</span></p>
             <div class="grid sm:grid-cols-2 gap-4">
                 <x-admin.field label="پدیدآورنده" for="compiler" error="compiler" hint="مؤلف یا فهرست‌نگار، چنان‌که برگۀ عنوان می‌نویسد. خالی بماند، ارجاع فهرست‌نگاران هر جلد را می‌آورد.">

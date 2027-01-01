@@ -11,6 +11,7 @@ use App\Models\Source;
 use App\Models\SourceEntry;
 use App\Models\SourceItem;
 use App\Models\Work;
+use App\Suggestions\HeldIndexEngine;
 use App\Suggestions\ManuscriptCreator;
 use App\Suggestions\RecordCreator;
 use Illuminate\Console\Command;
@@ -53,6 +54,10 @@ use Illuminate\Support\Facades\File;
  * again. Undo takes back a person this file made while nothing else names him. A copy a library had before takes, with
  * its entry, the catalogue's record marked «added» (step 14.820): the page shows the verses a Qur'an holds, while the copy
  * stays the one another catalogue made, for its credit, for the exports and for undo, which only takes the record off.
+ *
+ * A catalogue that gives the texts of one volume the volume's bare number says so (several_works; «حافظۀ ملی», step
+ * 14.945): the copies it made under a shelfmark are told apart by their record, so each text is made, and a run again
+ * finds each by its record. A file may be gzipped.
  */
 class ImportCatalogueCopiesCommand extends Command
 {
@@ -66,8 +71,8 @@ class ImportCatalogueCopiesCommand extends Command
     private const VOLUME_COLUMNS = ['title', 'volume_number', 'facsimile_code', 'page_first', 'page_last', 'pages_count', 'publisher',
         'publication_year', 'manuscripts_range', 'edition_label'];
 
-    /** The catalogues on the web whose records a copy keeps in its metadata, under their code (steps 14.498, 14.545, 14.807, 14.891). */
-    public const CATALOGUES = ['fihrist', 'vhmml', 'islamicworks', 'princeton'];
+    /** The catalogues on the web whose records a copy keeps in its metadata, under their code (steps 14.498, 14.545, 14.807, 14.891, 14.945). */
+    public const CATALOGUES = ['fihrist', 'vhmml', 'islamicworks', 'princeton', 'nlai'];
 
     /** The catalogue of the data, the source of the relations it makes between copies. */
     private string $catalogueOf = 'fihrist';
@@ -84,9 +89,6 @@ class ImportCatalogueCopiesCommand extends Command
     /** @var array<string, ?int>|null in a file of many libraries, the work of each key made so far, whichever library its copy is in */
     private ?array $madeAcross = null;
 
-    /** @var array<int, true> the works that got a copy: indexed once each when the run ends (step 14.830) */
-    private array $toIndex = [];
-
     public function handle(ManuscriptCreator $creator, RecordCreator $records): int
     {
         $path = $this->argument('file');
@@ -96,7 +98,8 @@ class ImportCatalogueCopiesCommand extends Command
 
             return self::FAILURE;
         }
-        $data = json_decode(File::get($path), true, 512, JSON_THROW_ON_ERROR);
+        $json = File::get($path);
+        $data = json_decode(str_ends_with($path, '.gz') ? gzdecode($json) : $json, true, 512, JSON_THROW_ON_ERROR);
         $data['catalogue'] ??= 'fihrist';
         $this->catalogueOf = $data['catalogue'];
         if (! in_array($data['catalogue'], self::CATALOGUES, true)) {
@@ -105,20 +108,14 @@ class ImportCatalogueCopiesCommand extends Command
             return self::FAILURE;
         }
         $dry = (bool) $this->option('dry-run');
-        if ($this->option('undo')) {
-            return isset($data['libraries']) ? $this->libraries($data, $creator, $records, $dry) : $this->undo($data, $creator, $dry);
-        }
-
         // indexing a work reads all its copies: done with each new copy, 1,825 Qur'ans under a work of 5,500 took 68
-        // minutes. A run stopped by an error still indexes the works it reached; one that is killed does not.
-        try {
-            return Work::withoutSyncingToSearch(fn () => isset($data['libraries'])
-                ? $this->libraries($data, $creator, $records, $dry) : $this->library($data, $creator, $records, $dry));
-        } finally {
-            foreach (array_chunk(array_keys($this->toIndex), 50) as $ids) {
-                Work::whereIn('id', $ids)->searchable();
-            }
-        }
+        // minutes (step 14.830), and the copies one by one 85 more in a run of 12,000 (step 14.964). So each record is sent
+        // once at the end. A run stopped by an error still sends what it reached; one that is killed does not, and is run again.
+        return HeldIndexEngine::during(fn () => match (true) {
+            isset($data['libraries']) => $this->libraries($data, $creator, $records, $dry),
+            (bool) $this->option('undo') => $this->undo($data, $creator, $dry),
+            default => $this->library($data, $creator, $records, $dry),
+        }, fn (int $n) => $n && $this->line("search index: {$n} records"));
     }
 
     /**
@@ -324,6 +321,9 @@ class ImportCatalogueCopiesCommand extends Command
             $counts = ['create' => 0, 'unchanged' => 0, 'new_work' => 0, 'works' => 0, 'settled' => 0, 'linked' => 0, 'recorded' => 0, 'conflict' => 0];
             foreach ($data['copies'] as $copy) {
                 $have = $creator->duplicates($library->id, $copy['shelfmark']);
+                if (! empty($data['several_works'])) {
+                    $have = $this->ofRecord($have, $copy, $data['catalogue']);
+                }
                 // in a library that has copies from elsewhere, the number may be another book's (a library that numbers its
                 // Qur'ans apart): that copy is not this one, and takes no entry, unless the data says it is (same_copy; step 14.807)
                 if (isset($data['libraries_file']) && empty($copy['same_copy']) && $have->isNotEmpty() && ($workId = $this->workId($copy['work']))
@@ -335,6 +335,11 @@ class ImportCatalogueCopiesCommand extends Command
                 }
                 if ($have->isNotEmpty()) {
                     $counts['unchanged']++;
+                    // a run that was killed after making them has not sent them
+                    if (! $dry) {
+                        $have->searchable();
+                        Work::whereKey($have->pluck('work_id'))->searchable();
+                    }
                     // a copy made before the catalogue was a source takes its entry now
                     if (isset($data['source'], $copy['source_url'])) {
                         foreach ($have as $had) {
@@ -374,7 +379,6 @@ class ImportCatalogueCopiesCommand extends Command
                 // the copy, its record and its entries together, in a transaction of its own
                 DB::transaction(function () use ($copy, $data, $library, $key, $isNew, $online, $source, $volume, $creator, $records, &$made) {
                     $manuscript = $creator->create($this->form($copy, $library, $key === null ? null : ($made[$key] ?? null)));
-                    $this->toIndex[$manuscript->work_id] = true;
                     // the record in the online catalogue's own words (Fihrist's or vHMML's LC romanization and English
                     // prose), kept beside the provenance for an English site and for search; the page shows its romanized title
                     $catalogue = $data['catalogue'];
@@ -469,6 +473,18 @@ class ImportCatalogueCopiesCommand extends Command
         }
 
         return $added;
+    }
+
+    /**
+     * Of the copies under a shelfmark, the one an earlier run made of this very record; else those the catalogue did not
+     * make: another text of the same volume, made from another record of the catalogue, is not this copy (step 14.945).
+     */
+    private function ofRecord(\Illuminate\Support\Collection $have, array $copy, string $catalogue): \Illuminate\Support\Collection
+    {
+        $mine = $have->filter(fn ($m) => ($m->metadata[$catalogue]['record'] ?? null) === $copy[$catalogue]['record']);
+
+        return $mine->isNotEmpty() ? $mine->values()
+            : $have->reject(fn ($m) => isset($m->metadata[$catalogue]) && empty($m->metadata[$catalogue]['added']))->values();
     }
 
     /** Whether the copy has no entry yet in the source of that code (made or still to be made). */
@@ -597,14 +613,19 @@ class ImportCatalogueCopiesCommand extends Command
         }
         // as ManuscriptCreator keeps it: a longer one is cut at 100 letters
         $shelfmarks = collect($data['copies'])->map(fn ($c) => mb_substr(trim((string) $c['shelfmark']), 0, 100))->all();
+        // a catalogue that gives the texts of one volume one number: only the copies of this file's records, not those another
+        // of its files made under the same number (step 14.963)
+        $records = empty($data['several_works']) ? null : array_column(array_column($data['copies'], $data['catalogue']), 'record');
+        $record = DB::raw("json_value(metadata, '$.{$data['catalogue']}.record')");
         // the copies the library had before, which only took the catalogue's record (step 14.820): never undone themselves
         $added = ! isset($data['libraries_file']) ? collect() : Manuscript::where('library_id', $library->id)->whereIn('shelfmark', $shelfmarks)
-            ->whereNotNull(DB::raw("json_value(metadata, '$.{$data['catalogue']}.record')"))->get()
+            ->whereNotNull($record)->when($records !== null, fn ($q) => $q->whereIn($record, $records))->get()
             ->filter(fn ($m) => ! empty($m->metadata[$data['catalogue']]['added']));
         $ids = Manuscript::where('library_id', $library->id)->whereIn('shelfmark', $shelfmarks)->whereNotIn('id', $added->pluck('id'))
             // in a library other catalogues have copies in too, only the copies this catalogue made: one it found there
             // («unchanged») is another's, and stays (step 14.807)
-            ->when(isset($data['libraries_file']), fn ($q) => $q->whereNotNull(DB::raw("json_value(metadata, '$.{$data['catalogue']}.record')")))
+            ->when(isset($data['libraries_file']), fn ($q) => $q->whereNotNull($record))
+            ->when($records !== null, fn ($q) => $q->whereIn($record, $records))
             ->pluck('id');
         $logs = \App\Models\AuditLog::where('auditable_type', Manuscript::class)->whereIn('auditable_id', $ids)
             // the newest first: a work made for the first copy of a key keeps it until its later copies are gone

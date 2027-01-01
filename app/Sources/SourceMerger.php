@@ -116,7 +116,7 @@ class SourceMerger
         $metadata['merged_codes'] = array_values(array_unique(array_merge($metadata['merged_codes'] ?? [],
             ...$folded->map(fn ($s) => [$s->code, ...($s->metadata['merged_codes'] ?? [])])->all())));
         $fill = [];
-        foreach (['short_name', 'compiler', 'publisher', 'publication_year', 'description', 'citation_format', 'extractor'] as $column) {
+        foreach (['short_name', 'compiler', 'publisher', 'publication_year', 'description', 'citation_format', 'extractor', 'cover_path'] as $column) {
             if (blank($kept->{$column}) && filled($value = $folded->pluck($column)->filter()->first())) {
                 $fill[$column] = $value;
             }

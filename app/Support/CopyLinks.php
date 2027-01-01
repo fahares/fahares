@@ -21,13 +21,15 @@ class CopyLinks
 
     public function __construct(public Work $work)
     {
-        $rows = DB::table('manuscript_relations as r')
-            ->join('manuscripts as a', 'a.id', '=', 'r.manuscript_id')
+        // from the work's copies to their relations, in that order: left to itself, MariaDB reads every relation of the
+        // site and looks up both copies of each (1.1 s for the Qur'an, against 0.04 s; step 14.920)
+        $rows = DB::table('manuscripts as a')
+            ->join('manuscript_relations as r', 'r.manuscript_id', '=', 'a.id')
             ->join('manuscripts as b', 'b.id', '=', 'r.related_manuscript_id')
             ->where('a.work_id', $work->id)->where('b.work_id', $work->id)
             ->whereIn('r.type', ['facsimile_of', 'possibly_same'])
             ->orderBy('r.id')
-            ->get(['r.manuscript_id', 'r.related_manuscript_id', 'r.type', 'r.note']);
+            ->selectRaw('STRAIGHT_JOIN r.manuscript_id, r.related_manuscript_id, r.type, r.note')->get();
         foreach ($rows as $row) {
             $this->links[(int) $row->manuscript_id] ??= ['parent' => (int) $row->related_manuscript_id, 'type' => $row->type, 'note' => $row->note];
         }

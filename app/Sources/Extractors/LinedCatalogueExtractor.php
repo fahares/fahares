@@ -149,11 +149,47 @@ abstract class LinedCatalogueExtractor implements EntryTextExtractor
         return $run;
     }
 
-    /** Where the last copy ends: the lists that follow it, «فهرست الفبائی …», or pages the volume lacks. */
+    /** Whether the page that begins at this line is of an index, «ادعیه و سور ..... ۲۹۳، ۲۹۵», or of errata, «صفحه ۵۵۵ سطر ۹ : …». */
+    protected static function isIndex(array $lines, int $from): bool
+    {
+        for ($i = $from, $all = $index = 0; $i < count($lines) && $lines[$i]['page'] === $lines[$from]['page']; $i++, $all++) {
+            $index += preg_match('/\p{L}.*[^\d\/×]\d{1,4}\W{0,3}$|\p{L}.*[\s,،؛]\d\/\d{1,3}\W{0,3}$|\p{L}.* = \p{L}|(?:صفح[هۀ]|ص)\s*\d+\s*(?:سطر|س)\s*\d|(?:\|.*){3}/u', $lines[$i]['digits']);
+        }
+
+        return $all >= 10 && $index > $all * 0.6;
+    }
+
+    /** The line where the indexes at the end of the volume begin: many of the pages from there on are lists. */
+    protected static function lists(array $lines): int
+    {
+        $index = $first = [];
+        foreach ($lines as $i => $line) {
+            if (! isset($first[$line['page']])) {
+                $first[$line['page']] = $i;
+                $index[$line['page']] = self::isIndex($lines, $i);
+            }
+        }
+        $end = count($lines);
+        $listed = $pages = 0;
+        foreach (array_reverse($index, true) as $page => $is) {
+            $listed += (int) $is;
+            $pages++;
+            if ($is && $listed > $pages / 3) {
+                $end = $first[$page];
+            }
+        }
+
+        return $end;
+    }
+
+    /** Where the last copy ends: the lists that follow it, «فهرست الفبائی …», «حرف الف», or pages the volume lacks. */
     protected static function finish(array $lines, int $from): int
     {
         for ($i = $from; $i < count($lines); $i++) {
-            if (preg_match('/^\W*(?:پایان\W*$|نمایه|فهرست\s*(?:الفبا|اسما|نسخه|نام|اعلام|کتاب|مجموع|عنوان|مندرجات))/u', $lines[$i]['digits']) || $lines[$i]['page'] - $lines[max($i - 1, $from)]['page'] > 1) {
+            if ($i > $from && $lines[$i]['page'] !== $lines[$i - 1]['page'] && self::isIndex($lines, $i)) {
+                return $i;
+            }
+            if (preg_match('/^\W*(?:پایان\W*$|نمایه|یادداشت\s*ها\W*$|استدراک\W*$|صفح[هۀ]\s*اول\s*کتاب\s*[ـ–—-]|نام\s*کتاب\s*شمار|حرو?ف\s*(?:[آا]|الف)\W*$|فهرست\s*(?:ها\W*$|الفبا|اسما|نسخه|نام|اعلام|کتاب|منابع|مراجع|مجموع|عنوان|مندرجات))/u', $lines[$i]['digits']) || $lines[$i]['page'] - $lines[max($i - 1, $from)]['page'] > 1) {
                 return $i;
             }
         }

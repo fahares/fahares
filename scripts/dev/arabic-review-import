@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+"""Bring a reviewer's corrections from the Arabic review workbook into the translation files (backlog item 138).
+
+  scripts/dev/arabic-review-import <workbook.xlsx>           what would change; writes nothing
+  scripts/dev/arabic-review-import <workbook.xlsx> --write   write lang/ar.json and lang/ar/*.php
+
+The workbook is the one given to the reviewer (built by ../fahares-sources/arabic-review/build.py): one sheet per
+file, the Persian in one column, the Arabic draft in the next, and the reviewer's own wording in «تصحيح المراجِع».
+Only a row with something in that column is read; the row is found again by its Persian (and its field or source),
+so rows may have been sorted, filtered or removed. A correction is refused, and listed, when it has no entry in the
+file any more, drops or adds a placeholder (:name), changes the number of plural forms (|), or still holds a Persian
+letter (ک ی پ چ ژ گ or a half-space). A correction equal to the file's value is counted as «same».
+After a write: scripts/dev/i18n-keys --missing, the tests of the strings, and the full suite (lang/ar/*.php is PHP).
+
+Only the standard library is used: an .xlsx is a zip of XML.
+"""
+import json
+import re
+import sys
+import zipfile
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[2]
+NS = {'m': 'http://schemas.openxmlformats.org/spreadsheetml/2006/main',
+      'r': 'http://schemas.openxmlformats.org/officeDocument/2006/relationships',
+      'p': 'http://schemas.openxmlformats.org/package/2006/relationships'}
+FIX = 'تصحيح المراجِع'
+FA = 'الفارسية'
+PERSIAN_ONLY = re.compile('[کیپچژگ\u200c]')
+
+# sheet → (file, the labels of the column that names the entry's group, as the workbook shows them)
+COPY_FIELDS = {'التجليد': 'binding', 'الورق': 'paper', 'جودة الخط': 'script_style', 'تاريخ النسخ': 'copy_date',
+               'القياس': 'dimensions', 'عدد الأوراق': 'extent', 'السطور': 'lines'}
+SOURCE_FIELDS = {'العنوان': 'title', 'الاسم المختصر': 'short_name', 'الوصف': 'description'}
+TERM_GROUPS = {'المعدّ': 'compiler', 'الناشر': 'publisher', 'بيان الطبعة': 'edition_label', 'عنوان المجلد': 'volume',
+               'ترويسة المجلد': 'volume_head', 'القسم': 'part'}
+
+
+def strip_marks(text):
+    """A header as typed, without the vowel marks a spreadsheet may drop."""
+    return re.sub('[\u064b-\u0652]', '', text or '').strip()
+
+
+def read_workbook(path):
+    """{sheet title: [ {header: cell text} ]} of every sheet with a header row."""
+    book = {}
+    with zipfile.ZipFile(path) as z:
+        shared = []
+        if 'xl/sharedStrings.xml' in z.namelist():
+            for si in ET.fromstring(z.read('xl/sharedStrings.xml')).findall('m:si', NS):
+                # a cell with formatting inside it is cut into runs; phonetic runs (rPh) are not its text
+                shared.append(''.join(t.text or '' for t in si.iter('{%s}t' % NS['m']) if not is_phonetic(si, t)))
+        rels = {r.get('Id'): r.get('Target') for r in ET.fromstring(z.read('xl/_rels/workbook.xml.rels')).findall('p:Relationship', NS)}
+        for sheet in ET.fromstring(z.read('xl/workbook.xml')).find('m:sheets', NS):
+            target = rels[sheet.get('{%s}id' % NS['r'])].lstrip('/')
+            target = target if target.startswith('xl/') else 'xl/' + target
+            rows = []
+            for row in ET.fromstring(z.read(target)).iter('{%s}row' % NS['m']):
+                cells = {}
+                for c in row.findall('m:c', NS):
+                    col = re.match('[A-Z]+', c.get('r')).group()
+                    kind, v = c.get('t'), c.find('m:v', NS)
+                    if kind == 's' and v is not None:
+                        cells[col] = shared[int(v.text)]
+                    elif kind == 'inlineStr':
+                        cells[col] = ''.join(t.text or '' for t in c.iter('{%s}t' % NS['m']))
+                    elif v is not None:
+                        cells[col] = v.text or ''
+                rows.append(cells)
+            if rows:
+                head = {col: strip_marks(text) for col, text in rows[0].items()}
+                book[sheet.get('name')] = [{head[col]: text for col, text in cells.items() if col in head} for cells in rows[1:]]
+    return book
+
+
+def is_phonetic(si, t):
+    return any(t in list(rph.iter()) for rph in si.iter('{%s}rPh' % NS['m']))
+
+
+def php_quote(text):
+    return "'" + text.replace('\\', '\\\\').replace("'", "\\'") + "'"
+
+
+class PhpFile:
+    """A lang/ar/*.php file, changed line by line so its comments and order stay."""
+
+    def __init__(self, name):
+        self.path = ROOT / 'lang' / 'ar' / name
+        self.lines = self.path.read_text(encoding='utf-8').split('\n')
+        self.changed = False
+
+    def find(self, key, group=None):
+        """The line index of «'key' => '…',», inside the block of `group` when one is given."""
+        inside = group is None
+        start = '    ' + php_quote(group) + ' => [' if group is not None else None
+        want = php_quote(key) + ' => '
+        for i, line in enumerate(self.lines):
+            if group is not None:
+                if line.startswith(start):
+                    inside = True
+                    if line.rstrip().endswith('],'):  # the whole group on one line (sources.php)
+                        return i
+                    continue
+                if inside and line.startswith('    ],'):
+                    return None
+            if inside and line.strip().startswith(want):
+                return i
+        return None
+
+    def value(self, i, key):
+        m = re.search(re.escape(php_quote(key)) + r" => '((?:[^'\\]|\\.)*)'", self.lines[i])
+        return None if m is None else re.sub(r"\\(['\\])", r'\1', m.group(1))
+
+    def put(self, i, key, new):
+        pattern = re.escape(php_quote(key)) + r" => '(?:[^'\\]|\\.)*'"
+        self.lines[i] = re.sub(pattern, lambda _: php_quote(key) + ' => ' + php_quote(new), self.lines[i], count=1)
+        self.changed = True
+
+    def save(self):
+        if self.changed:
+            self.path.write_text('\n'.join(self.lines), encoding='utf-8')
+
+
+def placeholders(text):
+    return sorted(re.findall(r':[a-zA-Z_]+', text))
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    write = '--write' in sys.argv
+    if len(args) != 1:
+        sys.exit(__doc__)
+    book = read_workbook(args[0])
+
+    ui_path = ROOT / 'lang' / 'ar.json'
+    ui = json.loads(ui_path.read_text(encoding='utf-8'))
+    files = {name: PhpFile(name) for name in ('vocab.php', 'copy-terms.php', 'sources.php', 'source-terms.php')}
+    fix_col, fa_col = strip_marks(FIX), FA
+    counts = {'changed': 0, 'same': 0, 'refused': 0}
+    refused, changes = [], []
+
+    def take(sheet, label, old, new, apply):
+        new = new.replace('\r\n', '\n').strip()
+        why = None
+        if old is None:
+            why = 'not in the file'
+        elif placeholders(old) != placeholders(new):
+            why = 'placeholders differ: %s / %s' % (' '.join(placeholders(old)) or '-', ' '.join(placeholders(new)) or '-')
+        elif old.count('|') != new.count('|'):
+            why = 'plural forms differ'
+        elif PERSIAN_ONLY.search(new):
+            why = 'a Persian letter or half-space in the correction'
+        if why:
+            counts['refused'] += 1
+            refused.append('%s | %s | %s → %s' % (sheet, label, new, why))
+        elif old == new:
+            counts['same'] += 1
+        else:
+            counts['changed'] += 1
+            changes.append('%s | %s | %s → %s' % (sheet, label, old, new))
+            apply(new)
+
+    seen = 0
+    for sheet, rows in book.items():
+        for row in rows:
+            new = (row.get(fix_col) or '').strip()
+            if new == '':
+                continue
+            seen += 1
+            if sheet == 'واجهة الموقع':
+                key = row.get(fa_col, '')
+                take(sheet, key, ui.get(key), new, lambda v, key=key: ui.__setitem__(key, v))
+            elif sheet == 'المفردات':
+                php_take(files['vocab.php'], None, row.get(fa_col, '').strip(), sheet, new, take)
+            elif sheet == 'مصطلحات النسخة':
+                label = strip_marks(row.get('الحقل', ''))
+                php_take(files['copy-terms.php'], COPY_FIELDS.get(label, label), row.get(fa_col, '').strip(), sheet, new, take)
+            elif sheet == 'مصطلحات المصادر':
+                label = (row.get('النوع') or '').strip()
+                php_take(files['source-terms.php'], TERM_GROUPS.get(label, label), row.get(fa_col, ''), sheet, new, take)
+            elif sheet == 'عناوين المصادر':
+                label = (row.get('الحقل') or '').strip()
+                php_take(files['sources.php'], (row.get('رمز المصدر') or '').strip(), SOURCE_FIELDS.get(label, label), sheet, new, take)
+            else:
+                seen -= 1
+
+    for line in changes:
+        print('  ' + line)
+    if refused:
+        print('\nRefused:')
+        for line in refused:
+            print('  ' + line)
+    print('\n%d corrections read: %d to change, %d same as the file, %d refused.' % (seen, counts['changed'], counts['same'], counts['refused']))
+    if not write:
+        print('Nothing written (run again with --write).')
+        return
+    ui_path.write_text(json.dumps(ui, indent=4, ensure_ascii=False) + '\n', encoding='utf-8')
+    for f in files.values():
+        f.save()
+    print('Written.')
+
+
+def php_take(php, group, key, sheet, new, take):
+    i = php.find(key, group)
+    label = (group + ' / ' if group else '') + key
+    take(sheet, label, None if i is None else php.value(i, key), new, lambda v: php.put(i, key, v))
+
+
+if __name__ == '__main__':
+    main()

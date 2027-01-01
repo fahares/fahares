@@ -1,0 +1,54 @@
+{
+ "_comment": "Step 14.967: the cataloger the title page of each volume names, read on its scan. The guide of Kashif al-Ghita (prepared by the foundation) and «من نوادر مخطوطات مكتبة آية الله الحكيم» (by the library's administration) name no person.",
+ "volumes": [
+  {
+   "source": "baghdad-awqaf",
+   "volume": 1,
+   "cataloger": "عبدالله-الجبوری",
+   "printed": "عبد الله الجبوري",
+   "year": "1973"
+  },
+  {
+   "source": "baghdad-awqaf",
+   "volume": 2,
+   "cataloger": "عبدالله-الجبوری",
+   "printed": "عبد الله الجبوري",
+   "year": "1974"
+  },
+  {
+   "source": "baghdad-awqaf",
+   "volume": 4,
+   "cataloger": "عبدالله-الجبوری",
+   "printed": "عبد الله الجبوري",
+   "year": "1974"
+  },
+  {
+   "source": "mosul-awqaf",
+   "volume": 2,
+   "cataloger": "سالم-عبدالرزاق-احمد",
+   "printed": "سالم عبد الرزاق أحمد",
+   "year": "1982"
+  },
+  {
+   "source": "mosul-awqaf",
+   "volume": 3,
+   "cataloger": "سالم-عبدالرزاق-احمد",
+   "printed": "سالم عبد الرزاق أحمد",
+   "year": "1982"
+  },
+  {
+   "source": "mosul-awqaf",
+   "volume": 4,
+   "cataloger": "سالم-عبدالرزاق-احمد",
+   "printed": "سالم عبد الرزاق أحمد",
+   "year": "1982"
+  },
+  {
+   "source": "mosul-awqaf",
+   "volume": 5,
+   "cataloger": "سالم-عبدالرزاق-احمد",
+   "printed": "سالم عبد الرزاق",
+   "year": "1983"
+  }
+ ]
+}

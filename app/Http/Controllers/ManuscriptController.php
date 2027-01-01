@@ -48,6 +48,11 @@ class ManuscriptController extends Controller
             return redirect()->route('manuscripts.show', array_merge(['id' => $canonicalKey], $request->query()), 301);
         }
 
+        // who catalogued a copy Fankha does not cite is on its own entry in the library catalogue (step 14.967)
+        if (! $manuscript->citedEntry && \App\Models\CatalogVolumePart::ready()) {
+            $manuscript->load(['firstHandEntry.cataloger', 'firstHandEntry.catalogVolume.catalogers', 'firstHandEntry.catalogVolumePart.catalogers']);
+        }
+
         return view('manuscripts.show', compact('manuscript'));
     }
 }

@@ -102,7 +102,9 @@ until it is whole.
 - The short fields of a copy are shown in the page's language by a glossary (step 14.883): `CopyTerms::shown($value,
   'binding')` (also `paper`, `script_style`, `dimensions`, `extent`, `lines`), `$manuscript->shown_copy_date`,
   `CopyTerms::place($copyPlace)` and `CopyTerms::folio($leaf)` for a leaf with its side. The Arabic drafts are in
-  `lang/ar/copy-terms.php` by field and Persian word; a phrase with a word that is not there stays as it was written.
+  `lang/ar/copy-terms.php` by field and Persian word (a whole value or a run of two or three words may be an entry, read before its words;
+  step 14.922); a phrase with a word that is not there stays as it was written. A reviewer's corrections in the review
+  workbook are brought in with `scripts/dev/arabic-review-import`.
   Stored values, index fields, exports and the suggestion forms keep the cataloguer's words.
 - Other data (titles, a name with no person record, a cataloguer's text, source text) is never wrapped or translated. A cataloguer's text or a source's text
   says its language on a page of another one: `<div class="…"@datalang($sources->language())>` on the element that holds
@@ -156,10 +158,15 @@ A push to `main` deploys to production (Coolify) and runs the migrations, so pus
   directly: every checkout tests against the same `fahares_test` database, and two runs at once deadlock on its
   migrations. The script waits for a lock shared by all sessions (and for any phpunit started without it);
   `--status` shows who holds it. A session that tests against its own database may keep doing so.
-- A run without `--filter` goes in parallel (ParaTest, 3 processes, each on its own `fahares_test_test_N`, all under
+- A run without `--filter` goes in parallel (ParaTest, 2 processes, each on its own `fahares_test_test_N`, all under
   the same lock); `--serial` runs it in one process, `--processes=N` or `FAHARES_TEST_PROCESSES` changes N. A filtered
   run stays serial. A test may not share a fixed file or directory with a test of another class: give it a unique
   name (`uniqid()`), since classes of one run go to different processes.
+- Run the full suite with `scripts/dev/test-suite --remote` (step 14.928): GitHub's runners test the committed code in
+  about two minutes, sessions run side by side and the laptop stays free. The commit goes to a short-lived `ci/…`
+  branch of the public repository, so commit no secret and nothing that may not be seen yet. Exit 0 is a pass (recorded
+  for `--tested`), 1 a failure with its output, 3 means GitHub gave no result: then run it here without the option. A
+  filtered run (`--filter`) stays here.
 - A full run (no options) that passes with the code committed records the commit's code tree (every file but `docs/`
   and the top-level `*.md`) in `~/.fahares/tested.tsv`. `scripts/dev/test-suite --tested` exits 0 when the current
   commit's code is there, so the releasing session runs the suite only when a batch's code is new: several branches
@@ -189,12 +196,19 @@ A push to `main` deploys to production (Coolify) and runs the migrations, so pus
   command that writes `manuscripts`, `works` or `people` reads `ProtectedColumns` and leaves those columns alone;
   `RecordMerger`, `PersonMerger` and `ContributorRelations::set` refuse on their own (`ReviewedLock`) unless a user is
   signed in or the command carries out the user's own decision inside `ReviewedLock::asReviewer()`.
-  `ReviewedColumnsGuardTest` fails on a new command that does neither. After an artisan run `prod-run` runs
-  `fahares:reviewed-drift` (read-only); a value it lists is put back only with the user's approval.
+  `ReviewedColumnsGuardTest` fails on a new command that does neither. After a run that may write data (artisan, or
+  a script, php, python or database client, step 14.968) `prod-run` runs `fahares:reviewed-drift` (read-only); a value it lists is
+  put back only with the user's approval.
 - Run heavy read-only queries (statistics, counts over big joins) on the local copy `fahares_prod`, refreshed from the
   latest daily backup with `scripts/dev/refresh-prod-copy`. One that must run on production runs outside a transaction
   and without a temporary table. Stopping its ssh or tinker does not stop the statement in MariaDB, which keeps its row
   locks: check `scripts/dev/prod-run --status` afterwards. Killing another session's thread needs the user's OK.
+- Take the full database backup before a run only with `scripts/dev/prod-backup <session-name> <label>`, in the
+  background, never with a `mariadb-dump` of your own: two dumps at once, beside a data run, fill the
+  host's CPU (step 14.949). It waits for the
+  lock of `prod-run`, dumps at low priority into the host's `~/backups`, and gives a backup of the last half hour again
+  when no run and no deploy has come since. Start the run only after its last line «BACKUP-OK <path>», and soon after:
+  another session's run in between is not in the backup.
 - A backup taken before a production run must leave the container at once: copy it to
   `../fahares-sources/backups/step13/` on this machine before reporting the run. `storage/app` and `/tmp` in the app
   container are wiped by the next deploy, which may start the moment your run frees the lock.

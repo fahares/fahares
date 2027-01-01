@@ -1,7 +1,7 @@
 {{-- The changes made to a source or a volume from the panel, newest first; a source merge with its undo --}}
 @php
     $fa = fn ($n) => \App\Support\Fa::num($n);
-    $fields = ['title' => 'عنوان', 'short_name' => 'نام کوتاه', 'kind' => 'نوع', 'rank' => 'رتبه', 'library_id' => 'کتابخانه',
+    $fields = ['title' => 'عنوان', 'short_name' => 'نام کوتاه', 'kind' => 'نوع', 'rank' => 'رتبه', 'library_id' => 'کتابخانه', 'cover_path' => 'تصویر جلد',
         'page_first' => 'صفحۀ آغاز', 'page_last' => 'صفحۀ پایان', 'sort' => 'ترتیب', 'catalogers' => 'فهرست‌نگاران', 'people' => 'فهرست‌نگاران جلد'];
     $effectLabels = ['changed' => 'نسخۀ تغییرکرده', 'moved' => 'به بخش دیگر', 'joined' => 'بخش‌دار شد', 'left' => 'بی‌بخش شد', 'cataloger' => 'فهرست‌نگار تازه'];
 @endphp

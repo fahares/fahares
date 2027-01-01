@@ -39,7 +39,7 @@ class FirsthandCoverageCommand extends Command
     public function handle(): int
     {
         $m = Manuscript::class;
-        $firstHand = [SourceEntry::ORIGIN_FANKHA_CITATION, SourceEntry::ORIGIN_MATCH, SourceEntry::ORIGIN_MANUAL];
+        $firstHand = [...SourceEntry::CITED_ORIGINS, SourceEntry::ORIGIN_MATCH, SourceEntry::ORIGIN_MANUAL];
 
         $entries = DB::table('source_entries as e')->join('sources as s', 's.id', '=', 'e.source_id')
             ->where('e.citable_type', $m)->whereIn('e.origin', $firstHand)->where('s.kind', Source::KIND_LIBRARY_CATALOGUE)

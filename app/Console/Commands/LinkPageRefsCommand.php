@@ -7,6 +7,7 @@ use App\Models\Manuscript;
 use App\Models\Source;
 use App\Models\SourceItem;
 use App\Models\SourcePage;
+use App\Models\Work;
 use App\Support\PageLinks\ClauseHoldings;
 use App\Support\PageLinks\CopyResolver;
 use App\Support\PageLinks\EarlierPrinting;
@@ -43,6 +44,8 @@ class LinkPageRefsCommand extends Command
 
     public const KIND_EARLIER = 'earlier';
 
+    public const KIND_HEADING = 'heading';
+
     /** The methods whose links are saved: those a hand check found right in 49 of 50 or more (steps 13.155, 14.34). */
     public const ENABLED = [
         'copies' => ['exact', 'part'],
@@ -50,14 +53,17 @@ class LinkPageRefsCommand extends Command
         // step 14.34: all that link one copy; of about 160 read by hand all but two looked right, «page-not-number» mostly a
         // misprinted number (Monzavi's 10177 for 10172) or an old one on the same catalogue page
         // step 14.548: Dena's copy lines (UnionLineResolver), the four methods 50 of 50 right in a hand check
-        'holdings' => ['line:exact+page', 'shelf:exact+title', 'shelf:exact+squashed', 'line:exact+title', 'line:base+page+title', 'line:base+title', 'related+both', 'work+both', 'work+page', 'work+shelfmark', 'work+page-not-number', 'title+both', 'title+page', 'title+shelfmark', 'title+page-not-number'],
+        // step 14.962: Monzavi's lines, with «page+title» for a Razavi copy known by its section and «exact+squashed»
+        'holdings' => ['line:page+title', 'line:exact+squashed', 'line:exact+page', 'shelf:exact+title', 'shelf:exact+squashed', 'line:exact+title', 'line:base+page+title', 'line:base+title', 'related+both', 'work+both', 'work+page', 'work+shelfmark', 'work+page-not-number', 'title+both', 'title+page', 'title+shelfmark', 'title+page-not-number'],
+        // step 14.969: the works of Dena's headings, by the copies linked under them (HeadingResolver), so after «holdings»
+        'headings' => ['heading:copies+title', 'heading:title+author'],
         // step 14.523: the life of the citing entry's subject in the part of the earlier printing
         'earlier' => ['name'],
     ];
 
     protected $signature = 'sources:link-page-refs
         {source : The source\'s code, one config(\'page_links\') has}
-        {--only= : copies, references, holdings or earlier (default all the source has)}
+        {--only= : copies, references, holdings, headings or earlier (default all the source has)}
         {--volume= : Only this volume}
         {--sample= : Write a random sample of the links of each method, with their context, to this file}
         {--per-kind=50 : Links of each method in the sample}
@@ -77,7 +83,7 @@ class LinkPageRefsCommand extends Command
         }
         $parts = $this->option('only') ? [$this->option('only')] : array_keys(array_intersect_key(self::ENABLED, $config));
         if (array_diff($parts, array_keys(self::ENABLED))) {
-            $this->error('--only is copies, references, holdings or earlier');
+            $this->error('--only is copies, references, holdings, headings or earlier');
 
             return self::FAILURE;
         }
@@ -87,6 +93,7 @@ class LinkPageRefsCommand extends Command
             [$links, $count] = match ($part) {
                 'copies' => $this->copies($source, $config['copies']),
                 'holdings' => $this->holdings($source, $config['holdings']),
+                'headings' => $this->headings($source),
                 'earlier' => $this->earlier($source, $config['earlier']),
                 default => $this->references($source, $config['references']),
             };
@@ -195,6 +202,11 @@ class LinkPageRefsCommand extends Command
         if (($config['reader'] ?? null) === 'library_lines') {
             return $this->libraryLines($source, $config['libraries'] ?? []);
         }
+        if (($config['reader'] ?? null) === 'numbered_lines') {
+            $lines = \App\Support\PageLinks\NumberedLines::class;
+
+            return $this->libraryLines($source, $lines::keyed($config['libraries'] ?? []), $lines);
+        }
         if (($config['reader'] ?? null) === 'cited_shelfmarks') {
             return $this->citedShelfmarks($source, $config);
         }
@@ -256,23 +268,82 @@ class LinkPageRefsCommand extends Command
     }
 
     /**
-     * A bibliography's copy lines by city and library (the Hadith manuscripts' catalogue, step 14.721, LibraryLines): each
-     * links its copy as Dena's lines do (UnionLineResolver), under the title of the entry the page holds it in.
+     * The headings of a union catalogue (Dena, step 14.969): each links its work, told by the saved links of the copies under
+     * it to the next heading, on this page or the ones after it in the volume.
      */
-    private function libraryLines(Source $source, array $libraries): array
+    private function headings(Source $source): array
+    {
+        $resolver = new \App\Support\PageLinks\HeadingResolver;
+        $links = [];
+        $count = [];
+        $volume = $open = null;
+        $works = [];
+        $close = function () use ($resolver, &$open, &$links, &$count) {
+            if ($open) {
+                [$page, $line, $votes] = $open;
+                [$work, $method] = $resolver->resolve($line['title'], $line['author'], $votes);
+                $method = "heading:{$method}";
+                $count[$method] = ($count[$method] ?? 0) + 1;
+                if ($work) {
+                    $links[] = ['page' => $page, 'ordinal' => null, 'kind' => self::KIND_HEADING, 'text' => $line['title'], 'offset' => $line['at'],
+                        'span' => $line['span'], 'target' => [Work::class, $work], 'method' => $method, 'holder' => (object) ['title' => $line['author']]];
+                }
+            }
+            $open = null;
+        };
+        $this->pages($source, function (PageText $text) use ($source, $close, &$volume, &$open, &$works) {
+            if ($volume !== $text->page->volume_number) {
+                $close();
+                $volume = $text->page->volume_number;
+                $works = [];
+                foreach (DB::table('source_page_links as l')->join('source_pages as p', 'p.id', '=', 'l.source_page_id')->join('manuscripts as m', 'm.id', '=', 'l.target_id')
+                    ->where('p.source_volume_id', $text->page->source_volume_id)->where('l.kind', self::KIND_HOLDING)->where('l.target_type', Manuscript::class)
+                    ->whereNull('l.rejected_at')->whereNotNull('m.work_id')->get(['l.source_page_id', 'l.offset', 'm.work_id']) as $l) {
+                    $works[$l->source_page_id][$l->offset] = (int) $l->work_id;
+                }
+            }
+            foreach (\App\Support\PageLinks\UnionLines::in((string) $text->page->text) as $line) {
+                if ($line['type'] === 'heading') {
+                    $close();
+                    $open = [$text->page, $line, []];
+                } elseif ($open && ($work = $works[$text->page->id][$line['offset']] ?? null)) {
+                    $open[2][$work] = ($open[2][$work] ?? 0) + 1;
+                }
+            }
+        });
+        $close();
+
+        return [$links, $count];
+    }
+
+    /**
+     * A bibliography's copy lines by city and library (the Hadith manuscripts' catalogue, step 14.721, LibraryLines): each
+     * links its copy as Dena's lines do (UnionLineResolver), under the title of the entry the page holds it in. Monzavi's
+     * lines (step 14.962, NumberedLines) stand under a heading that may give the work more names, «توبه = رسالۀ …».
+     */
+    private function libraryLines(Source $source, array $libraries, string $reader = \App\Support\PageLinks\LibraryLines::class): array
     {
         $resolver = new \App\Support\PageLinks\UnionLineResolver;
         $links = [];
         $count = [];
-        $this->pages($source, function (PageText $text) use ($resolver, $libraries, &$links, &$count) {
-            foreach (\App\Support\PageLinks\LibraryLines::in((string) $text->page->text, $libraries) as $line) {
+        $this->pages($source, function (PageText $text) use ($resolver, $libraries, $reader, &$links, &$count) {
+            foreach ($reader::in((string) $text->page->text, $libraries) as $line) {
                 if ($line['library'] === null) {
                     $count['line:unknown-library'] = ($count['line:unknown-library'] ?? 0) + 1;
 
                     continue;
                 }
                 $holder = $text->holder($line['offset']);
-                [$id, $method] = $resolver->resolve($line, $holder?->title);
+                $heading = $holder?->title;
+                if ($heading !== null && $reader === \App\Support\PageLinks\NumberedLines::class) {
+                    $first = strtok((string) $holder->text, "\n");
+                    $heading = str_contains($first, '=') && mb_strlen($first) <= 150 ? preg_replace('/\s*=\s*/u', ' = ', $first) : $heading;
+                }
+                [$id, $method] = $resolver->resolve($line, $heading);
+                // the print's words run together («قواعدالقرآن»), or the site's title goes on («دیوان نشاط اصفهانی»)
+                if ($method === 'exact-alone' && $reader === \App\Support\PageLinks\NumberedLines::class && $holder && self::squashedAgree($id, $holder->title)) {
+                    $method = 'exact+squashed';
+                }
                 $method = "line:{$method}";
                 $count[$method] = ($count[$method] ?? 0) + 1;
                 if ($id) {
@@ -282,6 +353,10 @@ class LinkPageRefsCommand extends Command
                 }
             }
         });
+
+        // two lines at one copy by its page alone: the site has one of several the catalogue page tells of
+        $paged = array_count_values(array_map(fn ($l) => $l['target'][1], array_filter($links, fn ($l) => $l['method'] === 'line:page+title')));
+        $links = array_values(array_filter($links, fn ($l) => $l['method'] !== 'line:page+title' || $paged[$l['target'][1]] === 1));
 
         return [$links, $count];
     }
@@ -630,11 +705,11 @@ class LinkPageRefsCommand extends Command
     private function save(Source $source, string $part, array $links, array $marks): void
     {
         $now = now();
-        $types = match ($part) { 'references' => [SourceItem::class, SourcePage::class], 'earlier' => [SourceItem::class], default => [Manuscript::class] };
+        $types = match ($part) { 'references' => [SourceItem::class, SourcePage::class], 'earlier' => [SourceItem::class], 'headings' => [Work::class], default => [Manuscript::class] };
         DB::transaction(function () use ($source, $part, $links, $marks, $now, $types) {
             $scope = DB::table('source_page_links')->whereIn('target_type', $types)
                 ->where(fn ($q) => $part === 'copies' ? $q->whereIn('kind', $marks)
-                    : $q->where('kind', match ($part) { 'holdings' => self::KIND_HOLDING, 'earlier' => self::KIND_EARLIER, default => self::KIND_REFERENCE }))
+                    : $q->where('kind', match ($part) { 'holdings' => self::KIND_HOLDING, 'headings' => self::KIND_HEADING, 'earlier' => self::KIND_EARLIER, default => self::KIND_REFERENCE }))
                 ->whereIn('source_page_id', DB::table('source_pages')->join('source_volumes', 'source_volumes.id', '=', 'source_pages.source_volume_id')
                     ->where('source_volumes.source_id', $source->id)
                     ->when($this->option('volume'), fn ($q, $v) => $q->where('source_volumes.volume_number', $v))
@@ -673,7 +748,10 @@ class LinkPageRefsCommand extends Command
                 $p = $l['page'];
                 $at = $l['offset'] ?? 0;
                 $context = $one(mb_substr($p->text, max(0, $at - 90), min(90, $at))) . ' [[' . $l['span'] . ']] ' . $one(mb_substr($p->text, $at + mb_strlen((string) $l['span']), 60));
-                if ($part !== 'references' && $part !== 'earlier') {
+                if ($part === 'headings') {
+                    $w = Work::with('author')->find($l['target'][1]);
+                    $target = "#{$w->id} «{$w->primary_title}» {$w->author?->name}";
+                } elseif ($part !== 'references' && $part !== 'earlier') {
                     $m = is_array($l['target']) ? Manuscript::with(['work', 'libraryRecord'])->find($l['target'][1]) : $l['target'];
                     $target = "#{$m->id} {$m->libraryRecord?->name} {$m->shelfmark} «" . ($m->work?->title ?? '') . '»';
                     $context = $part === 'holdings' ? $context : '«' . $l['text'] . '» ' . ($l['offset'] === null ? '' : $context);

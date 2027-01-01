@@ -15,7 +15,9 @@ use App\Models\SourceVolume;
 use App\Models\User;
 use App\Models\Work;
 use App\Support\Fa;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 /**
@@ -141,6 +143,41 @@ class AdminSourcesTest extends TestCase
         $this->actingAs($this->admin)->get("/admin/sources/{$source->id}")->assertSee('سابقۀ تغییرها')->assertSee('عنوان، نام کوتاه، نوع، رتبه');
         $this->actingAs($this->admin)->post("/admin/audit-logs/{$log->id}/rollback")->assertSessionHas('success');
         $this->assertSame(['فهرست پیش از ویرایش', 'library_catalogue', 10], [$source->fresh()->title, $source->fresh()->kind, $source->fresh()->rank]);
+    }
+
+    public function test_a_source_cover_is_uploaded_replaced_and_removed()
+    {
+        Storage::fake('public');
+        $source = $this->source('فهرست بی‌جلد', 'cover-' . uniqid());
+        $form = ['title' => $source->title, 'kind' => $source->kind, 'rank' => $source->rank, 'library_id' => ''];
+        $save = fn (array $more) => $this->actingAs($this->admin)->put("/admin/sources/{$source->id}", $form + $more);
+
+        $this->actingAs($this->admin)->get("/admin/sources/{$source->id}")->assertOk()
+            ->assertSee('enctype="multipart/form-data"', false)->assertSee('name="cover"', false)->assertSee('هنوز تصویر جلد ندارد');
+
+        $save(['cover' => UploadedFile::fake()->image('cover.jpg', 1280, 1800)])->assertSessionHasNoErrors();
+        $first = $source->fresh()->cover_path;
+        Storage::disk('public')->assertExists($first);
+        $this->assertSame([640, 900, IMAGETYPE_WEBP], array_slice(getimagesizefromstring(Storage::disk('public')->get($first)), 0, 3));
+        $this->assertSame(asset("storage/{$first}"), $source->fresh()->coverUrl());
+        $log = AuditLog::where('auditable_type', Source::class)->where('auditable_id', $source->id)->sole();
+        $this->assertSame([['cover_path' => null], ['cover_path' => $first]], [$log->old_values, $log->new_values]);
+        $this->get("/fa/sources/{$source->code}")->assertOk()->assertSee("storage/{$first}", false);
+
+        // a save without a picture keeps the cover; a file that is no picture, or too small, is refused
+        $save([])->assertSessionHasNoErrors();
+        $save(['cover' => UploadedFile::fake()->create('cover.pdf', 20, 'application/pdf')])->assertSessionHasErrors('cover');
+        $save(['cover' => UploadedFile::fake()->image('cover.png', 50, 60)])->assertSessionHasErrors('cover');
+        $this->assertSame($first, $source->fresh()->cover_path);
+
+        // another picture has another address, and the first file stays for a rollback
+        $save(['cover' => UploadedFile::fake()->image('cover.png', 400, 600)])->assertSessionHasNoErrors();
+        $this->assertNotSame($first, $source->fresh()->cover_path);
+        Storage::disk('public')->assertExists($first);
+
+        $this->actingAs($this->admin)->get("/admin/sources/{$source->id}")->assertSee('name="remove_cover"', false)->assertSee('تصویر جلد');
+        $save(['remove_cover' => '1'])->assertSessionHasNoErrors();
+        $this->assertNull($source->fresh()->coverUrl());
     }
 
     public function test_a_volume_library_and_people_with_the_copies_cataloger()

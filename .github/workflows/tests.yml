@@ -1,0 +1,92 @@
+# The full test suite on GitHub's runners (step 14.928), so that sessions working at once do not wait for one another's
+# suite on one machine (scripts/dev/test-suite holds a lock there: 113 of 140 runs in a day had to queue).
+#
+# scripts/dev/test-suite --remote pushes the commit to a short-lived branch under ci/, waits for this run, records the
+# code as tested and deletes the branch. Nothing here deploys: image.yml runs on main only. No secrets are used.
+name: tests
+
+on:
+  push:
+    branches: ['ci/**']
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  suite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      # every failure of a run in one go, not the first shard's alone
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      SHARDS: 4
+    steps:
+      - uses: actions/checkout@v4
+
+      # in memory and without its crash safety: the data lives as long as the job
+      - name: Start MariaDB
+        run: |
+          docker run -d --name db -p 127.0.0.1:3306:3306 --tmpfs /var/lib/mysql:rw,size=3g \
+            -e MARIADB_ALLOW_EMPTY_ROOT_PASSWORD=1 -e MARIADB_DATABASE=fahares_test mariadb:13.0 \
+            --innodb-flush-log-at-trx-commit=0 --innodb-doublewrite=OFF --innodb-buffer-pool-size=1G \
+            --performance-schema=OFF --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/composer-cache
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
+
+      # The site's own image gives PHP and its extensions, with this checkout in place of the image's code
+      - name: Start PHP
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          mkdir -p ~/composer-cache
+          printf 'memory_limit=1G\ndisplay_errors=On\nerror_reporting=E_ALL\nopcache.enable_cli=0\n' > "$RUNNER_TEMP/tests.ini"
+          docker run -d --name php --network host -v "$PWD:/app" -v ~/composer-cache:/composer-cache \
+            -v "$RUNNER_TEMP/tests.ini:/usr/local/etc/php/conf.d/zzz-tests.ini:ro" -w /app \
+            -e COMPOSER_CACHE_DIR=/composer-cache -e COMPOSER_ALLOW_SUPERUSER=1 \
+            -e DB_CONNECTION=mariadb -e DB_HOST=127.0.0.1 -e DB_PORT=3306 -e DB_DATABASE=fahares_test \
+            -e DB_USERNAME=root -e DB_PASSWORD= \
+            --entrypoint sleep ghcr.io/fahares/fahares:latest infinity
+          docker exec php git config --global --add safe.directory /app
+          docker exec php php -v
+
+      - name: Packages and settings
+        run: |
+          docker exec php composer install --no-interaction --prefer-dist --no-progress --quiet
+          cp .env.example .env
+          docker exec php php artisan key:generate --no-interaction
+
+      # every SHARDS-th test class, from the sorted list, in place of the two folders of phpunit.xml
+      - name: Take this shard's test classes
+        run: |
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          shard, shards = ${{ matrix.shard }}, int(os.environ['SHARDS'])
+          files = sorted(str(p) for p in Path('tests').rglob('*Test.php'))
+          mine = files[shard::shards]
+          text = Path('phpunit.xml').read_text(encoding='utf-8')
+          suite = '<testsuites><testsuite name="Shard">' + ''.join(f'<file>{f}</file>' for f in mine) + '</testsuite></testsuites>'
+          text, n = re.subn(r'<testsuites>.*?</testsuites>', suite, text, flags=re.S)
+          assert n == 1 and mine
+          Path('phpunit.xml').write_text(text, encoding='utf-8')
+          print(f'{len(mine)} of {len(files)} test classes')
+          PY
+
+      - name: Wait for MariaDB
+        run: |
+          for i in $(seq 60); do docker exec db healthcheck.sh --connect --innodb_initialized >/dev/null 2>&1 && exit 0; sleep 1; done
+          docker logs db | tail -30; exit 1
+
+      - name: Tests
+        run: docker exec php php artisan test --parallel --processes=4
