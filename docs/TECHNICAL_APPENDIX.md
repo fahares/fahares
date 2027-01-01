@@ -21053,3 +21053,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`LinkAuthorsFromFileCommand`** نیز از `during` استفاده می‌کند؛ `ReviewDesk` رها کردن دسته‌ای را به ارث می‌برد.
 - **سنجش (رونوشت محلی):** ساختن سند ۱٬۰۰۰ نسخه ۱٫۹ ثانیه و ۲۰۰ اثر ۰٫۲ ثانیه، بی زمان خود موتور. با موتور واقعی در تولید هنوز سنجیده نشده است.
 - **آزمون:** `ImportCatalogueCopiesTest::test_each_record_is_indexed_once_at_the_end` (ورود، اجرای خشک، تکرار و بازگشت).
+
+### گام ۱۴.۹۶۷: فهرست‌نگار از پیوند دست‌اول (`FirstHandCatalogers`)
+- **قاعده:** `App\Sources\FirstHandCatalogers::assign($volumeIds)` ستون‌های `cataloger_id` و `catalog_volume_part_id` مدخل‌های دست‌اول نسخه را پر می‌کند: منبع `library_catalogue`، نقش `entry`، `legacy_type` تهی، خاستگاه `SourceEntry::FIRST_HAND_ORIGINS` (`union_citation`، `match`، `catalogue`، `manual`) و نسخه‌ای که `fankha_citation` ندارد. جلد بی بخش: نخستین فهرست‌نگار جلد؛ جلد با بخش: `CatalogVolumePart::choose` (کتابخانه، سپس صفحه). فهرستگان (معجم، فنخا، دنا) کنار گذاشته می‌شود.
+- **خواندن:** `SourceEntry::firstHandCatalogued()` (تطبیق فقط با وضع `verified`) در `Cataloger::catalogedCopyIds`، `CatalogVolumePart::recount`، `InsightsScope::open`، شمار صفحۀ فهرست‌نگاران و رابطۀ `Manuscript::firstHandEntry`. `catalogedInOrder()` نسخه‌های فنخا را به ترتیب فنخا و بقیه را پس از آن‌ها می‌آورد. جلدی که دو فهرست‌نگار دارد (الفلك) برای هر دو شمرده می‌شود.
+- **دام:** مدخل دوم فنخا (خاستگاه `fankha_citation`، `legacy_type` تهی) هم گاهی `cataloger_id` دارد (۴۲۴ نسخۀ فهرست المؤيد)؛ صافی بر خاستگاه است، نه بر `legacy_type`.
+- **نمایه:** `se_first_hand (origin, cataloger_id, source_volume_id, citable_id)`؛ شمار صفحۀ فهرست‌نگاران از ۱۱ ثانیه به ۶۵ میلی‌ثانیه رسید. ساختن آن روی رونوشت محلی، با حافظۀ ۱۲۸ مگابایتی، ۱۹ تا ۴۲ ثانیه است.
+- **اجرا در تولید:** نخست `catalogs:import-volume-parts --data=database/data/volume_parts_turathuna.json` (۲۵ بخش تازه؛ آغاز دفتر ۷۷ ص ۲۹۸ است، نه ۲۲۹ فهرست مندرجات) و سپس `catalogs:link-first-hand-catalogers --data=database/data/volume_catalogers_iraq_step14_967.json` (هر دو `--dry-run` دارند). بازگشت: دومی با `--undo`، سپس اولی با `--revert=<پشتیبان>`.
+- **پس از این:** `catalogs:link-union-citations`، `catalogs:import-volume-parts` و `VolumeEditor` پنل خودشان `assign` را صدا می‌زنند. شمار ذخیره‌شدۀ فهرست‌نگار پس از تأیید تک‌تک تطبیق‌ها تازه نمی‌شود؛ اجرای دوبارۀ همین فرمان آن را تازه می‌کند.
+- **آزمون:** `FirstHandCatalogersTest`.
