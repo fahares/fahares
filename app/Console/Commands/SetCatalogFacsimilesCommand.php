@@ -169,11 +169,12 @@ class SetCatalogFacsimilesCommand extends Command
         $inLibrary = fn ($q) => $library ? $q->where('library_id', $library->id) : $q->whereNull('library_id');
         $title = $spec['title'] ?? $spec['create']['title'] ?? null;
         // a volume made by an earlier run is known by its image folder, or by its exact title when it was made
-        // without images (step 14.909); its images may come with a later run
+        // without images (step 14.909; for a library's volume, which may be one that is not printed, step 14.971); the
+        // images of a volume of no library may come with a later run
         $made = filled($spec['facsimile_code'] ?? null) ? CatalogVolume::where($inLibrary)->where('facsimile_code', $spec['facsimile_code'])
             ->where('volume_number', $spec['volume_number'])->first() : null;
-        if (! $made && ! $library && isset($spec['create'])) {
-            $made = CatalogVolume::whereNull('library_id')->whereNull('facsimile_code')->whereNull('edition_of_id')
+        if (! $made && isset($spec['create']) && (! $library || blank($spec['facsimile_code'] ?? null))) {
+            $made = CatalogVolume::where($inLibrary)->whereNull('facsimile_code')->whereNull('edition_of_id')
                 ->where('volume_number', $spec['volume_number'])->where('title', $title)->first();
         }
         if ($made) {
