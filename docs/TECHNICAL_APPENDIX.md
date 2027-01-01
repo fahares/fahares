@@ -21062,3 +21062,57 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **تمرین (`fahares_nlai`، پس از مرحله‌های ۱ و ۲):** اجرای آزمایشی ۱۲۱ ثانیه، ورود ۳۱۶ و یادداشت‌ها ۱۵، بی موتور جست‌وجو. در تکرار، `checksum` هیچ جدولی عوض نشد. شمارندۀ نادرست صفر. نمایه ۸٬۰۲۱ رکورد را هر یک یک بار می‌گیرد. بازگشت حدود دو دقیقه برد (یک بار نیمه‌کاره ماند و اجرای دوباره آن را تمام کرد): `manuscripts`، `manuscript_notes`، `source_entries`، `manuscript_script`، `text_excerpts`، `work_people` و `subject_work` عیناً به آغاز برگشت؛ `audit_logs`، `entities`، `attestations` و `statements` سطرهای خود را نگه می‌دارند.
 - **فرمان ورود با نخستین کتابخانه‌ای که اثر یا شخصش در سایت نباشد می‌ایستد** و کتابخانه‌های پیش از آن ساخته می‌ماند؛ در تمرین با دادۀ ۹ دی چنین شد. پس اجرای آزمایشی پیش از ورود لازم است. سنجش با تولید (۱۱ دی ۱۴۰۵، فقط خواندن): هر ۲۹۴ اثر و ۳۴۰ شخص هست.
 - **ترتیب اجرا با `scripts/dev/prod-run`، پس از انتشار گام ۱۴.۹۶۴ و پشتیبان:** `catalogs:import-copies database/data/catalogue_copies/nlai-turkey-stage3.json.gz --dry-run`، همان بی `--dry-run`، سپس `catalogs:enrich-copies` با هر سه فایل `database/data/catalogue_enrichment/nlai-turkey.jsonl.gz`، `nlai-turkey-stage2.jsonl.gz` و `nlai-turkey-stage3.jsonl.gz`. بازگشت: `enrich-copies …/nlai-turkey-stage3.jsonl.gz --undo`، سپس `import-copies …/nlai-turkey-stage3.json.gz --undo`.
+### گام ۱۴.۹۶۵: دنا ج ۵ (`dena`)
+- **متن:** `../fahares-sources/ocr-claude/dena/v05` (گام ۱۴.۸۲۵). `python3 -I scripts/sources/dena_ocr_pages.py OCR_DIR OUT` آن را به `../fahares-sources/dena/v05.jsonl.gz` می‌نویسد: «●» به «•»، رقم‌ها فارسی، و «[ف: ۳ -۱۱۹۸]» به «[ف: ۳ - ۱۱۹۸]».
+- **صفحه‌های نبوده:** ۱۱۳۷ تا ۱۱۹۲ در PDF نیست، و ۱۲۴۴، ۱۲۴۵ و ۱۲۹۵ در PDF خراب و سفید است.
+- **`UnionLines`:**
+  - «/» بی فاصله میان دو رقم یعنی شماره به ترتیب چاپ است؛ در لایۀ متن جلدهای دیگر («۳ / ۴۰») وارونه و همیشه با فاصله است.
+  - نام کتابخانه می‌تواند یک پرانتز داشته باشد (۶۶۹ سطر).
+  - «ف -» پیش از جلد و صفحه پذیرفته می‌شود: «[سنا: ف - ۱ - ۳۹۵]» ۳۱۰ بار در ج ۵ و ۵۸ بار در ج ۴. پیوندهای ج ۴ با این تغییرها از ۲۸٬۹۲۳ به ۲۹٬۳۱۲ رسید.
+- **`UnionLineResolver::ALIASES`:** ۱۱ نام کامل‌تر از ج ۵. سطرهای بی کتابخانه از ۳۳۰ به ۱۵ رسید.
+
+| روش | سطر | ثبت می‌شود |
+|---|---|---|
+| شماره و صفحۀ فهرست | ۱۸٬۴۱۶ | بله |
+| شماره و عنوان | ۲٬۶۰۸ | بله |
+| شمارۀ پایه، صفحه و عنوان | ۲٬۰۱۹ | بله |
+| شمارۀ پایه و عنوان | ۱٬۳۳۴ | بله |
+| شمارۀ پایه و عنوان، بی شماره | ۴۳ | نه |
+| بی نتیجه و نامطمئن | ۴٬۷۶۹ | نه |
+
+- **ارجاع «[ف: …]» در متن صفحه:** ۸۵٪ خوانده می‌شود (ج ۶: ۹۱٪). «[سنا: ف - ۱ - ۳۹۵]» در نمایش صفحه هنوز پیوند ندارد.
+- **اجرا:** `sources:import-pages dena v05.jsonl.gz --volume=5`، سپس `sources:link-page-refs dena --volume=5` و `--volume=4`، و `sources:index-citations dena --volume=5`.
+- **آزمون:** `LinkDenaLinesTest`.
+- **اجرا در پروداکشن (۱۱ دی ۱۴۰۵، ۰۶:۳۴ تا ۰۶:۳۶):** ۱٬۲۳۲ صفحه؛ ج ۵ ۲۴٬۳۷۱ پیوند و ج ۴ ۲۹٬۳۰۱ (پیشین ۲۸٬۹۲۳). پشتیبان: `~/backups/before_step14_965_20270101_063038.sql.zst` روی میزبان. اسکریپت‌ها: `../fahares-sources/ocr-claude/load-job-14.965/`.
+
+### گام ۱۴.۹۶۷: فهرست‌نگار از پیوند دست‌اول (`FirstHandCatalogers`)
+- **قاعده:** `App\Sources\FirstHandCatalogers::assign($volumeIds)` ستون‌های `cataloger_id` و `catalog_volume_part_id` مدخل‌های دست‌اول نسخه را پر می‌کند: منبع `library_catalogue`، نقش `entry`، `legacy_type` تهی، خاستگاه `SourceEntry::FIRST_HAND_ORIGINS` (`union_citation`، `match`، `catalogue`، `manual`) و نسخه‌ای که `fankha_citation` ندارد. جلد بی بخش: نخستین فهرست‌نگار جلد؛ جلد با بخش: `CatalogVolumePart::choose` (کتابخانه، سپس صفحه). فهرستگان (معجم، فنخا، دنا) کنار گذاشته می‌شود.
+- **خواندن:** `SourceEntry::firstHandCatalogued()` (تطبیق فقط با وضع `verified`) در `Cataloger::catalogedCopyIds`، `CatalogVolumePart::recount`، `InsightsScope::open`، شمار صفحۀ فهرست‌نگاران و رابطۀ `Manuscript::firstHandEntry`. `catalogedInOrder()` نسخه‌های فنخا را به ترتیب فنخا و بقیه را پس از آن‌ها می‌آورد. جلدی که دو فهرست‌نگار دارد (الفلك) برای هر دو شمرده می‌شود.
+- **دام:** مدخل دوم فنخا (خاستگاه `fankha_citation`، `legacy_type` تهی) هم گاهی `cataloger_id` دارد (۴۲۴ نسخۀ فهرست المؤيد)؛ صافی بر خاستگاه است، نه بر `legacy_type`.
+- **نمایه:** `se_first_hand (origin, cataloger_id, source_volume_id, citable_id)`؛ شمار صفحۀ فهرست‌نگاران از ۱۱ ثانیه به ۶۵ میلی‌ثانیه رسید. ساختن آن روی رونوشت محلی، با حافظۀ ۱۲۸ مگابایتی، ۱۹ تا ۴۲ ثانیه است.
+- **اجرا در تولید:** نخست `catalogs:import-volume-parts --data=database/data/volume_parts_turathuna.json` (۲۵ بخش تازه؛ آغاز دفتر ۷۷ ص ۲۹۸ است، نه ۲۲۹ فهرست مندرجات) و سپس `catalogs:link-first-hand-catalogers --data=database/data/volume_catalogers_iraq_step14_967.json` (هر دو `--dry-run` دارند). بازگشت: دومی با `--undo`، سپس اولی با `--revert=<پشتیبان>`.
+- **پس از این:** `catalogs:link-union-citations`، `catalogs:import-volume-parts` و `VolumeEditor` پنل خودشان `assign` را صدا می‌زنند. شمار ذخیره‌شدۀ فهرست‌نگار پس از تأیید تک‌تک تطبیق‌ها تازه نمی‌شود؛ اجرای دوبارۀ همین فرمان آن را تازه می‌کند.
+- **آزمون:** `FirstHandCatalogersTest`.
+
+### گام ۱۴.۹۶۸: شرط `reviewed-drift` در `scripts/dev/prod-run`
+- **قاعده:** `WRITES_PATTERN` به‌جای واژۀ `artisan`: `artisan`، یا `php`، `bash`، `sh` (پسوند `.sh` هم)، `python`، `mariadb` و `mysql` به‌صورت واژۀ جدا. دستوری که خودش `reviewed-drift` است دوباره وارسی نمی‌شود و `PROD_RUN_DRIFT=off` مانند پیش است.
+- **آزمون:** با `ssh` ساختگی در `PATH` و `FAHARES_STATE_DIR` جدا، ۱۳ حالت؛ و قاعده روی همۀ دستورهای `~/.fahares/prod-runs.log`.
+
+### گام ۱۴.۹۶۹: پیوند سرعنوان‌های دنا (`HeadingResolver`)
+- **بخش تازه:** `sources:link-page-refs dena --only=headings` (پس از `holdings`، چون از پیوندهای ذخیره‌شدۀ آن می‌خواند). ردیف‌های `source_page_links` با `kind = heading`، مقصد `Work` و `span` برابر خود عنوان، حتی با شکست سطر. نسخه‌های زیر سرعنوان تا سرعنوان بعد، در صفحه‌های بعد همان جلد هم، شمرده می‌شوند.
+
+| روش | شمار (محلی) | ذخیره |
+|---|---|---|
+| `heading:copies+title`: اثر بیشتر نسخه‌ها، با عنوان همخوان | ۵۹٬۱۵۰ | بله |
+| `heading:title+author`: بی نسخه؛ تنها اثر با همان عنوان و نویسنده | ۵۴۲ | بله |
+| `heading:copies`: دست‌کم دو نسخه و دو سوم از یک اثر، عنوان دیگر | ۴۸۹ | نه |
+| `heading:other-title`: نسخه از اثری با عنوان دیگر | ۲٬۱۵۶ | نه |
+| `heading:several`: چند اثر برابر | ۷۳۰ | نه |
+| `heading:none` | ۴٬۴۱۹ | نه |
+
+- **چرا `heading:copies` ذخیره نمی‌شود:** از حدود ۴۰ نمونه چند تا نادرست بود («دیوان علقمه» ← شرح دیوان علقمة، «تاریخ سلاطین عثمانی» ← تاریخ جودت).
+- **بی نتیجه‌ها (نمونۀ ج ۵):** بیشتر «رسائل» یک نویسنده است که در سایت اثر جدا ندارد، و عنوان‌هایی که در سایت نیستند (روزنامه‌ها).
+- **خوانندۀ متن:** الگوی سرعنوان در `UnionLines` چندسطری است، با «[شمار]» به‌جای «/» یا با سطر نویسنده هم پایان می‌گیرد، و `author` را هم می‌دهد. سنجش عنوان به کلاس `WorkTitles` رفت.
+- **نمایش:** `PrintedPage::linked()` مقصد `Work` را می‌شناسد؛ اثری که پس از اجرا در اثر دیگری ادغام شده باشد با `entity_redirects` به مقصدش می‌رود.
+- **اجرا:** برای هر ده جلد `sources:link-page-refs dena --volume=N`؛ جلد به جلد، چون هر اجرا حدود یک گیگابایت حافظه می‌گیرد. اسکریپت‌ها: `../fahares-sources/ocr-claude/load-job-14.969/`.
+- **آزمون:** `LinkDenaLinesTest`.

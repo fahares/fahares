@@ -1,5 +1,5 @@
 {
- "_comment": "Step 14.40 (docs/plans/turathuna-issues.md), approved by the user: the six sources «مجله تراثنا: فهرست مخطوطات …» become one source «تراثنا», the quarterly of Mu'assasat Aal al-Bayt (Qom; MTIF magazine 50160, not 50202), of no library. Each issue its copies cite is a volume numbered by its serial number (a double issue by its first); each library's catalogue in an issue is a part. «issues» maps the «سNشM» of a citation to the volume: «س4ش4» is a misprint of «س2ش4» (11 Feyz Mahdavi copies); «copies» places the four copies their citation misnames. Run: php artisan catalogs:import-volume-parts --data=database/data/volume_parts_turathuna.json",
+ "_comment": "Step 14.40 (docs/plans/turathuna-issues.md), approved by the user: the six sources «مجله تراثنا: فهرست مخطوطات …» become one source «تراثنا», the quarterly of Mu'assasat Aal al-Bayt (Qom; MTIF magazine 50160, not 50202), of no library. Each issue its copies cite is a volume numbered by its serial number (a double issue by its first); each library's catalogue in an issue is a part. «issues» maps the «سNشM» of a citation to the volume: «س4ش4» is a misprint of «س2ش4» (11 Feyz Mahdavi copies); «copies» places the four copies their citation misnames. Run: php artisan catalogs:import-volume-parts --data=database/data/volume_parts_turathuna.json Step 14.967: the 25 instalments of the catalogue of Amir al-Mu'minin's library (Najaf) by al-Sayyid Abd al-Aziz al-Tabataba'i, issues 53 to 95; their pages are those of the issues' contents (issue 77 begins on p. 298, where its heading is printed; its contents say 229).",
  "source": "catalogue-cddd31891851",
  "series": "تراثنا",
  "volume_title": "تراثنا - %d",
@@ -358,6 +358,406 @@
     }
    ],
    "key": "turathuna-69-mahdavi"
+  },
+  {
+   "daftar": 53,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "فهرس مخطوطات مکتبة أمیر المؤمنین العامة / النجف الأشرف (1)",
+   "pages": [
+    285,
+    346
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "turathuna-53-amir"
+  },
+  {
+   "daftar": 55,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "فهرس مخطوطات مکتبة أمیر المؤمنین العامة / النجف الأشرف (2)",
+   "pages": [
+    281,
+    331
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "turathuna-55-amir"
+  },
+  {
+   "daftar": 57,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "فهرس مخطوطات مکتبة أمیر المؤمنین العامة / النجف الأشرف (3)",
+   "pages": [
+    169,
+    193
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "turathuna-57-amir"
+  },
+  {
+   "daftar": 58,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "فهرس مخطوطات مکتبة أمیر المؤمنین العامة / النجف الأشرف (4)",
+   "pages": [
+    168,
+    187
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "turathuna-58-amir"
+  },
+  {
+   "daftar": 59,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "فهرس مخطوطات مکتبة أمیر المؤمنین العامة / النجف الأشرف (5)",
+   "pages": [
+    256,
+    283
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "turathuna-59-amir"
+  },
+  {
+   "daftar": 61,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "فهرس مخطوطات مکتبة أمیر المؤمنین العامة / النجف الأشرف (6)",
+   "pages": [
+    135,
+    168
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "turathuna-61-amir"
+  },
+  {
+   "daftar": 62,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "فهرس مخطوطات مکتبة أمیر المؤمنین العامة / النجف الأشرف (7)",
+   "pages": [
+    181,
+    212
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "turathuna-62-amir"
+  },
+  {
+   "daftar": 63,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "فهرس مخطوطات مکتبة أمیر المؤمنین العامة / النجف الأشرف (8)",
+   "pages": [
+    234,
+    264
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "turathuna-63-amir"
+  },
+  {
+   "daftar": 65,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "فهرس مخطوطات مکتبة أمیر المؤمنین العامة / النجف الأشرف (9)",
+   "pages": [
+    174,
+    206
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "turathuna-65-amir"
+  },
+  {
+   "daftar": 66,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "فهرس مخطوطات مکتبة أمیر المؤمنین العامة / النجف الأشرف (10)",
+   "pages": [
+    255,
+    286
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "turathuna-66-amir"
+  },
+  {
+   "daftar": 68,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "فهرس مخطوطات مکتبة أمیر المؤمنین العامة / النجف الأشرف (11)",
+   "pages": [
+    151,
+    181
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "turathuna-68-amir"
+  },
+  {
+   "daftar": 69,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "فهرس مخطوطات مکتبة أمیر المؤمنین العامة / النجف الأشرف (12)",
+   "pages": [
+    246,
+    288
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "turathuna-69-amir"
+  },
+  {
+   "daftar": 71,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "فهرس مخطوطات مکتبة أمیر المؤمنین العامة / النجف الأشرف (13)",
+   "pages": [
+    245,
+    285
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "turathuna-71-amir"
+  },
+  {
+   "daftar": 73,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "فهرس مخطوطات مکتبة أمیر المؤمنین العامة / النجف الأشرف (14)",
+   "pages": [
+    216,
+    272
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "turathuna-73-amir"
+  },
+  {
+   "daftar": 75,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "فهرس مخطوطات مکتبة أمیر المؤمنین العامة / النجف الأشرف (15)",
+   "pages": [
+    194,
+    247
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "turathuna-75-amir"
+  },
+  {
+   "daftar": 77,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "فهرس مخطوطات مکتبة أمیر المؤمنین العامة / النجف الأشرف (16)",
+   "pages": [
+    298,
+    344
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "turathuna-77-amir"
+  },
+  {
+   "daftar": 79,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "فهرس مخطوطات مکتبة أمیر المؤمنین العامة / النجف الأشرف (17)",
+   "pages": [
+    231,
+    286
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "turathuna-79-amir"
+  },
+  {
+   "daftar": 81,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "فهرس مخطوطات مکتبة أمیر المؤمنین العامة / النجف الأشرف (18)",
+   "pages": [
+    188,
+    254
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "turathuna-81-amir"
+  },
+  {
+   "daftar": 83,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "فهرس مخطوطات مکتبة أمیر المؤمنین العامة / النجف الأشرف (19)",
+   "pages": [
+    308,
+    337
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "turathuna-83-amir"
+  },
+  {
+   "daftar": 85,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "فهرس مخطوطات مکتبة أمیر المؤمنین العامة / النجف الأشرف (20)",
+   "pages": [
+    200,
+    223
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "turathuna-85-amir"
+  },
+  {
+   "daftar": 87,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "فهرس مخطوطات مکتبة أمیر المؤمنین العامة / النجف الأشرف (21)",
+   "pages": [
+    168,
+    200
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "turathuna-87-amir"
+  },
+  {
+   "daftar": 89,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "فهرس مخطوطات مکتبة أمیر المؤمنین العامة / النجف الأشرف (22)",
+   "pages": [
+    240,
+    272
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "turathuna-89-amir"
+  },
+  {
+   "daftar": 91,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "فهرس مخطوطات مکتبة أمیر المؤمنین العامة / النجف الأشرف (23)",
+   "pages": [
+    225,
+    258
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "turathuna-91-amir"
+  },
+  {
+   "daftar": 93,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "فهرس مخطوطات مکتبة أمیر المؤمنین العامة / النجف الأشرف (24)",
+   "pages": [
+    277,
+    310
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "turathuna-93-amir"
+  },
+  {
+   "daftar": 95,
+   "library": "iq-najaf-amir-al-muminin",
+   "title": "فهرس مخطوطات مکتبة أمیر المؤمنین العامة / النجف الأشرف (25)",
+   "pages": [
+    291,
+    324
+   ],
+   "catalogers": [
+    {
+     "name": "سید عبدالعزیز طباطبائی",
+     "mtif": 37227
+    }
+   ],
+   "key": "turathuna-95-amir"
   }
  ]
 }

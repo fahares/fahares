@@ -40,12 +40,20 @@ class UnionLineResolver
         'زهان|مدرسه جعفریه' => ['زهان|مدرسه جعفریه زهان'], 'زنجان|امام جمعه زنجان' => ['زنجان|امام جمعه'], 'قم|مدرسه حجتیه' => ['قم|حجتیه'],
         'قم|طبسی حائری' => ['قم|طبسی'], 'قم|مدرسه فیضیه' => ['قم|فیضیه'], 'قم|مؤسسه امام صادق' => ['قم|امام صادق'],
         'یزد|کاظمینی، میرزا محمد' => ['یزد|کاظمینی'], 'تبریز|قاضی طباطبائی، محمد علی' => ['تبریز|قاضی طباطبائی'],
-        'تبریز|دانشکده ادبیات تبریز' => ['تبریز|ادبیات'], 'خوی|شریف' => ['خوی|ملا علی خوئی (شریف)'], 'مراغه|عمومی مراغه' => ['مراغه|کتابخانۀ عمومی مراغه'],
+        'تبریز|دانشکده ادبیات تبریز' => ['تبریز|ادبیات'], 'خوی|شریف' => ['خوی|ملا علی خوئی (شریف)'], 'مراغه|عمومی مراغه' => ['مراغه|عمومی', 'مراغه|کتابخانۀ عمومی مراغه'],
         'مراغه|مسجد جامع' => ['مراغه|مسجد جامع مراغه'], 'بیرجند|دیانی، شیخ محمد علی' => ['بیرجند|دیانی'], 'ساری|عمومی ساری' => ['ساری|عمومی'],
         'سمنان|عمومی سمنان' => ['سمنان|عمومی'], 'سمنان|میراث فرهنگی' => ['سمنان|میراث فرهنگی سمنان'], 'اهواز|دانشگاه اهواز' => ['اهواز|دانشگاه'],
         'رشت|ملی رشت' => ['رشت|ملی'], 'کرمانشاه|نجومی، سید مرتضی' => ['کرمانشاه|نجومی'], 'کرمانشاه|نجومی، سیدمرتضی' => ['کرمانشاه|نجومی'],
         'دامغان|فتحعلی بیگ' => ['دامغان|صادقیه'], 'قائن|فرهنگ و ارشاد اسلامی قائن' => ['قائن|فرهنگ و ارشاد'],
         'کاشان|فرهنگ و ارشاد اسلامی کاشان' => ['کاشان|فرهنگ و ارشاد'], 'اخوان زنجانی|جلیل' => ['زنجان|اخوان زنجانی-جلیل'],
+        // the fuller names of Dena's vol. 5 (step 14.965)
+        'تهران|مهدوی، اصغر (دکتر)' => ['تهران|مهدوی'], 'تهران|فیاض، علی اکبر (دکتر)' => ['تهران|فیاض'],
+        'بابل|مدرسه خاتم الانبیاء (صدر)' => ['بابل|خاتم الانبیاء'], 'یزد|مدرسی، سید محمد (کتابخانه)' => ['یزد|مدرسی'],
+        'مراغه|عمومی مراغه (کتابخانه)' => ['مراغه|عمومی', 'مراغه|کتابخانۀ عمومی مراغه'], 'ساری|عمومی ساری (کتابخانه)' => ['ساری|عمومی'],
+        'سمنان|عمومی سمنان (کتابخانه)' => ['سمنان|عمومی'], 'مشهد|اصغر زاده (مجموعه)' => ['مشهد|اصغر زاده'],
+        'مشهد|اصغرزاده، سید علی اصغر' => ['مشهد|اصغر زاده'],
+        'اصفهان|علامه روضاتی (کتابخانه)' => ['اصفهان|روضاتی، سید احمد', 'اصفهان|روضاتی، سید محمد علی'],
+        'اصفهان|علامه روضاتی' => ['اصفهان|روضاتی، سید احمد', 'اصفهان|روضاتی، سید محمد علی'],
     ];
 
     /** @var array<string, list<int>> library ids by «city|name» without spaces */
@@ -66,11 +74,11 @@ class UnionLineResolver
     /** @var array<string, array<string, array<int, int>>> by libraries: copy ids by «volume:page» of the Fankha citation */
     private array $byPage = [];
 
-    /** @var array<int, list<string>> the titles of each work looked at */
-    private array $titles = [];
+    private WorkTitles $titles;
 
     public function __construct()
     {
+        $this->titles = new WorkTitles;
         // the indexes of every copy take about a gigabyte
         \App\Support\MemoryLimit::raiseTo('2048M');
         foreach (DB::table('libraries')->get(['id', 'city', 'name']) as $l) {
@@ -199,30 +207,9 @@ class UnionLineResolver
         return $line['volume'] === null ? [] : array_values($this->byPage[$key]["{$line['volume']}:{$line['page']}"] ?? []);
     }
 
-    /** Whether one of the work's titles is the heading's, or one of its names around «=» («آتشکده = فرهنگ ادویه»). */
     private function agrees(int $work, string $heading): bool
     {
-        if (! $work) {
-            return false;
-        }
-        $this->titles[$work] ??= (function () use ($work) {
-            $w = DB::table('works')->where('id', $work)->first(['primary_title', 'clean_title', 'alternative_titles']);
-            $titles = $w ? [$w->primary_title, $w->clean_title] : [];
-            foreach ((array) json_decode((string) ($w->alternative_titles ?? ''), true) as $alt) {
-                $titles[] = is_array($alt) ? ($alt['title'] ?? null) : $alt;
-            }
-
-            return array_values(array_unique(array_filter($titles, fn ($t) => is_string($t) && trim($t) !== '')));
-        })();
-        foreach (preg_split('/\s+=\s+/u', $heading) as $name) {
-            foreach ($this->titles[$work] as $title) {
-                if (Titles::agree($title, $name)) {
-                    return true;
-                }
-            }
-        }
-
-        return false;
+        return $this->titles->agrees($work, $heading);
     }
 
     /** A «city|name» key without spaces (tight). */

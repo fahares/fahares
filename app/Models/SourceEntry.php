@@ -62,6 +62,9 @@ class SourceEntry extends Model
      */
     public const ORIGIN_CATALOGUE = 'catalogue';
 
+    /** The entries that put a copy at a library catalogue without Fankha (step 14.967): firstHandCatalogued. */
+    public const FIRST_HAND_ORIGINS = [self::ORIGIN_UNION_CITATION, self::ORIGIN_MATCH, self::ORIGIN_CATALOGUE, self::ORIGIN_MANUAL];
+
     public const TEXT_NONE = 'none';
 
     public const TEXT_AUTO = 'auto';
@@ -171,6 +174,18 @@ class SourceEntry extends Model
     public function scopeCitations(Builder $query): Builder
     {
         return $query->where('legacy_type', 'fankha_citation')->where('legacy_index', 0);
+    }
+
+    /**
+     * The entries that say who catalogued a copy Fankha does not cite (step 14.967, App\Sources\FirstHandCatalogers):
+     * its own place in a library catalogue, with the cataloger written on it. A machine match counts once it is verified.
+     */
+    public function scopeFirstHandCatalogued(Builder $query): Builder
+    {
+        // by origin: a second citation Fankha gives (origin fankha_citation, no legacy_type) may hold a cataloger too
+        return $query->whereIn('origin', self::FIRST_HAND_ORIGINS)->whereNull('legacy_type')->whereNotNull('cataloger_id')->where('citable_type', Manuscript::class)
+            ->where(fn ($q) => $q->where('status', self::STATUS_VERIFIED)
+                ->orWhere(fn ($q) => $q->where('origin', '!=', self::ORIGIN_MATCH)->where('status', '!=', self::STATUS_REJECTED)));
     }
 
     /** The catalogue volume the entry is in, when it names one (source_volumes and catalog_volumes share ids). */

@@ -184,18 +184,35 @@ class Cataloger extends Model
         [$volumes, $parted] = $this->volumeIds();
         $parts = CatalogVolumePart::ready() ? $this->catalogVolumeParts()->pluck('catalog_volume_parts.id') : collect();
         $cited = fn () => SourceEntry::citations()->toBase()->select('legacy_id');
+        $own = $volumes->diff($parted)->values()->all() ?: [0];
 
-        $ids = $cited()->where('cataloger_id', $this->id)
-            ->union($cited()->whereIn('source_volume_id', $volumes->diff($parted)->values()->all() ?: [0]));
+        $ids = $cited()->where('cataloger_id', $this->id)->union($cited()->whereIn('source_volume_id', $own));
+        if (! CatalogVolumePart::ready()) {
+            return $ids;
+        }
+        // the copies Fankha does not cite, by their own entries in the same three ways (step 14.967)
+        $firstHand = fn () => SourceEntry::firstHandCatalogued()->toBase()->select('citable_id as legacy_id');
 
-        return CatalogVolumePart::ready() ? $ids->union($cited()->whereIn('catalog_volume_part_id', $parts->all() ?: [0])) : $ids;
+        return $ids->union($cited()->whereIn('catalog_volume_part_id', $parts->all() ?: [0]))
+            ->union($firstHand()->where('cataloger_id', $this->id))
+            ->union($firstHand()->whereIn('source_volume_id', $own))
+            ->union($firstHand()->whereIn('catalog_volume_part_id', $parts->all() ?: [0]));
     }
 
-    /** Those copies' ids («c.legacy_id») with each copy's Fankha entry as «fe», for a page in Fankha's order. */
+    /**
+     * Those copies' ids («c.legacy_id») with each copy's Fankha entry as «fe», for a page in Fankha's order
+     * (catalogedInOrder). A copy Fankha has not (step 14.967) has no «fe».
+     */
     public function catalogedCitations(): \Illuminate\Database\Query\Builder
     {
         return DB::query()->fromSub($this->catalogedCopyIds(), 'c')
-            ->join('source_entries as fe', fn ($j) => $j->on('fe.legacy_id', '=', 'c.legacy_id')->where('fe.legacy_type', 'manuscript'));
+            ->leftJoin('source_entries as fe', fn ($j) => $j->on('fe.legacy_id', '=', 'c.legacy_id')->where('fe.legacy_type', 'manuscript'));
+    }
+
+    /** catalogedCitations() in Fankha's order, then the copies Fankha has not. */
+    public function catalogedInOrder(): \Illuminate\Database\Query\Builder
+    {
+        return $this->catalogedCitations()->orderByRaw('fe.volume_number is null')->orderBy('fe.volume_number')->orderBy('fe.page_start')->orderBy('c.legacy_id');
     }
 
     /** The citation entries of supervisedCopies(), with the copy's Fankha entry as «fe», for a count. */

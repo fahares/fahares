@@ -186,6 +186,11 @@ class InsightsScope
             . "folios IS NOT NULL OR pages IS NOT NULL AS extent_given, COALESCE(dimensions, '') != '' AS size_given, COALESCE(incipit_text, '') != '' AS incipit_given"
         ));
         DB::statement('CREATE TEMPORARY TABLE ' . self::COPIES . ' (PRIMARY KEY (id), KEY (work_id)) ' . $copies->toSql(), $copies->getBindings());
+        // a copy Fankha does not cite: its volume and cataloger are on its own entry in the library catalogue (step 14.967)
+        $firstHand = \App\Models\SourceEntry::firstHandCatalogued()->toBase()->groupBy('citable_id')
+            ->selectRaw('citable_id, MIN(source_volume_id) AS volume, MIN(cataloger_id) AS cataloger');
+        DB::update('UPDATE ' . self::COPIES . ' c JOIN (' . $firstHand->toSql() . ') e ON e.citable_id = c.id '
+            . 'SET c.catalog_volume_id = e.volume, c.cataloger_id = e.cataloger WHERE c.catalog_volume_id IS NULL AND c.cataloger_id IS NULL', $firstHand->getBindings());
 
         $works = $this->hasCopyFilter()
             ? DB::table('works')->whereIn('id', DB::table(self::COPIES)->whereNotNull('work_id')->distinct()->select('work_id'))

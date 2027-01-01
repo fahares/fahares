@@ -139,6 +139,8 @@ return [
     // App\Support\PageLinks\UnionLines and linked to the copy by its library, number and catalogue page or title
     'dena' => [
         'holdings' => ['reader' => 'union_lines'],
+        // its headings to their works, by the copies under them (step 14.969)
+        'headings' => true,
         // its «[ف: ۱ - ۱۱۶]» (step 14.559): the catalogue of the library of the copy line it ends, as the option
         // line_library of Dena's citation forms names it (citation_forms_dena_libraries_step14_559.php); only right after «[»
         'contextual' => [

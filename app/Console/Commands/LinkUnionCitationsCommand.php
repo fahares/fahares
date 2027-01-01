@@ -3,9 +3,12 @@
 namespace App\Console\Commands;
 
 use App\Http\Controllers\SourceController;
+use App\Models\Cataloger;
+use App\Models\CatalogVolumePart;
 use App\Models\Manuscript;
 use App\Models\Source;
 use App\Models\SourceEntry;
+use App\Sources\FirstHandCatalogers;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
@@ -102,6 +105,7 @@ class LinkUnionCitationsCommand extends Command
             foreach (array_chunk($new, 500) as $chunk) {
                 DB::table('source_entries')->insert($chunk);
             }
+            $this->catalogers($places);
             $this->forget($places);
         }
         $this->info(collect($counts)->map(fn ($n, $what) => "{$n} {$what}")->implode(', ') . ($this->option('dry-run') ? ' (dry run).' : '.'));
@@ -144,6 +148,7 @@ class LinkUnionCitationsCommand extends Command
             foreach (array_chunk($ids, 1000) as $chunk) {
                 DB::table('source_entries')->whereIn('id', $chunk)->delete();
             }
+            $this->catalogers($places);
             $this->forget($places);
         }
         $this->info(count($ids) . ' removed' . ($this->option('dry-run') ? ' (dry run).' : '.'));
@@ -214,6 +219,15 @@ class LinkUnionCitationsCommand extends Command
         }
 
         return $found;
+    }
+
+    /** The cataloger of each copy by its new entry, and the counts of the parts and people (step 14.967). */
+    private function catalogers(array $places): void
+    {
+        $volumes = array_values(array_unique(array_map(fn ($p) => (int) $p[1]->id, $places)));
+        FirstHandCatalogers::assign($volumes);
+        CatalogVolumePart::recount(DB::table('catalog_volume_parts')->whereIn('catalog_volume_id', $volumes)->pluck('id')->all());
+        Cataloger::recount(FirstHandCatalogers::people($volumes));
     }
 
     private function forget(array $places): void

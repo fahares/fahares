@@ -456,6 +456,8 @@ html[dir="ltr"] body { direction: ltr; text-align: left; }
 .book-sheet__mark--person { color: var(--ink); }
 /* a title in al-Dhari'a's text linking its entry (step 13.129), a person his page (13.133), a library holding a copy
    or a subject (13.145), a copy or a page of the source itself (13.155), a machine's link: the rule under it dotted */
+.book-sheet__mark--work-guess { font-weight: 700; }
+.book-sheet__mark--work-guess,
 .book-sheet__mark--entry,
 .book-sheet__mark--copy,
 .book-sheet__mark--page,

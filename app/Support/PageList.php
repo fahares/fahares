@@ -51,7 +51,7 @@ class PageList
                 }
 
                 return ['type' => 'manuscripts', 'name' => $cataloger->name,
-                    'ids' => fn (int $limit) => $cataloger->catalogedCitations()->orderBy('fe.volume_number')->orderBy('fe.page_start')->orderBy('c.legacy_id')
+                    'ids' => fn (int $limit) => $cataloger->catalogedInOrder()
                         ->limit($limit)->pluck('c.legacy_id')->map(fn ($id) => (int) $id)->unique()->values()->all()];
         }
 

@@ -324,8 +324,9 @@
                     </div>
                 @endif
                 @php
-                    // the cataloger, volume and part of the copy's citation entry (step 14.402)
-                    $cited = $manuscript->citedEntry;
+                    // the cataloger, volume and part of the copy's citation entry (step 14.402), or of its own entry in the
+                    // library catalogue when Fankha cites none (step 14.967)
+                    $cited = $manuscript->citedEntry ?? ($manuscript->relationLoaded('firstHandEntry') ? $manuscript->firstHandEntry : null);
                     $cataloger = $cited?->cataloger;
                     $catalogVolume = $cited?->catalogVolume;
                 @endphp
