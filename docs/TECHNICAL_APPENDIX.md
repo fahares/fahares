@@ -21108,3 +21108,4 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **نمایش:** `PrintedPage::linked()` مقصد `Work` را می‌شناسد؛ اثری که پس از اجرا در اثر دیگری ادغام شده باشد با `entity_redirects` به مقصدش می‌رود.
 - **اجرا:** برای هر ده جلد `sources:link-page-refs dena --volume=N`؛ جلد به جلد، چون هر اجرا حدود یک گیگابایت حافظه می‌گیرد. اسکریپت‌ها: `../fahares-sources/ocr-claude/load-job-14.969/`.
 - **آزمون:** `LinkDenaLinesTest`.
+- **اجرا در پروداکشن (۱۱ دی ۱۴۰۵، ۰۸:۵۴ تا ۰۹:۰۳):** ۵۹٬۶۹۳ پیوند `heading` و ۲۷۳٬۵۳۱ پیوند `holding`؛ مقصد همۀ سرعنوان‌ها هست. پشتیبان: `~/backups/before_before_step14_969_20270101_085055.sql.zst` روی میزبان.
