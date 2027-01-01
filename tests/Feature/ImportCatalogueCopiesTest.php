@@ -689,7 +689,7 @@ class ImportCatalogueCopiesTest extends TestCase
     }
 
     /** Indexing a work reads all its copies, so a work that gets many copies is indexed once, after the last (step 14.830). */
-    public function test_a_work_is_indexed_once_at_the_end()
+    public function test_each_record_is_indexed_once_at_the_end()
     {
         $data = json_decode(File::get($this->file), true);
         foreach (['901', '902', '903'] as $shelfmark) {
@@ -698,25 +698,51 @@ class ImportCatalogueCopiesTest extends TestCase
         File::put($this->file, json_encode($data, JSON_UNESCAPED_UNICODE));
         $engine = new class extends \Laravel\Scout\Engines\NullEngine
         {
-            public array $works = [];
+            /** @var array<int, array{0: string, 1: array<int, int>}> the class and ids of each request, and each work's count of copies */
+            public array $sent = [];
+
+            public array $gone = [];
 
             public function update($models)
             {
-                foreach ($models as $model) {
-                    if ($model instanceof Work) {
-                        $this->works[] = [$model->id, $model->manuscripts_count];
-                    }
-                }
+                $this->sent[] = [class_basename($models->first()), $models->mapWithKeys(fn ($m) => [$m->id => $m->manuscripts_count ?? 0])->all()];
+            }
+
+            public function delete($models)
+            {
+                $this->gone[] = [class_basename($models->first()), $models->mapWithKeys(fn ($m) => [$m->getScoutKey() => 0])->all()];
             }
         };
+        $of = fn (string $class, string $list = 'sent') => array_values(array_map(fn ($r) => $r[1], array_filter($engine->{$list}, fn ($r) => $r[0] === $class)));
         app(\Laravel\Scout\EngineManager::class)->extend('icc-spy', fn () => $engine);
         config(['scout.driver' => 'icc-spy']);
 
-        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful();
+        $this->artisan('catalogs:import-copies', ['file' => $this->file, '--dry-run' => true])->assertSuccessful();
+        $this->assertSame([], $engine->sent);
 
-        $this->assertSame([[$this->riaz->id, 4]], array_values(array_filter($engine->works, fn ($w) => $w[0] === $this->riaz->id)));
-        // the two new works of the file, each with its copy; making a work with its subjects indexes nothing else
-        $this->assertCount(3, array_unique(array_column($engine->works, 0)));
-        $this->assertFalse(\Laravel\Scout\ModelObserver::syncingDisabledFor(Work::class));
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful();
+        // one request for the copies and one for the works: the file's two new works and the one it had, with its four copies
+        $copies = Manuscript::whereHas('library', fn ($q) => $q->where('slug', $data['library']['slug']))->pluck('id')->all();
+        $this->assertCount(1, $of('Manuscript'));
+        $this->assertEqualsCanonicalizing($copies, array_keys($of('Manuscript')[0]));
+        $this->assertCount(1, $of('Work'));
+        $this->assertCount(3, $of('Work')[0]);
+        $this->assertSame(4, $of('Work')[0][$this->riaz->id]);
+        $this->assertSame('icc-spy', config('scout.driver'));
+
+        // run again, as after a run that was killed: what it made before is sent
+        $engine->sent = [];
+        $this->artisan('catalogs:import-copies', ['file' => $this->file])->assertSuccessful();
+        $this->assertEqualsCanonicalizing($copies, array_keys($of('Manuscript')[0]));
+        $this->assertSame(4, $of('Work')[0][$this->riaz->id]);
+
+        // taken back: the copies and the new works leave the index together, and the work that stays is sent once
+        $engine->sent = [];
+        $this->artisan('catalogs:import-copies', ['file' => $this->file, '--undo' => true])->assertSuccessful();
+        $this->assertSame([], $of('Manuscript'));
+        $this->assertCount(1, $of('Manuscript', 'gone'));
+        $this->assertEqualsCanonicalizing($copies, array_keys($of('Manuscript', 'gone')[0]));
+        $this->assertSame([[$this->riaz->id => 0]], $of('Work'));
+        $this->assertCount(2, $of('Work', 'gone')[0]);
     }
 }
