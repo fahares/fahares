@@ -21092,6 +21092,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **دام:** مدخل دوم فنخا (خاستگاه `fankha_citation`، `legacy_type` تهی) هم گاهی `cataloger_id` دارد (۴۲۴ نسخۀ فهرست المؤيد)؛ صافی بر خاستگاه است، نه بر `legacy_type`.
 - **نمایه:** `se_first_hand (origin, cataloger_id, source_volume_id, citable_id)`؛ شمار صفحۀ فهرست‌نگاران از ۱۱ ثانیه به ۶۵ میلی‌ثانیه رسید. ساختن آن روی رونوشت محلی، با حافظۀ ۱۲۸ مگابایتی، ۱۹ تا ۴۲ ثانیه است.
 - **اجرا در تولید:** نخست `catalogs:import-volume-parts --data=database/data/volume_parts_turathuna.json` (۲۵ بخش تازه؛ آغاز دفتر ۷۷ ص ۲۹۸ است، نه ۲۲۹ فهرست مندرجات) و سپس `catalogs:link-first-hand-catalogers --data=database/data/volume_catalogers_iraq_step14_967.json` (هر دو `--dry-run` دارند). بازگشت: دومی با `--undo`، سپس اولی با `--revert=<پشتیبان>`.
+- **اجرای پروداکشن (۱۱ دی ۱۴۰۵، ۰۸:۰۶):** بخش‌ها ۱۹ ثانیه و پیوند ۵ ثانیه؛ اجرای دوم چیزی نیفزود. پشتیبان روی میزبان: `~/backups/before_before_step14_967_20270101_080434.sql.zst`؛ در `backups/step13/`: `step14_967_volume_parts_before.json.gz` (برای `--revert`، پس از باز کردن) و `step14_967_catalogers_before.json.gz`. اسکریپت و خروجی در `../fahares-sources/iraq/first-hand/prod-14967/`.
 - **پس از این:** `catalogs:link-union-citations`، `catalogs:import-volume-parts` و `VolumeEditor` پنل خودشان `assign` را صدا می‌زنند. شمار ذخیره‌شدۀ فهرست‌نگار پس از تأیید تک‌تک تطبیق‌ها تازه نمی‌شود؛ اجرای دوبارۀ همین فرمان آن را تازه می‌کند.
 - **آزمون:** `FirstHandCatalogersTest`.
 
