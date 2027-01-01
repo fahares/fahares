@@ -34,6 +34,18 @@ class LinkDenaLinesTest extends TestCase
         $this->assertSame(5861, UnionLines::main('5861/2-29/201'));
     }
 
+    /** Volume 5 was read by OCR: its numbers are unspaced, as printed (step 14.965) */
+    public function test_the_unspaced_numbers_of_volume_5_keep_their_order_and_a_library_may_hold_a_bracket()
+    {
+        $this->assertSame(['40/3', '5191-26/71', '4281/2-22/1', '6175/3-ف', '40/3', '7862/30'], array_map(UnionLines::shelfmark(...),
+            ['40/3', '5191-26/71', '4281/2-22/1', '6175/3-ف', '3 / 40', '30 / 7862']));
+        $lines = UnionLines::in("۱۱۹۱۰۴. (تهران - مهدوی، اصغر (دکتر) ش: ۴۲۸/۲) / نستعلیق / [نشریه: ۲ - ۱۱۷]\n۱۱۹۱۰۵. (قم - مرعشی ش: ۷۶۵/۴) نسخ / [ف: ۲ - ۳۷۴]\n"
+            . '۱۳۹۶۰۴. (تهران - مجلس ش: ۶۰۷/۳۴) / اشکال در رمل / [سنا: ف - ۱ - ۳۹۵]');
+        $this->assertSame(['سنا', 1, 395], [$lines[2]['series'], $lines[2]['volume'], $lines[2]['page']]);
+        $this->assertSame([['مهدوی، اصغر (دکتر)', '428/2', 117], ['مرعشی', '765/4', 374]],
+            array_map(fn ($l) => [$l['library'], $l['shelfmark'], $l['page']], array_slice($lines, 0, 2)));
+    }
+
     public function test_a_copy_line_links_the_copy_its_page_or_title_confirms()
     {
         $source = Source::create(['code' => 'dena', 'kind' => Source::KIND_UNION_CATALOGUE, 'rank' => 90, 'title' => 'دنا', 'short_name' => 'دنا']);

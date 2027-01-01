@@ -7,7 +7,7 @@ namespace App\Support\PageLinks;
  * / داستان / فارسی [1]», and under it a numbered line for each copy, «۶۵۹۹۷. (تهران - ملک ش: ۲۷۳۹) جلد نخستین … / ۲۰۰
  * برگ / [ف: ۱ - ۱۱۶]»: the city and library, the copy's number after «ش:» (written right to left, «۳ / ۵۱۰۹» for the
  * site's 5109/3) and, at the line's end, the catalogue it is described in, «ف» the library's own, «سنا ف» the Senate's,
- * «نشریه: ۷ - ۷۰۸» another, with its volume and page.
+ * «نشریه: ۷ - ۷۰۸» another, with its volume and page; «سنا: ف - ۱ - ۳۹۵» is the Senate's too (step 14.965).
  */
 class UnionLines
 {
@@ -20,7 +20,7 @@ class UnionLines
     public static function in(string $text): array
     {
         $pattern = '/(?<h>•[ \t]*(?<title>[^\/\n•]{2,120}?)[ \t]*\/)'
-            . '|(?<c>\((?<city>[^()\-\n]{2,30}?)[ \t\n]*-[ \t\n]*(?<lib>[^()\n]{2,60}?)[ \t\n]+ش[ \t]*:[ \t\n]*(?<shelf>[^)\n]{0,30}?)\))/u';
+            . '|(?<c>\((?<city>[^()\-\n]{2,30}?)[ \t\n]*-[ \t\n]*(?<lib>[^()\n]{2,60}?(?:\([^()\n]{2,20}\)[^()\n]{0,20}?)?)[ \t\n]+ش[ \t]*:[ \t\n]*(?<shelf>[^)\n]{0,30}?)\))/u';
         preg_match_all($pattern, $text, $m, PREG_SET_ORDER | PREG_OFFSET_CAPTURE | PREG_UNMATCHED_AS_NULL);
         $out = [];
         foreach ($m as $i => $x) {
@@ -39,7 +39,7 @@ class UnionLines
             $next = $m[$i + 1][0][1] ?? strlen($text);
             $body = Holdings::ascii(substr($text, $x[0][1] + strlen($x[0][0]), $next - $x[0][1] - strlen($x[0][0])));
             [$series, $volume, $page] = [null, null, null];
-            if (preg_match_all('/\[[ \t\n\/]*(?<series>[^\[\]:\d\n]{1,30}?)[ \t\n]*:[ \t\n]*(?:(?<volume>\d{1,3})[ \t\n]*-[ \t\n]*)?(?<page>\d{1,5})[ \t\n]*\]/u', $body, $c, PREG_SET_ORDER)) {
+            if (preg_match_all('/\[[ \t\n\/]*(?<series>[^\[\]:\d\n]{1,30}?)[ \t\n]*:[ \t\n]*(?:ف[ \t\n]*-[ \t\n]*)?(?:(?<volume>\d{1,3})[ \t\n]*-[ \t\n]*)?(?<page>\d{1,5})[ \t\n]*\]/u', $body, $c, PREG_SET_ORDER)) {
                 $last = end($c);
                 [$series, $volume, $page] = [trim(preg_replace('/\s+/u', ' ', $last['series'])), $last['volume'] === '' ? null : (int) $last['volume'], (int) $last['page']];
             }
@@ -52,10 +52,14 @@ class UnionLines
 
     /**
      * The number as the site writes it: «2 / 5861 - 201 / 29» is «5861/2-29/201», each part's numbers around «/» the
-     * other way round; «12128» stays.
+     * other way round; «12128» stays. Volume 5, read by OCR, has them unspaced and as printed («40/3», «5191-26/71»;
+     * step 14.965), and there they stay.
      */
     public static function shelfmark(string $printed): string
     {
+        if (preg_match('/\d\/\d/', $printed)) {
+            return preg_replace('/\s+/u', '', trim($printed, " \t\n/"));
+        }
         $parts = preg_split('/\s+-\s+/u', trim($printed, " \t\n/"));
 
         return preg_replace('/\s+/u', '', implode('-', array_map(fn ($p) => implode('/', array_reverse(preg_split('/\s*\/\s*/u', trim($p, " \t\n/")))), $parts)));

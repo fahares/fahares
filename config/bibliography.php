@@ -544,7 +544,8 @@ return [
         // 1 (vol. 11 its authors, vol. 12 its scribes): the publisher's typeset PDFs, which the user gave (step 14.529). Leaf
         // = page + 6 in vols. 1-10, = page in 11-12; vol. 5 lacks pp. 1137-1192 (../fahares-sources/dena/make_map.py).
         // 321 of 345 tested citations name their work on the very page. Page texts come from the PDFs' word boxes
-        // (scripts/sources/pdf_text_pages.py --columns 2); vol. 5 is set in a Zar font with no Unicode, so it has images only.
+        // (scripts/sources/pdf_text_pages.py --columns 2); vol. 5 is set in a Zar font with no Unicode, so its
+        // text is OCR (scripts/sources/dena_ocr_pages.py, step 14.965).
         'dena' => [
             'label' => 'فهرستوارۀ دست‌نوشته‌های ایران (دنا)',
             'pattern' => 'دنا',
@@ -562,8 +563,9 @@ return [
             'text' => [
                 'catalog' => 'dena',
                 'name' => 'دنا',
-                'last_pages' => [1 => 1149, 2 => 1210, 3 => 1151, 4 => 1289, 6 => 1287, 7 => 1272, 8 => 1293,
+                'last_pages' => [1 => 1149, 2 => 1210, 3 => 1151, 4 => 1289, 5 => 1296, 6 => 1287, 7 => 1272, 8 => 1293,
                     9 => 1266, 10 => 1260, 11 => 1380, 12 => 1143],
+                'missing' => [5 => [...range(1137, 1192), 1244, 1245, 1295]],
             ],
         ],
         // Downloaded from archive.org in step 14.529 and read on the cited pages (maps in ../fahares-sources/{code}/
