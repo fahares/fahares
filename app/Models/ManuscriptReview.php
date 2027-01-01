@@ -14,7 +14,9 @@ class ManuscriptReview extends Model
     /** fankha_*: what the check of Fankha's text against its PDF left (step 14.487, FankhaOcrReviewController); a word has no copy */
     public const TYPES = ['early_shekasteh' => 'شکسته پیش از قرن ۱۱', 'fankha_word' => 'واژۀ نامطمئن فنخا', 'fankha_name' => 'نام نامطمئن فنخا', 'fankha_shelfmark' => 'شمارۀ نسخۀ گرفته‌شده',
         // a Fankha shelfmark the printed catalogue gives another way (step 14.554, backlog item 64; PrintedShelfmarkFix)
-        'printed_shelfmark' => 'شمارۀ نسخه از روی فهرست چاپی'];
+        'printed_shelfmark' => 'شمارۀ نسخه از روی فهرست چاپی',
+        // records of «حافظۀ ملی» the import left out (step 14.973, backlog item 167; NlaiCopyDecision); a question has no copy yet
+        'nlai_copy' => 'نسخه‌های ترکیه'];
 
     public const STATUSES = [
         'open' => 'در انتظار',

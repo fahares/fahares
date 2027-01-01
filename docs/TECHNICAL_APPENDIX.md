@@ -21135,3 +21135,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **اجرا در تولید، پس از انتشار و پشتیبان:** نخست `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_iraq_amir.json` و سپس `catalogs:link-union-citations --data=database/data/union_citations_iraq_amir_step14_971.tsv.gz` (۳ ثانیه؛ هر دو `--dry-run` دارند). بازگشت پیوندها: دومی با `--undo`.
 - **انتظار:** ۲٬۷۴۵ مدخل، ۲٬۷۶۸ نسخۀ این کتابخانه به نام طباطبائی. از ۱۱۷ تطبیق منتظر «تراثنا» ۱۱۶ نسخه این‌گونه نام می‌گیرد؛ یکی (`13.54712`) در میان ۴۶ است. آن تطبیق‌ها برای صفحۀ چاپی در صف بازبینی می‌مانند.
 - **آزمون:** `SetCatalogFacsimilesTest::test_an_unprinted_catalogue_of_a_library_is_made_once_without_images`.
+
+### گام ۱۴.۹۷۳: صف `nlai_copy`
+- **جدول:** همان `manuscript_reviews`، بی migration؛ `type = nlai_copy`، `key = nlai:<کوچک‌ترین رکورد>`، `manuscript_id` خالی. `suggestion` همۀ دادۀ نسخه‌ها، نامزدها و کتابخانه‌ها را دارد و `decision.copies` رأی هر رکورد را (`manuscript_id` و `work_id`، یا `left_out`). پرسش تا همۀ نسخه‌هایش رأی نگیرند باز است.
+- **سه گونه (`kind`):** `work` (کدام اثر)، `library` (۱۶ رکورد «کتابخانۀ قونیه»؛ اثر هر یک روشن است)، `shelfmark` (Ayasofya 3670).
+- **اجرای رأی:** `App\Suggestions\NlaiCopyDecision` نسخه را با `ManuscriptCreator` می‌سازد و مانند ورود، `metadata.nlai`، مدخل منبع `nlai-hafeze` و یادداشت‌ها (`typed_by = catalogue`) را می‌افزاید. `metadata.enriched` نمی‌نویسد تا `catalogs:enrich-copies` این نسخه‌ها را از آنِ خود نداند. رکورد تکراری رد می‌شود و هم‌شمارۀ زیر همان اثر تأیید دوباره می‌خواهد. «بازگشت به صف» نسخه‌های کنارگذاشته و بازگردانده‌شده از لاگ ممیزی را برمی‌گرداند.
+- **دسترسی:** `manuscripts.create`؛ نشانی `/admin/nlai-copies`.
+- **داده:** `database/data/review_queues/nlai-turkey-questions.json.gz`. سازنده: `turkey_build_import.py <review_queues> <پوشۀ موقت> review` با `turkey_questions.py` (پیشنهادها در `ADVICE`). از ۶۰۱ رکورد یکی با رکورد دیگر یک نسخه بود.
+- **اجرا در تولید، پس از انتشار:** `reviews:queue-nlai-copies` (آزمایشی) و سپس `--apply`. انتظار: ۴۴۹ پرسش، ۶۰۰ نسخه. اجرای دوباره چیزی نمی‌افزاید. فایل به شناسۀ اثرهای تولید تکیه دارد؛ وجود همه در ۱۱ دی سنجیده شد.
+- **آزمون:** `NlaiCopyReviewTest`.
