@@ -21166,6 +21166,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **داده:** `database/data/review_queues/nlai-turkey-questions.json.gz`. سازنده: `turkey_build_import.py <review_queues> <پوشۀ موقت> review` با `turkey_questions.py` (پیشنهادها در `ADVICE`). از ۶۰۱ رکورد یکی با رکورد دیگر یک نسخه بود.
 - **اجرا در تولید، پس از انتشار:** `reviews:queue-nlai-copies` (آزمایشی) و سپس `--apply`. انتظار: ۴۴۹ پرسش، ۶۰۰ نسخه. اجرای دوباره چیزی نمی‌افزاید. فایل به شناسۀ اثرهای تولید تکیه دارد؛ وجود همه در ۱۱ دی سنجیده شد.
 - **آزمون:** `NlaiCopyReviewTest`.
+
 ### گام ۱۴.۹۷۴: المجمع العلمي و «نشریه» برای نسخه‌های عراق
 - **داده:** `catalog_facsimiles_iraq_majma.json` (سال، ناشر و فهرست‌نگار سه جلد، از صفحۀ عنوان)، ۱۴ بخش تازه در `volume_parts_nashriyeh.json` (کلید `iraq-…`) و `union_citations_iraq_step14_974.tsv.gz` (۲٬۵۲۴ سطر؛ ۱۴ کلید در سایت نیست، ۱۳ تای آن `.p1`). سازنده: `../fahares-sources/iraq/first-hand/build_rest.py`؛ مانده‌ها در `rest-left.tsv`.
 - **سنجش:** المجمع: شش صفحۀ تصادفی با چشم، هر ۱۲ نسخه درست. «نشریه»: عنوان یا شمارۀ نسخه در متن همان صفحه برای ۱٬۴۸۸ نسخه و در صفحۀ کناری برای ۲۴؛ در ۳۴ مورد پیدا نشد (بیشتر نسخه‌های بی‌شماره) و صفحه همان است که معجم چاپ کرده.
