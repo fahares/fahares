@@ -21172,3 +21172,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سنجش:** المجمع: شش صفحۀ تصادفی با چشم، هر ۱۲ نسخه درست. «نشریه»: عنوان یا شمارۀ نسخه در متن همان صفحه برای ۱٬۴۸۸ نسخه و در صفحۀ کناری برای ۲۴؛ در ۳۴ مورد پیدا نشد (بیشتر نسخه‌های بی‌شماره) و صفحه همان است که معجم چاپ کرده.
 - **اجرا در تولید، پس از انتشار و پشتیبان، به همین ترتیب:** `catalogs:set-facsimiles --data=database/data/catalog_facsimiles_iraq_majma.json`؛ `catalogs:import-volume-parts --data=database/data/volume_parts_nashriyeh.json` (۳۰ ثانیه)؛ `catalogs:link-union-citations --data=database/data/union_citations_iraq_step14_974.tsv.gz` (۴۵ ثانیه). بازگشت: سومی با `--undo`، سپس دومی با `--revert=<پشتیبان>`.
 - **انتظار:** ۲٬۵۱۰ مدخل؛ عواد ۹۶۴، اسماعیلیان ۱٬۳۴۷، استادی +۱٬۳۴۷، دانش‌پژوه +۱۷۱، طباطبائی +۱۸.
+
+### گام ۱۴.۹۸۱: `create-work` در `ReviewDesk`
+- `ACTIONS['create-work']` → `Admin\WorkController::store`، مجوز `manuscripts.create`، بی شناسۀ پیشنهاد. ورودی همان `WorkController::rules()`.
+- `flashed()`: کلیدهای `duplicates` و `namesakes` نشست (پرسش «یکی از این‌هاست؟» پنل، که نه `success` است و نه `error`) خطا شمرده می‌شوند، با شناسه‌ها؛ وگرنه اجرا بی ساختن چیزی `ok` می‌داد.
+- شناسۀ اثر تازه در `changes` است (ثبت `create` برای `Work #id`).
+
