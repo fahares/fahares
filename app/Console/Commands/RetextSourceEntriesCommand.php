@@ -27,6 +27,7 @@ class RetextSourceEntriesCommand extends Command
         {--entry=* : Only these entries}
         {--changed : The texts of --source that its reader now gives otherwise}
         {--source= : The source of --changed, by id or code}
+        {--volume=* : With --changed, only the texts of these volumes}
         {--dry-run : Report what would change without saving}';
 
     protected $description = 'Take the printed text again at the corrected address of the entries whose text came from an earlier one';
@@ -90,6 +91,7 @@ class RetextSourceEntriesCommand extends Command
         $ids = SourceEntry::where('source_id', $source->id)->where('citable_type', Manuscript::class)
             ->where('text_status', SourceEntry::TEXT_AUTO)->whereColumn('text_page', 'page_start')
             ->when($this->option('entry'), fn ($q, $ids) => $q->whereIn('id', $ids))
+            ->when($this->option('volume'), fn ($q, $volumes) => $q->whereIn('volume_number', $volumes))
             ->orderBy('volume_number')->orderBy('id')->pluck('id');
         foreach ($ids->chunk(1000) as $batch) {
             foreach (SourceEntry::with(['sourceVolume', 'citable.work'])->whereIn('id', $batch->all())->orderBy('volume_number')->orderBy('id')->get() as $entry) {
