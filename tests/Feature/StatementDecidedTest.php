@@ -106,7 +106,9 @@ class StatementDecidedTest extends TestCase
         $this->assertSame([$new->id], DB::table('manuscript_people')->where('manuscript_id', $copy->id)->where('role', 'scribe')->pluck('person_id')->all());
         $shown = $this->scribeOnPage($copy->fresh());
         $this->assertStringContainsString($new->name, $shown);
-        $this->assertStringNotContainsString($old->name, $shown);
+        // the name the source wrote is no longer the scribe of the row; it stays under it as the source's own words (step 14.977)
+        $this->assertStringNotContainsString($old->name, \Illuminate\Support\Str::before($shown, 'در مأخذ:'));
+        $this->assertStringContainsString($old->name, \Illuminate\Support\Str::after($shown, 'در مأخذ:'));
 
         // a second decision, another person: the first one gives way
         $third = $this->person('عبدالله تفرشی');
@@ -183,7 +185,7 @@ class StatementDecidedTest extends TestCase
             ->where('value_key', 'like', 'n:%')->count());
         $shown = $this->scribeOnPage($copy);
         $this->assertStringContainsString('عبدالله بن حسین تفرشی', $shown);
-        $this->assertStringNotContainsString('کاتب پیشین', $shown);
+        $this->assertStringNotContainsString('کاتب پیشین', \Illuminate\Support\Str::before($shown, 'در مأخذ:'));
 
         // and its rollback brings the person back
         $this->rollBack($copy);
