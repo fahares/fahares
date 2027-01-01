@@ -93,7 +93,7 @@ class LinkPageRefsCommand extends Command
             [$links, $count] = match ($part) {
                 'copies' => $this->copies($source, $config['copies']),
                 'holdings' => $this->holdings($source, $config['holdings']),
-                'headings' => $this->headings($source),
+                'headings' => $config['headings'] === 'entries' ? $this->entryHeadings($source) : $this->headings($source),
                 'earlier' => $this->earlier($source, $config['earlier']),
                 default => $this->references($source, $config['references']),
             };
@@ -128,9 +128,16 @@ class LinkPageRefsCommand extends Command
                     ->whereIn('kind', [SourceItem::KIND_ENTRY, SourceItem::KIND_SUB_ENTRY])
                     ->where('page_start', '<=', $chunk->max('page'))->where('page_end', '>=', $chunk->min('page'))
                     ->orderBy('position')->get(['id', 'source_volume_id', 'volume_number', 'page_start', 'page_end', 'title', 'text']);
+                // the entries of each page, in their order
+                $byPage = [];
+                [$first, $last] = [(int) $chunk->min('page'), (int) $chunk->max('page')];
+                foreach ($items as $item) {
+                    for ($p = max($first, $item->page_start), $to = min($last, $item->page_end); $p <= $to; $p++) {
+                        $byPage[$item->source_volume_id][$p][] = $item;
+                    }
+                }
                 foreach ($chunk as $page) {
-                    $each(new PageText($page, $items->filter(fn ($i) => $i->source_volume_id === $page->source_volume_id
-                        && $i->page_start <= $page->page && $i->page_end >= $page->page)->values()));
+                    $each(new PageText($page, $items->make($byPage[$page->source_volume_id][$page->page] ?? [])));
                 }
             });
     }
@@ -312,6 +319,51 @@ class LinkPageRefsCommand extends Command
             }
         });
         $close();
+
+        return [$links, $count];
+    }
+
+    /**
+     * The headings of a catalogue whose entries are kept (Monzavi, the Hadith manuscripts, step 14.972): each entry no work
+     * is tied to links one by the saved links of the copies in it, as Dena's headings do, or by its title and the author
+     * named right after it.
+     */
+    private function entryHeadings(Source $source): array
+    {
+        $resolver = new \App\Support\PageLinks\HeadingResolver;
+        $tied = DB::table('source_entries')->where('source_id', $source->id)->where('citable_type', Work::class)->whereNotNull('source_item_id')
+            ->pluck('source_item_id')->flip();
+        $works = [];
+        foreach (DB::table('source_page_links as l')->join('source_pages as p', 'p.id', '=', 'l.source_page_id')->join('source_volumes as v', 'v.id', '=', 'p.source_volume_id')
+            ->join('manuscripts as m', 'm.id', '=', 'l.target_id')->where('v.source_id', $source->id)
+            ->where('l.kind', self::KIND_HOLDING)->where('l.target_type', Manuscript::class)->whereNull('l.rejected_at')->whereNotNull('m.work_id')
+            ->get(['l.source_page_id', 'l.offset', 'm.work_id']) as $l) {
+            $works[$l->source_page_id][] = [$l->offset, (int) $l->work_id];
+        }
+        $votes = $places = [];
+        $this->pages($source, function (PageText $text) use ($works, $tied, &$votes, &$places) {
+            foreach ($works[$text->page->id] ?? [] as [$offset, $work]) {
+                if ($holder = $text->holder($offset)) {
+                    $votes[$holder->id][$work] = ($votes[$holder->id][$work] ?? 0) + 1;
+                }
+            }
+            foreach ($text->starts() as [$start, $item]) {
+                if (! $tied->has($item->id) && ($heading = \App\Support\PageLinks\EntryHeading::at($text->page->text, $start, $item))) {
+                    $places[$item->id] = [(object) ['id' => $text->page->id, 'page' => $text->page->page, 'volume_number' => $text->page->volume_number], $heading];
+                }
+            }
+        });
+        $links = [];
+        $count = [];
+        foreach ($places as $id => [$page, $heading]) {
+            [$work, $method] = $resolver->resolve($heading['title'], null, $votes[$id] ?? [], $heading['line']);
+            $method = "heading:{$method}";
+            $count[$method] = ($count[$method] ?? 0) + 1;
+            if ($work) {
+                $links[] = ['page' => $page, 'ordinal' => null, 'kind' => self::KIND_HEADING, 'text' => mb_substr($heading['title'], 0, 250), 'offset' => $heading['at'],
+                    'span' => $heading['span'], 'target' => [Work::class, $work], 'method' => $method, 'holder' => (object) ['title' => $heading['line']]];
+            }
+        }
 
         return [$links, $count];
     }
@@ -746,6 +798,7 @@ class LinkPageRefsCommand extends Command
             $out[] = "===== {$part} {$method} ({$group->count()} links) =====";
             foreach (($group->count() <= $per ? $group : $group->shuffle(13155)->take($per))->values() as $n => $l) {
                 $p = $l['page'];
+                $p->text ??= DB::table('source_pages')->where('id', $p->id)->value('text');
                 $at = $l['offset'] ?? 0;
                 $context = $one(mb_substr($p->text, max(0, $at - 90), min(90, $at))) . ' [[' . $l['span'] . ']] ' . $one(mb_substr($p->text, $at + mb_strlen((string) $l['span']), 60));
                 if ($part === 'headings') {
