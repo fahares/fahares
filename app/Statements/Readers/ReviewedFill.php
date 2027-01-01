@@ -188,10 +188,32 @@ final class ReviewedFill
         }
     }
 
-    /** @return array{suggestions: int, attested: int, judged: int, same_as_record: int, taken_back: int, says_nothing: int, without_entry: int, refused: array<int, string>} */
+    /**
+     * The person of a merged record's scribe: a scribe's row of the copy that names a person the copy's own column does
+     * not. Where the copy has one such row and one kept scribe, it is his; otherwise the one whose name is the wording.
+     */
+    private function mergedPerson(Manuscript $copy, string $wording, int $kept): ?\App\Models\Person
+    {
+        $extra = \App\Models\Person::query()->whereIn('id', DB::table('manuscript_people')->where('manuscript_id', $copy->id)
+            ->where('role', 'scribe')->whereNotNull('person_id')->when($copy->scribe_id, fn ($q) => $q->where('person_id', '!=', $copy->scribe_id))
+            ->select('person_id'))->get();
+        // a person the copy's own sayings name is its own scribe (the second of two), not the merged record's
+        $own = DB::table('statements as s')->join('entities as named', 'named.id', '=', 's.value_entity_id')
+            ->where('s.subject_entity_id', Entity::for($copy)->id)->where('s.property_id', Property::byKey('scribe')->id)
+            ->where('named.type', Entity::PERSON)->pluck('named.record_id')->all();
+        $extra = $extra->reject(fn (\App\Models\Person $p) => in_array($p->id, $own, false))->values();
+        if ($extra->count() === 1 && $kept === 1) {
+            return $extra->first();
+        }
+        $named = $extra->filter(fn (\App\Models\Person $p) => \App\Statements\NameForm::key($p->name) === \App\Statements\NameForm::key($wording));
+
+        return $named->count() === 1 ? $named->first() : null;
+    }
+
+    /** @return array{suggestions: int, attested: int, judged: int, same_as_record: int, taken_back: int, named: int, says_nothing: int, without_entry: int, refused: array<int, string>} */
     public function alternatives(bool $dry = false): array
     {
-        $tally = ['suggestions' => 0, 'attested' => 0, 'judged' => 0, 'same_as_record' => 0, 'taken_back' => 0, 'says_nothing' => 0, 'without_entry' => 0, 'refused' => []];
+        $tally = ['suggestions' => 0, 'attested' => 0, 'judged' => 0, 'same_as_record' => 0, 'taken_back' => 0, 'named' => 0, 'says_nothing' => 0, 'without_entry' => 0, 'refused' => []];
         $property = Property::byKey('scribe')->id;
         $suggestions = DB::table('field_suggestions')->where('suggestable_type', Manuscript::class)->where('field_name', 'scribe_name')
             ->where('status', 'approved')->where('standing', 'alternative')->where('resolution', 'like', '%"origin":"%merge"%')
@@ -237,10 +259,27 @@ final class ReviewedFill
 
                 continue;
             }
+            // the merged record's scribe was a person of the table: his row came along to the record that stayed, and
+            // the saying names him, so the copy stays on his page as another saying once the row is gone (step 14.984)
+            $person = $this->mergedPerson($copy, (string) $suggestion->suggested_value, $suggestions->where('suggestable_id', $copy->id)->count());
             try {
-                DB::transaction(function () use ($suggestion, $entry, $entity, $property, &$attestation, &$tally) {
+                DB::transaction(function () use ($suggestion, $entry, $entity, $property, $person, &$attestation, &$tally) {
+                    // a bare name that was recognised as a person's wording already stands with his statement
+                    if ($attestation && $person && $attestation->value_entity_id === null
+                        && Statement::query()->whereKey($attestation->statement_id)->value('value_entity_id') === null) {
+                        // read before as a bare name: said again with its person, and the verdict follows it below
+                        foreach (Judgement::query()->where('suggestion_id', $suggestion->id)->where('verdict', Judgement::ALTERNATIVE)
+                            ->whereNotIn('id', Judgement::query()->whereNotNull('undoes_id')->select('undoes_id'))->get() as $judgement) {
+                            $this->gateway->takeBack($judgement, $entity, null, 'گفتۀ رکورد ادغام‌شده با شخصش دوباره خوانده شد');
+                        }
+                        $this->gateway->retract($attestation);
+                        $this->rebuild->of($entity->fresh());
+                        $attestation = null;
+                        $tally['named']++;
+                    }
                     if (! $attestation) {
-                        $attestation = $this->gateway->attest('scribe', Attestation::KIND_SOURCE, self::MERGED, Value::name((string) $suggestion->suggested_value),
+                        $attestation = $this->gateway->attest('scribe', Attestation::KIND_SOURCE, self::MERGED,
+                            Value::name((string) $suggestion->suggested_value, $person ? Entity::for($person)->id : null),
                             entry: $entry, subject: $entry ? null : $entity,
                             more: ['suggestion_id' => $suggestion->id, 'raw_text' => $suggestion->suggested_value] + ($entry ? [] : ['citation_raw' => 'merged record']));
                         $tally['attested']++;
