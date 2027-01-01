@@ -39,7 +39,10 @@ final class Refresh
         }
         // a property at the stage «live» is laid out in today's columns here, in the same request (step 14.866)
         $projector->write($entity);
-        Entity::query()->whereKey($entity->id)->where('projected_version', '<', $version)->update(['projected_version' => $version]);
+        // the entity is stamped even where its version did not move (a rebuild asked for by hand, or of every entity):
+        // the nightly compare reads what was built again since the last night by this stamp (step 14.975)
+        Entity::query()->whereKey($entity->id)->update(['projected_version' => \Illuminate\Support\Facades\DB::raw('GREATEST(projected_version, ' . (int) $version . ')'),
+            'updated_at' => now()]);
         if ($held !== null) {
             Entity::query()->whereKey($entity->id)->update(['laid_hash' => $projector->held($entity)]);
         }

@@ -52,6 +52,11 @@ class StatementsNightlyCommand extends Command
         if ($removed = (new \App\Statements\Gateway())->removedRecords()) {
             $this->line("{$removed} entity(ies) of a removed record marked to be built again.");
         }
+        // a copy whose stored choice among its sayings is not what the rules give now: its sources' order moved without
+        // a word to the model (step 14.975)
+        if ($stale = count((new \App\Statements\Gateway())->staleChoices())) {
+            $this->line("{$stale} copy(ies) with a stale choice among their sayings marked to be built again.");
+        }
         $this->step('statements:rebuild');
         // building a copy again marks the people it names: they are taken up in a second pass, so none waits a night
         if (\App\Statements\Refresh::stale()->exists()) {
