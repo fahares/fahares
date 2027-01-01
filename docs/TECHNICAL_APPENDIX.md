@@ -21229,17 +21229,18 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **شمار در پروداکشن (۱۱ دی ۱۴۰۵):** `dharia` ۱٬۶۲۴، `mushar-authors` ۵۸۸، `mushar-fa` ۵۱۷، `kalam-turath` ۵۰۸، `kashf` ۴۲۴، `mushar-ar` ۳۹۰، `idah` ۲۵۰، `kashf-hujub` ۱۶۳، `zaydiyya` ۹۴، `tazkira` ۵۰، `sarkis` ۲۹، `ahl-al-bayt` ۲۲ (جدول بالا شمار تمرین محلی است). پشتیبان: `before_before_step14_982_20270101_184437.sql.zst` روی میزبان. پیش از تمرینِ چنین اجرایی `scripts/dev/refresh-prod-copy` را بزنید. با افزوده‌شدن اثرهای تازه، اجرای دوبارۀ همان دستور پیوندهای تازه می‌دهد.
 - **آزمون:** `BibliographyHeadingsTest`. **اجرا:** `../fahares-sources/ocr-claude/load-job-14.982/` (فرم‌ها، سپس عنوان‌ها). `sources:index-citations` ارجاع به فهرست‌ها را برای هیچ منبعی نگه نمی‌دارد؛ پس «ارجاع منابع به این صفحه» در صفحۀ فهرست‌ها این ارجاع‌ها را نشان نمی‌دهد.
 
-#### گام ۱۴.۹۸۷ — خطاهای کوچک ارجاع‌های مجلس و تهران، و جلد ۳ مجلس (۱۲ دی ۱۴۰۵)
+### گام ۱۴.۹۸۳: `SourceEntry::scopeFirstHand`
+- **کد:** `firstHand` همان مدخل‌های `firstHandCatalogued` است، بی شرط `cataloger_id`؛ `CatalogVolumePart::recount` از آن می‌شمارد. `catalogs:link-first-hand-catalogers --undo` بخشِ مدخل‌های بی‌فهرست‌نگار را هم پاک می‌کند.
+- **آزمون:** `FirstHandCatalogersTest::test_a_part_whose_cataloger_is_not_named_counts_its_copies`.
+- **اجرای پروداکشن (۱۱ دی ۱۴۰۵):** `catalogs:link-union-citations --data=database/data/union_citations_iraq_step14_974.tsv.gz`؛ «0 written, 2510 there already»، از ۲۵۶ بخش تنها همین یکی تغییر کرد (۰ → ۱۰) و از ۱۲۷ فهرست‌نگار هیچ‌کدام؛ `reviewed-drift` پاک. پشتیبان: `backups/step13/step14_983_parts_before.json.gz`.
+
+### گام ۱۴.۹۸۷: خطاهای کوچک ارجاع‌های مجلس و تهران، و جلد ۳ مجلس
 - **دادۀ دستی:** `database/data/small_corrections_step14_987.php`؛ با `PREVIEW=1` تنها گزارش می‌دهد و اجرای دوباره چیزی را عوض نمی‌کند. سطر پایانی: `DONE pages 6; moved 71; texts 28; numbers 31; left 0`. ستون‌های بازبینی‌شده (`ProtectedColumns`) و متن بازبین دست نمی‌خورد؛ هر تغییر یک `update` در سیاهه است.
 - **شماره‌های بدچاپ در خود چاپ:** ۱۲۵۰ (میان ۱۲۸۹ و ۱۲۹۱) ۱۲۹۰ است و ۱۲۲۳ (میان ۱۳۲۲ و ۱۳۲۴) ۱۳۲۳؛ هر دو روی تصویر جلد ۴ دیده شد.
 - **دست‌نخورده:** شماره‌های «خوئی» ۱۵، ۳۲ و ۳۴ که فنخا دانسته اصلاح کرده است. ۱/۳-طباطبائی و ۵/۳-طباطبائی «المکاتیب» به گمان یک نسخه‌اند و داوری می‌خواهند.
 - **`EarlyMajlisCatalogueExtractor`، قالب `leaves` (جلد ۳):** شرح اثر پس از نسخه است و چند نسخۀ پی‌درپی یک شرح دارند. رسالۀ مجموعه با واژه‌های عنوان برگزیده می‌شود، اگر بند هم‌شماره کمتر به عنوان بخواند. در «تعلیقات» (ص ۵۷۹ به بعد) سرعنوان «شمارۀ ۸۱۶ مجموعه» متن خودش را می‌گیرد. قالب جلدهای دیگر همان است که بود.
 - **`sources:retext --volume=`:** با `--changed`، تنها متن‌های همان جلدها.
-- **آزمون:** `OldPrintsCatalogueTest`، `SourceTextRefreshTest`. **اجرا:** `../fahares-sources/ocr-claude/load-job-14.987/` (دادۀ دستی، `sources:retext` جلد ۳، سپس `sources:take-texts` چهار منبع).
-### گام ۱۴.۹۸۳: `SourceEntry::scopeFirstHand`
-- **کد:** `firstHand` همان مدخل‌های `firstHandCatalogued` است، بی شرط `cataloger_id`؛ `CatalogVolumePart::recount` از آن می‌شمارد. `catalogs:link-first-hand-catalogers --undo` بخشِ مدخل‌های بی‌فهرست‌نگار را هم پاک می‌کند.
-- **آزمون:** `FirstHandCatalogersTest::test_a_part_whose_cataloger_is_not_named_counts_its_copies`.
-- **اجرای پروداکشن (۱۱ دی ۱۴۰۵):** `catalogs:link-union-citations --data=database/data/union_citations_iraq_step14_974.tsv.gz`؛ «0 written, 2510 there already»، از ۲۵۶ بخش تنها همین یکی تغییر کرد (۰ → ۱۰) و از ۱۲۷ فهرست‌نگار هیچ‌کدام؛ `reviewed-drift` پاک. پشتیبان: `backups/step13/step14_983_parts_before.json.gz`.
+- **آزمون:** `OldPrintsCatalogueTest`، `SourceTextRefreshTest`، `VariedPrintsCatalogueTest`. **اجرا:** `../fahares-sources/ocr-claude/load-job-14.987/` (دادۀ دستی، `sources:retext` جلد ۳، سپس `sources:take-texts` چهار منبع).
 
 ### گام ۱۴.۹۸۸: هشت فهرست عراقی (`tibb-iraq`، `lugha-iraq`، `hisab-iraq`، `umariyya-iraq`، `sarkis-hikma`، `abbasiyya-basra`، `hakim-photos`، `bahr-ulum-najaf`)
 - **داده:** `catalog_facsimiles_iraq_museum.json` (۹ جلد؛ سه جلد بی `facsimile_code`)، `union_citations_iraq_step14_988.tsv.gz` (۴٬۶۶۹ سطر)، `citation_forms_iraq_museum_step14_988.php` («كشف 2/1942» به `kashf` و «ذه كشف» به `idah`). سازنده: `../fahares-sources/iraq/first-hand/museum/build.py`؛ فهرست اصلاح‌ها در `FIX` همان فایل است.
