@@ -26,6 +26,10 @@
             @endif
             @if($sources)<span>{!! $line($sources) !!}</span>@endif
         </div>
+        {{-- a name a source wrote and the decision did not take: no «قول دیگر», but the source's own words (step 14.977) --}}
+        @if($sayings['written'] ?? [])
+            <div>{!! __('در مأخذ: :sources', ['sources' => $line($sayings['written'])]) !!}</div>
+        @endif
         @foreach($sayings['others'] as $other)
             @php
                 $value = match (true) {
