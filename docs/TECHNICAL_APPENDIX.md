@@ -21165,6 +21165,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **دسترسی:** `manuscripts.create`؛ نشانی `/admin/nlai-copies`.
 - **داده:** `database/data/review_queues/nlai-turkey-questions.json.gz`. سازنده: `turkey_build_import.py <review_queues> <پوشۀ موقت> review` با `turkey_questions.py` (پیشنهادها در `ADVICE`). از ۶۰۱ رکورد یکی با رکورد دیگر یک نسخه بود.
 - **اجرا در تولید، پس از انتشار:** `reviews:queue-nlai-copies` (آزمایشی) و سپس `--apply`. انتظار: ۴۴۹ پرسش، ۶۰۰ نسخه. اجرای دوباره چیزی نمی‌افزاید. فایل به شناسۀ اثرهای تولید تکیه دارد؛ وجود همه در ۱۱ دی سنجیده شد.
+- **تولید (۱۱ دی ۱۴۰۵):** پشتیبان `~/backups/before_before_step14_973_20270101_175612.sql.zst` (روی میزبان)؛ ۴۴۹ پرسش و ۶۰۰ نسخه، همه باز.
 - **آزمون:** `NlaiCopyReviewTest`.
 
 ### گام ۱۴.۹۷۴: المجمع العلمي و «نشریه» برای نسخه‌های عراق
