@@ -4876,6 +4876,101 @@
    }
   },
   {
+   "library_slug": "asfhan-danshgah-30",
+   "volume_number": 2,
+   "facsimile_code": "isfahan-univ",
+   "page_first": 329,
+   "page_last": 619,
+   "pages_count": 295,
+   "publisher": "مجمع ذخائر اسلامی",
+   "create": {
+    "title": "فهرست نسخه های خطی کتابخانه مرکزی و مرکز اسناد دانشگاه اصفهان - 2",
+    "manuscripts_range": "۴۰۱-۸۰۰"
+   },
+   "publication_year": "1388",
+   "catalogers": [
+    {
+     "slug": "سید-جعفر-حسینی-اشکوری",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "isfahan-univ/v02.pdf"
+     ],
+     "leaf_maps": [
+      "isfahan-univ/v02.map.json"
+     ],
+     "note": "برگ = صفحه − ۳۲۴؛ شمارۀ چاپی همۀ برگ‌ها خوانده شد",
+     "step": "14.990"
+    }
+   }
+  },
+  {
+   "library_slug": "asfhan-danshgah-30",
+   "volume_number": 3,
+   "facsimile_code": "isfahan-univ",
+   "page_first": 625,
+   "page_last": 960,
+   "pages_count": 340,
+   "publisher": "مجمع ذخائر اسلامی",
+   "create": {
+    "title": "فهرست نسخه های خطی کتابخانه مرکزی و مرکز اسناد دانشگاه اصفهان - 3",
+    "manuscripts_range": "۸۰۱-۱۱۹۵"
+   },
+   "publication_year": "1389",
+   "catalogers": [
+    {
+     "slug": "سید-جعفر-حسینی-اشکوری",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "isfahan-univ/v03.pdf"
+     ],
+     "leaf_maps": [
+      "isfahan-univ/v03.map.json"
+     ],
+     "note": "خزانه‌ها 5618 (خاکستری)؛ برگ = صفحه − ۶۲۰؛ شمارۀ چاپی همۀ برگ‌ها خوانده شد",
+     "step": "14.990"
+    }
+   }
+  },
+  {
+   "library_slug": "asfhan-danshgah-30",
+   "volume_number": 4,
+   "facsimile_code": "isfahan-univ",
+   "page_first": 1,
+   "page_last": 264,
+   "pages_count": 264,
+   "publisher": "مجمع ذخائر اسلامی",
+   "create": {
+    "title": "فهرست نسخه های خطی کتابخانه مرکزی و مرکز اسناد دانشگاه اصفهان - 4"
+   },
+   "publication_year": "1390",
+   "catalogers": [
+    {
+     "slug": "سید-جعفر-حسینی-اشکوری",
+     "role": "cataloger"
+    }
+   ],
+   "metadata": {
+    "facsimile": {
+     "files": [
+      "isfahan-univ/v04.pdf"
+     ],
+     "leaf_maps": [
+      "isfahan-univ/v04.map.json"
+     ],
+     "note": "خزانه‌ها 5619 (خاکستری)؛ برگ = صفحه؛ تصاویر منتخب و فهارس فنی",
+     "step": "14.990"
+    }
+   }
+  },
+  {
    "library_slug": "asfhan-rodaty-syd-ahmd-292",
    "volume_number": 1,
    "title": "فهرست نسخه‌های خطی کتابخانه سید احمد روضاتی",

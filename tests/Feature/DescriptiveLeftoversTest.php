@@ -108,6 +108,24 @@ class DescriptiveLeftoversTest extends TestCase
         $this->artisan('fahares:fix-script-scribe-leftovers', ['--file' => $file])->expectsOutputToContain('already             5')->assertSuccessful();
     }
 
+    public function test_a_misprinted_citation_goes_to_the_page_that_has_the_copy()
+    {
+        config(['scout.driver' => 'collection']);
+        $copy = $this->copy($this->work(), '660/1');
+        $source = \App\Models\Source::create(['code' => 'cit-' . uniqid(), 'title' => 'فهرست آزمون', 'kind' => \App\Models\Source::KIND_LIBRARY_CATALOGUE]);
+        $volume = DB::table('source_volumes')->insertGetId(['source_id' => $source->id, 'volume_number' => 2, 'created_at' => now(), 'updated_at' => now()]);
+        $entry = \App\Models\SourceEntry::create(['citable_type' => Manuscript::class, 'citable_id' => $copy->id, 'volume_number' => 509, 'page_start' => 2,
+            'legacy_type' => 'fankha_citation', 'citation_text' => '[ف: 509-2]', 'origin' => 'fankha', 'role' => 'entry']);
+        $file = $this->file(['step' => '99.2', 'citations' => [['city' => 'قم', 'library' => 'مرعشی', 'shelfmark' => '660/1', 'source' => $source->code, 'from' => [509, 2], 'to' => [2, 509], 'page' => 'test']]]);
+
+        $this->artisan('fahares:fix-copy-side-findings', ['--file' => $file])->expectsOutputToContain('Dry run')->assertSuccessful();
+        $this->assertSame(509, (int) $entry->fresh()->volume_number);
+        $this->artisan('fahares:fix-copy-side-findings', ['--file' => $file, '--apply' => true])->assertSuccessful();
+        $now = $entry->fresh();
+        $this->assertSame([$source->id, $volume, 2, 509, '[ف: 509-2]'], [$now->source_id, $now->source_volume_id, (int) $now->volume_number, (int) $now->page_start, $now->citation_text]);
+        $this->artisan('fahares:fix-copy-side-findings', ['--file' => $file])->expectsOutputToContain('already           1')->assertSuccessful();
+    }
+
     public function test_a_correction_file_of_one_library_names_its_copies_without_a_work()
     {
         config(['scout.driver' => 'collection']);

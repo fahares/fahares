@@ -34,6 +34,7 @@ return [
         'zaydiyya' => [3 => [[177, 272, 2]]],
         'catalogue-8ebe2ad8f35a' => [1 => [[385, 410, 2]]], // Damghan
         'catalogue-8d53a4d57b75' => [1 => [[465, 474, 2]]], // Sadeq Ashkevari
+        'catalogue-f0fe05d4ca84' => [2 => [[609, 619, 2]], 3 => [[947, 960, 2]], 4 => [[83, 258, 2]]], // Isfahan University
         'catalogue-b6b3ae39f183' => [1 => [[443, 456, 2]]], // al-Mu'ayyad
         'catalogue-b9897ff5222f' => [ // the National Library
             11 => [[761, 817, 2]], 12 => [[564, 577, 2]], 15 => [[311, 335, 2]], 16 => [[469, 491, 2]],

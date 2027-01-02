@@ -62,7 +62,7 @@ class ImportUnionCatalogueTest extends TestCase
                     $copy('2.5', '18/24/9', ['volume' => '18/24', 'script' => 'نسخ', 'scribe' => 'محمود', 'folios' => 14, 'range' => '109-152', 'lines' => 17, 'size' => '15×20سم', 'facsimile' => true, 'original' => 'نسخة دار الکتب',
                         'other_marks' => [["iuc-new-$u", '59'], [$this->old->slug, '399']],
                         'notes' => [['defect', 'ناقصة الآخر'], ['ownership', 'السید محمد']]]),
-                    $copy('2.6', '18/24/10', ['volume' => '18/24', 'facsimile' => true, 'mother' => '2.7']), $copy('2.7', '18/24/10', ['volume' => '18/24', 'autograph' => true])]],
+                    $copy('2.6', '18/24/10', ['volume' => '18/24', 'facsimile' => true, 'mother' => '2.7']), $copy('2.7', '18/24/10', ['volume' => '18/24', 'autograph' => true, 'autograph_hedge' => 'ظاهراً'])]],
             ['key' => '2:3', 'page' => 10, 'decision' => 'new', 'title' => 'بی‌نسخه', 'copies' => []],
         ]);
     }
@@ -125,6 +125,7 @@ class ImportUnionCatalogueTest extends TestCase
         $this->assertTrue($this->copy('2.6')->facsimileChain()['mother']->is($this->copy('2.7')));
         // nothing of it is Fankha's: a record made with no source named would be given an entry there
         $this->assertSame([$source->id], SourceEntry::where('citable_type', Work::class)->where('citable_id', $work->id)->pluck('source_id')->all());
+        $this->assertSame('دستخط مؤلف (ظاهراً)', $this->copy('2.7')->autograph_label);
         // one library's one number on two copies is two copies
         $this->assertNotSame($this->copy('2.6')->id, $this->copy('2.7')->id);
 
@@ -292,6 +293,10 @@ class ImportUnionCatalogueTest extends TestCase
         foreach ([1, 2] as $n) {
             DB::table('source_volumes')->insert(['source_id' => $source->id, 'volume_number' => $n, 'title' => "ج $n", 'created_at' => now(), 'updated_at' => now()]);
         }
+        $cataloger = \App\Models\Cataloger::create(['name' => 'فهرست‌نگار آزمون', 'slug' => 'iuc-c-' . uniqid()]);
+        $first = DB::table('source_volumes')->where('source_id', $source->id)->where('volume_number', 1)->value('id');
+        DB::table('catalog_volumes')->insertOrIgnore(['id' => $first, 'title' => 'ج 1', 'volume_number' => 1]);
+        DB::table('catalog_volume_cataloger')->insert(['catalog_volume_id' => $first, 'cataloger_id' => $cataloger->id, 'role' => 'cataloger']);
         $copy = fn (int $n, string $mark, array $more = []) => ['key' => (string) $n, 'lib' => $this->old->slug, 'mark' => $mark, 'page' => 9, 'n' => $n, 'entry' => "$n ـ عنوان", 'text' => 'أوله: الحمد لله'] + $more;
         $new = ['key' => '30', 'page' => 9, 'decision' => 'new', 'title' => 'اثر تازه', 'author' => 'مؤلف'];
         $this->volume(1, [
@@ -312,6 +317,9 @@ class ImportUnionCatalogueTest extends TestCase
         $this->assertSame(0, SourceEntry::where('source_id', $source->id)->where('citable_type', Work::class)->count());
         $entry = SourceEntry::where('source_id', $source->id)->where('citable_id', $this->copy('20')->id)->first();
         $this->assertSame([SourceEntry::STATUS_UNVERIFIED, '20 ـ عنوان', 'أوله: الحمد لله'], [$entry->status, $entry->entry_text, $entry->copy_text]);
+
+        $this->assertSame([$cataloger->id, null], [$entry->cataloger_id, SourceEntry::where('source_id', $source->id)->where('citable_id', $this->copy('40')->id)->value('cataloger_id')],
+            'the cataloguer of the volume, where it has one');
 
         $done = $this->totals();
         $this->assertStringContainsString('0 copies made', $this->run_());

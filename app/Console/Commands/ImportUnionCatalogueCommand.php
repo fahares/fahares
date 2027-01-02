@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Http\Controllers\SourceController;
 use App\Models\AuditLog;
+use App\Models\Cataloger;
 use App\Models\Library;
 use App\Models\Manuscript;
 use App\Models\ManuscriptNote;
@@ -81,6 +82,9 @@ class ImportUnionCatalogueCommand extends Command
 
     /** @var array<int, int> volume number => id of the source volume */
     private array $volumeIds = [];
+
+    /** @var array<int, int> the cataloguer of a library catalogue's volume, by its number, where it has one alone */
+    private array $catalogers = [];
 
     /** @var array<string, object> the libraries by slug */
     private array $libraries = [];
@@ -316,6 +320,9 @@ class ImportUnionCatalogueCommand extends Command
         }
         if ($this->source) {
             $this->volumeIds = DB::table('source_volumes')->where('source_id', $this->source->id)->pluck('id', 'volume_number')->map(fn ($id) => (int) $id)->all();
+            $this->catalogers = empty($this->spec['existing']) ? [] : DB::table('catalog_volume_cataloger')->where('role', 'cataloger')
+                ->whereIn('catalog_volume_id', $this->volumeIds)->get(['catalog_volume_id', 'cataloger_id'])->groupBy('catalog_volume_id')
+                ->filter(fn ($held) => $held->count() === 1)->mapWithKeys(fn ($held, $id) => [array_search((int) $id, $this->volumeIds, true) => (int) $held[0]->cataloger_id])->all();
             $this->mine = $this->made();
         }
     }
@@ -530,6 +537,7 @@ class ImportUnionCatalogueCommand extends Command
             'incipit_text' => $c['incipit'] ?? null,
             'explicit_text' => $c['explicit'] ?? null,
             'is_autograph' => ! empty($c['autograph']),
+            'autograph_hedge' => $c['autograph_hedge'] ?? null,
             'is_facsimile' => ! empty($c['facsimile']),
             'is_bika' => ! empty($c['bika']),
             'is_bita' => ! empty($c['bita']),
@@ -567,6 +575,7 @@ class ImportUnionCatalogueCommand extends Command
             'source_id' => $this->source->id,
             'source_volume_id' => $this->volumeIds[$volume] ?? null,
             'volume_number' => $volume,
+            'cataloger_id' => $this->catalogers[$volume] ?? null,
             'page_start' => $page,
             'entry_number' => $number,
             'text_page' => $page,
@@ -602,6 +611,7 @@ class ImportUnionCatalogueCommand extends Command
         }
         RecordCreator::recountTerms('subjects', 'subject_work', 'subject_id', array_keys($this->terms['subjects']));
         RecordCreator::recountTerms('languages', 'language_work', 'language_id', array_keys($this->terms['languages']));
+        $this->catalogers && Cataloger::recount(array_values($this->catalogers));
         if (! $this->option('no-index')) {
             // a work is indexed with all its copies, and a much-copied one has thousands: 500 works at once took 1.2 GB (step 14.979)
             MemoryLimit::raiseTo('1G');
