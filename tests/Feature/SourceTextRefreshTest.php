@@ -194,6 +194,9 @@ class SourceTextRefreshTest extends TestCase
         $this->artisan('sources:retext', ['--changed' => true, '--source' => $source, '--dry-run' => true])->assertSuccessful();
         $this->assertSame('متن رسالۀ هفتم', $this->entry->fresh()->entry_text);
 
+        $this->artisan('sources:retext', ['--changed' => true, '--source' => $source, '--volume' => [5]])->assertSuccessful();
+        $this->assertSame('متن رسالۀ هفتم', $this->entry->fresh()->entry_text);
+
         $this->artisan('sources:retext', ['--changed' => true, '--source' => $source])->assertSuccessful();
         $this->assertStringStartsWith('7 ـ اجوبة مسائل علی اکبر', $this->entry->fresh()->entry_text);
         $this->assertSame('متن دستی', $edited->fresh()->entry_text);

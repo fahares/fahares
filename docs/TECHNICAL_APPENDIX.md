@@ -21234,6 +21234,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **آزمون:** `FirstHandCatalogersTest::test_a_part_whose_cataloger_is_not_named_counts_its_copies`.
 - **اجرای پروداکشن (۱۱ دی ۱۴۰۵):** `catalogs:link-union-citations --data=database/data/union_citations_iraq_step14_974.tsv.gz`؛ «0 written, 2510 there already»، از ۲۵۶ بخش تنها همین یکی تغییر کرد (۰ → ۱۰) و از ۱۲۷ فهرست‌نگار هیچ‌کدام؛ `reviewed-drift` پاک. پشتیبان: `backups/step13/step14_983_parts_before.json.gz`.
 
+### گام ۱۴.۹۸۷: خطاهای کوچک ارجاع‌های مجلس و تهران، و جلد ۳ مجلس
+- **دادۀ دستی:** `database/data/small_corrections_step14_987.php`؛ با `PREVIEW=1` تنها گزارش می‌دهد و اجرای دوباره چیزی را عوض نمی‌کند. سطر پایانی: `DONE pages 6; moved 71; texts 28; numbers 31; left 0`. ستون‌های بازبینی‌شده (`ProtectedColumns`) و متن بازبین دست نمی‌خورد؛ هر تغییر یک `update` در سیاهه است.
+- **شماره‌های بدچاپ در خود چاپ:** ۱۲۵۰ (میان ۱۲۸۹ و ۱۲۹۱) ۱۲۹۰ است و ۱۲۲۳ (میان ۱۳۲۲ و ۱۳۲۴) ۱۳۲۳؛ هر دو روی تصویر جلد ۴ دیده شد.
+- **دست‌نخورده:** شماره‌های «خوئی» ۱۵، ۳۲ و ۳۴ که فنخا دانسته اصلاح کرده است. ۱/۳-طباطبائی و ۵/۳-طباطبائی «المکاتیب» به گمان یک نسخه‌اند و داوری می‌خواهند.
+- **`EarlyMajlisCatalogueExtractor`، قالب `leaves` (جلد ۳):** شرح اثر پس از نسخه است و چند نسخۀ پی‌درپی یک شرح دارند. رسالۀ مجموعه با واژه‌های عنوان برگزیده می‌شود، اگر بند هم‌شماره کمتر به عنوان بخواند. در «تعلیقات» (ص ۵۷۹ به بعد) سرعنوان «شمارۀ ۸۱۶ مجموعه» متن خودش را می‌گیرد. قالب جلدهای دیگر همان است که بود.
+- **`sources:retext --volume=`:** با `--changed`، تنها متن‌های همان جلدها.
+- **آزمون:** `OldPrintsCatalogueTest`، `SourceTextRefreshTest`، `VariedPrintsCatalogueTest`. **اجرا:** `../fahares-sources/ocr-claude/load-job-14.987/` (دادۀ دستی، `sources:retext` جلد ۳، سپس `sources:take-texts` چهار منبع).
+
 ### گام ۱۴.۹۸۸: هشت فهرست عراقی (`tibb-iraq`، `lugha-iraq`، `hisab-iraq`، `umariyya-iraq`، `sarkis-hikma`، `abbasiyya-basra`، `hakim-photos`، `bahr-ulum-najaf`)
 - **داده:** `catalog_facsimiles_iraq_museum.json` (۹ جلد؛ سه جلد بی `facsimile_code`)، `union_citations_iraq_step14_988.tsv.gz` (۴٬۶۶۹ سطر)، `citation_forms_iraq_museum_step14_988.php` («كشف 2/1942» به `kashf` و «ذه كشف» به `idah`). سازنده: `../fahares-sources/iraq/first-hand/museum/build.py`؛ فهرست اصلاح‌ها در `FIX` همان فایل است.
 - **شمار پیوندها:** `abbasiyya-basra` ۱٬۲۰۸، `hakim-photos` ۷۸۴ (۳۷۳ و ۴۱۱)، `tibb-iraq` ۷۲۵، `sarkis-hikma` ۵۵۲، `lugha-iraq` ۴۹۵، `bahr-ulum-najaf` ۴۵۱، `hisab-iraq` ۲۹۲، `umariyya-iraq` ۱۰۹. ۵۳ سطر سرکیس نسخه‌ای ندارد (رکوردهای ادغام‌شده).
