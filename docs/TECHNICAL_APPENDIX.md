@@ -21269,7 +21269,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **شمار:** ج ۱ ۵۷۱، ج ۲ ۵۸۰ و ج ۳ ۶۷۵ مدخل. از ج ۲ دو مدخل بی متن مانده است، چون شمارۀ نسخه در فنخا بدچاپ است (مورد ۵۶ بک‌لاگ).
 - **ترتیب اجرا در تولید:** تصویرها؛ پشتیبان؛ `catalogs:set-facsimiles`؛ `sources:import-pages` (ج ۲ تا ۴ و پیش‌صفحه‌ها)؛ `catalogs:link-volumes` (چند دقیقه)؛ `fahares:fix-copy-side-findings --file=… --apply`؛ `sources:take-texts catalogue-f0fe05d4ca84 --by-title`؛ `catalogs:import-union`؛ وارسی.
 - **اجرا در تولید:** `../fahares-sources/isfahan-univ/prod-14990/` (`run.log`، `run2.log`). پشتیبان: `before_before_step14_990_20270102_042608.sql.zst` روی میزبان. پنج مدخل بی متن مانده است (ج ۱: 137، 168/12، 159/1؛ ج ۲: 5100، 527). بازگشت: `catalogs:import-union <پوشه> --undo`.
-- **ترتیب اجرا در تولید:** تصویرها؛ پشتیبان؛ `catalogs:set-facsimiles`؛ `sources:import-pages` (ج ۲ تا ۴ و پیش‌صفحه‌ها)؛ `catalogs:link-volumes` (چند دقیقه)؛ `catalogs:fix-copy-side-findings --file=… --apply`؛ `sources:take-texts catalogue-f0fe05d4ca84 --by-title`؛ `catalogs:import-union`؛ وارسی.
 
 ### گام ۱۴.۹۹۲: معجم المخطوطات النجفیة (`najaf-mujam`)
 - **داده:** `catalog_facsimiles_najaf_mujam.json` (یک جلد بی کتابخانه و بی `facsimile_code`)، `union_citations_iraq_step14_992.tsv.gz` (۸٬۹۷۷ سطر؛ ۲۰۵ کلید در سایت نیست، ۱۹۱ تا از آن‌ها کلید «.p1»)، جلد و ترجمۀ عربی. «۱۱.۴۷۱۹۱» (غرر الفرائد، ص ۱۸۸۹) بی‌پیوند ماند.
