@@ -21263,11 +21263,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 
 ### گام ۱۴.۹۹۰: دانشگاه اصفهان ج ۲ تا ۴ (`catalogue-f0fe05d4ca84`)
 - **داده:** `catalog_facsimiles.json` (سه جلد)، `catalog_volume_links.json` (ج ۲)، `step14_990_isfahan_citations.json` (شش ارجاع: 704 به ۲:۵۴۲، 628/2 به ۲:۴۸۷، 660/1 به ۲:۵۰۹، 37 به ۱:۳۹، 148 به ۱:۱۰۷، 442 به ۲:۳۵۵). دوستونی‌ها در `config/catalogs.php`: ج ۲ ص ۶۰۹–۶۱۹، ج ۳ ص ۹۴۷–۹۶۰، ج ۴ ص ۸۳–۲۵۸.
-- **کد:** بخش `citations` در `catalogs:fix-copy-side-findings` (جلد و صفحۀ ارجاع عوض می‌شود، عبارت چاپی می‌ماند، در سیاهۀ ممیزی ثبت می‌شود). `catalogs:import-union` نشان `autograph_hedge` را می‌خواند و مدخل منبع موجود، تنها فهرست‌نگار جلد خود را می‌گیرد.
+- **کد:** بخش `citations` در `fahares:fix-copy-side-findings` (جلد و صفحۀ ارجاع عوض می‌شود، عبارت چاپی می‌ماند، در سیاهۀ ممیزی ثبت می‌شود). `catalogs:import-union` نشان `autograph_hedge` را می‌خواند و مدخل منبع موجود، تنها فهرست‌نگار جلد خود را می‌گیرد.
 - **سازنده‌ها:** `../fahares-sources/isfahan-univ/`: `v03-import/build_import.py`، `build_v2.py`، `build_front.py` و `v04_text.py` (با `../majlis/zarnegar-decode`).
 - **سطر نخست مدخل:** باید حرف‌به‌حرف همان سطر صفحه باشد؛ با «مجموعه:» در آغاز یا رقم لاتین، صفحۀ فهرست «این صفحه مدخلی ندارد» نشان می‌داد. `as_printed` سطر را از خود متن صفحه برمی‌دارد.
 - **شمار:** ج ۱ ۵۷۱، ج ۲ ۵۸۰ و ج ۳ ۶۷۵ مدخل. از ج ۲ دو مدخل بی متن مانده است، چون شمارۀ نسخه در فنخا بدچاپ است (مورد ۵۶ بک‌لاگ).
-- **ترتیب اجرا در تولید:** تصویرها؛ پشتیبان؛ `catalogs:set-facsimiles`؛ `sources:import-pages` (ج ۲ تا ۴ و پیش‌صفحه‌ها)؛ `catalogs:link-volumes` (چند دقیقه)؛ `catalogs:fix-copy-side-findings --file=… --apply`؛ `sources:take-texts catalogue-f0fe05d4ca84 --by-title`؛ `catalogs:import-union`؛ وارسی.
+- **ترتیب اجرا در تولید:** تصویرها؛ پشتیبان؛ `catalogs:set-facsimiles`؛ `sources:import-pages` (ج ۲ تا ۴ و پیش‌صفحه‌ها)؛ `catalogs:link-volumes` (چند دقیقه)؛ `fahares:fix-copy-side-findings --file=… --apply`؛ `sources:take-texts catalogue-f0fe05d4ca84 --by-title`؛ `catalogs:import-union`؛ وارسی.
+- **اجرا در تولید:** `../fahares-sources/isfahan-univ/prod-14990/` (`run.log`، `run2.log`). پشتیبان: `before_before_step14_990_20270102_042608.sql.zst` روی میزبان. پنج مدخل بی متن مانده است (ج ۱: 137، 168/12، 159/1؛ ج ۲: 5100، 527). بازگشت: `catalogs:import-union <پوشه> --undo`.
 
 ### گام ۱۴.۹۹۲: معجم المخطوطات النجفیة (`najaf-mujam`)
 - **داده:** `catalog_facsimiles_najaf_mujam.json` (یک جلد بی کتابخانه و بی `facsimile_code`)، `union_citations_iraq_step14_992.tsv.gz` (۸٬۹۷۷ سطر؛ ۲۰۵ کلید در سایت نیست، ۱۹۱ تا از آن‌ها کلید «.p1»)، جلد و ترجمۀ عربی. «۱۱.۴۷۱۹۱» (غرر الفرائد، ص ۱۸۸۹) بی‌پیوند ماند.
@@ -21293,3 +21294,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سرعت:** صفحه‌ها با شناسه و یک بار خوانده می‌شوند؛ `chunk` با مرتب‌سازی دوباره، متن همۀ منبع را هر بار می‌خواند (فهرست مجلس: از بیش از ۱۱۰ ثانیه به ۲۰ ثانیه).
 - **نما:** `SourceMentions::ofPage()`؛ فهرست یک منبع با `?cited_from=<code>`.
 - **آزمون:** `IndexCitationsTest`. **اجرا:** `../fahares-sources/ocr-claude/load-job-14.994/`. پس از هر منبع یا فرم ارجاع تازه، همین فرمان دوباره اجرا شود.
+
+### گام ۱۴.۹۹۵: `shelfmarks` و `matches` در `fahares:fix-copy-side-findings`
+- **داده:** `database/data/step14_995_isfahan_guesses_shelfmarks.json`: یک ارجاع (159/1 به ۱:۱۱۴)، شش شماره (137→127، 168/12→186/12، 5100→510، 527→577، 499/1→499/2، 502/100→502/10) و ۲۶ پیوند با دلیل هر کدام (`why`). هر شماره با عنوان، قطع و شمار برگ روی صفحۀ چاپی سنجیده شد. 510 و 577 که از نشریه در سایت بود نسخه‌های دیگری است با شماره‌گذاری پیشین کتابخانه، و ادغام نشد.
+- **گمانی ماند:** 854/10، 891/1، 946/1، 1002/9، 1021/1، 1032، 1083/2، 1094/2.
+- **کد:** شماره با ذخیرۀ مدل عوض می‌شود تا کلید و مجموعه دنبالش برود؛ نسخه‌ای که بازبین شماره‌اش را نوشته دست نمی‌خورد. پیوندها یک دستۀ `SourceEntry::bulkVerify` به نام `--user` است و با `catalogs:revert-bulk-verify` برمی‌گردد.
+- **ترتیب اجرا در تولید:** `fix-copy-side-findings --file=… --apply --user=1`، سپس `sources:take-texts catalogue-f0fe05d4ca84 --by-title` و `sources:retext --changed --source=catalogue-f0fe05d4ca84 --entry=…` برای نسخۀ 499/2 که متن رسالۀ اول را داشت.

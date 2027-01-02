@@ -6,6 +6,7 @@ use App\Models\AuditLog;
 use App\Models\Manuscript;
 use App\Models\Person;
 use App\Models\SourceEntry;
+use App\Models\User;
 use App\Models\Work;
 use App\Statements\Decided;
 use App\Suggestions\ProtectedColumns;
@@ -28,6 +29,10 @@ use Illuminate\Support\Facades\DB;
  *    person of the right one), unless a reviewer decided it (step 14.931);
  *  - «citations»: a Fankha citation whose volume or page is misprinted («[ف: 509-2]» for 2-509), to the page of the
  *    library's own catalogue that describes the copy («source», «from» and «to» as [volume, page]; step 14.990);
+ *  - «shelfmarks»: a shelfmark Fankha misprints («5100» for 510), to the number the library's catalogue prints over the
+ *    copy's description («to»), unless a reviewer decided it (step 14.995);
+ *  - «matches»: copies an import filed under a guessed work, read again and found right: the match of the copy's entry in
+ *    «source» is verified, as one batch in the name of the reviewer who decides it (--user; step 14.995);
  *  - «photo_citations»: Fankha citations «[عکسی …: ف: N-P]» of a library's copies that point to its main catalogue.
  *    They go to the same volume of its catalogue of photographic copies, with the cataloguer that volume's other
  *    entries have.
@@ -38,7 +43,8 @@ class FixCopySideFindingsCommand extends Command
 {
     protected $signature = 'fahares:fix-copy-side-findings
         {--file=database/data/step14_444_copy_side_fixes.json : The decision file}
-        {--apply : Write; without it the command only reports}';
+        {--apply : Write; without it the command only reports}
+        {--user= : The reviewer\'s id, whose decision the verified «matches» are (needed for them with --apply)}';
 
     protected $description = 'Step 14.444: copy dates, a scribe name and photographic-copy citations the printed catalogues correct';
 
@@ -47,7 +53,7 @@ class FixCopySideFindingsCommand extends Command
     /** The step the audit log names: the file's own, or the first file's. */
     private string $fix = self::FIX;
 
-    private array $counts = ['dates' => 0, 'scribe_names' => 0, 'texts' => 0, 'fills' => 0, 'authors' => 0, 'citations' => 0, 'already' => 0, 'missing' => 0];
+    private array $counts = ['dates' => 0, 'scribe_names' => 0, 'texts' => 0, 'fills' => 0, 'authors' => 0, 'citations' => 0, 'shelfmarks' => 0, 'matches' => 0, 'already' => 0, 'missing' => 0];
 
     public function handle(): int
     {
@@ -57,6 +63,12 @@ class FixCopySideFindingsCommand extends Command
         $data = json_decode((string) file_get_contents(base_path($this->option('file'))), true, flags: JSON_THROW_ON_ERROR);
         $this->fix = isset($data['step']) ? "fix-copy-side-findings (step {$data['step']})" : self::FIX;
         $touched = [];
+        $user = $this->option('user') ? User::find($this->option('user')) : null;
+        if ($apply && ($data['matches'] ?? []) && ! $user?->can('catalog_refs.review')) {
+            $this->error('The file verifies matches: --apply needs --user, a reviewer of the matches.');
+
+            return self::FAILURE;
+        }
 
         foreach ($data['dates'] ?? [] as $row) {
             if (! ($m = $this->copy($row)) || $this->already($m->copy_date_raw, $row)) {
@@ -102,6 +114,8 @@ class FixCopySideFindingsCommand extends Command
         $this->authors($data['authors'] ?? [], $apply, $touched);
 
         $this->citations($data['citations'] ?? [], $apply, $touched);
+        $this->shelfmarks($data['shelfmarks'] ?? [], $apply, $touched);
+        $this->matches($data['matches'] ?? [], $apply, $user);
 
         foreach ($data['photo_citations'] ?? [] as $rule) {
             $this->photoCitations($rule, $apply, $touched);
@@ -238,17 +252,79 @@ class FixCopySideFindingsCommand extends Command
         }
     }
 
+    /** A misprinted shelfmark goes to the printed one; the save moves the copy to the collection its number names. */
+    private function shelfmarks(array $rows, bool $apply, array &$touched): void
+    {
+        foreach ($rows as $row) {
+            if ($this->find(['shelfmark' => $row['to']] + $row)) {
+                $this->counts['already']++;
+
+                continue;
+            }
+            if (! ($m = $this->copy($row))) {
+                continue;
+            }
+            if (! ProtectedColumns::for(Manuscript::class, [$m->id], true)->strip($m->id, ['shelfmark' => $row['to']])) {
+                $this->counts['already']++;
+                $this->warn("  #{$m->id} {$row['shelfmark']}: a reviewer decided it");
+
+                continue;
+            }
+            $this->counts['shelfmarks']++;
+            $this->line("  #{$m->id} shelfmark «{$m->shelfmark}» → «{$row['to']}»");
+            if ($apply) {
+                DB::transaction(function () use ($m, $row) {
+                    Manuscript::withoutSyncingToSearch(fn () => $m->forceFill(['shelfmark' => $row['to']])->save());
+                    AuditLog::create(['user_id' => null, 'auditable_type' => Manuscript::class, 'auditable_id' => $m->id, 'action' => 'corpus_update',
+                        'old_values' => ['shelfmark' => $row['shelfmark']], 'new_values' => ['shelfmark' => $row['to'], 'page' => $row['page'], 'corpus_fix' => $this->fix]]);
+                });
+                $touched[] = $m->id;
+            }
+        }
+    }
+
+    /** The guessed matches read again, verified together while the copy is still under the work it was judged under. */
+    private function matches(array $rows, bool $apply, ?User $user): void
+    {
+        $ids = [];
+        foreach ($rows as $row) {
+            if (! ($m = $this->copy($row))) {
+                continue;
+            }
+            $entry = SourceEntry::where('citable_type', $m->getMorphClass())->where('citable_id', $m->id)->where('origin', SourceEntry::ORIGIN_MATCH)
+                ->whereHas('source', fn ($q) => $q->where('code', $row['source']))->first();
+            if (! $entry) {
+                $this->counts['missing']++;
+                $this->warn("  #{$m->id} {$row['shelfmark']}: no match in {$row['source']}");
+            } elseif ($entry->status !== SourceEntry::STATUS_UNVERIFIED) {
+                $this->counts['already']++;
+            } else {
+                $this->counts['matches']++;
+                $ids[] = $entry->id;
+            }
+        }
+        if ($apply && $ids) {
+            $batch = SourceEntry::bulkVerify(SourceEntry::whereIn('id', $ids), $user, ['rule' => 'second-reading', 'step' => $this->fix]);
+            $this->line("  Verified as batch #{$batch->id}.");
+        }
+    }
+
     private function copy(array $row): ?Manuscript
     {
-        $m = Manuscript::where('city', $row['city'])->where('library', $row['library'])->where('shelfmark', $row['shelfmark'])
-            // a copy of a library whose shelfmarks are its own is named without its work, whose slug may differ here
-            ->when(isset($row['work']), fn ($q) => $q->whereHas('work', fn ($w) => $w->where('slug', $row['work'])))->first();
+        $m = $this->find($row);
         if (! $m) {
             $this->counts['missing']++;
             $this->warn("  not found: {$row['city']} / {$row['library']} / {$row['shelfmark']} (" . ($row['work'] ?? '—') . ')');
         }
 
         return $m;
+    }
+
+    private function find(array $row): ?Manuscript
+    {
+        return Manuscript::where('city', $row['city'])->where('library', $row['library'])->where('shelfmark', $row['shelfmark'])
+            // a copy of a library whose shelfmarks are its own is named without its work, whose slug may differ here
+            ->when(isset($row['work']), fn ($q) => $q->whereHas('work', fn ($w) => $w->where('slug', $row['work'])))->first();
     }
 
     private function already(?string $value, array $row): bool

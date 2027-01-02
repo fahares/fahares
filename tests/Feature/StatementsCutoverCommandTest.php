@@ -14,6 +14,7 @@ use App\Statements\Rebuild;
 use App\Statements\Registry;
 use App\Statements\ShadowLog;
 use App\Statements\Value;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 /**
@@ -49,6 +50,18 @@ class StatementsCutoverCommandTest extends TestCase
         $this->artisan('statements:cutover')->expectsOutputToContain('records whose columns differ from the statements: 1')->assertSuccessful();
         $this->artisan('statements:cutover --apply')->assertFailed();
         $this->assertSame('نام کهنه', $copy->fresh()->scribe_name);
+    }
+
+    public function test_it_names_the_copies_that_lose_a_person_from_their_scribes(): void
+    {
+        // step 14.991: the row names a person the statements do not
+        $copy = $this->differing();
+        $person = \App\Models\Person::create(['name' => 'کاتب آزمایشی', 'normalized_name' => 'کاتب آزمایشی', 'slug' => 'co-' . uniqid()]);
+        DB::table('manuscript_people')->insert(['manuscript_id' => $copy->id, 'person_id' => $person->id, 'role' => 'scribe', 'position' => 0]);
+        (new ShadowLog())->compare([Entity::for($copy)]);
+
+        $this->artisan('statements:cutover')
+            ->expectsOutputToContain("copies that lose a person from their scribes: 1 (0 keep him as another saying); gone altogether: {$copy->id}")->assertSuccessful();
     }
 
     public function test_live_it_lays_out_the_differing_records_only_with_apply(): void

@@ -1,0 +1,309 @@
+{
+ "step": "14.995",
+ "generated_at": "2027-01-02",
+ "note": "Step 14.995: copies of the Isfahan University library. Six shelfmarks Fankha misprints, each read on the cited page of the printed catalogue with the copy's title and size; one citation («1-159» names the copy's number, its page is 1:114); the 26 of the 34 guessed works of step 14.990 that a second reading found right, with the reason. Left as guesses: 854/10, 891/1, 946/1, 1002/9, 1021/1, 1032, 1083/2, 1094/2.",
+ "citations": [
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "159/1",
+   "work": "naqd-ul-rijal-v33-1543",
+   "source": "catalogue-f0fe05d4ca84",
+   "from": [
+    1,
+    159
+   ],
+   "to": [
+    1,
+    114
+   ],
+   "page": "ج ۱، ص ۱۱۴"
+  }
+ ],
+ "shelfmarks": [
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "137",
+   "to": "127",
+   "work": "tazkerat-ol-arz-e-naseri-v7-1573",
+   "page": "ج ۱، ص ۹۴"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "168/12",
+   "to": "186/12",
+   "work": "al-jawhar-ul-maknun-fi-sadaf-i-alaat-i-funun-v11-238",
+   "page": "ج ۱، ص ۱۳۷"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "5100",
+   "to": "510",
+   "work": "xolasat-ol-manhaj-v13-2159",
+   "page": "ج ۲، ص ۳۹۷"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "527",
+   "to": "577",
+   "work": "hedayat-os-sia-v34-1568",
+   "page": "ج ۲، ص ۴۴۷"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "499/1",
+   "to": "499/2",
+   "work": "motafarreqat-v27-1778",
+   "page": "ج ۲، ص ۳۸۹"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "502/100",
+   "to": "502/10",
+   "work": "tahib-ul-mantiq-v9-1124",
+   "page": "ج ۲، ص ۳۹۳"
+  }
+ ],
+ "matches": [
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "815",
+   "work": "anwar-ul-basair-v5-228",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۶۳۶",
+   "why": "فهرست مجلس ۱۰/۱۲۴۱ را نام می‌برد که نسخۀ همین اثر است"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "819/1",
+   "work": "s-u-xolasat-il-isab-v19-1308",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۶۳۹",
+   "why": "شرحی که شاگرد مؤلف، محمد اشرف، تمام کرد"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "822/4",
+   "work": "as-sakl-ul-quta-v21-231",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۶۴۱",
+   "why": "عنوان همان است که آغاز نسخۀ دیگر اثر می‌گوید"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "822/7",
+   "work": "al-bakurat-us-sahiyya-fi-naw-il-lugat-il-ingiliziyya-v5-1073",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۶۴۲",
+   "why": "عنوان یگانه"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "825/2",
+   "work": "dayl-u-samsiyat-il-hisab-v16-359",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۶۴۶",
+   "why": "تتمۀ شمسیۀ حمزة بن علی بیهقی"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "844",
+   "work": "anwar-ul-basair-v5-228",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۶۵۸",
+   "why": "جلد ششم همان کتاب، ارجاع به ۸۱۵"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "854/15",
+   "work": "al-majmuat-ur-rasidiya-v28-694",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۶۷۰",
+   "why": "مقدمۀ همان مجموعه"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "869/1",
+   "work": "wadat-ul-wujud-v34-570",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۶۹۴",
+   "why": "آغاز یکی است؛ فهرست آن را از خاتون‌آبادی دانسته"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "869/8",
+   "work": "at-takalif-ur-raawiyyat-ul-murattabat-ul-asaniya-v9-255",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۶۹۶",
+   "why": "موضوع و نام یکی"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "902/3",
+   "work": "ilm-ul-lah-taala-v22-2229",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۷۲۷",
+   "why": "مؤلف و نام یکی، علم خدا عین ذات اوست"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "913",
+   "work": "ibtal-u-wadat-il-wujud-v1-872",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۷۳۵",
+   "why": "فهرست مرعشی ۲۴/۲۲۴ را نام می‌برد که نسخۀ همین اثر است"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "915",
+   "work": "asiyat-u-s-i-tajrid-il-aqayid-v11-1414",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۷۳۶",
+   "why": "حاشیۀ دوانی، نوعش گفته نشده"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "931",
+   "work": "anwar-ul-basair-v5-228",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۷۴۷",
+   "why": "جزء چهارم همان کتاب، ارجاع به ۸۱۵"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "933/2",
+   "work": "an-nukat-ul-itiqadiya-v33-1685",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۷۵۰",
+   "why": "پنج فصل و آغاز یکی"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "958/1",
+   "work": "s-e-si-fasl-v19-1976",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۷۶۶",
+   "why": "فهرست گوهرشاد ۲/۶۸۳ را نام می‌برد که نسخۀ همین اثر است"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "964",
+   "work": "qiyasiye-v23-803",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۷۷۲",
+   "why": "ترجمۀ ملخص از همان مؤلف"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "976",
+   "work": "asiyat-u-s-i-tajrid-il-aqayid-v11-1414",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۷۸۱",
+   "why": "ارجاع به ۹۱۵"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "988/1",
+   "work": "bar-ol-ansab-v5-1151",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۷۹۰",
+   "why": "فهرست مرکز احیاء ۱/۲۳۹ را نام می‌برد که نسخۀ همین اثر است"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "1013/2",
+   "work": "awa-ud-durar-il-gawali-fi-ia-i-awal-i-fadak-wa-l-awali-v4-759",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۸۱۳",
+   "why": "عنوان یگانه، بحار ۱/۲۱"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "1071",
+   "work": "munyat-ul-labib-fi-s-it-tahib-v32-566",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۸۵۲",
+   "why": "آغاز یکی است"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "1086/1",
+   "work": "ilzam-un-nawasib-bi-imamat-i-ali-ibn-i-abi-talib-v4-1685",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۸۶۶",
+   "why": "عنوان یگانه"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "1094/4",
+   "work": "div-va-pari-name-v15-2240",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۸۷۶",
+   "why": "عنوان یگانه"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "1138/2",
+   "work": "nahv-v33-374",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۹۰۲",
+   "why": "آغاز و مؤلف یکی"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "1147",
+   "work": "asiyat-ul-makasib-v12-713",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۹۰۷",
+   "why": "بخش خیارات حاشیۀ مکاسب یزدی"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "1150/4",
+   "work": "al-awamil-fi-n-naw-v23-83",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۹۰۹",
+   "why": "ارجاع به ۳۴۵/۳ که زیر همین اثر است"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "1167",
+   "work": "javaher-ol-loqa-v11-155",
+   "source": "catalogue-f0fe05d4ca84",
+   "page": "ج ۳، ص ۹۲۶",
+   "why": "فهرست مرعشی ۳/۱۹۱ را نام می‌برد که نسخۀ همین اثر است"
+  }
+ ]
+}
