@@ -21269,7 +21269,6 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **شمار:** ج ۱ ۵۷۱، ج ۲ ۵۸۰ و ج ۳ ۶۷۵ مدخل. از ج ۲ دو مدخل بی متن مانده است، چون شمارۀ نسخه در فنخا بدچاپ است (مورد ۵۶ بک‌لاگ).
 - **ترتیب اجرا در تولید:** تصویرها؛ پشتیبان؛ `catalogs:set-facsimiles`؛ `sources:import-pages` (ج ۲ تا ۴ و پیش‌صفحه‌ها)؛ `catalogs:link-volumes` (چند دقیقه)؛ `fahares:fix-copy-side-findings --file=… --apply`؛ `sources:take-texts catalogue-f0fe05d4ca84 --by-title`؛ `catalogs:import-union`؛ وارسی.
 - **اجرا در تولید:** `../fahares-sources/isfahan-univ/prod-14990/` (`run.log`، `run2.log`). پشتیبان: `before_before_step14_990_20270102_042608.sql.zst` روی میزبان. پنج مدخل بی متن مانده است (ج ۱: 137، 168/12، 159/1؛ ج ۲: 5100، 527). بازگشت: `catalogs:import-union <پوشه> --undo`.
-- **ترتیب اجرا در تولید:** تصویرها؛ پشتیبان؛ `catalogs:set-facsimiles`؛ `sources:import-pages` (ج ۲ تا ۴ و پیش‌صفحه‌ها)؛ `catalogs:link-volumes` (چند دقیقه)؛ `catalogs:fix-copy-side-findings --file=… --apply`؛ `sources:take-texts catalogue-f0fe05d4ca84 --by-title`؛ `catalogs:import-union`؛ وارسی.
 
 ### گام ۱۴.۹۹۲: معجم المخطوطات النجفیة (`najaf-mujam`)
 - **داده:** `catalog_facsimiles_najaf_mujam.json` (یک جلد بی کتابخانه و بی `facsimile_code`)، `union_citations_iraq_step14_992.tsv.gz` (۸٬۹۷۷ سطر؛ ۲۰۵ کلید در سایت نیست، ۱۹۱ تا از آن‌ها کلید «.p1»)، جلد و ترجمۀ عربی. «۱۱.۴۷۱۹۱» (غرر الفرائد، ص ۱۸۸۹) بی‌پیوند ماند.
@@ -21295,3 +21294,8 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **گمانی ماند:** 854/10، 891/1، 946/1، 1002/9، 1021/1، 1032، 1083/2، 1094/2.
 - **کد:** شماره با ذخیرۀ مدل عوض می‌شود تا کلید و مجموعه دنبالش برود؛ نسخه‌ای که بازبین شماره‌اش را نوشته دست نمی‌خورد. پیوندها یک دستۀ `SourceEntry::bulkVerify` به نام `--user` است و با `catalogs:revert-bulk-verify` برمی‌گردد.
 - **ترتیب اجرا در تولید:** `fix-copy-side-findings --file=… --apply --user=1`، سپس `sources:take-texts catalogue-f0fe05d4ca84 --by-title` و `sources:retext --changed --source=catalogue-f0fe05d4ca84 --entry=…` برای نسخۀ 499/2 که متن رسالۀ اول را داشت.
+### گام ۱۴.۹۹۴: `sources:index-citations` برای ارجاع‌های تصویری
+- **`IndexCitationsCommand`:** مقصد تکۀ بی `internal` از `cite` (منبع، جلد، صفحه) گرفته می‌شود، اگر آن صفحه متن داشته باشد. `ownCatalogue()` ارجاع منبعی با `contextual.line_libraries` (دنا، فنخا) به فهرست کتابخانه‌ها را رد می‌کند؛ ارجاع‌هایی که `internal` هستند مانند پیش می‌مانند.
+- **سرعت:** صفحه‌ها با شناسه و یک بار خوانده می‌شوند؛ `chunk` با مرتب‌سازی دوباره، متن همۀ منبع را هر بار می‌خواند (فهرست مجلس: از بیش از ۱۱۰ ثانیه به ۲۰ ثانیه).
+- **نما:** `SourceMentions::ofPage()`؛ فهرست یک منبع با `?cited_from=<code>`.
+- **آزمون:** `IndexCitationsTest`. **اجرا:** `../fahares-sources/ocr-claude/load-job-14.994/`. پس از هر منبع یا فرم ارجاع تازه، همین فرمان دوباره اجرا شود.
