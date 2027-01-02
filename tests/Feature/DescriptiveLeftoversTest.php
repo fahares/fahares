@@ -126,6 +126,34 @@ class DescriptiveLeftoversTest extends TestCase
         $this->artisan('fahares:fix-copy-side-findings', ['--file' => $file])->expectsOutputToContain('already           1')->assertSuccessful();
     }
 
+    public function test_a_misprinted_shelfmark_is_mended_and_a_guessed_match_verified_once()
+    {
+        config(['scout.driver' => 'collection']);
+        $work = $this->work();
+        $copy = $this->copy($work, '168/12');
+        $reviewed = $this->copy($work, '5100');
+        AuditLog::create(['user_id' => \App\Models\User::factory()->create()->id, 'auditable_type' => Manuscript::class, 'auditable_id' => $reviewed->id,
+            'action' => 'verify', 'old_values' => ['shelfmark' => '51'], 'new_values' => ['shelfmark' => '5100']]);
+        $source = Source::create(['code' => 'sm-' . uniqid(), 'title' => 'فهرست آزمون', 'kind' => Source::KIND_LIBRARY_CATALOGUE]);
+        $entry = SourceEntry::create(['citable_type' => Manuscript::class, 'citable_id' => $copy->id, 'source_id' => $source->id, 'volume_number' => 1, 'page_start' => 2,
+            'origin' => SourceEntry::ORIGIN_MATCH, 'status' => SourceEntry::STATUS_UNVERIFIED, 'role' => 'entry']);
+        $at = ['city' => 'قم', 'library' => 'مرعشی', 'work' => $work->slug, 'page' => 'test'];
+        $file = $this->file(['step' => '99.3', 'shelfmarks' => [['shelfmark' => '168/12', 'to' => '186/12'] + $at, ['shelfmark' => '5100', 'to' => '510'] + $at],
+            'matches' => [['shelfmark' => '186/12', 'source' => $source->code] + $at]]);
+        $user = \App\Models\User::factory()->create(['role' => 'admin']);
+
+        $this->artisan('fahares:fix-copy-side-findings', ['--file' => $file])->expectsOutputToContain('Dry run')->assertSuccessful();
+        $this->assertSame('168/12', $copy->fresh()->shelfmark);
+        $this->artisan('fahares:fix-copy-side-findings', ['--file' => $file, '--apply' => true])->assertFailed();
+        $this->assertSame('168/12', $copy->fresh()->shelfmark);
+        $this->artisan('fahares:fix-copy-side-findings', ['--file' => $file, '--apply' => true, '--user' => $user->id])->assertSuccessful();
+        $now = $copy->fresh();
+        $this->assertSame(['186/12', '186/12', '186'], [$now->shelfmark, $now->shelfmark_key, $now->collection_key]);
+        $this->assertSame([SourceEntry::STATUS_VERIFIED, $user->id], [$entry->fresh()->status, (int) $entry->fresh()->reviewed_by]);
+        $this->assertSame('5100', $reviewed->fresh()->shelfmark, 'a reviewer decided it');
+        $this->artisan('fahares:fix-copy-side-findings', ['--file' => $file])->expectsOutputToContain('already           3')->assertSuccessful();
+    }
+
     public function test_a_correction_file_of_one_library_names_its_copies_without_a_work()
     {
         config(['scout.driver' => 'collection']);
