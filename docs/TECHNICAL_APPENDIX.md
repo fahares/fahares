@@ -21300,6 +21300,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **گمانی ماند:** 854/10، 891/1، 946/1، 1002/9، 1021/1، 1032، 1083/2، 1094/2.
 - **کد:** شماره با ذخیرۀ مدل عوض می‌شود تا کلید و مجموعه دنبالش برود؛ نسخه‌ای که بازبین شماره‌اش را نوشته دست نمی‌خورد. پیوندها یک دستۀ `SourceEntry::bulkVerify` به نام `--user` است و با `catalogs:revert-bulk-verify` برمی‌گردد.
 - **ترتیب اجرا در تولید:** `fix-copy-side-findings --file=… --apply --user=1`، سپس `sources:take-texts catalogue-f0fe05d4ca84 --by-title` و `sources:retext --changed --source=catalogue-f0fe05d4ca84 --entry=…` برای نسخۀ 499/2 که متن رسالۀ اول را داشت.
+
 ### گام ۱۴.۹۹۶: فهرست‌های bibliography.mk.iq
 - **داده:** `database/data/catalog_facsimiles_mk_iq.json` (۱۳ سطر)، ساختۀ `../fahares-sources/bibliography-mk-iq/make_data.py`؛ جلدها در `public/images/sources/covers/`.
 - **کد منبع‌ها:** `khoei-najaf` ج ۲، `kashif-dalil` ج ۲، `kashif-dalil-6`، `husayniyya-karbala`، `kashif-ali-husayn`، `mottaqi-petersburg` (ج ۱۱)، `mottaqi-imam-ali`، `marashi-nawadir`، `kashani-karbala`، `asfur-bushehr`، `razavi-karachi`.
