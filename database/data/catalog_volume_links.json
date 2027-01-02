@@ -1788,7 +1788,7 @@
       "library": "asfhan-danshgah-30",
       "series": "ف",
       "source": "mtif.org/book/5181; fankha:13",
-      "source_text": "نگارش جعفر حسینی اشکوری؛ دفتر اول (۱–۴۰۰)",
+      "source_text": "نگارش جعفر حسینی اشکوری؛ دفتر اول (۱–۴۰۰)؛ دفتر دوم (۴۰۱–۸۰۰) از شناسنامۀ خود کتاب",
       "volumes": [
         {
           "number": 1,
@@ -1796,6 +1796,12 @@
           "mtif_entry_id": 30466,
           "publication_year": "1385",
           "pages_count": 324
+        },
+        {
+          "number": 2,
+          "title": "فهرست نسخه های خطی کتابخانه مرکزی و مرکز اسناد دانشگاه اصفهان - 2",
+          "publication_year": "1388",
+          "pages_count": 295
         }
       ],
       "catalogers": [

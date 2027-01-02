@@ -26,6 +26,8 @@ use Illuminate\Support\Facades\DB;
  *    copy_place), each only while its field is empty and no reviewer decided it (step 14.914);
  *  - «authors»: the author of a copy's work, where the import gave the work another's name («author_slug»: the site's
  *    person of the right one), unless a reviewer decided it (step 14.931);
+ *  - «citations»: a Fankha citation whose volume or page is misprinted («[ف: 509-2]» for 2-509), to the page of the
+ *    library's own catalogue that describes the copy («source», «from» and «to» as [volume, page]; step 14.990);
  *  - «photo_citations»: Fankha citations «[عکسی …: ف: N-P]» of a library's copies that point to its main catalogue.
  *    They go to the same volume of its catalogue of photographic copies, with the cataloguer that volume's other
  *    entries have.
@@ -98,6 +100,8 @@ class FixCopySideFindingsCommand extends Command
 
         $this->fills($data['fills'] ?? [], $apply, $touched);
         $this->authors($data['authors'] ?? [], $apply, $touched);
+
+        $this->citations($data['citations'] ?? [], $apply, $touched);
 
         foreach ($data['photo_citations'] ?? [] as $rule) {
             $this->photoCitations($rule, $apply, $touched);
@@ -188,6 +192,46 @@ class FixCopySideFindingsCommand extends Command
                     $m->work->forceFill($new)->save();
                     AuditLog::create(['user_id' => null, 'auditable_type' => Work::class, 'auditable_id' => $m->work_id, 'action' => 'corpus_update',
                         'old_values' => $old, 'new_values' => $new + ['page' => $row['page'], 'corpus_fix' => $this->fix]]);
+                });
+                $touched[] = $m->id;
+            }
+        }
+    }
+
+    /** A misprinted Fankha citation goes to the volume and page the catalogue has the copy on; its printed wording stays. */
+    private function citations(array $rows, bool $apply, array &$touched): void
+    {
+        foreach ($rows as $row) {
+            if (! ($m = $this->copy($row))) {
+                continue;
+            }
+            [$volume, $page] = $row['to'];
+            $to = DB::table('source_volumes as v')->join('sources as s', 's.id', '=', 'v.source_id')->where('s.code', $row['source'])
+                ->where('v.volume_number', $volume)->first(['v.id', 'v.source_id']);
+            if (! $to) {
+                $this->counts['missing']++;
+                $this->warn("  {$row['source']} has no volume {$volume}");
+
+                continue;
+            }
+            $entries = DB::table('source_entries')->where('citable_type', (new Manuscript)->getMorphClass())->where('citable_id', $m->id)
+                ->where('legacy_type', 'fankha_citation');
+            $e = (clone $entries)->where('volume_number', $row['from'][0])->where('page_start', $row['from'][1])->whereNull('reviewed_by')->first();
+            if (! $e) {
+                $this->counts[(clone $entries)->where('source_volume_id', $to->id)->where('page_start', $page)->exists() ? 'already' : 'missing']++;
+
+                continue;
+            }
+            $this->counts['citations']++;
+            $this->line("  copy #{$m->id} {$e->citation_text} → {$row['source']} {$volume}:{$page}");
+            if ($apply) {
+                $new = ['source_id' => $to->source_id, 'source_volume_id' => $to->id, 'volume_number' => $volume, 'page_start' => $page, 'page_end' => null,
+                    // the cataloguer the volume's other citations have
+                    'cataloger_id' => DB::table('source_entries')->where('source_volume_id', $to->id)->whereNotNull('cataloger_id')->groupBy('cataloger_id')->orderByRaw('count(*) desc')->value('cataloger_id')];
+                DB::transaction(function () use ($e, $new) {
+                    DB::table('source_entries')->where('id', $e->id)->update($new + ['updated_at' => now()]);
+                    AuditLog::create(['user_id' => null, 'auditable_type' => SourceEntry::class, 'auditable_id' => $e->id, 'action' => 'corpus_update',
+                        'old_values' => array_intersect_key((array) $e, $new), 'new_values' => $new + ['corpus_fix' => $this->fix]]);
                 });
                 $touched[] = $m->id;
             }
