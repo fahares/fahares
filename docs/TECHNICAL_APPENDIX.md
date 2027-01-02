@@ -21266,6 +21266,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سطر نخست مدخل:** باید حرف‌به‌حرف همان سطر صفحه باشد؛ با «مجموعه:» در آغاز یا رقم لاتین، صفحۀ فهرست «این صفحه مدخلی ندارد» نشان می‌داد. `as_printed` سطر را از خود متن صفحه برمی‌دارد.
 - **شمار:** ج ۱ ۵۷۱، ج ۲ ۵۸۰ و ج ۳ ۶۷۵ مدخل. از ج ۲ دو مدخل بی متن مانده است، چون شمارۀ نسخه در فنخا بدچاپ است (مورد ۵۶ بک‌لاگ).
 - **ترتیب اجرا در تولید:** تصویرها؛ پشتیبان؛ `catalogs:set-facsimiles`؛ `sources:import-pages` (ج ۲ تا ۴ و پیش‌صفحه‌ها)؛ `catalogs:link-volumes` (چند دقیقه)؛ `catalogs:fix-copy-side-findings --file=… --apply`؛ `sources:take-texts catalogue-f0fe05d4ca84 --by-title`؛ `catalogs:import-union`؛ وارسی.
+
 ### گام ۱۴.۹۹۲: معجم المخطوطات النجفیة (`najaf-mujam`)
 - **داده:** `catalog_facsimiles_najaf_mujam.json` (یک جلد بی کتابخانه و بی `facsimile_code`)، `union_citations_iraq_step14_992.tsv.gz` (۸٬۹۷۷ سطر؛ ۲۰۵ کلید در سایت نیست، ۱۹۱ تا از آن‌ها کلید «.p1»)، جلد و ترجمۀ عربی. «۱۱.۴۷۱۹۱» (غرر الفرائد، ص ۱۸۸۹) بی‌پیوند ماند.
 - **`catalogs:set-facsimiles`:** `source` دو ستون `compiler` و `rank` را هم می‌گیرد. رتبۀ این منبع ۱۵ است (فهرست کتابخانه ۱۰، فهرستگان ۹۰).
