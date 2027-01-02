@@ -21248,7 +21248,7 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **دست‌نخورده:** شماره‌های «خوئی» ۱۵، ۳۲ و ۳۴ که فنخا دانسته اصلاح کرده است. ۱/۳-طباطبائی و ۵/۳-طباطبائی «المکاتیب» به گمان یک نسخه‌اند و داوری می‌خواهند.
 - **`EarlyMajlisCatalogueExtractor`، قالب `leaves` (جلد ۳):** شرح اثر پس از نسخه است و چند نسخۀ پی‌درپی یک شرح دارند. رسالۀ مجموعه با واژه‌های عنوان برگزیده می‌شود، اگر بند هم‌شماره کمتر به عنوان بخواند. در «تعلیقات» (ص ۵۷۹ به بعد) سرعنوان «شمارۀ ۸۱۶ مجموعه» متن خودش را می‌گیرد. قالب جلدهای دیگر همان است که بود.
 - **`sources:retext --volume=`:** با `--changed`، تنها متن‌های همان جلدها.
-- **آزمون:** `OldPrintsCatalogueTest`، `SourceTextRefreshTest`، `VariedPrintsCatalogueTest`. **اجرا:** `../fahares-sources/ocr-claude/load-job-14.987/` (دادۀ دستی، `sources:retext` جلد ۳، سپس `sources:take-texts` چهار منبع).
+- **آزمون:** `OldPrintsCatalogueTest`، `SourceTextRefreshTest`، `VariedPrintsCatalogueTest`. **اجرا:** `../fahares-sources/ocr-claude/load-job-14.987/` (دادۀ دستی، `sources:retext` جلد ۳، سپس `sources:take-texts` چهار منبع). پشتیبان روی میزبان: `before_before_step14_987_20270102_033359.sql.zst`.
 
 ### گام ۱۴.۹۸۸: هشت فهرست عراقی (`tibb-iraq`، `lugha-iraq`، `hisab-iraq`، `umariyya-iraq`، `sarkis-hikma`، `abbasiyya-basra`، `hakim-photos`، `bahr-ulum-najaf`)
 - **داده:** `catalog_facsimiles_iraq_museum.json` (۹ جلد؛ سه جلد بی `facsimile_code`)، `union_citations_iraq_step14_988.tsv.gz` (۴٬۶۶۹ سطر)، `citation_forms_iraq_museum_step14_988.php` («كشف 2/1942» به `kashf` و «ذه كشف» به `idah`). سازنده: `../fahares-sources/iraq/first-hand/museum/build.py`؛ فهرست اصلاح‌ها در `FIX` همان فایل است.
