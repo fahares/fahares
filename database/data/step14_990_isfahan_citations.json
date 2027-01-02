@@ -1,0 +1,103 @@
+{
+ "step": "14.990",
+ "generated_at": "2027-01-02",
+ "note": "Step 14.990: six Fankha citations of copies in the Isfahan University library whose volume or page is misprinted («3 - 542» for 2-542, «509-2» for 2-509, «2-335» for 2-355). Each «to» was read on the printed page: it holds the copy's number and title. The printed wording of the citation stays.",
+ "citations": [
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "704",
+   "work": "horuf-jadavel-v12-1668",
+   "source": "catalogue-f0fe05d4ca84",
+   "from": [
+    3,
+    542
+   ],
+   "to": [
+    2,
+    542
+   ],
+   "page": "isfahan-univ 2:542 (۷۰۴)"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "628/2",
+   "work": "erfani-r-v22-1373",
+   "source": "catalogue-f0fe05d4ca84",
+   "from": [
+    3,
+    487
+   ],
+   "to": [
+    2,
+    487
+   ],
+   "page": "isfahan-univ 2:487 (۶۲۸/۲)"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "660/1",
+   "work": "maqamat-e-hamidi-v31-275",
+   "source": "catalogue-f0fe05d4ca84",
+   "from": [
+    509,
+    2
+   ],
+   "to": [
+    2,
+    509
+   ],
+   "page": "isfahan-univ 2:509 (۶۶۰/۱)"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "37",
+   "work": "majmue-ye-badiiye-v28-666",
+   "source": "catalogue-f0fe05d4ca84",
+   "from": [
+    39,
+    1
+   ],
+   "to": [
+    1,
+    39
+   ],
+   "page": "isfahan-univ 1:39 (۳۷)"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "148",
+   "work": "nur-ol-absar-v33-1893",
+   "source": "catalogue-f0fe05d4ca84",
+   "from": [
+    107,
+    1
+   ],
+   "to": [
+    1,
+    107
+   ],
+   "page": "isfahan-univ 1:107 (۱۴۸)"
+  },
+  {
+   "city": "اصفهان",
+   "library": "دانشگاه",
+   "shelfmark": "442",
+   "work": "golsan-e-alaj-e-va-bostan-ol-adviya-v27-248",
+   "source": "catalogue-f0fe05d4ca84",
+   "from": [
+    2,
+    335
+   ],
+   "to": [
+    2,
+    355
+   ],
+   "page": "isfahan-univ 2:355 (۴۴۲)"
+  }
+ ]
+}
