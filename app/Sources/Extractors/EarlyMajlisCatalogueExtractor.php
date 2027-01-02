@@ -48,7 +48,7 @@ class EarlyMajlisCatalogueExtractor extends LinedCatalogueExtractor
 
     /** The number of a copy, in the prints that give the work first. */
     private const NUMBERS = [
-        'leaves' => '/^(?|[\[(]?\s*(\d{3,4})\s*(?:\/\s*(\d{1,3}))?\s*[\])]?|شمار[هۀ]\s*(\d{3,4})(?!\d)()\s*(?:' . self::DASH . '\s*)?[\p{L}(].{0,60})$/u',
+        'leaves' => '/^(?|[\[(]?\s*(\d{3,4})\s*(?:\/\s*(\d{1,3}))?\s*[\])]?|(\d{3,4})\s*و\s*\d{3,4}()|شمار[هۀ]\s*(\d{3,4})(?!\d)()\s*(?:' . self::DASH . '\s*)?[\p{L}(].{0,60})$/u',
         'bracketed' => '/^[\[(]\s*(?:(?<part>\d{1,3})\s*\/\s*)?(?<number>\d{1,3})\s*[\])]$/u',
         'registered' => '/^\(?\s*(?:مرقع\s*)?(\d{1,3})\s*\)?$/u',
     ];
@@ -103,14 +103,21 @@ class EarlyMajlisCatalogueExtractor extends LinedCatalogueExtractor
             foreach ([$body, $description] as $place) {
                 $item ??= $place ? self::treatise($lines, $place[0], end($place) + 1, $mark['part'], $hints) : null;
             }
-            if (isset($copy['reach'])) {
-                // vol. 3 numbers the poems of a poet, not those of the copy: the one of this title
+            if (isset($copy['reach']) && ! $item && $mark['part'] === 1 && $body && ($second = self::treatise($lines, $body[0], end($body) + 1, 2, $hints))
+                && $second[0] > $body[0]) {
+                $item = [$body[0], $second[0]]; // the first treatise printed without its number (858)
+            }
+            if (isset($copy['reach']) && ! ($item && preg_match('/\(\s*ص[^()]*دفتر/u', $lines[$item[0]]['digits']))) {
+                // «(ص ۲۱ - ۲۳ دفتر)» beside the number: the copy's own treatise; else vol. 3 numbers the poems
+                // of a poet, not those of the copy: the one of this title
                 $item = self::titled($lines, [$body, $description], $hints, $item ? self::score($hints, $lines[$item[0]]['digits']) : 0) ?? $item;
             }
             if ($item) {
                 $body = range($item[0], $item[1] - 1);
-            } elseif (! empty($hints['strict_part']) || count($body) > 40) {
+            } elseif (! empty($hints['strict_part']) || (count($body) > 40 && ! isset($copy['reach']))) {
                 return null;
+            } elseif (count($body) > 40) {
+                $body = []; // a long account of the whole volume: the copy alone, which lists its treatises
             }
         }
         $all = [...$body, ...$description];
@@ -245,7 +252,7 @@ class EarlyMajlisCatalogueExtractor extends LinedCatalogueExtractor
         foreach ($lines as $i => $line) {
             if (preg_match(self::NUMBERS[$format], $line['digits'], $m) && ! preg_match('/^\W*\d+\W*$/u', $lines[$i + 1]['digits'] ?? '0')) {
                 [$number, $part] = $format === 'bracketed' ? [$m['number'], $m['part']] : [$m[1], $m[2] ?? ''];
-                $marks[] = [$i, (int) $number, $part === '' ? null : (int) $part, (bool) preg_match('/\p{L}/u', $line['digits'])];
+                $marks[] = [$i, (int) $number, $part === '' ? null : (int) $part, (bool) preg_match('/\p{L}{2}/u', $line['digits'])];
             }
         }
         $copies = $work = $tails = [];
@@ -253,9 +260,16 @@ class EarlyMajlisCatalogueExtractor extends LinedCatalogueExtractor
         foreach ($marks as $k => [$i, $number, $part, $titled]) {
             $next = $marks[$k + 1][0] ?? count($lines);
             $limit = min($next, $i + 150);
-            for ($to = $i + 1; $to < $limit && ! preg_match(self::REGISTER, $lines[$to]['digits']); $to++);
+            // in vol. 3 the list of the treatises may begin on the register's own line, «جدید ۹۱۲۰ مجموعه ایست شامل :»
+            $register = $format === 'leaves' ? '/(?:دفتر|ثبت|جدید)\D{0,14}\d{3,6}(?:\D{0,4}$|\s*مجموعه)|شماره\s*ثبت$/u' : self::REGISTER;
+            for ($to = $i + 1; $to < $limit && ! preg_match($register, $lines[$to]['digits']); $to++);
             if ($to < $limit) {
                 $to++;
+            } elseif ($format === 'leaves' && $part !== null) {
+                // «(۸۱۷/۴)», a treatise with an account of its own: up to the title, the first short line that is no verse
+                // and ends no sentence
+                for ($to = $i + 2; $to < min($next, $i + 8) && (mb_strlen($lines[$to]['digits']) > 60 || preg_match('/\S {2,}\S|[.:]\s*$/u', $lines[$to]['text'])); $to++);
+                $to = min($to, $next);
             } else {
                 // no register number: up to the title of the next work
                 for ($to = $i + 2; $to < $limit && ! preg_match(self::TITLE, $lines[$to]['digits']); $to++);
