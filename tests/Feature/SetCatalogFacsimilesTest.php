@@ -224,6 +224,19 @@ class SetCatalogFacsimilesTest extends TestCase
         $this->assertSame(0, CatalogVolume::where('title', "معجم {$code}")->firstOrFail()->catalogers()->count());
     }
 
+    /** Step 14.996: a book about the manuscripts on one subject, wherever they are, is a bibliography. */
+    public function test_a_new_source_may_be_a_bibliography()
+    {
+        $code = 'subject-' . uniqid();
+        $path = $this->data([['library_slug' => null, 'volume_number' => 1, 'page_first' => 1, 'page_last' => 90, 'create' => ['title' => "معجم {$code}"],
+            'source' => ['code' => $code, 'kind' => 'bibliography', 'rank' => 20]]]);
+        $this->artisan('catalogs:set-facsimiles', ['--data' => $path])->assertSuccessful();
+        $this->artisan('catalogs:set-facsimiles', ['--data' => $path])->expectsOutputToContain('1 unchanged')->assertSuccessful();
+
+        $source = \App\Models\Source::where('code', $code)->sole();
+        $this->assertSame(['bibliography', 20], [$source->kind, (int) $source->rank]);
+    }
+
     /** Step 14.909: issues of a journal the site has as text; the images of one come with a later run of the same data. */
     public function test_a_volume_without_images_is_made_takes_its_page_texts_and_later_its_images()
     {

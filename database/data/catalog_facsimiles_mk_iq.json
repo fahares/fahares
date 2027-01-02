@@ -1,0 +1,456 @@
+{
+    "volumes": [
+        {
+            "library_slug": "iq-najaf-imam-khoei",
+            "volume_number": 2,
+            "facsimile_code": "khoei-najaf",
+            "page_first": 1,
+            "page_last": 732,
+            "publication_year": "۲۰۱۸",
+            "publisher": "مکتبة ودار مخطوطات العتبة العباسیة المقدسة، کربلا",
+            "create": {
+                "title": "فهرس مخطوطات مکتبة الإمام الخوئی فی النجف الأشرف - جلد 2"
+            },
+            "source": {
+                "code": "khoei-najaf",
+                "language": "ar"
+            },
+            "catalogers": [
+                {
+                    "slug": "احمد-علی-مجید-الحلی",
+                    "name": "احمد علی مجید الحلی",
+                    "name_ar": "أحمد علي مجيد الحلي",
+                    "role": "cataloger"
+                }
+            ],
+            "metadata": {
+                "facsimile": {
+                    "files": [
+                        "bibliography-mk-iq/files/khoei-b--f4bd94adac670491.pdf"
+                    ],
+                    "step": "14.996",
+                    "note": "برگ = صفحه؛ چهار برگ آخر پیش‌گفتار انگلیسی"
+                }
+            }
+        },
+        {
+            "library_slug": "iq-najaf-kashif-al-ghita-foundation",
+            "volume_number": 2,
+            "facsimile_code": "kashif-dalil",
+            "page_first": 1,
+            "page_last": 384,
+            "publication_year": "۲۰۱۳",
+            "publisher": "مؤسسة کاشف الغطاء العامة، نجف",
+            "edition_label": "ویراست پنجم",
+            "create": {
+                "title": "دلیل مخطوطات مؤسسة کاشف الغطاء العامة - جلد 2"
+            },
+            "source": {
+                "code": "kashif-dalil",
+                "language": "ar"
+            },
+            "metadata": {
+                "facsimile": {
+                    "files": [
+                        "bibliography-mk-iq/files/kashif-dalil-a--0b118366d07e0065.pdf"
+                    ],
+                    "step": "14.996",
+                    "note": "برگ = صفحه"
+                }
+            }
+        },
+        {
+            "library_slug": "iq-najaf-kashif-al-ghita-foundation",
+            "volume_number": 1,
+            "facsimile_code": "kashif-dalil-6",
+            "page_first": 1,
+            "page_last": 622,
+            "publication_year": "۲۰۱۸",
+            "publisher": "مؤسسة کاشف الغطاء العامة، نجف",
+            "edition_label": "ویراست ششم",
+            "create": {
+                "title": "دلیل المخطوطات، الإصدار السادس - جلد 1"
+            },
+            "source": {
+                "code": "kashif-dalil-6",
+                "short_name": "دلیل کاشف الغطاء (ویراست ششم)",
+                "language": "ar",
+                "publisher": "مؤسسة کاشف الغطاء العامة",
+                "publication_place": "نجف",
+                "description": "ویراست ششم فهرست نام‌گوی نسخه‌های خطی مؤسسۀ کاشف الغطاء در نجف، با حدود ۲۰٬۰۰۰ نسخه: جلد ۱ فهرست الفبایی نام کتاب‌ها و جلد ۲ نمایۀ مؤلفان، موضوع‌ها، کاتبان و جاها."
+            },
+            "metadata": {
+                "facsimile": {
+                    "files": [
+                        "bibliography-mk-iq/files/kashif-dalil-b--3e545fcafe1c52bd.pdf"
+                    ],
+                    "step": "14.996",
+                    "note": "برگ = صفحه + ۱۲؛ چاپ دیگر، نه تصویر جلد ۱ ویراست پنجم"
+                }
+            }
+        },
+        {
+            "library_slug": "iq-najaf-kashif-al-ghita-foundation",
+            "volume_number": 2,
+            "facsimile_code": "kashif-dalil-6",
+            "page_first": 1,
+            "page_last": 498,
+            "publication_year": "۲۰۱۸",
+            "publisher": "مؤسسة کاشف الغطاء العامة، نجف",
+            "edition_label": "ویراست ششم",
+            "create": {
+                "title": "دلیل المخطوطات، الإصدار السادس - جلد 2"
+            },
+            "source": {
+                "code": "kashif-dalil-6",
+                "short_name": "دلیل کاشف الغطاء (ویراست ششم)",
+                "language": "ar",
+                "publisher": "مؤسسة کاشف الغطاء العامة",
+                "publication_place": "نجف",
+                "description": "ویراست ششم فهرست نام‌گوی نسخه‌های خطی مؤسسۀ کاشف الغطاء در نجف، با حدود ۲۰٬۰۰۰ نسخه: جلد ۱ فهرست الفبایی نام کتاب‌ها و جلد ۲ نمایۀ مؤلفان، موضوع‌ها، کاتبان و جاها."
+            },
+            "metadata": {
+                "facsimile": {
+                    "files": [
+                        "bibliography-mk-iq/files/kashif-dalil-c--81fada1087403847.pdf"
+                    ],
+                    "step": "14.996",
+                    "note": "برگ = صفحه؛ از ۴۸۶ پیش‌گفتار انگلیسی است"
+                }
+            }
+        },
+        {
+            "library_slug": "iq-karbala-rawda-husayniyya",
+            "volume_number": 1,
+            "facsimile_code": "husayniyya-karbala",
+            "page_first": 1,
+            "page_last": 488,
+            "publication_year": "۲۰۱۹",
+            "publisher": "العتبة الحسینیة المقدسة، مرکز الإمام الحسین لترمیم المخطوطات ورعایة الباحثین، کربلا",
+            "create": {
+                "title": "فهرس مخطوطات العتبة الحسینیة المقدسة - جلد 1"
+            },
+            "source": {
+                "code": "husayniyya-karbala",
+                "short_name": "العتبة الحسینیة، کربلا",
+                "language": "ar",
+                "publisher": "العتبة الحسینیة المقدسة، مرکز الإمام الحسین لترمیم المخطوطات ورعایة الباحثین",
+                "publication_place": "کربلا",
+                "description": "فهرست نسخه‌های خطی کتابخانۀ آستان امام حسین در کربلا؛ جلد ۱ نسخه‌های ۱ تا ۳۰۰ و جلد ۲ نسخه‌های ۳۰۱ تا ۶۰۰."
+            },
+            "catalogers": [
+                {
+                    "slug": "سید-حسن-موسوی-بروجردی",
+                    "name": "سید حسن موسوی بروجردی",
+                    "name_ar": "السيد حسن الموسوي البروجردي",
+                    "role": "cataloger"
+                }
+            ],
+            "metadata": {
+                "facsimile": {
+                    "files": [
+                        "bibliography-mk-iq/files/husayniyya-b--fcce8302a2333450.pdf"
+                    ],
+                    "step": "14.996",
+                    "note": "برگ = صفحه + ۱"
+                }
+            }
+        },
+        {
+            "library_slug": "iq-karbala-rawda-husayniyya",
+            "volume_number": 2,
+            "facsimile_code": "husayniyya-karbala",
+            "page_first": 1,
+            "page_last": 472,
+            "publication_year": "۲۰۱۹",
+            "publisher": "العتبة الحسینیة المقدسة، مرکز الإمام الحسین لترمیم المخطوطات ورعایة الباحثین، کربلا",
+            "create": {
+                "title": "فهرس مخطوطات العتبة الحسینیة المقدسة - جلد 2"
+            },
+            "source": {
+                "code": "husayniyya-karbala",
+                "short_name": "العتبة الحسینیة، کربلا",
+                "language": "ar",
+                "publisher": "العتبة الحسینیة المقدسة، مرکز الإمام الحسین لترمیم المخطوطات ورعایة الباحثین",
+                "publication_place": "کربلا",
+                "description": "فهرست نسخه‌های خطی کتابخانۀ آستان امام حسین در کربلا؛ جلد ۱ نسخه‌های ۱ تا ۳۰۰ و جلد ۲ نسخه‌های ۳۰۱ تا ۶۰۰."
+            },
+            "catalogers": [
+                {
+                    "slug": "سید-حسن-موسوی-بروجردی",
+                    "name": "سید حسن موسوی بروجردی",
+                    "name_ar": "السيد حسن الموسوي البروجردي",
+                    "role": "cataloger"
+                }
+            ],
+            "metadata": {
+                "facsimile": {
+                    "files": [
+                        "bibliography-mk-iq/files/husayniyya-a--fa3ec10b5aa5e8f1.pdf"
+                    ],
+                    "step": "14.996",
+                    "note": "برگ = صفحه + ۱"
+                }
+            }
+        },
+        {
+            "library_slug": "iq-najaf-kashif-al-ghita-ali-husayn",
+            "volume_number": 1,
+            "facsimile_code": "kashif-ali-husayn",
+            "page_first": 1,
+            "page_last": 225,
+            "publication_year": "۱۴۳۵ق",
+            "publisher": "دار التراث، نجف",
+            "create": {
+                "title": "فهرس مخطوطات مکتبة کاشف الغطاء العامة (مکتبة علی والحسین) - جلد 1"
+            },
+            "source": {
+                "code": "kashif-ali-husayn",
+                "short_name": "مکتبة کاشف الغطاء، نجف",
+                "language": "ar",
+                "publisher": "دار التراث",
+                "publication_place": "نجف",
+                "description": "فهرست نسخه‌های خطی کتابخانۀ عمومی کاشف الغطاء (علی والحسین) در نجف؛ جلد ۱ قرآن‌ها، تفسیر و علوم قرآن، و دعاها و زیارت‌هاست."
+            },
+            "catalogers": [
+                {
+                    "slug": "سید-حسن-موسوی-بروجردی",
+                    "name": "سید حسن موسوی بروجردی",
+                    "name_ar": "السيد حسن الموسوي البروجردي",
+                    "role": "cataloger"
+                }
+            ],
+            "metadata": {
+                "facsimile": {
+                    "files": [
+                        "bibliography-mk-iq/files/kashif-burujirdi--a1e2de934100b802.pdf"
+                    ],
+                    "step": "14.996",
+                    "note": "برگ = صفحه + ۱"
+                }
+            }
+        },
+        {
+            "library_slug": "ru-st-petersburg-iom",
+            "volume_number": 11,
+            "facsimile_code": "mottaqi-petersburg",
+            "page_first": 1,
+            "page_last": 650,
+            "publication_year": "۱۳۹۴",
+            "create": {
+                "title": "فهرست توصیفی نسخه‌های خطی فارسی انستیتو دستنویس‌های شرقی فرهنگستان علوم روسیه، سنت پترزبورگ - جلد 11"
+            },
+            "source": {
+                "code": "mottaqi-petersburg",
+                "short_name": "نسخه‌های فارسی سنت پترزبورگ (متقی)",
+                "language": "fa",
+                "publication_place": "تهران",
+                "description": "فهرست توصیفی نسخه‌های خطی فارسی انستیتو دستنویس‌های شرقی فرهنگستان علوم روسیه در سنت پترزبورگ؛ آنچه در سایت است جلد ۱۱ است."
+            },
+            "catalogers": [
+                {
+                    "slug": "حسین-متقی",
+                    "name": "حسین متقی",
+                    "name_ar": "حسين متقي",
+                    "role": "cataloger"
+                }
+            ],
+            "metadata": {
+                "facsimile": {
+                    "files": [
+                        "bibliography-mk-iq/files/petersburg-11--f0e67dbb818c7a19.pdf"
+                    ],
+                    "step": "14.996",
+                    "note": "برگ = صفحه + ۱"
+                }
+            }
+        },
+        {
+            "library_slug": null,
+            "volume_number": 1,
+            "facsimile_code": "mottaqi-imam-ali",
+            "page_first": 1,
+            "page_last": 848,
+            "publication_year": "۱۴۲۳ق",
+            "publisher": "کتابخانۀ آیت الله مرعشی نجفی، قم",
+            "create": {
+                "title": "معجم الآثار المخطوطة حول الإمام علی بن أبی طالب"
+            },
+            "source": {
+                "code": "mottaqi-imam-ali",
+                "short_name": "معجم آثار امام علی (متقی)",
+                "language": "ar",
+                "publisher": "کتابخانۀ آیت الله مرعشی نجفی",
+                "publication_place": "قم",
+                "description": "کتاب‌شناسی حدود ۱۰٬۰۰۰ نسخۀ خطی دربارۀ امام علی بن ابی‌طالب در کتابخانه‌های جهان، زیر نظر سید محمود مرعشی.",
+                "kind": "bibliography",
+                "rank": 20
+            },
+            "catalogers": [
+                {
+                    "slug": "حسین-متقی",
+                    "name": "حسین متقی",
+                    "name_ar": "حسين متقي",
+                    "role": "cataloger"
+                }
+            ],
+            "metadata": {
+                "facsimile": {
+                    "files": [
+                        "bibliography-mk-iq/files/mottaqi-imam-ali--3eb1c9e559b4d958.pdf"
+                    ],
+                    "step": "14.996",
+                    "note": "ص ۱–۳۳ برگ = صفحه + ۱، از ص ۳۶ برگ = صفحه − ۱؛ ص ۳۴ و ۳۵ در این اسکن نیست"
+                }
+            }
+        },
+        {
+            "library_slug": "km-mraashy-2",
+            "volume_number": 1,
+            "facsimile_code": "marashi-nawadir",
+            "page_first": 1,
+            "page_last": 177,
+            "publication_year": "۱۳۸۱",
+            "publisher": "کتابخانۀ آیت الله مرعشی نجفی، قم",
+            "create": {
+                "title": "نوادر المخطوطات العربیة من القرن الثالث إلی السادس الهجری فی مکتبة آیة الله العظمی المرعشی النجفی الکبری"
+            },
+            "source": {
+                "code": "marashi-nawadir",
+                "short_name": "نوادر عربی مرعشی",
+                "language": "ar",
+                "publisher": "کتابخانۀ آیت الله مرعشی نجفی",
+                "publication_place": "قم",
+                "description": "معرفی نسخه‌های خطی عربی سدۀ سوم تا ششم هجری در کتابخانۀ آیت الله مرعشی نجفی، با تصویر برگ‌هایی از آن‌ها."
+            },
+            "catalogers": [
+                {
+                    "slug": "سید-محمود-مرعشی-نجفی",
+                    "name": "سید محمود مرعشی",
+                    "name_ar": "السيد محمود المرعشي",
+                    "role": "cataloger"
+                }
+            ],
+            "metadata": {
+                "facsimile": {
+                    "files": [
+                        "bibliography-mk-iq/files/marashi-nawadir-a--ea5d582c24ced1e6.pdf"
+                    ],
+                    "step": "14.996",
+                    "note": "برگ = صفحه + ۱"
+                }
+            }
+        },
+        {
+            "library_slug": null,
+            "volume_number": 1,
+            "facsimile_code": "kashani-karbala",
+            "page_first": 1,
+            "page_last": 315,
+            "publication_year": "۱۹۶۶",
+            "publisher": "مطبعة أهل البیت، کربلا",
+            "create": {
+                "title": "مخطوطات مکتبة العلامة الحجة السید عباس الحسینی الکاشانی فی کربلاء - القسم الأول"
+            },
+            "source": {
+                "code": "kashani-karbala",
+                "short_name": "مخطوطات کاشانی، کربلا",
+                "language": "ar",
+                "publisher": "مطبعة أهل البیت",
+                "publication_place": "کربلا",
+                "description": "فهرست نسخه‌های خطی کتابخانۀ سید عباس حسینی کاشانی در کربلا، بخش نخست."
+            },
+            "catalogers": [
+                {
+                    "slug": "حمید-مجید-هدو",
+                    "name": "حمید مجید هدو",
+                    "name_ar": "حميد مجيد هدو",
+                    "role": "cataloger"
+                }
+            ],
+            "metadata": {
+                "facsimile": {
+                    "files": [
+                        "bibliography-mk-iq/files/kashani-karbala--ec028b11a2f40aba.pdf"
+                    ],
+                    "step": "14.996",
+                    "note": "برگ = صفحه"
+                }
+            }
+        },
+        {
+            "library_slug": null,
+            "volume_number": 1,
+            "facsimile_code": "asfur-bushehr",
+            "page_first": 133,
+            "page_last": 215,
+            "publication_year": "۱۴۲۴ق",
+            "publisher": "مجلة الذخائر، بیروت",
+            "create": {
+                "title": "فهرس المخطوطات العربیة فی مکتبة الشیخ محمد علی آل عصفور، بوشهر"
+            },
+            "source": {
+                "code": "asfur-bushehr",
+                "short_name": "آل عصفور، بوشهر",
+                "language": "ar",
+                "publisher": "مجلة الذخائر",
+                "publication_place": "بیروت",
+                "description": "فهرست نسخه‌های خطی عربی کتابخانۀ شیخ محمدعلی آل عصفور در بوشهر، چاپ‌شده در مجلۀ الذخائر، شمارۀ ۱۵ و ۱۶، ص ۱۳۳ تا ۲۱۵."
+            },
+            "catalogers": [
+                {
+                    "slug": "حبیب-آل-جمیع",
+                    "name": "حبیب آل جمیع",
+                    "name_ar": "حبيب آل جميع",
+                    "role": "cataloger"
+                }
+            ],
+            "metadata": {
+                "facsimile": {
+                    "files": [
+                        "bibliography-mk-iq/files/asfur--4ec095e1da0fdebf.pdf"
+                    ],
+                    "step": "14.996",
+                    "note": "برگ = صفحه − ۱۳۱؛ مقالۀ مجلۀ الذخائر، شمارۀ ۱۵ و ۱۶"
+                }
+            }
+        },
+        {
+            "library_slug": null,
+            "volume_number": 1,
+            "facsimile_code": "razavi-karachi",
+            "page_first": 3,
+            "page_last": 16,
+            "publication_year": "۱۴۲۴ق",
+            "publisher": "مجمع ذخائر اسلامی، قم",
+            "create": {
+                "title": "مخطوطات السید الرضوی (کراتشی، باکستان)"
+            },
+            "source": {
+                "code": "razavi-karachi",
+                "short_name": "مخطوطات رضوی، کراچی",
+                "language": "ar",
+                "publisher": "مجمع ذخائر اسلامی",
+                "publication_place": "قم",
+                "description": "فهرست نسخه‌های خطی کتابخانۀ سید علی‌اکبر رضوی در کراچی."
+            },
+            "catalogers": [
+                {
+                    "slug": "سید-احمد-حسینی-اشکوری",
+                    "name": "سید احمد حسینی اشکوری",
+                    "name_ar": "السيد أحمد الحسيني الإشكوري",
+                    "role": "cataloger"
+                }
+            ],
+            "metadata": {
+                "facsimile": {
+                    "files": [
+                        "bibliography-mk-iq/files/karachi-radawi--9735bc92fa7d668b.pdf"
+                    ],
+                    "step": "14.996",
+                    "note": "برگ = صفحه + ۱"
+                }
+            }
+        }
+    ]
+}
