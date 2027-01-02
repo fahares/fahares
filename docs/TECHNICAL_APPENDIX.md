@@ -21289,13 +21289,14 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **`BibliographyLinks::evened()`:** دو نشانه را با فاصله عوض می‌کند و درازای متن همان می‌ماند.
 - **آزمون:** `OldPrintsCatalogueTest`، `DenaLineCatalogueTest`. **اجرا:** `../fahares-sources/ocr-claude/load-job-14.993/` (`sources:retext --changed` جلد ۳).
 
-### گام ۱۴.۹۹۵: `shelfmarks` و `matches` در `fahares:fix-copy-side-findings`
-- **داده:** `database/data/step14_995_isfahan_guesses_shelfmarks.json`: یک ارجاع (159/1 به ۱:۱۱۴)، شش شماره (137→127، 168/12→186/12، 5100→510، 527→577، 499/1→499/2، 502/100→502/10) و ۲۶ پیوند با دلیل هر کدام (`why`). هر شماره با عنوان، قطع و شمار برگ روی صفحۀ چاپی سنجیده شد. 510 و 577 که از نشریه در سایت بود نسخه‌های دیگری است با شماره‌گذاری پیشین کتابخانه، و ادغام نشد.
-- **گمانی ماند:** 854/10، 891/1، 946/1، 1002/9، 1021/1، 1032، 1083/2، 1094/2.
-- **کد:** شماره با ذخیرۀ مدل عوض می‌شود تا کلید و مجموعه دنبالش برود؛ نسخه‌ای که بازبین شماره‌اش را نوشته دست نمی‌خورد. پیوندها یک دستۀ `SourceEntry::bulkVerify` به نام `--user` است و با `catalogs:revert-bulk-verify` برمی‌گردد.
-- **ترتیب اجرا در تولید:** `fix-copy-side-findings --file=… --apply --user=1`، سپس `sources:take-texts catalogue-f0fe05d4ca84 --by-title` و `sources:retext --changed --source=catalogue-f0fe05d4ca84 --entry=…` برای نسخۀ 499/2 که متن رسالۀ اول را داشت.
 ### گام ۱۴.۹۹۴: `sources:index-citations` برای ارجاع‌های تصویری
 - **`IndexCitationsCommand`:** مقصد تکۀ بی `internal` از `cite` (منبع، جلد، صفحه) گرفته می‌شود، اگر آن صفحه متن داشته باشد. `ownCatalogue()` ارجاع منبعی با `contextual.line_libraries` (دنا، فنخا) به فهرست کتابخانه‌ها را رد می‌کند؛ ارجاع‌هایی که `internal` هستند مانند پیش می‌مانند.
 - **سرعت:** صفحه‌ها با شناسه و یک بار خوانده می‌شوند؛ `chunk` با مرتب‌سازی دوباره، متن همۀ منبع را هر بار می‌خواند (فهرست مجلس: از بیش از ۱۱۰ ثانیه به ۲۰ ثانیه).
 - **نما:** `SourceMentions::ofPage()`؛ فهرست یک منبع با `?cited_from=<code>`.
 - **آزمون:** `IndexCitationsTest`. **اجرا:** `../fahares-sources/ocr-claude/load-job-14.994/`. پس از هر منبع یا فرم ارجاع تازه، همین فرمان دوباره اجرا شود.
+
+### گام ۱۴.۹۹۵: `shelfmarks` و `matches` در `fahares:fix-copy-side-findings`
+- **داده:** `database/data/step14_995_isfahan_guesses_shelfmarks.json`: یک ارجاع (159/1 به ۱:۱۱۴)، شش شماره (137→127، 168/12→186/12، 5100→510، 527→577، 499/1→499/2، 502/100→502/10) و ۲۶ پیوند با دلیل هر کدام (`why`). هر شماره با عنوان، قطع و شمار برگ روی صفحۀ چاپی سنجیده شد. 510 و 577 که از نشریه در سایت بود نسخه‌های دیگری است با شماره‌گذاری پیشین کتابخانه، و ادغام نشد.
+- **گمانی ماند:** 854/10، 891/1، 946/1، 1002/9، 1021/1، 1032، 1083/2، 1094/2.
+- **کد:** شماره با ذخیرۀ مدل عوض می‌شود تا کلید و مجموعه دنبالش برود؛ نسخه‌ای که بازبین شماره‌اش را نوشته دست نمی‌خورد. پیوندها یک دستۀ `SourceEntry::bulkVerify` به نام `--user` است و با `catalogs:revert-bulk-verify` برمی‌گردد.
+- **ترتیب اجرا در تولید:** `fix-copy-side-findings --file=… --apply --user=1`، سپس `sources:take-texts catalogue-f0fe05d4ca84 --by-title` و `sources:retext --changed --source=catalogue-f0fe05d4ca84 --entry=…` برای نسخۀ 499/2 که متن رسالۀ اول را داشت.
