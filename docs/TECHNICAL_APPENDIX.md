@@ -21294,3 +21294,12 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
 - **سرعت:** صفحه‌ها با شناسه و یک بار خوانده می‌شوند؛ `chunk` با مرتب‌سازی دوباره، متن همۀ منبع را هر بار می‌خواند (فهرست مجلس: از بیش از ۱۱۰ ثانیه به ۲۰ ثانیه).
 - **نما:** `SourceMentions::ofPage()`؛ فهرست یک منبع با `?cited_from=<code>`.
 - **آزمون:** `IndexCitationsTest`. **اجرا:** `../fahares-sources/ocr-claude/load-job-14.994/`. پس از هر منبع یا فرم ارجاع تازه، همین فرمان دوباره اجرا شود.
+
+### گام ۱۴.۹۹۶: فهرست‌های bibliography.mk.iq
+- **داده:** `database/data/catalog_facsimiles_mk_iq.json` (۱۳ سطر)، ساختۀ `../fahares-sources/bibliography-mk-iq/make_data.py`؛ جلدها در `public/images/sources/covers/`.
+- **کد منبع‌ها:** `khoei-najaf` ج ۲، `kashif-dalil` ج ۲، `kashif-dalil-6`، `husayniyya-karbala`، `kashif-ali-husayn`، `mottaqi-petersburg` (ج ۱۱)، `mottaqi-imam-ali`، `marashi-nawadir`، `kashani-karbala`، `asfur-bushehr`، `razavi-karachi`.
+- **`catalogs:set-facsimiles`:** `source` می‌تواند `kind` هم بدهد؛ `mottaqi-imam-ali` کتاب‌شناسی است، نه فهرست کتابخانه.
+- **ویراست ششم دلیل منبع جداست:** ۷٬۶۳۰ پیوند نسخه‌های معجم به صفحه‌های ویراست پنجم است، و شمارۀ صفحه‌های دو ویراست یکی نیست.
+- **`scripts/sources/pdf_fix_ligatures.py`:** در PDFهای Word 2010، `pdftotext` حرف‌های هر لیگاتور عربی را وارونه می‌خواند («اسالم»، «منت»). ابزار ترتیب آن‌ها را در جدول ToUnicode نسخه‌ای از پرونده برمی‌گرداند و سپس `pdf_text_pages.py` اجرا می‌شود.
+- **متن‌های کنار گذاشته:** خوئی ج ۲ (سرعنوان‌ها در قلم‌هایی که حروفشان نام ندارد) و ویراست ششم ج ۲ (کشیده‌ها «ت» خوانده می‌شود).
+- **آزمون:** `SetCatalogFacsimilesTest`. **اجرا:** `../fahares-sources/bibliography-mk-iq/prod-14996/run.sh`.
