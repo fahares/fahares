@@ -51,6 +51,11 @@ class StatementsCutoverCommand extends Command
         $this->line("property: {$property}, stage: " . ($live ? 'live' : 'shadow'));
         $this->line('records whose columns differ from the statements: ' . $differing->count()
             . ' (' . ShadowLog::unexplained()->where('property', $property)->distinct()->count('entity_id') . ' since the baseline and unexplained)');
+        if ($property === 'scribe') {
+            [$kept, $gone] = $this->losing();
+            $this->line('copies that lose a person from their scribes: ' . (count($kept) + count($gone)) . ' (' . count($kept) . ' keep him as another saying)'
+                . ($gone === [] ? '' : '; gone altogether: ' . implode(', ', $gone)));
+        }
         $this->line('open items of the review list: ' . $waiting->sum() . ($waiting->isEmpty() ? '' : ' (' . $waiting->map(fn ($n, $reason) => "{$reason} {$n}")->implode(', ') . ')'));
         if (! $live) {
             $this->warn("«{$property}» is in shadow: nothing to lay out. The cutover begins with a backup and STATEMENTS_LIVE.");
@@ -86,6 +91,41 @@ class StatementsCutoverCommand extends Command
         $this->info("{$done} records laid out, {$changed} changed; " . count($others) . ' search documents written. Next: statements:nightly, which must find no difference left.');
 
         return self::SUCCESS;
+    }
+
+    /**
+     * The copies whose open difference takes a person out of their scribes' rows (step 14.991): a link to a person is
+     * what a reader loses without seeing it, so the cutover names them before anything is written.
+     *
+     * @return array{0: list<int>, 1: list<int>} copy ids: those where every such person stays as another saying, and the rest
+     */
+    private function losing(): array
+    {
+        $kept = [];
+        $gone = [];
+        $scribe = \App\Models\Property::byKey('scribe')->id;
+        foreach (ShadowLog::open()->where('property', 'scribe')->orderBy('entity_id')->get(['entity_id', 'columns']) as $row) {
+            $rows = json_decode((string) $row->columns, true)['manuscript_people'] ?? null;
+            if ($rows === null) {
+                continue;
+            }
+            $lost = array_diff(array_filter(array_column($rows['current'] ?? [], 'person_id')), array_filter(array_column($rows['computed'] ?? [], 'person_id')));
+            if ($lost === []) {
+                continue;
+            }
+            $copy = (int) DB::table('entities')->where('id', $row->entity_id)->value('record_id');
+            $said = DB::table('statements as s')->join('entities as named', 'named.id', '=', 's.value_entity_id')
+                ->where('s.subject_entity_id', $row->entity_id)->where('s.property_id', $scribe)->whereNull('s.basis')
+                ->where('s.status', \App\Models\Statement::STATUS_ALTERNATIVE)->where('named.type', \App\Models\Entity::PERSON)
+                ->whereIn('named.record_id', $lost)->distinct()->count('named.record_id');
+            if ($said === count($lost)) {
+                $kept[] = $copy;
+            } else {
+                $gone[] = $copy;
+            }
+        }
+
+        return [$kept, $gone];
     }
 
     /**
