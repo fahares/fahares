@@ -98,4 +98,22 @@ class DenaLineCatalogueTest extends TestCase
             $cites("مشهد؛ شیخ علی حیدر؛ شماره نسخه: ۱۳۶۰/۶\nخط: نستعلیق، ۶۳گ [مؤید: ۳-۲۹۷]"));
         $this->assertSame([], $cites("۱۴. تهران؛ ملک؛ شماره نسخه: ۱۸۹۵\nخط: نسخ [مؤید: ۳-۲۹۷]"));
     }
+
+    public function test_the_senates_catalogue_with_the_sign_before_its_f(): void
+    {
+        $dena = Source::firstOrCreate(['code' => 'dena'], ['kind' => Source::KIND_UNION_CATALOGUE, 'rank' => 90, 'title' => 'دنا', 'short_name' => 'دنا']);
+        $senate = Source::create(['code' => 'catalogue-senate', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست مجلس سنا', 'volumes_count' => 2]);
+        SourceVolume::create(['source_id' => $senate->id, 'volume_number' => 1, 'facsimile_code' => 'senate', 'page_first' => 1, 'page_last' => 900]);
+        SourceCitationForm::create(['cited_source_id' => $senate->id, 'citing_source_id' => $dena->id, 'context' => 'page_text',
+            'names' => ['سنا ف'], 'options' => ['volumes' => 2, 'pairs_after_name' => true, 'volume_first' => true]]);
+        CitationForms::forget();
+        BibliographyLinks::forget();
+
+        foreach (['[سنا ف: ۱ - ۳۹۵]', '[سنا: ف - ۱ - ۳۹۵]', "[سنا:\nف - ۱ - ۳۹۵]"] as $text) {
+            $segments = BibliographyLinks::inProse($text, 'dena');
+            $this->assertSame([['source' => 'catalogue-senate', 'volume' => 1, 'page' => 395]], array_column($segments, 'cite'), $text);
+            // the words stay as they are printed
+            $this->assertSame($text, implode('', array_column($segments, 'text')));
+        }
+    }
 }

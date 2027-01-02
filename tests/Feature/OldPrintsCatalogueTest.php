@@ -105,6 +105,23 @@ class OldPrintsCatalogueTest extends TestCase
         $this->assertSame('۳ - مصیبت نامه ، سومین آنهاست .', $this->majlis('leaves', $three, '1064/2', 301, 'مصیبت نامه')[0]);
     }
 
+    public function test_majlis_vol_3_gives_each_treatise_its_own_account(): void
+    {
+        $three = [
+            299 => $this->many(900, 1060, fn ($n) => "$n\nاین نسخه بخط نسخ .\nشمارۀ برگها ۱۰۰ . شمارۀ دفتر ۱۳$n\nدیوان دیگر\nاز شاعری دیگر"),
+            // the list begins on the register's line, and its numbers are the copy's own
+            555 => "۱۱۰۹\nدفتریست بقلم نستعلیق .\nشماره ثبت قدیم ۵۰۷۱۱ جدید ۹۱۲۰ مجموعه ایست شامل :\n۱- نان و حلوا (ص ۱-۲۶ دفتر)\nاز شیخ بهائی .\n۲- غزلیات (ص ۲۷-۳۸ دفتر)\nاز مغربی .",
+            564 => "۱۱۲۲\nدفتریست بقلم شکسته .\nشماره ثبت قدیم : ۶۱۹۴۹ جدید : ۸۳۱۰\nمجموعه شامل :\n۱- دیوان مغربی (ص ۱-۳ دفتر)\nچند غزل .\n۲- حکایت (ص ۴-۹ دفتر)\nچند حکایت .",
+            // a treatise with a heading of its own
+            600 => "(۸۱۷/۴)\nاین نسخه که شامل متن و شرح است بخط نستعلیق نگارش نویسندۀ نسخۀ شمارۀ ۸۱۷ میباشد که بسال ۸۶۵ نوشته شده\nالملتقط و شرح آن\nقصیده‌ای در تجوید .\n"
+                . "۹۳۱و۹۳۲\nاین دو نسخه بخط نسخ .\nشمارۀ دفتر ۱۳۲۲۲\nریاض الفتیان\nفرهنگ است .\n۲) غنیة الشبان\nمنظوم است .",
+        ];
+        $this->assertSame("۲- غزلیات (ص ۲۷-۳۸ دفتر)\nاز مغربی .", $this->majlis('leaves', $three, '1109/2', 555, 'دیوان مغربی')[0]);
+        $this->assertSame("۲- حکایت (ص ۴-۹ دفتر)\nچند حکایت .", $this->majlis('leaves', $three, '1122/2', 564, 'حکایات')[0]);
+        $this->assertSame("الملتقط و شرح آن\nقصیده‌ای در تجوید .", $this->majlis('leaves', $three, '817/4', 600)[0]);
+        $this->assertSame("ریاض الفتیان\nفرهنگ است .", $this->majlis('leaves', $three, '931/1', 600)[0]);
+    }
+
     public function test_majlis_vols_7_and_21_give_the_copies_under_their_work(): void
     {
         $seven = [
