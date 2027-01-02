@@ -27,6 +27,8 @@ use Illuminate\Support\Facades\File;
  * language, short name and the like (step 14.806).
  * A volume of no single library may be created too, when «source» names its code (step 14.905): it joins the source of
  * that code when the site has one (the Mosul Awqaf catalogue, of which Fankha cites seven volumes out of nine).
+ * «source» may also name the compiler of a book whose makers did not catalogue the copies themselves, and a rank below
+ * that of the libraries' own catalogues (step 14.992: the union of the registers of the libraries of Najaf).
  * Safe to run again: unchanged rows are reported and left alone.
  */
 class SetCatalogFacsimilesCommand extends Command
@@ -39,7 +41,7 @@ class SetCatalogFacsimilesCommand extends Command
 
     private const COLUMNS = ['facsimile_code', 'page_first', 'page_last', 'pages_count', 'edition_label', 'publication_year', 'publisher'];
 
-    private const SOURCE_COLUMNS = ['code', 'short_name', 'language', 'publisher', 'publication_place', 'edition_label', 'description'];
+    private const SOURCE_COLUMNS = ['code', 'short_name', 'language', 'publisher', 'publication_place', 'edition_label', 'description', 'compiler', 'rank'];
 
     public function handle(): int
     {

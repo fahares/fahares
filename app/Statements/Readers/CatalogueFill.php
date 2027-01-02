@@ -47,11 +47,20 @@ final class CatalogueFill
         $authors = DB::table('manuscripts')->join('works', 'works.id', '=', 'manuscripts.work_id')
             ->whereIn('manuscripts.id', $entries->pluck('citable_id'))->pluck('works.author_id', 'manuscripts.id');
         $people = DB::table('entities')->where('type', Entity::PERSON)->whereIn('record_id', $authors->filter()->unique())->pluck('id', 'record_id');
+        $phrases = $this->phrases($entries->pluck('citable_id')->unique()->all());
+        foreach ($phrases as $ofCopy) {
+            foreach ($ofCopy as $phrase) {
+                foreach ($phrase['people'] as $person) {
+                    $people[$person['person']] = $person['entity'];
+                }
+            }
+        }
         $standing = $this->standing($entries->pluck('id')->all(), $reader);
 
         foreach ($entries as $entry) {
             $tally['entries']++;
             $drafts = $this->drafts($read->read((string) $entry->copy_text), $authors[$entry->citable_id] ?? null, $reader);
+            $drafts = self::bothScribes($drafts, $phrases[$entry->citable_id] ?? []);
             $tally['said'] += $drafts === [] ? 0 : 1;
             $left = $standing[$entry->id] ?? [];
             $new = [];
@@ -87,6 +96,63 @@ final class CatalogueFill
         }
 
         return $tally;
+    }
+
+    /**
+     * The phrases under which another source of a copy names two scribes or more, each with its persons in their order
+     * (step 14.986): Fankha took «صادق حسینی و محمد حسین حسینی» from the catalogue and its record names both men.
+     *
+     * @param  list<int>  $copies
+     * @return array<int, list<array{phrase: string, people: list<array{person: int, entity: int, order: ?float}>}>> by copy
+     */
+    private function phrases(array $copies): array
+    {
+        $rows = DB::table('attestations as a')
+            ->join('source_entries as subject', fn ($j) => $j->on('subject.id', '=', 'a.source_entry_id')->where('subject.citable_type', Manuscript::class))
+            ->join('entities as named', fn ($j) => $j->on('named.id', '=', 'a.value_entity_id')->where('named.type', Entity::PERSON))
+            ->leftJoin('attestation_qualifiers as q', fn ($j) => $j->on('q.attestation_id', '=', 'a.id')->where('q.qualifier', 'order'))
+            ->whereIn('subject.citable_id', $copies)->where('a.property_id', \App\Models\Property::byKey('scribe')->id)
+            ->whereNull('a.retracted_at')->where('a.method', '!=', self::METHOD)->where('a.stance', Attestation::STANCE_ASSERTS)
+            ->whereNotNull('a.source_entry_id')->whereNotNull('a.raw_text')->orderBy('q.value_number')->orderBy('a.id')
+            ->get(['subject.citable_id as copy', 'a.source_entry_id', 'a.raw_text', 'named.record_id as person', 'named.id as entity', 'q.value_number as order']);
+        $phrases = [];
+        foreach ($rows->groupBy(fn ($r) => $r->copy . '|' . $r->source_entry_id . '|' . $r->raw_text) as $group) {
+            $people = $group->unique('person');
+            if ($people->count() > 1) {
+                $phrases[$group->first()->copy][] = ['phrase' => (string) $group->first()->raw_text,
+                    'people' => $people->map(fn ($r) => ['person' => (int) $r->person, 'entity' => (int) $r->entity, 'order' => $r->order])->values()->all()];
+            }
+        }
+
+        return $phrases;
+    }
+
+    /**
+     * The catalogue's one name is the phrase under which another source names two scribes or more: it says them all,
+     * not the first alone, or taking its saying whole would drop the second scribe.
+     *
+     * @param  list<array<string, mixed>>  $drafts
+     * @param  list<array{phrase: string, people: list<array{person: int, entity: int, order: ?float}>}>  $phrases
+     * @return list<array<string, mixed>>
+     */
+    private static function bothScribes(array $drafts, array $phrases): array
+    {
+        $out = [];
+        foreach ($drafts as $draft) {
+            $phrase = $draft['stance'] === Attestation::STANCE_ASSERTS && $draft['person_id'] === null && empty($draft['others']) && $draft['named_as'] === null
+                ? collect($phrases)->first(fn (array $p) => \App\Statements\NameForm::sameBearer((string) $draft['name'], $p['phrase'])) : null;
+            if ($phrase === null) {
+                $out[] = $draft;
+
+                continue;
+            }
+            // in the order the other source gave them: the attestations are written, and shown, in this order
+            foreach ($phrase['people'] as $person) {
+                $out[] = ['person_id' => $person['person']] + $draft;
+            }
+        }
+
+        return $out;
     }
 
     /** @return list<array<string, mixed>> */

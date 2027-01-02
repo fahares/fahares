@@ -211,6 +211,19 @@ class SetCatalogFacsimilesTest extends TestCase
         $this->artisan('catalogs:set-facsimiles', ['--data' => $path])->expectsOutputToContain('needs its exact title')->assertFailed();
     }
 
+    /** Step 14.992: a book compiled from the registers of several libraries stands below their own catalogues, its makers no cataloguers of the copies. */
+    public function test_a_new_source_may_name_its_compiler_and_its_rank()
+    {
+        $code = 'union-' . uniqid();
+        $path = $this->data([['library_slug' => null, 'volume_number' => 1, 'page_first' => 1, 'page_last' => 90, 'create' => ['title' => "معجم {$code}"],
+            'source' => ['code' => $code, 'compiler' => 'محمد زوین', 'rank' => 15]]]);
+        $this->artisan('catalogs:set-facsimiles', ['--data' => $path])->expectsOutputToContain('1 created')->assertSuccessful();
+
+        $source = \App\Models\Source::where('code', $code)->firstOrFail();
+        $this->assertSame(['library_catalogue', 'محمد زوین', 15], [$source->kind, $source->compiler, (int) $source->rank]);
+        $this->assertSame(0, CatalogVolume::where('title', "معجم {$code}")->firstOrFail()->catalogers()->count());
+    }
+
     /** Step 14.909: issues of a journal the site has as text; the images of one come with a later run of the same data. */
     public function test_a_volume_without_images_is_made_takes_its_page_texts_and_later_its_images()
     {
