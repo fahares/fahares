@@ -26,8 +26,11 @@ class IndexCitationsCommand extends Command
 
     protected $description = 'Index the citations of other sources\' pages that the source pages read, for the cited page';
 
-    /** @var array<string, ?int> source code, volume and page => the source page's id */
+    /** @var array<string, array<string, int>> source code => volume and page => the source page's id */
     private array $pages = [];
+
+    /** @var ?array<string, int> the codes of the library catalogues */
+    private ?array $libraries = null;
 
     public function handle(): int
     {
@@ -39,8 +42,10 @@ class IndexCitationsCommand extends Command
             $volumes = DB::table('source_volumes')->where('source_id', $source->id)->when($this->option('volume'), fn ($q, $v) => $q->where('volume_number', $v))->pluck('id');
             $rows = [];
             $pageIds = [];
-            DB::table('source_pages')->whereIn('source_volume_id', $volumes)->whereNotNull('text')->orderBy('id')->select('id', 'text')
-                ->chunk(500, function ($pages) use ($source, &$rows, &$pageIds) {
+            // by their ids, read once: a chunk sorted anew takes the texts of the whole source each time
+            DB::table('source_pages')->whereIn('source_volume_id', $volumes)->whereNotNull('text')->orderBy('id')->pluck('id')
+                ->chunk(500)->each(function ($ids) use ($source, &$rows, &$pageIds) {
+                    $pages = DB::table('source_pages')->whereIn('id', $ids)->orderBy('id')->get(['id', 'text']);
                     // the words the page links itself (a mark's record, a reference read by sources:link-page-refs) are not read again
                     $taken = DB::table('source_page_links')->whereIn('source_page_id', $pages->pluck('id'))->whereNotNull('offset')
                         ->where('kind', '!=', PrintedPage::CITATION)->get(['source_page_id', 'offset'])
@@ -88,7 +93,13 @@ class IndexCitationsCommand extends Command
         $from = 0;
         foreach (BibliographyLinks::inProse($plain, $source->code) as $seg) {
             $length = mb_strlen($seg['text']);
-            if (isset($seg['internal'], $seg['url']) && ($target = $this->page($seg['url'])) && $target !== (int) $page->id) {
+            // a page shown as text by its address; one whose image the citation opens by the page it names (step 14.994)
+            $target = match (true) {
+                isset($seg['internal'], $seg['url']) => $this->page($seg['url']),
+                isset($seg['cite']) && ! $this->ownCatalogue($source, $seg['cite']['source']) => $this->pageOf($seg['cite']['source'], $seg['cite']['volume'], $seg['cite']['page']),
+                default => null,
+            };
+            if ($target && $target !== (int) $page->id) {
                 $offset = $at === null ? $from : ($at[$from] ?? null);
                 if ($offset !== null && ! isset($taken["{$page->id}:{$offset}"]) && mb_substr($text, $offset, $length) === $seg['text']) {
                     $rows[] = ['source_page_id' => $page->id, 'ordinal' => null, 'offset' => $offset, 'span' => mb_substr($seg['text'], 0, 255),
@@ -102,19 +113,34 @@ class IndexCitationsCommand extends Command
         return $rows;
     }
 
+    /**
+     * Whether the citation is the «[ف: ۱ - ۱۱۶]» that ends a copy's line in Dena and Fankha: the catalogue the copy itself is
+     * in, whose page lists its copies already, hundreds of thousands of them, and not a place where a source speaks of it.
+     */
+    private function ownCatalogue(Source $citing, string $cited): bool
+    {
+        $this->libraries ??= Source::where('kind', Source::KIND_LIBRARY_CATALOGUE)->pluck('id', 'code')->all();
+
+        return ! empty(config("page_links.{$citing->code}.contextual.line_libraries")) && isset($this->libraries[$cited]);
+    }
+
     /** The source page a page's address names («…/sources/mushar-fa/1/page/1136»), when the site has it. */
     private function page(string $url): ?int
     {
         if (! preg_match('#/sources/([^/]+)/(\d+)/page/(\d+)(?:[?\#]|$)#', parse_url($url, PHP_URL_PATH) ?? '', $m)) {
             return null;
         }
-        $key = "{$m[1]}|{$m[2]}|{$m[3]}";
-        if (! array_key_exists($key, $this->pages)) {
-            $this->pages[$key] = DB::table('source_pages as p')->join('source_volumes as v', 'v.id', '=', 'p.source_volume_id')
-                ->join('sources as s', 's.id', '=', 'v.source_id')->where('s.code', $m[1])->where('v.volume_number', (int) $m[2])
-                ->where('p.page', (int) $m[3])->value('p.id');
-        }
 
-        return $this->pages[$key];
+        return $this->pageOf($m[1], (int) $m[2], (int) $m[3]);
+    }
+
+    /** The source page of a source's volume, when the site has its text. */
+    private function pageOf(string $code, int $volume, int $page): ?int
+    {
+        $this->pages[$code] ??= DB::table('source_pages as p')->join('source_volumes as v', 'v.id', '=', 'p.source_volume_id')
+            ->join('sources as s', 's.id', '=', 'v.source_id')->where('s.code', $code)->whereNotNull('p.text')
+            ->get(['v.volume_number', 'p.page', 'p.id'])->mapWithKeys(fn ($r) => ["{$r->volume_number}|{$r->page}" => (int) $r->id])->all();
+
+        return $this->pages[$code]["{$volume}|{$page}"] ?? null;
     }
 }

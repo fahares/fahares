@@ -56,4 +56,40 @@ class IndexCitationsTest extends TestCase
         // the citing page draws the citation once, as it reads it, not again from the index
         $this->assertSame(1, substr_count($this->get('/fa/sources/monzavi-cite/1/page/5')->assertOk()->getContent(), '/fa/sources/tabaqat-cite/2/page/388'));
     }
+
+    public function test_a_catalogues_page_lists_the_citations_that_open_its_image()
+    {
+        $citing = Source::create(['code' => 'monzavi-cat', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 50, 'title' => 'کتاب‌شناسی آزمون']);
+        $other = Source::create(['code' => 'nuskhe-cat', 'kind' => Source::KIND_BIBLIOGRAPHY, 'rank' => 51, 'title' => 'نسخه‌های آزمون']);
+        $dena = Source::firstOrCreate(['code' => 'dena'], ['kind' => Source::KIND_UNION_CATALOGUE, 'rank' => 90, 'title' => 'دنا', 'short_name' => 'دنا']);
+        $library = Source::create(['code' => 'catalogue-cited', 'kind' => Source::KIND_LIBRARY_CATALOGUE, 'rank' => 10, 'title' => 'فهرست آزمون', 'volumes_count' => 1]);
+        $cited = SourceVolume::create(['source_id' => $library->id, 'volume_number' => 1, 'facsimile_code' => 'catalogue-cited', 'page_first' => 1, 'page_last' => 400]);
+        $target = SourcePage::create(['source_volume_id' => $cited->id, 'page' => 110, 'text' => 'دیوان حافظ']);
+        $pages = [];
+        foreach ([$citing, $other, $dena] as $source) {
+            SourceCitationForm::create(['cited_source_id' => $library->id, 'citing_source_id' => $source->id, 'context' => 'page_text',
+                'names' => ['کتابخانۀ آزمون'], 'options' => ['volumes' => 1, 'pairs_after_name' => true, 'volume_first' => true]]);
+            $volume = SourceVolume::create(['source_id' => $source->id, 'volume_number' => 1, 'facsimile_code' => $source->code, 'page_first' => 1, 'page_last' => 10]);
+            $pages[$source->code] = DB::table('source_pages')->insertGetId(['source_volume_id' => $volume->id, 'page' => 5,
+                'text' => implode("\n", array_fill(0, $source->code === 'monzavi-cat' ? 22 : 1, 'دیوان حافظ (کتابخانۀ آزمون 1/110).'))]);
+        }
+        CitationForms::forget();
+        BibliographyLinks::forget();
+        $cite = collect(BibliographyLinks::inProse('(کتابخانۀ آزمون 1/110)', 'monzavi-cat'))->firstWhere('cite');
+        $this->assertArrayNotHasKey('internal', $cite);
+
+        $this->artisan('sources:index-citations', ['source' => ['monzavi-cat', 'nuskhe-cat', 'dena']])->assertSuccessful();
+
+        $count = fn (string $code) => DB::table('source_page_links')->where('source_page_id', $pages[$code])->where('target_id', $target->id)->where('kind', PrintedPage::CITATION)->count();
+        $this->assertSame([22, 1], [$count('monzavi-cat'), $count('nuskhe-cat')]);
+        // the catalogue a copy's own line in Dena ends with lists that copy already
+        $this->assertSame(0, $count('dena'));
+
+        // cited in many places: a few of each source, and one source's list whole
+        $all = $this->get('/fa/sources/catalogue-cited/1/page/110')->assertOk()->assertSee('data-page-cited', false)
+            ->assertSee('نسخه‌های آزمون')->assertSee('?cited_from=monzavi-cat#cited', false)->getContent();
+        $this->assertSame(6, substr_count($all, '<mark class="bg-transparent'));
+        $one = $this->get('/fa/sources/catalogue-cited/1/page/110?cited_from=monzavi-cat')->assertOk()->assertSee('data-mentions-back', false)->getContent();
+        $this->assertSame(20, substr_count($one, '<mark class="bg-transparent'));
+    }
 }

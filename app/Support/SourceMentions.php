@@ -129,6 +129,28 @@ class SourceMentions
         return [$mentions, $more];
     }
 
+    /**
+     * Where a printed page is cited (step 14.994): all its mentions in pages of 20; of a page cited in more places by
+     * several sources (Zirikli 3/301: 1,688 of its 1,692 are al-Azhar's), the first few of each source with a link to that
+     * source's list, which the address asks for by ?cited_from=<code>.
+     *
+     * @return array{0: Collection, 1: ?LengthAwarePaginator, 2: array<string, array{total: int, url: string}>, 3: ?int}
+     */
+    public static function ofPage(Model $page, int $per = 20): array
+    {
+        $from = request()->query('cited_from');
+        $source = is_string($from) && $from !== '' ? DB::table('sources')->where('code', $from)->value('id') : null;
+        if (! $source && self::links($page)->count() > $per) {
+            [$mentions, $more] = self::bySource($page, 5, fn ($code) => request()->url() . '?' . http_build_query(['cited_from' => $code]) . '#cited');
+            if ($mentions->count() > 1) {
+                return [$mentions, null, $more, self::links($page)->count()];
+            }
+        }
+        [$mentions, $paginator] = self::paginate($page, $per, 'cited', 'cited', $source ? (int) $source : null);
+
+        return [$mentions, $paginator, [], null];
+    }
+
     /** The record's links that stand, of one source when given */
     private static function links(Model $record, ?int $sourceId = null): \Illuminate\Database\Query\Builder
     {

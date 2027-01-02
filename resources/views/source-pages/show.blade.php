@@ -256,8 +256,10 @@
              to its own page (step 14.741, SourceMentions) --}}
         @php($citedPage = \App\Models\SourcePage::where('source_volume_id', $printed->volume->id)->where('page', $printed->page)->first())
         @if($citedPage)
-            @php([$pageMentions, $pageMentionsPages] = \App\Support\SourceMentions::paginate($citedPage, 20, 'cited', 'cited'))
-            <x-source.mentions id="cited" :mentions="$pageMentions" :paginator="$pageMentionsPages" title="{{ __('ارجاع منابع به این صفحه') }}"
+            {{-- a page cited in many places: a few of each source, and the list of one source (?cited_from=azhar; step 14.994) --}}
+            @php([$pageMentions, $pageMentionsPages, $pageMentionsMore, $pageMentionsTotal] = \App\Support\SourceMentions::ofPage($citedPage))
+            <x-source.mentions id="cited" :mentions="$pageMentions" :paginator="$pageMentionsPages" :more="$pageMentionsMore" :total="$pageMentionsTotal" title="{{ __('ارجاع منابع به این صفحه') }}"
+                :back="request()->query('cited_from') && $pageMentions->isNotEmpty() ? request()->url() . '#cited' : null"
                 class="{{ $width }} mx-auto mt-8" data-page-cited
                 note="{{ __('این ارجاع‌ها را ماشین از متن صفحه‌های منابع خوانده است، و ممکن است خطا داشته باشند.') }}" />
         @endif
