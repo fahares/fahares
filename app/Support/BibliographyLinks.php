@@ -934,6 +934,7 @@ class BibliographyLinks
             $at[] = $i;
         }
         $at[] = count($chars);
+        $plain = self::evened($plain);
         $original = fn (int $byte, string $match) => [$at[mb_strlen(substr($plain, 0, $byte))], $at[mb_strlen(substr($plain, 0, $byte)) + mb_strlen($match)]];
         $slice = fn (int $from, int $to) => implode('', array_slice($chars, $from, $to - $from));
 
@@ -945,7 +946,15 @@ class BibliographyLinks
         foreach ($found as $m) {
             [$start, $end] = $original($m[0][1], $m[0][0]);
             if (isset($m['name'][0])) {
-                $segments = self::segments($slice($start, $end));
+                $piece = $slice($start, $end);
+                $segments = self::segments(self::evened($piece));
+                // the words as they are written, where a sign was read as a space
+                $done = 0;
+                foreach ($segments as &$seg) {
+                    $seg['text'] = mb_substr($piece, $done, $length = mb_strlen($seg['text']));
+                    $done += $length;
+                }
+                unset($seg);
                 if (! array_filter($segments, fn ($seg) => isset($seg['cite']))) {
                     $last = null;
                     continue;
@@ -1023,6 +1032,12 @@ class BibliographyLinks
         }
 
         return $out;
+    }
+
+    /** Dena's «[سنا: ف - ۱ - ۳۹۵]» (vols 4 and 5, step 14.993) as its «[سنا ف: ۱ - ۳۹۵]», a space for a sign: no length changes. */
+    private static function evened(string $s): string
+    {
+        return preg_replace('/(?<=\p{L}):(\s*ف\s*)-(?=\s*[0-9۰-۹]+\s*-\s*[0-9۰-۹])/u', ' $1 ', $s) ?? $s;
     }
 
     private static function normalize(string $s): string
