@@ -28,6 +28,9 @@ Spreads printed on grey paper (University of Tehran central library, step 14.163
 --keep-foot: bottom_trim walks up from a dark last row through every row of 235 or less, which on grey paper is the whole
 foot of the text, so it is left out there.
 
+Grey, weak print on grey paper (University of Tehran vol. 19, step 14.986) takes --faint: few of its letters are dark
+enough for the plain gutter search, whose widest quiet band then ran through the ends of the lines on some 50 pages.
+
 --crop X0,Y0,X1,Y1 keeps one box of every page, as fractions of the page (step 14.267): the Sepahsalar second edition is
 typeset on pages whose text fills about 57 x 65 per cent of them, the same box on every page. The page is rendered so
 that the box comes out --width wide.
@@ -47,7 +50,7 @@ import subprocess
 import tempfile
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 from concurrent.futures import ProcessPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -60,6 +63,27 @@ def gutter(page):
     lo, hi = int(w * 0.4), int(w * 0.6)
     body = page[int(page.shape[0] * 0.1):int(page.shape[0] * 0.9), lo:hi]
     ink = (body < 90).sum(axis=0)
+    quiet = ink <= max(2, int(np.percentile(ink, 10)))
+    best, start = (0, w // 2 - lo), None
+    for x, q in enumerate(list(quiet) + [False]):
+        if q and start is None:
+            start = x
+        elif not q and start is not None:
+            best = max(best, (x - start, (start + x) // 2))
+            start = None
+    return lo + best[1]
+
+
+def faint_gutter(page):
+    """gutter() for grey print on grey paper, whose letters are not under 90 (step 14.986): ink is what is darker than the
+    paper around it, so the seam's shadow is none, and a cut never runs through the ends of the lines."""
+    w = page.shape[1]
+    lo, hi = int(w * 0.4), int(w * 0.6)
+    body = page[int(page.shape[0] * 0.12):int(page.shape[0] * 0.9), lo:hi]
+    small = Image.fromarray(np.ascontiguousarray(body))
+    small = small.resize((small.width // 4, small.height // 4)).filter(ImageFilter.MedianFilter(9))
+    paper = np.asarray(small.resize((body.shape[1], body.shape[0]))).astype(int)
+    ink = (body.astype(int) < paper - 35).sum(axis=0)
     quiet = ink <= max(2, int(np.percentile(ink, 10)))
     best, start = (0, w // 2 - lo), None
     for x, q in enumerate(list(quiet) + [False]):
@@ -98,12 +122,13 @@ def bottom_trim(half):
     return half[:cut]
 
 
-def edge_band(profile):
+def edge_band(profile, grey=0.015):
     """How many lines to drop at one edge (profile runs from the edge inward): a near-black band (mean below 60, the
     scanner bed) that starts within the outer tenth, after a white margin, and is at least 1% of the length thick
     without a break, plus at most 1.5% of grey lines (235 or less) after it. A thin rule (the line under a running
     header) is no band, and neither is a photograph of a manuscript, which is never that dark across a whole line;
-    the grey lines are capped so that text close to the band is never taken with it (step 14.143)."""
+    the grey lines are capped so that text close to the band is never taken with it (step 14.143), and none are taken on
+    grey paper (grey=0), where every line is 235 or less and the cap itself cut the first letters of the lines."""
     n = len(profile)
     i = 0
     while i < n // 10 and profile[i] > 200:
@@ -113,17 +138,18 @@ def edge_band(profile):
         j += 1
     if j - i < max(8, n // 100):
         return 0
-    stop = j + int(n * 0.015)
+    stop = j + int(n * grey)
     while j < stop and profile[j] <= 235:
         j += 1
     return j
 
 
-def trim_edges(page):
-    """--trim-edges (step 14.138): drop dark scanner bands on the four sides of a whole leaf (edge_band)."""
+def trim_edges(page, grey=0.015):
+    """--trim-edges (step 14.138): drop dark scanner bands on the four sides of a whole leaf (edge_band). With
+    --keep-foot, which says the paper is grey, only the black band goes."""
     rows, cols = page.mean(axis=1), page.mean(axis=0)
-    top, bottom = edge_band(rows), edge_band(rows[::-1])
-    left, right = edge_band(cols), edge_band(cols[::-1])
+    top, bottom = edge_band(rows, grey), edge_band(rows[::-1], grey)
+    left, right = edge_band(cols, grey), edge_band(cols[::-1], grey)
     return page[top:page.shape[0] - bottom, left:page.shape[1] - right]
 
 
@@ -157,6 +183,7 @@ def render(job):
     mupdf = len(job) > 7 and job[7]
     crop = job[8] if len(job) > 8 else None
     photo = len(job) > 9 and job[9]
+    faint = len(job) > 10 and job[10]
     if os.path.exists(target):
         return 'skip'
     leaf, side = (int(leaf), None) if ':' not in str(leaf) else (int(str(leaf).split(':')[0]), str(leaf).split(':')[1])
@@ -182,11 +209,11 @@ def render(job):
             page = pad_trim(np.asarray(Image.open(base + '.pgm').convert('L')))
             Image.fromarray(np.ascontiguousarray(page)).save(base + '.pgm')
         if edges and not side:
-            page = trim_edges(np.asarray(Image.open(base + '.pgm').convert('L')))
+            page = trim_edges(np.asarray(Image.open(base + '.pgm').convert('L')), 0 if foot else 0.015)
             Image.fromarray(np.ascontiguousarray(page)).save(base + '.pgm')
         if side:
             spread = np.asarray(Image.open(base + '.pgm').convert('L'))
-            x = gutter(spread)
+            x = faint_gutter(spread) if faint else gutter(spread)
             half = spread[:, :x] if side == 'l' else spread[:, x:]
             if not photo:
                 half = outer_trim(half, side)
@@ -215,7 +242,8 @@ def main():
     parser.add_argument('--trim-edges', action='store_true', help='drop dark scanner bands at the edges of whole leaves')
     parser.add_argument('--pad-trim', action='store_true', help='drop the white padding and thin frame around a scan placed on a larger PDF page')
     parser.add_argument('--mupdf', action='store_true', help='render with PyMuPDF instead of pdftoppm (step 14.192: about 7 times less CPU on 300 dpi JPEG scans)')
-    parser.add_argument('--keep-foot', action='store_true', help='do not trim the foot of a half page (spreads on grey paper)')
+    parser.add_argument('--keep-foot', action='store_true', help='the paper is grey: do not trim the foot of a half page, and with --trim-edges drop only the black band')
+    parser.add_argument('--faint', action='store_true', help='grey print on grey paper (step 14.986): find the gutter by what is darker than the paper beside it')
     parser.add_argument('--photo', action='store_true', help='photographs of open spreads (step 14.519): the dark around the book is the table and fingers, not a scanner bed, so the halves are not trimmed')
     parser.add_argument('--crop', help='X0,Y0,X1,Y1: keep this box of every page, as fractions of its width and height (typeset pages with wide white margins, step 14.267); the box comes out --width wide')
     parser.add_argument('--out', default=os.path.join(REPO, 'storage', 'app', 'public', 'catalogs'))
@@ -230,7 +258,7 @@ def main():
     else:
         leaves = {page: page + args.offset for page in range(args.first, args.last + 1)}
     crop = tuple(float(v) for v in args.crop.split(',')) if args.crop else None
-    jobs = [(args.pdf, leaf, args.width, os.path.join(folder, f'p{page:04d}.webp'), args.trim_edges, args.pad_trim, args.keep_foot, args.mupdf, crop, args.photo) for page, leaf in sorted(leaves.items())]
+    jobs = [(args.pdf, leaf, args.width, os.path.join(folder, f'p{page:04d}.webp'), args.trim_edges, args.pad_trim, args.keep_foot, args.mupdf, crop, args.photo, args.faint) for page, leaf in sorted(leaves.items())]
     with ProcessPoolExecutor(args.workers) as pool:
         results = list(pool.map(render, jobs, chunksize=8))
     print(f"{len(jobs)} pages: {results.count('done')} rendered, {results.count('skip')} already there, in {folder}")

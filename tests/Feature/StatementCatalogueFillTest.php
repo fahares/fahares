@@ -67,6 +67,32 @@ class StatementCatalogueFillTest extends TestCase
         $this->assertSame(0, Attestation::query()->where('source_entry_id', $silent->id)->count());
     }
 
+    public function test_the_phrase_under_which_the_records_entry_names_two_scribes_names_both(): void
+    {
+        // step 14.989: Fankha's record split «صادق حسینی و محمد حسین حسینی» into two persons; the catalogue has the one phrase
+        $entry = $this->entry('ش 2220، 92 برگ، 14×22، نسخ صادق حسینی و محمد حسین حسینی در .1356');
+        $copy = Manuscript::query()->find($entry->citable_id);
+        $fankha = Source::create(['code' => 'cf-' . uniqid(), 'kind' => Source::KIND_UNION_CATALOGUE,
+            'rank' => Source::KIND_RANKS[Source::KIND_UNION_CATALOGUE], 'title' => 'فهرستگان آزمایشی']);
+        $own = SourceEntry::create(['citable_type' => Manuscript::class, 'citable_id' => $copy->id, 'source_id' => $fankha->id,
+            'origin' => SourceEntry::ORIGIN_FANKHA, 'role' => SourceEntry::ROLE_ENTRY, 'is_primary' => true]);
+        $first = Person::create(['name' => 'صادق حسینی', 'normalized_name' => 'صادق حسینی', 'slug' => 'cf-' . uniqid()]);
+        $second = Person::create(['name' => 'محمد حسین حسینی', 'normalized_name' => 'محمد حسین حسینی', 'slug' => 'cf-' . uniqid()]);
+        $gateway = new \App\Statements\Gateway();
+        foreach ([[$first, 'صادق حسینی و محمد حسین حسینی'], [$second, 'محمد حسین حسینی']] as $n => [$person, $name]) {
+            $gateway->attest('scribe', Attestation::KIND_SOURCE, 'record', \App\Statements\Value::name($name, Entity::for($person)->id), entry: $own,
+                qualifiers: ['order' => ['value_number' => $n + 1]], more: ['raw_text' => 'صادق حسینی و محمد حسین حسینی']);
+        }
+
+        $this->assertSame(['entries' => 1, 'said' => 1, 'kept' => 0, 'added' => 2, 'retracted' => 0], $this->fill([$entry]));
+        $said = Attestation::query()->where('source_entry_id', $entry->id)->orderBy('id')->get();
+        $this->assertSame([Entity::for($first)->id, Entity::for($second)->id], $said->pluck('value_entity_id')->all());
+        (new \App\Statements\Rebuild())->of(Entity::for($copy));
+        // the catalogue stands first and its saying is taken whole: both scribes are in effect
+        $this->assertSame(2, \App\Models\Statement::query()->where('subject_entity_id', Entity::for($copy)->id)->where('basis', \App\Statements\Effective::SOURCE)->count());
+        $this->assertSame(['entries' => 1, 'said' => 1, 'kept' => 2, 'added' => 0, 'retracted' => 0], $this->fill([$entry]));
+    }
+
     public function test_a_second_run_writes_nothing_and_a_line_read_otherwise_replaces_the_reading(): void
     {
         $entry = $this->entry('ش 3371، 85 برگ، 13×19، نسخ، بیکا، بیتا.');
