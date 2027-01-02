@@ -21289,3 +21289,9 @@ docker run -d --name fahares-meilisearch --network coolify --restart always \
   - مجموعه‌ای که رساله‌اش بند جدا ندارد و شرحش بیش از ۴۰ سطر است، تنها وصف نسخه را می‌گیرد (۱۱۳۵/۱).
 - **`BibliographyLinks::evened()`:** دو نشانه را با فاصله عوض می‌کند و درازای متن همان می‌ماند.
 - **آزمون:** `OldPrintsCatalogueTest`، `DenaLineCatalogueTest`. **اجرا:** `../fahares-sources/ocr-claude/load-job-14.993/` (`sources:retext --changed` جلد ۳).
+
+### گام ۱۴.۹۹۴: `sources:index-citations` برای ارجاع‌های تصویری
+- **`IndexCitationsCommand`:** مقصد تکۀ بی `internal` از `cite` (منبع، جلد، صفحه) گرفته می‌شود، اگر آن صفحه متن داشته باشد. `ownCatalogue()` ارجاع منبعی با `contextual.line_libraries` (دنا، فنخا) به فهرست کتابخانه‌ها را رد می‌کند؛ ارجاع‌هایی که `internal` هستند مانند پیش می‌مانند.
+- **سرعت:** صفحه‌ها با شناسه و یک بار خوانده می‌شوند؛ `chunk` با مرتب‌سازی دوباره، متن همۀ منبع را هر بار می‌خواند (فهرست مجلس: از بیش از ۱۱۰ ثانیه به ۲۰ ثانیه).
+- **نما:** `SourceMentions::ofPage()`؛ فهرست یک منبع با `?cited_from=<code>`.
+- **آزمون:** `IndexCitationsTest`. **اجرا:** `../fahares-sources/ocr-claude/load-job-14.994/`. پس از هر منبع یا فرم ارجاع تازه، همین فرمان دوباره اجرا شود.
